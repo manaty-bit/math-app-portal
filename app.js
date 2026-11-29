@@ -7,7 +7,7 @@
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'遊びから生まれる、<br>数学の<span class="highlight">「わかった！」</span>',
       heroDesc:'触って、試して、気づいていく。数学がちょっと好きになる、無料の学習ゲームを集めました。',heroExplore:'ゲームを見つける',heroTrust:'登録不要・無料・スマホでもPCでも',
       miniLabel:'ちょこっと体験',miniReset:'もう一度',miniCorrect:'ぴったり！',miniPosition:'いまの位置',heroVisualNote:'正解は、遊びの中にある。',
-      searchLabel:'アプリを検索',searchPlaceholder:'単元・アプリ名で検索',filterAll:'すべて',gradeJ1:'中学1年',gradeJ2:'中学2年',gradeJ3:'中学3年',gradeHigh:'高校数学',
+      searchLabel:'アプリを検索',searchPlaceholder:'単元・アプリ名で検索',filterAll:'すべて',gradeE12:'算数（小1・2）',gradeJ1:'中学1年',gradeJ2:'中学2年',gradeJ3:'中学3年',gradeHigh:'高校数学',
       source:'コード',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'数学に、<br><span>遊び心を。</span>',aboutBody:'MANATY LABは、数学をもっと身近に感じるための個人制作の学習アプリプロジェクトです。現役の数学教員の視点をもとに、「おもしろい」と「なるほど」を両立するゲームを少しずつ公開しています。',aboutLink:'ゲームを探してみる',
       connectKicker:'STAY CURIOUS',connectTitle:'遊び方も、新作も。',connectSubtitle:'YouTubeで使い方を、Xで新しいアプリのお知らせを発信していく予定です。',youtubeDesc:'ゲームの使い方や、数学の「なるほど！」を動画で紹介していきます。',xDesc:'新作アプリや、制作の裏側を気軽にお知らせしていきます。',comingSoonSocial:'準備中',visitChannel:'チャンネルを見る ↗',visitX:'Xを見る ↗',footerMessage:'遊びから生まれる、数学の「わかった！」',footerNote:'個人運営の学習アプリサイトです。学校の公式サイトではありません。',termsLink:"利用条件・著作権",backToTop:'ページの先頭へ ↑'
@@ -17,7 +17,7 @@
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'Play your way to<br>an <span class="highlight">“Aha!” moment.</span>',
       heroDesc:'Touch, experiment, and discover. Find free math games that make learning surprisingly fun.',heroExplore:'Explore games',heroTrust:'Free to play · No account · Phone or desktop',
       miniLabel:'TRY IT OUT',miniReset:'Reset',miniCorrect:'You got it!',miniPosition:'Position',heroVisualNote:'Discover answers through play.',
-      searchLabel:'Search games',searchPlaceholder:'Search by game or topic',filterAll:'All',gradeJ1:'Grade 7',gradeJ2:'Grade 8',gradeJ3:'Grade 9',gradeHigh:'High school',
+      searchLabel:'Search games',searchPlaceholder:'Search by game or topic',filterAll:'All',gradeE12:'Arithmetic (grades 1–2)',gradeJ1:'Grade 7',gradeJ2:'Grade 8',gradeJ3:'Grade 9',gradeHigh:'High school',
       source:'Code',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'A little more<br><span>play in math.</span>',aboutBody:'MANATY LAB is an independent collection of educational math apps. Built from the perspective of an active math teacher, each game aims to bring together fun and genuine understanding.',aboutLink:'Discover the games',
       connectKicker:'STAY CURIOUS',connectTitle:'New games. New ideas.',connectSubtitle:'We plan to share game tutorials on YouTube and new releases on X.',youtubeDesc:'Watch how to play and discover the math behind the games.',xDesc:'Follow upcoming games and behind-the-scenes updates.',comingSoonSocial:'Coming soon',visitChannel:'Visit channel ↗',visitX:'Visit X ↗',footerMessage:'Play your way to an “Aha!” moment.',footerNote:'An independent learning site, not an official school website.',termsLink:"Terms of use & copyright",backToTop:'Back to top ↑'
@@ -27,7 +27,7 @@
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'在游戏中探索，<br>发现数学的<span class="highlight">“原来如此！”</span>',
       heroDesc:'动手操作、反复尝试、主动发现。这里有让数学变得更有趣的免费学习游戏。',heroExplore:'探索数学游戏',heroTrust:'免费体验 · 无需注册 · 手机电脑皆可',
       miniLabel:'先来试一试',miniReset:'重来',miniCorrect:'答对了！',miniPosition:'当前位置',heroVisualNote:'在游戏中找到答案。',
-      searchLabel:'搜索游戏',searchPlaceholder:'按游戏或数学主题搜索',filterAll:'全部',gradeJ1:'初一',gradeJ2:'初二',gradeJ3:'初三',gradeHigh:'高中数学',
+      searchLabel:'搜索游戏',searchPlaceholder:'按游戏或数学主题搜索',filterAll:'全部',gradeE12:'小学算术（1–2年级）',gradeJ1:'初一',gradeJ2:'初二',gradeJ3:'初三',gradeHigh:'高中数学',
       source:'代码',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'让数学多一点<br><span>游戏的乐趣。</span>',aboutBody:'MANATY LAB 是独立制作的数学学习应用项目。我们以一线数学教师的教学经验为基础，陆续推出既有趣又能帮助理解数学概念的小游戏。',aboutLink:'探索游戏',
       connectKicker:'STAY CURIOUS',connectTitle:'新玩法，新作品。',connectSubtitle:'我们计划通过 YouTube 介绍玩法，并在 X 发布新应用动态。',youtubeDesc:'通过视频学习游戏玩法和背后的数学原理。',xDesc:'了解最新作品与制作过程。',comingSoonSocial:'筹备中',visitChannel:'访问频道 ↗',visitX:'访问 X ↗',footerMessage:'在游戏中发现数学的“原来如此！”',footerNote:'本网站为独立运营的学习平台，并非学校官方网站。',termsLink:"使用条款与著作权",backToTop:'返回顶部 ↑'
@@ -139,7 +139,7 @@
       unknown:'尚未确认', yes:'有', no:'无', langJa:'日语', langEn:'英语', langZh:'简体中文', reference:'来源', left:'向左移动一步', right:'向右移动一步', miniInstruction:'从 −2 向右走 3 步，会到哪里？'
     }
   };
-  const grades = ['j1','j2','j3','high'];
+  const grades = ['e12','j1','j2','j3','high'];
   const socialUrls = {youtube:null,x:null};
   const languageLabels = {ja:'langJa',en:'langEn',zh:'langZh'};
   const pageSize = 12;
@@ -213,6 +213,7 @@
   // Approved beta library illustrations. Individual silhouettes, shared 16:9 canvas.
   function libraryThumbnail(app) {
     const designs = {
+      "tashihiki-dash": ["#F9E6BB","<g fill=\"none\" stroke=\"#21695C\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 94H212M36 88v12M64 88v12M92 86v14M120 88v12M148 88v12M176 86v14M204 88v12\"/><path d=\"M64 76V64H148\" stroke=\"#D96A8C\"/><path d=\"m138 56 10 8-10 8\" stroke=\"#D96A8C\"/></g><g fill=\"#182E39\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"120\" y=\"36\">7 + 3 = 10</text></g><g fill=\"#73C9B5\" stroke=\"#21695C\" stroke-width=\"1.5\"><circle cx=\"45\" cy=\"116\" r=\"7\"/><circle cx=\"64\" cy=\"116\" r=\"7\"/><circle cx=\"83\" cy=\"116\" r=\"7\"/><circle cx=\"102\" cy=\"116\" r=\"7\"/><circle cx=\"121\" cy=\"116\" r=\"7\"/><circle cx=\"140\" cy=\"116\" r=\"7\"/><circle cx=\"159\" cy=\"116\" r=\"7\"/></g><g fill=\"#F0A2B8\" stroke=\"#D96A8C\" stroke-width=\"1.5\"><circle cx=\"178\" cy=\"116\" r=\"7\"/><circle cx=\"197\" cy=\"116\" r=\"7\"/><circle cx=\"216\" cy=\"116\" r=\"7\"/></g>"],
       "proof-rush": [
         "#D8ECDD",
         "<ellipse cx=\"120\" cy=\"116\" rx=\"83\" ry=\"12\" fill=\"#A3CCB3\"/><path d=\"M70 113C65 68 90 48 119 48C148 48 174 72 169 113Z\" fill=\"#A47B60\" stroke=\"#182E39\" stroke-width=\"4\" stroke-linejoin=\"round\"/><ellipse cx=\"119\" cy=\"90\" rx=\"25\" ry=\"21\" fill=\"#E9C9A3\"/><g fill=\"#182E39\"><circle cx=\"101\" cy=\"76\" r=\"3.5\"/><circle cx=\"137\" cy=\"76\" r=\"3.5\"/><ellipse cx=\"119\" cy=\"86\" rx=\"6\" ry=\"4\"/></g><path d=\"M112 96Q119 103 126 96\" stroke=\"#182E39\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M53 49L78 10L103 49Z M145 49L170 10L195 49Z\" fill=\"#FCF6E9\" stroke=\"#21695C\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M61 30L68 35M153 30L160 35\" stroke=\"#21695C\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><g><g transform=\"translate(115.41 17.52) scale(2.1481)\" fill=\"none\" stroke=\"#21695C\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M.5 2H7.5M.5 5H7.5M.5 8H7.5\" transform=\"translate(0 0)\"/></g></g>"
