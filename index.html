@@ -389,8 +389,11 @@
     }
     @media(max-width:23rem){.app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.site-header .languages button{padding-inline:.15rem;font-size:.65rem}.site-header .brand-word img{width:5.1rem}.site-header .brand-symbol{width:1.7rem}.brand-tagline{font-size:.4rem}}
 
-  .grade-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr))}.grade-shortcuts .arithmetic-shortcut{background:#fce6a9;border-color:#e6cc8c}.grade-shortcuts button:nth-child(2){background:#dcefe4}.grade-shortcuts button:nth-child(3){background:#f9e8b4}.grade-shortcuts button:nth-child(4){background:#f7dcd3}.grade-shortcuts button:nth-child(5){background:#dce9f1}@media(max-width:48rem){.grade-shortcuts{grid-template-columns:repeat(5,minmax(0,1fr))}.grade-shortcuts button strong{font-size:clamp(.62rem,2.5vw,.83rem)}}
-</style>
+
+    .kids-gateway{display:flex;align-items:center;gap:.7rem;padding:.55rem .85rem;margin:.45rem auto .8rem;text-decoration:none;border:1px solid #ebd4a2;border-radius:1rem;background:#fff0c9;color:#182e39;transition:background .15s ease}
+    .kids-gateway:hover{background:#ffe7ad}.kids-gateway-icons{display:flex;gap:.22rem;align-items:center;flex-shrink:0}.kids-gateway-icons b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.55rem;font-size:1.35rem;background:#f7c8d8;color:#7e3553}.kids-gateway-icons b:last-child{background:#cee6f3;color:#245d78}.kids-gateway-copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;flex:1;min-width:0}.kids-gateway-copy strong{font-size:1rem;letter-spacing:.02em}.kids-gateway-copy em{color:#ad4167;font-style:normal}.kids-gateway-copy>span{font-size:.84rem;color:#5f5844}.kids-gateway-action{font-weight:800;font-size:.83rem;color:#21695c;white-space:nowrap}
+    @media(max-width:48rem){.kids-gateway{padding:.4rem .5rem;gap:.4rem;margin:.35rem auto .5rem;border-radius:.75rem}.kids-gateway-icons b{width:1.55rem;height:1.55rem;font-size:1.05rem}.kids-gateway-copy{display:grid;gap:0}.kids-gateway-copy strong{font-size:.78rem}.kids-gateway-copy>span{font-size:.67rem}.kids-gateway-action{font-size:.72rem}}
+  </style>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -439,9 +442,14 @@
       </div>
     </section>
 
+    <a href="./kids/" class="kids-gateway container" aria-label="MANATY LAB KIDS">
+      <span class="kids-gateway-icons" aria-hidden="true"><b>＋</b><b>−</b></span>
+      <span class="kids-gateway-copy"><strong>MANATY LAB <em>KIDS</em></strong><span data-i18n="kidsGateDesc">小学生の算数のあそびば</span></span>
+      <span class="kids-gateway-action"><span data-i18n="kidsGateOpen">算数であそぶ</span> <span aria-hidden="true">→</span></span>
+    </a>
     <section class="catalog-section container" id="apps" aria-labelledby="apps-title" tabindex="-1">
       <div class="catalog-heading"><div><span class="section-kicker">01 / EXPLORE</span><h2 id="filterTitle" data-i18n="find">教材を探す</h2></div><span class="catalog-decoration" aria-hidden="true"><span>π</span> &nbsp; △ &nbsp; ∞</span></div>
-      <div class="grade-shortcuts" aria-label="Grade" data-label="byGrade"><button class="arithmetic-shortcut" type="button" data-quick-grade="e12"><span aria-hidden="true">＋−</span><strong data-i18n="gradeE12">算数（小1・2）</strong><span aria-hidden="true">↗</span></button><button type="button" data-quick-grade="j1"><span aria-hidden="true">01</span><strong data-i18n="gradeJ1">中学1年</strong><span aria-hidden="true">↗</span></button><button type="button" data-quick-grade="j2"><span aria-hidden="true">02</span><strong data-i18n="gradeJ2">中学2年</strong><span aria-hidden="true">↗</span></button><button type="button" data-quick-grade="j3"><span aria-hidden="true">03</span><strong data-i18n="gradeJ3">中学3年</strong><span aria-hidden="true">↗</span></button><button type="button" data-quick-grade="high"><span aria-hidden="true">04</span><strong data-i18n="gradeHigh">高校数学</strong><span aria-hidden="true">↗</span></button></div>
+      <div class="grade-shortcuts" aria-label="Grade" data-label="byGrade"><button type="button" data-quick-grade="j1"><span aria-hidden="true">01</span><strong data-i18n="gradeJ1">中学1年</strong><span aria-hidden="true">↗</span></button><button type="button" data-quick-grade="j2"><span aria-hidden="true">02</span><strong data-i18n="gradeJ2">中学2年</strong><span aria-hidden="true">↗</span></button><button type="button" data-quick-grade="j3"><span aria-hidden="true">03</span><strong data-i18n="gradeJ3">中学3年</strong><span aria-hidden="true">↗</span></button><button type="button" data-quick-grade="high"><span aria-hidden="true">04</span><strong data-i18n="gradeHigh">高校数学</strong><span aria-hidden="true">↗</span></button></div>
       <form id="filters" aria-labelledby="filterTitle">
         <div class="filter-grid" id="advancedFilterGrid">
           <label><span data-i18n="byGrade">学年から探す</span><select id="grade"></select></label>
