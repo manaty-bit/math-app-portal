@@ -2,6 +2,15 @@
   "version": 3,
   "units": [
     {
+      "id": "e12-add-sub",
+      "grade": "e12",
+      "label": {
+        "ja": "たし算・ひき算",
+        "en": "Addition and subtraction",
+        "zh": "加法与减法"
+      }
+    },
+    {
       "id": "j1-positive-negative",
       "grade": "j1",
       "label": {
@@ -375,6 +384,76 @@
     }
   ],
   "apps": [
+    {
+      "id": "tashihiki-dash",
+      "title": "たしひきダッシュ！",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/tashihiki-dash/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/tashihiki-dash",
+      "description": {
+        "ja": "数直線・おはじき・暗算で、たし算とひき算を楽しく練習。くり上がり・くり下がりや、□に入る数にもチャレンジ！",
+        "en": "Practise addition and subtraction with number lines, counters and mental arithmetic, including regrouping and missing numbers.",
+        "zh": "使用数轴、计数片和心算练习加减法、进位退位与填空题。"
+      },
+      "grades": [
+        "e12"
+      ],
+      "units": [
+        "e12-add-sub"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "tashihiki-dash"
+      },
+      "details": {
+        "learning": {
+          "ja": "1けた・2けたのたし算とひき算、10のまとまり、逆算。",
+          "en": "One- and two-digit addition and subtraction, grouping in tens and missing numbers.",
+          "zh": "一位数、两位数加减法，十的组成和填空。"
+        },
+        "game": {
+          "ja": "出発点から伸びる数直線の矢印、おはじき、暗算。5・10・20問の時間制限なしのランダム演習。",
+          "en": "Number-line arrows that grow from the start, counters and mental arithmetic. Untimed randomized sets of 5, 10 or 20 problems.",
+          "zh": "从起点延伸的数轴箭头、计数片和心算。随机练习5、10或20题，不限时。"
+        },
+        "classroom": {
+          "ja": "数直線やおはじきで計算の意味を説明したあと、暗算に挑戦する。",
+          "en": "Explain the operation using number lines or counters, then try mental arithmetic.",
+          "zh": "先用数轴或计数片解释运算，再尝试心算。"
+        },
+        "stage": {
+          "ja": "小学1・2年のたし算・ひき算",
+          "en": "Grades 1–2 addition and subtraction",
+          "zh": "小学1–2年级加减法"
+        },
+        "devices": {
+          "ja": "PC・タブレット・スマートフォン向け。",
+          "en": "Designed for desktop, tablet and phone.",
+          "zh": "适用于电脑、平板和手机。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-11-30",
+      "version": "1.1",
+      "history": [],
+      "variants": [],
+      "keywords": {
+        "ja": "算数 小学生 小学1年 小学2年 足し算 引き算 数直線 おはじき 繰り上がり 繰り下がり",
+        "en": "elementary arithmetic addition subtraction number line counters",
+        "zh": "小学 算术 加减法 数轴 计数片"
+      }
+    },
     {
       "id": "proof-rush",
       "title": "PROOF RUSH",
