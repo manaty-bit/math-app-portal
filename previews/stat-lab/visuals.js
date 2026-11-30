@@ -56,7 +56,7 @@ return fig("母集団 → 標本 → 標本平均",svg("母集団から5つの�
 function approximation(){
 let X=x=>40+(x+5)*40,Y=y=>130-y*42,body=line(35,130,445,130,ink);
 let p=1;for(let i=0;i<=20;i++){if(i===0)p=2**-20;else p*= (21-i)/i;let z=(i-10)/Math.sqrt(5),v=p*Math.sqrt(5);if(z>=-5&&z<=5)body+=rect(X(z)-7,130-v*210,14,v*210,blue)}
-body+=`<path d="${curve(X,y=>130-y*210,0,1,-5,5)}" stroke="${orange}" stroke-width="2.5" fill="none"/>`+txt(100,19,"二項分布",blue)+txt(360,19,"正規分布",orange)+[-4,-2,0,2,4].map(x=>txt(X(x),147,String(x),muted,11)).join("");
+body+=`<path d="${curve(X,y=>130-y*210/Math.sqrt(2*Math.PI),0,1,-5,5)}" stroke="${orange}" stroke-width="2.5" fill="none"/>`+txt(100,19,"二項分布",blue)+txt(360,19,"正規分布",orange)+[-4,-2,0,2,4].map(x=>txt(X(x),147,String(x),muted,11)).join("");
 return fig("二項分布と正規分布の比較",svg("標準化したB(20,0.5)と正規分布の密度曲線",body),"例：B(20,0.5) を標準化した形。棒は確率を標準化後の刻み幅で割った高さ。近似は厳密な一致ではありません。");
 }
 function get(id){
@@ -67,7 +67,8 @@ if(["binP","binEV"].includes(id))return bars("bin");
 if(id==="normal")return normal();
 if(id==="standard")return standard();
 if(id==="approx")return approximation();
-if(["sample","se","sampledist","propdist"].includes(id))return sample();
+if(["sample","se","sampledist"].includes(id))return sample();
+if(id==="propdist")return bars("bin").replace("成功回数の分布 B(4, 0.5)","標本比率は成功回数を標本の大きさで割った値").replace("4回の独立試行。中央の2回成功が最も起こりやすい。","4回の独立試行で成功回数を4で割ると、標本比率は0、0.25、0.5、0.75、1になる。各確率は棒グラフと同じ。");
 if(["ciMean","ciProp"].includes(id))return intervals();
 if(["critical","testMean","testProp"].includes(id))return normal("tail");
 return "";
