@@ -1,6 +1,6 @@
-# STAT LAB v1.0 試用版
+# STAT LAB v1.2 試用版
 
-数学Bの授業用実験教材。日本語のみ。正式ポータル一覧未掲載。採点、個人情報入力、外部APIなし。
+数学Bの授業用実験教材。日本語のみ。正式ポータル一覧未掲載。個人情報入力・外部APIなし。演習の初回正答率とコンボを表示し、学習記録は localStorage に保存（削除可能）。
 
 ## 利用条件（日本語）
 
@@ -26,3 +26,9 @@ Except for third-party materials and similar content, copyright belongs to the r
 
 Without permission from the rights holder, redistribution of the source code or modified versions, sale of the resource itself, and redistribution as paid content are prohibited.
 
+
+## v1.2 学習ツール
+
+- 18種類の実験、BASIC/STANDARD、22公式の導出・44用語、350セルの標準正規分布表
+- 要点チェック、標準化、順引き・逆引き、解法選択、誤答発見、グラフ判定、解答手順、2題材の6設問型大問、弱点復習・学習記録
+- 追加演習14,000問の生成検査（選択肢の一意性・正解存在・参照ID）、全5ファイルのJS構文チェック済み。実ブラウザ検証・本試験難易度の比較・多言語・公式ロゴ・フォント完全適用は未完了。
