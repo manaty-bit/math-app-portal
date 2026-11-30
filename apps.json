@@ -1174,6 +1174,81 @@
         "en": "twin cipher elimination substitution simultaneous linear equations",
         "zh": "消元法 代入法 三元一次 连等式"
       }
+    },
+    {
+      "id": "proof-steps",
+      "title": "PROOF STEPS",
+      "description": {
+        "ja": "三角形の合同の証明を、ボタンを押しながら一歩ずつ組み立てよう。",
+        "en": "Build triangle congruence proofs one step at a time.",
+        "zh": "通过点击按钮逐步完成三角形全等证明。"
+      },
+      "grades": [
+        "j2"
+      ],
+      "units": [
+        "j2-congruence"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "proof"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "sky",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "3種類の合同条件、仮定、共通な辺、対頂角、錯角、頂点の対応順を学ぶ。",
+          "en": "Learn the three congruence criteria, given facts, common sides, vertical and alternate interior angles, and vertex correspondence.",
+          "zh": "学习三种全等判定、已知条件、公共边、对顶角、内错角及顶点对应关系。"
+        },
+        "game": {
+          "ja": "根拠・合同条件・記号・頂点をボタンで入力する。時間制限なし。",
+          "en": "Enter reasons, congruence criteria, symbols and vertices using buttons. No time limit.",
+          "zh": "通过按钮输入依据、全等判定、符号和顶点，不限时。"
+        },
+        "stage": {
+          "ja": "ことばの穴埋め、記号から組み立て、ノートで白紙証明の3段階。6題。",
+          "en": "Six problems in three modes: fill in words, build with symbols, then write proofs independently.",
+          "zh": "六道题，分为词语填空、符号构建和独立书写三个阶段。"
+        },
+        "classroom": {
+          "ja": "補助を減らして自力で証明を書き、模範解答と照合する。白紙証明は自己確認。",
+          "en": "Gradually remove scaffolds and compare handwritten proofs with model answers. Independent writing is self-checked.",
+          "zh": "逐步减少辅助，独立书写后与参考答案对照，自行检查。"
+        },
+        "devices": {
+          "ja": "PC・スマートフォン対応を目標としたレスポンシブ設計。日本語版。",
+          "en": "Responsive design for PCs and phones. Japanese interface.",
+          "zh": "面向电脑与手机的响应式设计，日语界面。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "status": "available",
+      "url": "https://manaty-bit.github.io/proof-steps/",
+      "sourceUrl": "https://github.com/manaty-bit/proof-steps",
+      "publishedAt": "2026-11-30",
+      "updatedAt": "2026-11-30",
+      "version": "1.0 RC",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "summary": {
+            "ja": "合同条件・根拠・記号の段階入力と白紙証明練習を収録した初版。",
+            "en": "Initial release with guided congruence proofs and independent written practice.",
+            "zh": "首次发布，包含全等证明的分步练习及独立书写练习。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/proof-steps/commit/09fea62ba7e615d40fa1893a486611dfbb1e80c5"
+        }
+      ],
+      "variants": []
     }
   ]
 }
