@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-GRADES = {"j1", "j2", "j3", "high"}
+GRADES = {"e12", "j1", "j2", "j3", "high"}
 LANGUAGES = {"ja", "en", "zh"}
 ACCENTS = {"mint", "violet", "peach", "sky", "yellow"}
 ILLUSTRATIONS = {"mole", "detective", "blocks", "trig", "log", "numberline", "linepilot", "twincipher"}
