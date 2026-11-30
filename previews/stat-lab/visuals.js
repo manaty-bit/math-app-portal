@@ -1,5 +1,5 @@
 window.STAT_VISUALS=(function visualLibrary(){
-const ink="#304c43",muted="#64796f",green="#168476",blue="#467ba8",orange="#b87531",red="#bd5148",grid="#dce6dc";
+const ink="#30465d",muted="#526477",green="#087c78",blue="#315d9b",orange="#ac641a",red="#b13e52",grid="#dbe4ee";
 const txt=(x,y,s,c=ink,size=13,anchor="middle")=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${anchor}">${s}</text>`,line=(x,y,X,Y,c=grid,d="")=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="1.5" ${d?'stroke-dasharray="'+d+'"':""}/>`,rect=(x,y,w,h,c=green)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`,circle=(x,y,c=green,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,svg=(name,s,w=480,h=170)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}" class="statFigure" xmlns="http://www.w3.org/2000/svg">${s}</svg>`,fig=(title,body,caption)=>`<figure class="learningFigure"><figcaption><b>${title}</b></figcaption>${body}<p>${caption}</p></figure>`;
 const curve=(X,Y,m,s,lo,hi)=>Array.from({length:121},(_,i)=>{let x=lo+(hi-lo)*i/120;return (i?"L":"M")+X(x).toFixed(2)+" "+Y(Math.exp(-.5*((x-m)/s)**2)/s).toFixed(2)}).join(" ");
 function normal(kind="normal"){
@@ -35,22 +35,22 @@ return fig("同じ位置を、異なる尺度で表す",svg("平均60標準偏�
 }
 function sample(){
 let X=x=>40+(x+5)*40,Y=y=>130-y*38,body=line(35,130,445,130,ink)+line(X(0),10,X(0),130,muted,"4 3");
-for(let [s,c] of [[2,blue],[1,green],[.5,orange]])body+=`<path d="${curve(X,Y,0,s,-5,5)}" stroke="${c}" stroke-width="2.6" fill="none"/>`;
-body+=txt(X(0),148,"母平均 m")+txt(100,18,"n＝1",blue)+txt(240,18,"n＝4",green)+txt(380,18,"n＝16",orange);
+for(let [s,c,d] of [[2,blue,"9 5"],[1,green,""],[.5,orange,"3 4"]])body+=`<path d="${curve(X,Y,0,s,-5,5)}" stroke="${c}" stroke-width="2.6" ${d?`stroke-dasharray="${d}"`:""} fill="none"/>`;
+body+=txt(X(0),148,"母平均 m")+line(55,14,78,14,blue,"9 5")+txt(115,18,"n＝1",blue)+line(195,14,218,14,green)+txt(255,18,"n＝4",green)+line(330,14,353,14,orange,"3 4")+txt(395,18,"n＝16",orange);
 return fig("標本の大きさと標本平均のばらつき",svg("正規母集団の標本平均の密度曲線を同一尺度で比較",body),"母標準偏差2の正規母集団。標本平均の標準偏差は順に2、1、0.5。面積はすべて同じ。");
 }
 function intervals(){
 let X=x=>240+x*31,body=line(X(0),20,X(0),142,muted,"4 3")+txt(X(0),15,"真の母数",ink);
 let arr=[[-3,1],[-1.8,2.2],[-.6,3.4],[-2.7,1.3],[.5,4.5],[-3.5,.5]];
-arr.forEach(([a,b],i)=>{let y=35+i*19,c=a<=0&&b>=0?green:red;body+=line(X(a),y,X(b),y,c)+line(X(a),y-4,X(a),y+4,c)+line(X(b),y-4,X(b),y+4,c)+circle(X((a+b)/2),y,c,3)+txt(440,y+4,a<=0&&b>=0?"含む":"含まない",c,11)});
+arr.forEach(([a,b],i)=>{let y=35+i*19,c=a<=0&&b>=0?green:red;body+=line(X(a),y,X(b),y,c,a<=0&&b>=0?"":"6 4")+line(X(a),y-4,X(a),y+4,c)+line(X(b),y-4,X(b),y+4,c)+circle(X((a+b)/2),y,c,3)+txt(440,y+4,a<=0&&b>=0?"含む":"含まない",c,11)});
 return fig("区間が変わる。母数は動かない。",svg("母数を含む区間と含まない区間の模式図",body),"6回分の模式図。95%信頼区間は反復したときの被覆率が約95%になる手続きです。この図の割合は説明用。");
 }
 function sampleFlow(){
 let body="";
-for(let j=0;j<4;j++)for(let i=0;i<8;i++)body+=circle(30+i*20,42+j*19,(i+j)%3===0?blue:"#b5c8bb",5);
+for(let j=0;j<4;j++)for(let i=0;i<8;i++)body+=circle(30+i*20,42+j*19,(i+j)%3===0?blue:"#b4c2d1",5);
 body+=txt(100,17,"母集団")+txt(245,17,"1つの標本")+txt(395,17,"標本平均")+line(185,68,210,68,muted)+txt(200,61,"→",muted,18)+line(305,68,345,68,muted)+txt(325,61,"→",muted,18);
-[42,55,48,61,44].forEach((v,i)=>{body+=rect(230+(i%2)*38,35+Math.floor(i/2)*27,32,23,"#e2eee5")+txt(246+(i%2)*38,51+Math.floor(i/2)*27,String(v))});
-body+=rect(367,47,62,42,"#d5ece4")+txt(398,74,"50",green,22)+txt(100,136,"全体から抽出")+txt(250,136,"n＝5")+txt(398,136,"平均を1個記録");
+[42,55,48,61,44].forEach((v,i)=>{body+=rect(230+(i%2)*38,35+Math.floor(i/2)*27,32,23,"#e4edf6")+txt(246+(i%2)*38,51+Math.floor(i/2)*27,String(v))});
+body+=rect(367,47,62,42,"#d8eeee")+txt(398,74,"50",green,22)+txt(100,136,"全体から抽出")+txt(250,136,"n＝5")+txt(398,136,"平均を1個記録");
 return fig("母集団 → 標本 → 標本平均",svg("母集団から5つの値を抽出し平均50を得る",body),"この抽出を反復すると、標本平均の分布が得られます。");
 }
 function approximation(){
