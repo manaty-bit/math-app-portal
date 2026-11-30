@@ -60,8 +60,15 @@ let a=-4,b=4,X=x=>12+(x+4)*28.25,Y=x=>83-68*Math.exp(-x*x/2),path=(lo,hi)=>Array
 return `<svg viewBox="0 0 250 105" role="img" aria-label="${regions.map(x=>x.join("から")).join("と")}の範囲" class="miniGraph"><path d="${path(a,b)}" stroke="#257c70" stroke-width="2" fill="none"/>${regions.map(([lo,hi])=>`<path d="M${X(lo)} 83 ${path(lo,hi).replace("M","L")} L${X(hi)} 83Z" fill="#5cb8a0" opacity=".65"/>`).join("")}<path d="M8 83H242" stroke="#52665d"/><path d="M125 14V83" stroke="#8fa49a" stroke-dasharray="3 3"/><text x="125" y="97" text-anchor="middle" font-size="11">0</text>${[-2,-1,1,2].map(x=>`<text x="${X(x)}" y="97" text-anchor="middle" font-size="11">${x}</text>`).join("")}</svg>`;
 }
 function make(mode,filter){
-if(mode==="quick"){let pool=quick.filter(a=>!filter||a[0]===filter),a=pick(pool.length?pool:quick);let it=L.items.find(x=>x.id===a[0]);return q(mode,it.id,a[1],a[2],a[3],it.caution+" "+it.steps.at(-1),a[4])}
-if(mode==="method"||mode==="error"||mode==="steps"){let arr=mode==="method"?methods:mode==="error"?errors:steps,a=pick(arr);return q(mode,a[0],(mode==="error"?"最初の誤りがある行を選べ。<br>":"")+a[1],a[2],a[3],a[4]||L.items.find(x=>x.id===a[0]).name+"を用いる。","条件と求める量を確認。")}
+if(mode==="quick"){
+let pool=quick.filter(a=>!filter||a[0]===filter);
+if((!filter&&Math.random()<.30)||!pool.length){
+let terms=L.terms.filter(a=>!filter||a[3]===filter);if(!terms.length){let it=L.items.find(x=>x.id===filter);if(it){let wrong=shuffle(L.items.filter(x=>x.id!==it.id)).slice(0,3).map(x=>x.formula);return q(mode,it.id,it.name+" の公式として正しいものはどれか。",it.formula,wrong,it.steps.at(-1),it.conditions)}terms=L.terms}
+let a=pick(terms),it=L.items.find(x=>x.id===a[3]),others=shuffle(L.terms.filter(t=>t[0]!==a[0]&&t[3]===a[3])).concat(shuffle(L.terms.filter(t=>t[3]!==a[3]))).slice(0,3);return q(mode,it.id,"次の定義に対応する用語はどれか。<br>"+a[1],a[0],others.map(t=>t[0]),a[0]+"："+a[2],"定義中の対象と役割を確認。")
+}
+let a=pick(pool),it=L.items.find(x=>x.id===a[0]);return q(mode,it.id,a[1],a[2],a[3],it.caution+" "+it.steps.at(-1),a[4])
+}
+if(mode==="method"||mode==="error"||mode==="steps"){let arr=mode==="method"?methods:mode==="error"?errors:steps,a=pick(arr.some(x=>x[0]===filter)?arr.filter(x=>x[0]===filter):arr);return q(mode,a[0],(mode==="error"?"最初の誤りがある行を選べ。<br>":"")+a[1],a[2],a[3],a[4]||L.items.find(x=>x.id===a[0]).name+"を用いる。","条件と求める量を確認。")}
 if(mode==="standardize"){let mu=ri(20,100),s=pick([2,4,6,8,10,12]),z=pick([-2,-1.5,-1,-.5,.5,1,1.5,2]),x=mu+s*z,k=ri(0,3),head=`X は N(${mu}, ${s*s}) に従う。`;
 if(k===0)return number(mode,"standard",head+` X＝${x} を標準化した値を求めよ。`,z,[-z,z/s,z*s],`z＝${M(frac(n(x)+o("−")+n(mu),n(s)))}＝${z}。`,"分散の平方根が標準偏差。");
 if(k===1)return number(mode,"standard",head+` Z＝${z} に対応する X の値を求めよ。`,x,[mu+z,mu+s*s*z,mu-s*z],`X＝m＋σZ＝${mu}＋${s}×(${z})＝${x}。`,"標準化の逆変換。");
@@ -81,7 +88,7 @@ let k=ri(0,3),opts=[graph(1,4),graph(-4,-1),graph(-1,1),graph([[-4,-1],[1,4]])],
 }
 throw Error("unknown mode "+mode);
 }
-function exam(){
+function exam(){if(Math.random()<.5)return estimationExam();
 let mu=pick([80,100,120]),s=pick([8,12,16]),n0=16,se=s/4,z=pick([-2,-1,1,2]),x=mu+z*se,side=pick(["left","both"]),reject=side==="left"?z<=-1.645:Math.abs(z)>=1.96,context=`<strong>製造ラインの品質調査（架空データ）</strong><br>従来の製品の母平均は ${mu}g、母標準偏差は ${s}g。正規分布に従うと仮定し、独立に無作為抽出した ${n0} 個の標本平均は ${x}g だった。調査員は母平均が${side==="left"?"低下した":"変化した"}かを有意水準5%で検討する。臨界値は左片側−1.645、両側±1.96。`;
 const qs=[
 q("exam","sampledist","帰無仮説の下で標本平均の分布はどれか。",`N(${mu}, ${se*se})`,[`N(${mu}, ${s*s})`,`N(${mu}, ${se})`,`N(${x}, ${se*se})`].map((v,i)=>v===`N(${mu}, ${se*se})`?`N(${mu+1}, ${se*se})`:v),"帰無仮説の平均を用い、分散をnで割る。","第2引数は分散。"),
@@ -90,6 +97,19 @@ number("exam","testMean","標準化した検定統計量 z を求めよ。",z,[-
 q("exam","critical","今回の棄却域を表す図を選べ。",side==="left"?graph(-4,-1.645):graph([[-4,-1.96],[1.96,4]]),[side==="left"?graph([[-4,-1.96],[1.96,4]]):graph(-4,-1.645),graph(1.645,4),graph(-1.96,1.96)],"対立仮説に対応する端の合計5%を用いる。","片側と両側を区別。"),
 q("exam","critical","検定の結論として適切なものはどれか。",reject?"帰無仮説を棄却する":"帰無仮説を棄却できない",[reject?"帰無仮説を棄却できない":"帰無仮説を棄却する","帰無仮説が真だと証明された","母平均が変化する確率は95%"],`z＝${z} は棄却域に${reject?"入る":"入らない"}。`,"観測値と臨界値を比較。"),
 q("exam","se","母標準偏差を変えずに標本の大きさを64にすると、標本平均の標準偏差はどうなるか。","半分になる",["4分の1になる","2倍になる","変化しない"],"標本の大きさ4倍で平方根は2倍。","標準誤差は標本の大きさの平方根に反比例。")
+];return qs.map((v,i)=>({...v,stem:context+`<div class="caseNumber">設問 ${i+1} / ${qs.length}</div>`+v.stem}));
+}
+function estimationExam(){
+let n0=pick([100,400,900]),k=Math.sqrt(n0),p=pick([.3,.4,.5,.6,.7]),c=Math.round(n0*p),se=Math.sqrt(p*(1-p)/n0),h=1.96*se,pct=d4(p);
+let context=`<strong>地域の利用状況調査（架空データ）</strong><br>自治体は公共施設の利用率を推定するため、次の方法を検討した。A：利用希望者から募集。B：全対象者から独立に無作為抽出。Bで${n0}人を調査した結果、${c}人が利用していた。95%信頼区間には1.96を用い、途中で丸めないものとする。`;
+let interval=w=>`${(p-w).toFixed(3)} ≦ p ≦ ${(p+w).toFixed(3)}`;
+let qs=[
+q("exam","propdist","母比率の推定に適切な方法はどれか。","B：無作為抽出で選択の偏りを抑える",["A：募集人数が多ければ偏りがなくなる","A：希望者だけで全体を代表できる","B：無作為なら標本誤差が0になる"],"無作為抽出は選択の偏りを抑えるが、標本誤差は残る。","人数と抽出方法は別。"),
+number("exam","propdist","標本比率を求めよ。",p,[1-p,p/2,p/4],`${c}÷${n0}＝${p}。`,"該当数を標本の大きさで割る。"),
+number("exam","ciProp","標本比率の標準誤差の推定値を小数第4位まで求めよ。",se,[p*(1-p)/n0,Math.sqrt(p*(1-p)),se/2],`√{${p}×${f(1-p)}/${n0}} ≒ ${d4(se)}。`,"標本比率で未知の母比率を置き換える。"),
+q("exam","ciProp","母比率の95%信頼区間を求めよ。端点は小数第3位まで。",interval(h),[interval(h/2),interval(2*h),interval(h/4)],`標本比率 ${p} ± 1.96×標準誤差。`,"中心と半幅を分ける。"),
+q("exam","ciMean","95%信頼区間の意味として適切なのはどれか。","同じ手続きで反復抽出すると、区間が母比率を含む割合は長期的に約95%",["標本の95%がこの区間に含まれる","母比率がこの固定区間に入る確率が95%","調査の回答者の95%が母集団を代表する"],"母比率は固定、区間は標本に依存して変動する。","何が確率的に変動するか。"),
+q("exam","ciProp","標本比率が同じで標本の大きさが4倍になった場合、区間の幅はどうなるか。","1/2倍",["1/4倍","2倍","変わらない"],"標準誤差は標本の大きさの平方根に反比例。","平方根に注目。")
 ];return qs.map((v,i)=>({...v,stem:context+`<div class="caseNumber">設問 ${i+1} / ${qs.length}</div>`+v.stem}));
 }
 return {make,exam,table,area,labels,modes,quick,methods,errors,steps,graph}
