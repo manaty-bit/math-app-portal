@@ -1204,19 +1204,19 @@
       },
       "details": {
         "learning": {
-          "ja": "3種類の合同条件、仮定、共通な辺、対頂角、錯角、頂点の対応順を学ぶ。",
-          "en": "Learn the three congruence criteria, given facts, common sides, vertical and alternate interior angles, and vertex correspondence.",
-          "zh": "学习三种全等判定、已知条件、公共边、对顶角、内错角及顶点对应关系。"
+          "ja": "合同条件・根拠・頂点の対応順から、合同後の平行・垂直・二等分線まで学ぶ。",
+          "en": "Learn congruence criteria, reasons, vertex correspondence, and how congruence implies parallelism, perpendicularity, and angle bisectors.",
+          "zh": "学习全等判定、依据、顶点对应及全等后的平行、垂直与角平分线。"
         },
         "game": {
-          "ja": "根拠・合同条件・記号・頂点をボタンで入力する。時間制限なし。",
-          "en": "Enter reasons, congruence criteria, symbols and vertices using buttons. No time limit.",
-          "zh": "通过按钮输入依据、全等判定、符号和顶点，不限时。"
+          "ja": "ボタンで証明を組み立て、1行単位で対応順を判定。初回正答率・連続正解・最高コンボを表示。時間制限なし。",
+          "en": "Build proofs with buttons, check correspondence line by line, and track first-attempt accuracy and streaks. No time limit.",
+          "zh": "通过按钮构建证明，逐行判断对应顺序，显示首次正确率与连击数。不限时。"
         },
         "stage": {
-          "ja": "ことばの穴埋め、記号から組み立て、ノートで白紙証明の3段階。6題。",
-          "en": "Six problems in three modes: fill in words, build with symbols, then write proofs independently.",
-          "zh": "六道题，分为词语填空、符号构建和独立书写三个阶段。"
+          "ja": "ベーシック・スタンダード・ハイレベルの全18題。穴埋め、1行ごとの記号入力、白紙証明の3モード。",
+          "en": "18 problems in three difficulty levels, with word filling, line-by-line symbol entry, and independent proof writing.",
+          "zh": "三个难度共18题，包含词语填空、逐行符号输入和独立书写证明。"
         },
         "classroom": {
           "ja": "補助を減らして自力で証明を書き、模範解答と照合する。白紙証明は自己確認。",
@@ -1236,7 +1236,7 @@
       "sourceUrl": "https://github.com/manaty-bit/proof-steps",
       "publishedAt": "2026-11-30",
       "updatedAt": "2026-11-30",
-      "version": "1.0 RC",
+      "version": "1.1",
       "history": [
         {
           "date": "2026-11-30",
@@ -1246,6 +1246,15 @@
             "zh": "首次发布，包含全等证明的分步练习及独立书写练习。"
           },
           "sourceUrl": "https://github.com/manaty-bit/proof-steps/commit/09fea62ba7e615d40fa1893a486611dfbb1e80c5"
+        },
+        {
+          "date": "2026-11-30",
+          "summary": {
+            "ja": "18題・3難易度、1行単位の意味判定、初回正答率とコンボを追加。",
+            "en": "Added 18 problems across three levels, semantic line grading, first-attempt accuracy, and combos.",
+            "zh": "新增三个难度共18题、逐行语义判定、首次正确率及连击。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/proof-steps/commit/91b3eeaec5dd4b48ca0276cb19fc5a43d6f9071a"
         }
       ],
       "variants": []
