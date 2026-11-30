@@ -56,8 +56,9 @@ const steps=[
 ["critical","仮説検定の手順として適切なのはどれか。","仮説・有意水準を設定 → 統計量を計算 → 棄却域と比較 → 結論",["結果を見て検定方向を選ぶ → 仮説を設定 → 結論","帰無仮説を棄却 → 統計量を計算 → 有意水準を設定","統計量が正なら棄却 → 仮説を設定 → 結論"],"判断規則は観測結果を見る前に定める。"]
 ];
 function graph(l,u){
-let a=-4,b=4,X=x=>12+(x+4)*28.25,Y=x=>83-68*Math.exp(-x*x/2),path=(lo,hi)=>Array.from({length:81},(_,i)=>{let x=lo+(hi-lo)*i/80;return `${i===0?"M":"L"}${X(x).toFixed(2)} ${Y(x).toFixed(2)}`}).join(" "), regions=Array.isArray(l)?l:[[l,u]];
-return `<svg viewBox="0 0 250 105" role="img" aria-label="${regions.map(x=>x.join("から")).join("と")}の範囲" class="miniGraph"><path d="${path(a,b)}" stroke="#257c70" stroke-width="2" fill="none"/>${regions.map(([lo,hi])=>`<path d="M${X(lo)} 83 ${path(lo,hi).replace("M","L")} L${X(hi)} 83Z" fill="#5cb8a0" opacity=".65"/>`).join("")}<path d="M8 83H242" stroke="#52665d"/><path d="M125 14V83" stroke="#8fa49a" stroke-dasharray="3 3"/><text x="125" y="97" text-anchor="middle" font-size="11">0</text>${[-2,-1,1,2].map(x=>`<text x="${X(x)}" y="97" text-anchor="middle" font-size="11">${x}</text>`).join("")}</svg>`;
+const a=-4,b=4,X=x=>24+(x+4)*31.5,Y=x=>96-75*Math.exp(-x*x/2),path=(lo,hi)=>Array.from({length:101},(_,i)=>{let x=lo+(hi-lo)*i/100;return (i?"L":"M")+X(x).toFixed(2)+" "+Y(x).toFixed(2)}).join(" "),regions=Array.isArray(l)?l:[[l,u]],bounds=[...new Set(regions.flat().filter(x=>x>-4&&x<4))],fmt=x=>String(x).replace("-","−");
+const marks=[...new Set([0,...bounds])].sort((a,b)=>a-b);
+return '<svg viewBox="0 0 300 128" role="img" aria-label="'+regions.map(([a,b])=>(a===-4?"左端":fmt(a))+" から "+(b===4?"右端":fmt(b))).join(" と ")+'" class="miniGraph">'+regions.map(([lo,hi])=>'<path d="M'+X(lo)+' 96 '+path(lo,hi).replace("M","L")+' L'+X(hi)+' 96Z" fill="#5cb8a0" opacity=".64"/>').join("")+'<path d="'+path(a,b)+'" stroke="#257c70" stroke-width="2.3" fill="none"/><path d="M14 96H285" stroke="#52665d"/>'+marks.map(x=>'<path d="M'+X(x)+' '+Y(x)+'V96" stroke="'+(x===0?"#9aaca2":"#36786b")+'" stroke-dasharray="3 3"/><text x="'+X(x)+'" y="113" text-anchor="middle" font-size="12" fill="#304c43">'+fmt(x)+'</text>').join("")+'<text x="285" y="113" text-anchor="end" font-size="11">z</text></svg>';
 }
 function make(mode,filter){
 if(mode==="quick"){
