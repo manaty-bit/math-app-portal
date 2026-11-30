@@ -1092,9 +1092,9 @@
           "zh": "利用等式的性质，通过消元与代入解方程组；在拓展关卡中选择连等式的拆分方式与消元对象。"
         },
         "game": {
-          "ja": "1つ目の式を満たす候補を探し、2つ目の式で解を絞る。加減法・代入法の全9ステージに加え、出題範囲を選ぶ時間無制限のコンボ演習（分数入力対応）。英語・中国語切替は試験対応。",
-          "en": "Discover how a second equation determines a unique solution. Nine guided stages, plus untimed combo practice with selectable topics and fraction entry. English and Chinese interfaces are experimental.",
-          "zh": "体验加入第二个方程后如何确定唯一解。9个引导关卡，另有可选范围、不限时的连击练习，支持分数输入。英文与中文界面为试验版。"
+          "ja": "全9ステージと、出題範囲を選べる時間無制限のコンボ演習・サクサク版。代入や分配法則を段階的に学び、苦手な問題を類題で復習する。英語・中国語切替は試験対応。",
+          "en": "Nine guided stages plus untimed combo and rapid practice with selectable topics. Learn substitution and distribution step by step, and revisit missed topics. English and Chinese interfaces are experimental.",
+          "zh": "9个引导关卡，以及可选范围、不限时的连击练习和快速版。分步学习代入与分配律，通过类似题复习错题。英文与中文界面为试验版。"
         },
         "stage": {
           "ja": "全9ステージ。06 A=B=C型、07 3元1次連立方程式、08 総合チャレンジ。ランダム演習は01から指定ステージまで、または個別の出題範囲を選択。",
@@ -1110,8 +1110,8 @@
         "nameInput": true
       },
       "publishedAt": "2026-11-28",
-      "updatedAt": "2026-11-28",
-      "version": "1.3.1 RC",
+      "updatedAt": "2026-11-30",
+      "version": "1.4 RC",
       "history": [
         {
           "date": "2026-11-28",
@@ -1157,6 +1157,15 @@
             "zh": "v1.3.1 RC：修正代入法和三元方程组关卡图标。"
           },
           "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/3a649c03f2d5ac72c82e277f587ed740138337f0"
+        },
+        {
+          "date": "2026-11-30",
+          "summary": {
+            "ja": "v1.4 RC：解法選択、代入・分配法則の段階化、短縮経路、サクサク版の範囲選択・類題復習、習熟認定を改善。",
+            "en": "v1.4 RC: improved strategy selection, guided substitution, solution shortcuts, rapid practice scope and review, and mastery recognition.",
+            "zh": "v1.4 RC：优化解法选择、分步代入、简化解题路径、快速练习范围与错题复习，以及学习认证。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/0b4b74b6c5992563d02134ef9f339cce89c745c5"
         }
       ],
       "variants": [],
