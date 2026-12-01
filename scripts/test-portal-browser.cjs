@@ -3,6 +3,76 @@ const {chromium}=require('playwright');
 (async()=>{
  const browser=await chromium.launch();
  try{
+
+  for(const width of [390,820,1366]){
+   const page=await browser.newPage({viewport:{width,height:width===390?844:768}});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   const url='http://127.0.0.1:8767/apps/proportion-quest/';
+   const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'PROPORTION QUEST horizontal overflow at '+width);
+   const click=async action=>page.locator('button[data-action="'+action+'"]').click();
+   await page.goto(url);
+   await page.locator('#labgraph').waitFor();
+   assert.equal(await page.title(),'PROPORTION QUEST | MANATY LAB');
+   assert.equal(await page.locator('.brand img').count(),2);
+   for(const img of await page.locator('.brand img').all())assert.ok(await img.evaluate(e=>e.complete&&e.naturalWidth>0),'brand asset');
+   for(const lang of ['0','1','2']){
+    await page.locator('#lang').selectOption(lang);
+    assert.equal(await page.locator('html').getAttribute('lang'),['ja','en','zh-Hans'][Number(lang)]);
+    await click('mode:lab');
+    await click('lab:sym');await click('sym:y');await fit();
+    await click('lab:i');
+    await page.locator('#labx').evaluate(e=>{e.value=0;e.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert.equal(await page.locator('#labgraph circle').count(),0);
+    assert.ok(await page.locator('.controls .notice').isVisible());
+    await page.locator('#labx').evaluate(e=>{e.value=2;e.dispatchEvent(new Event('input',{bubbles:true}))});
+    assert.equal(await page.locator('#labgraph circle').count(),1);
+    await click('lab:p');await fit();
+    await click('mode:guide');
+    assert.equal(await page.locator('.stage-list button').count(),12);
+    await click('stage:8');await fit();
+    await click('mode:train');
+    await page.locator('#stage-select').selectOption('0');
+    await page.locator('#level-select').selectOption('1');
+    await page.locator('#length-select').selectOption('5');
+    await click('start');
+    for(let i=0;i<5;i++){
+     if(await page.locator('#ax').count()){
+      const c=page.locator('#quizgraph circle').first();
+      const x=(Number(await c.getAttribute('cx'))-180)/24;
+      const y=(180-Number(await c.getAttribute('cy')))/24;
+      await page.locator('#ax').fill(String(x));await page.locator('#ay').fill(String(y));
+     }else{
+      const prompt=await page.locator('.question h2').textContent();
+      const match=prompt.match(/\((-?\d+),\s*(-?\d+)\)/);
+      assert.ok(match,prompt);
+      const svg=page.locator('#quizgraph'),box=await svg.boundingBox();
+      await svg.click({position:{x:(180+24*Number(match[1]))*box.width/360,y:(180-24*Number(match[2]))*box.height/360}});
+     }
+     await click('submit');await page.locator('[data-action="next"]').waitFor();
+     assert.ok((await page.locator('.scorebar').textContent()).includes('100%'));
+     await fit();await click('next');
+    }
+    assert.ok(await page.locator('.result').isVisible());
+    assert.ok(await page.locator('[data-action="print"]').isVisible());
+    await click('mode:challenge');
+    await page.locator('#stage-select').selectOption('8');
+    await click('start');await fit();
+   }
+   assert.deepEqual(errors,[]);
+   console.log('PROPORTION QUEST PASS',width,'ja/en/zh');
+   await page.close();
+  }
+  {
+   const page=await browser.newPage();
+   try {
+    const response=await page.goto('https://manaty-bit.github.io/math-app-portal/apps/proportion-quest/',{timeout:15000});
+    assert.ok(response&&response.ok(),'public app HTTP response');
+    await page.locator('#labgraph').waitFor({timeout:5000});
+    console.log('PROPORTION QUEST PUBLIC LAUNCH PASS',response.status());
+   }catch(e){console.warn('PROPORTION QUEST PUBLIC LAUNCH UNVERIFIED',e.message)}
+   finally{await page.close()}
+  }
+
   for(const width of [390,820,1366]){
    for(const [lang,label] of [['ja','利用条件・著作権'],['en','Terms of use & copyright'],['zh','使用条款与著作权']]){
     const page=await browser.newPage({viewport:{width,height:width===390?844:900}});
