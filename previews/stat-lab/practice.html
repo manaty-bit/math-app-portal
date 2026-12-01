@@ -145,7 +145,7 @@ for(const k of ["basic","standard"])$(k).onclick=()=>{pending=k;levels()};
 $("all").onclick=()=>document.querySelectorAll("#topics input").forEach(x=>x.checked=true);$("none").onclick=()=>document.querySelectorAll("#topics input").forEach(x=>x.checked=false);
 function count(ok){if(asked)return;asked=true;attempt++;addRecord(ok);if(ok){correct++;combo++;best=Math.max(best,combo)}else combo=0;fmtStats()}
 function fresh(){if(!bag.length){bag=order==="textbook"?[...selected].sort((a,b)=>b-a):E.shuffle(selected);if(order==="random"&&bag.length>1&&bag[bag.length-1]===lastTopic)[bag[0],bag[bag.length-1]]=[bag[bag.length-1],bag[0]]}let t=bag.pop();lastTopic=t;group=S.build(sections[t],mode);idx=0;if(mode==="basic"&&order==="random")group.qs=[E.pick(group.qs)];render()}
-function contextFigure(context){const match=context.match(/N\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)/);if(!match)return "";const m=+match[1],sd=Math.sqrt(+match[2]);if(!(sd>0))return "";const X=z=>250+z*58,Y=z=>96-75*Math.exp(-z*z/2),d=Array.from({length:121},(_,i)=>{let z=-3.8+i*7.6/120;return (i?"L":"M")+X(z).toFixed(2)+" "+Y(z).toFixed(2)}).join(" "),num=x=>String(+x.toFixed(3));return '<details class="practiceFigure"><summary>問題の正規分布を図で確認</summary><svg viewBox="0 0 500 125" role="img" aria-label="問題で指定された正規分布の密度曲線"><path d="M15 96H485" stroke="#526477"/><path d="'+d+'" fill="none" stroke="#087c78" stroke-width="2.5"/>'+[-3,-2,-1,0,1,2,3].map(z=>'<path d="M'+X(z)+' 96V'+(z===0?Y(z):91)+'" stroke="#8193a7" stroke-dasharray="3 3"/><text x="'+X(z)+'" y="112" text-anchor="middle" font-size="12" fill="#30465d">'+num(m+sd*z)+'</text>').join("")+'<text x="490" y="112" font-size="12">x</text></svg></details>'}
+function contextFigure(context){const match=context.match(/N\(\s*(-?\d+(?:\.\d+)?)\s*,\s*(\d+(?:\.\d+)?)\s*\)/);if(!match)return "";const m=+match[1],sd=Math.sqrt(+match[2]);if(!(sd>0))return "";const X=z=>250+z*58,Y=z=>96-75*Math.exp(-z*z/2),d=Array.from({length:121},(_,i)=>{let z=-3.8+i*7.6/120;return (i?"L":"M")+X(z).toFixed(2)+" "+Y(z).toFixed(2)}).join(" "),num=x=>String(+x.toFixed(3));return '<details class="practiceFigure"><summary>問題の正規分布を図で確認</summary><svg viewBox="0 0 500 125" role="img" aria-label="問題で指定された正規分布の密度曲線"><path d="M15 96H485" stroke="#30465d" stroke-width="2"/><path d="'+d+'" fill="none" stroke="#087c78" stroke-width="3.5"/>'+[-3,-2,-1,0,1,2,3].map(z=>'<path d="M'+X(z)+' 96V'+(z===0?Y(z):91)+'" stroke="#526477" stroke-width="1.5" stroke-dasharray="3 3"/><text x="'+X(z)+'" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#182f46">'+num(m+sd*z)+'</text>').join("")+'<text x="490" y="112" font-size="14" font-weight="700">x</text></svg></details>'}
 function render(){asked=false;done=false;const q=group.qs[idx];const sec=sections[lastTopic];$("formulaLink").href="./study.html?mode=formula&id="+sec.ref;$("labLink").href=sec.labs.length?"./index.html?lab="+sec.labs[0]+"&section="+sec.id:"./study.html?mode=textbook#section-"+sec.id;$("labLink").textContent=sec.labs.length?"関連実験":"テキスト目次";$("levelLabel").textContent=(mode==="basic"?"BASIC":"STANDARD")+" / "+(group.qs.length>1?"設問 "+(idx+1)+" / "+group.qs.length:"単問演習");$("title").textContent=C.label(sec);$("context").innerHTML=group.context+contextFigure(group.context);$("question").innerHTML=q.q;$("feedback").className="feedback";$("feedback").textContent="選択肢を選んで解答してください。";$("next").disabled=true;$("solution").disabled=false;$("hint").disabled=false;$("choices").innerHTML="";q.options.forEach((o,i)=>{let b=document.createElement("button");b.className="choice";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span></span>';b.lastChild.textContent=o;b.onclick=()=>answer(b,o);$("choices").appendChild(b)})}
 function finish(){done=true;$("choices").querySelectorAll("button").forEach(b=>b.disabled=true);$("next").disabled=false;$("hint").disabled=true;$("solution").disabled=true}
 function answer(b,o){if(done||b.disabled)return;let q=group.qs[idx],ok=o===q.correct;count(ok);if(ok){b.classList.add("good");b.setAttribute("aria-label","正解："+o);b.querySelector(".letter").textContent="✓";$("feedback").className="feedback good";$("feedback").innerHTML="正解！ "+q.why;finish()}else{b.classList.add("bad");b.setAttribute("aria-label","不正解："+o);b.querySelector(".letter").textContent="×";b.disabled=true;$("feedback").className="feedback bad";$("feedback").textContent="もう一度考えよう。"+q.hint+"（初回正答率・コンボには反映済み）"}}
@@ -155,4 +155,44 @@ $("next").onclick=()=>{if(!done)return;if(idx+1<group.qs.length){idx++;render()}
 $("start").onclick=()=>{let a=[...document.querySelectorAll("#topics input:checked")].map(x=>+x.value);if(!a.length){alert("出題範囲を1つ以上選択してください。");return}if(asked&&!done)count(false);selected=a;mode=pending;order=$("order").value;bag=[];combo=0;fmtStats();fresh()};
 $("reset").onclick=()=>{if(!confirm("今回の演習記録をリセットしますか？"))return;attempt=correct=combo=best=0;fmtStats();bag=[];fresh()};
 document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||/INPUT|SELECT|TEXTAREA|BUTTON|A|SUMMARY/.test(e.target.tagName))return;if(/^[1-4]$/.test(e.key)&&!done){e.preventDefault();$("choices").children[+e.key-1]?.click()}else if(e.key==="Enter"&&done){e.preventDefault();$("next").click()}});const p0=new URLSearchParams(location.search),target=p0.get("topic"),secId=p0.get("section");if(C.byId(secId)){selected=[sections.findIndex(x=>x.id===secId)]}else if(target!==null&&/^\d+$/.test(target)&&+target<E.topics.length){selected=sections.map((x,i)=>x.topic===+target?i:-1).filter(i=>i>=0)}document.querySelectorAll("#topics input").forEach(x=>x.checked=selected.includes(+x.value));if(p0.get("level")==="standard"){mode=pending="standard";levels()}fmtStats();fresh();
-</script></body></html>
+</script><style id="stat-readability-v16">
+/* v1.6: readability on desktop, classroom projection, and mobile. */
+:root{--ink:#182f46;--muted:#40566a;--line:#b8c8d6;--teal:#076a68;--navy:#244b78;--navy-dark:#182f46}
+body{color:var(--ink);font-weight:500}
+button,select,.link{border-color:#9eafbf;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a36312;outline-offset:3px}
+button.primary,button.active,.link.active{background:#244b78;color:#fff;border-color:#244b78}
+button.primary:hover,button.active:hover,.link.active:hover{background:#19395e;color:#fff}
+.eyebrow{font-size:12px;font-weight:800;color:#244b78;letter-spacing:.09em}
+.metric small,.metric span{font-size:12px;font-weight:700;color:#40566a}
+.metric b,.metric strong{font-weight:800;color:#182f46}
+math{font-weight:700;color:#182f46;font-size:1.2em}
+math mi,math mn,math mo{font-weight:inherit}
+.foot{color:#40566a}
+.choice:not(.good):not(.bad):disabled,.option:not(.good):not(.bad):disabled{opacity:1;color:#40566a;background:#f2f5f7;border-color:#b8c8d6}
+.choice.good,.option.good,.choice.bad,.option.bad{font-weight:750;border-width:2px}
+.feedback{font-size:16px;line-height:1.6;font-weight:550}
+.feedback.good{color:#104b36;border-left-width:5px}
+.feedback.bad{color:#81253a;border-left-width:5px}
+.feedback strong,.feedback b{font-weight:800}
+th,td{border-color:#b8c8d6;font-variant-numeric:tabular-nums}
+th{color:#182f46;background:#e2ebf4;font-weight:800}
+td{color:#182f46;font-weight:600}
+@media(max-width:760px){.eyebrow{font-size:11px}.metric small,.metric span{font-size:11px}.feedback{font-size:15px}}
+
+.levels button small{opacity:1;font-size:12px;font-weight:600}
+.chapterHeading{font-size:13px;font-weight:800;color:#244b78}
+.topics label{font-size:14px;font-weight:650;line-height:1.45}
+.topics label small{font-size:11px;color:#40566a;font-weight:600}
+.side .note,.keyHint{font-size:12px;color:#40566a;line-height:1.5}
+.context{font-size:17px;line-height:1.6;color:#182f46;border-left-width:4px}
+.question{font-size:22px;font-weight:850;line-height:1.4}
+.choice{font-size:18px;font-weight:650;border-width:1.5px}
+.choice .letter{font-size:14px;font-weight:800;width:28px;height:28px;flex-basis:28px;color:#244b78}
+.practiceFigure summary{font-size:14px;font-weight:750}
+.practiceFigure svg{width:min(100%,600px)}
+.practiceFigure svg text{font-weight:700}
+table{font-size:15px}th,td{padding:5px 10px}caption{font-size:13px;color:#40566a;font-weight:650}
+@media(min-width:1000px) and (max-height:800px){.context{font-size:16px;padding:9px 12px}.question{font-size:20px}.choice{font-size:17px;min-height:48px}.feedback{font-size:15px}.metric b{font-size:23px}}
+@media(max-width:720px){.choice{font-size:16px}.question{font-size:20px}.context{font-size:16px}.topics label{font-size:13px}}
+</style></body></html>
