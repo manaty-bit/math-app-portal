@@ -1,11 +1,11 @@
 window.STAT_VISUALS=(function visualLibrary(){
-const ink="#30465d",muted="#526477",green="#087c78",blue="#315d9b",orange="#ac641a",red="#b13e52",grid="#dbe4ee";
-const txt=(x,y,s,c=ink,size=13,anchor="middle")=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" text-anchor="${anchor}">${s}</text>`,line=(x,y,X,Y,c=grid,d="")=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="1.5" ${d?'stroke-dasharray="'+d+'"':""}/>`,rect=(x,y,w,h,c=green)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`,circle=(x,y,c=green,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,svg=(name,s,w=480,h=170)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}" class="statFigure" xmlns="http://www.w3.org/2000/svg">${s}</svg>`,fig=(title,body,caption)=>`<figure class="learningFigure"><figcaption><b>${title}</b></figcaption>${body}<p>${caption}</p></figure>`;
+const ink="#182f46",muted="#40566a",green="#087c78",blue="#315d9b",orange="#ac641a",red="#b13e52",grid="#b8c8d6";
+const txt=(x,y,s,c=ink,size=13,anchor="middle")=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="700" text-anchor="${anchor}">${s}</text>`,line=(x,y,X,Y,c=grid,d="")=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="2.1" ${d?'stroke-dasharray="'+d+'"':""}/>`,rect=(x,y,w,h,c=green)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/>`,circle=(x,y,c=green,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,svg=(name,s,w=480,h=170)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${name}" class="statFigure" xmlns="http://www.w3.org/2000/svg">${s}</svg>`,fig=(title,body,caption)=>`<figure class="learningFigure"><figcaption><b>${title}</b></figcaption>${body}<p>${caption}</p></figure>`;
 const curve=(X,Y,m,s,lo,hi)=>Array.from({length:121},(_,i)=>{let x=lo+(hi-lo)*i/120;return (i?"L":"M")+X(x).toFixed(2)+" "+Y(Math.exp(-.5*((x-m)/s)**2)/s).toFixed(2)}).join(" ");
 function normal(kind="normal"){
 let X=x=>40+(x+4)*50,Y=y=>120-70*y,path=curve(X,Y,0,1,-4,4),lo=kind==="tail"?1.96:-1.5,hi=kind==="tail"?4:1.5;
 let shape=kind==="tail"?[[ -4,-1.96],[1.96,4]]:[[lo,hi]];
-return fig(kind==="tail"?"両側5%検定の棄却域":"確率は曲線の下の面積",svg("標準正規分布の密度曲線と色付き領域",line(25,120,452,120,ink)+line(X(0),15,X(0),120,muted,"4 3")+shape.map(([a,b])=>`<path d="M${X(a)} 120 ${curve(X,Y,0,1,a,b).replace("M","L")} L${X(b)} 120Z" fill="${kind==="tail"?red:green}" opacity=".25"/>`).join("")+`<path d="${path}" stroke="${green}" stroke-width="2.8" fill="none"/>`+txt(X(0),139,"0")+[lo,...(kind==="tail"?[-1.96]:[hi])].map(a=>line(X(a),120,X(a),Y(Math.exp(-a*a/2)),muted,"3 3")+txt(X(a),139,String(a).replace("-","−"))).join("")+txt(450,138,"z")+ (kind==="tail"?txt(65,94,"2.5%",red)+txt(415,94,"2.5%",red):txt(240,98,"面積＝確率",green))),kind==="tail"?"左右の端に2.5%ずつ。境界は約 ±1.96。":"例えば中央の −1.5≦Z≦1.5 の面積。高さそのものは確率ではありません。");
+return fig(kind==="tail"?"両側5%検定の棄却域":"確率は曲線の下の面積",svg("標準正規分布の密度曲線と色付き領域",line(25,120,452,120,ink)+line(X(0),15,X(0),120,muted,"4 3")+shape.map(([a,b])=>`<path d="M${X(a)} 120 ${curve(X,Y,0,1,a,b).replace("M","L")} L${X(b)} 120Z" fill="${kind==="tail"?red:green}" opacity=".33"/>`).join("")+`<path d="${path}" stroke="${green}" stroke-width="3.5" fill="none"/>`+txt(X(0),139,"0")+[lo,...(kind==="tail"?[-1.96]:[hi])].map(a=>line(X(a),120,X(a),Y(Math.exp(-a*a/2)),muted,"3 3")+txt(X(a),139,String(a).replace("-","−"))).join("")+txt(450,138,"z")+ (kind==="tail"?txt(65,94,"2.5%",red)+txt(415,94,"2.5%",red):txt(240,98,"面積＝確率",green))),kind==="tail"?"左右の端に2.5%ずつ。境界は約 ±1.96。":"例えば中央の −1.5≦Z≦1.5 の面積。高さそのものは確率ではありません。");
 }
 function bars(type){
 let vals=type==="bin"?[1,4,6,4,1].map(x=>x/16):[.25,.5,.25],xv=type==="bin"?[0,1,2,3,4]:[1,2,3],X=i=>96+i*(type==="bin"?72:144),Y=p=>130-p*185;
@@ -35,7 +35,7 @@ return fig("同じ位置を、異なる尺度で表す",svg("平均60標準偏�
 }
 function sample(){
 let X=x=>40+(x+5)*40,Y=y=>130-y*38,body=line(35,130,445,130,ink)+line(X(0),10,X(0),130,muted,"4 3");
-for(let [s,c,d] of [[2,blue,"9 5"],[1,green,""],[.5,orange,"3 4"]])body+=`<path d="${curve(X,Y,0,s,-5,5)}" stroke="${c}" stroke-width="2.6" ${d?`stroke-dasharray="${d}"`:""} fill="none"/>`;
+for(let [s,c,d] of [[2,blue,"9 5"],[1,green,""],[.5,orange,"3 4"]])body+=`<path d="${curve(X,Y,0,s,-5,5)}" stroke="${c}" stroke-width="3.3" ${d?`stroke-dasharray="${d}"`:""} fill="none"/>`;
 body+=txt(X(0),148,"母平均 m")+line(55,14,78,14,blue,"9 5")+txt(115,18,"n＝1",blue)+line(195,14,218,14,green)+txt(255,18,"n＝4",green)+line(330,14,353,14,orange,"3 4")+txt(395,18,"n＝16",orange);
 return fig("標本の大きさと標本平均のばらつき",svg("正規母集団の標本平均の密度曲線を同一尺度で比較",body),"母標準偏差2の正規母集団。標本平均の標準偏差は順に2、1、0.5。面積はすべて同じ。");
 }
@@ -56,7 +56,7 @@ return fig("母集団 → 標本 → 標本平均",svg("母集団から5つの�
 function approximation(){
 let X=x=>40+(x+5)*40,Y=y=>130-y*42,body=line(35,130,445,130,ink);
 let p=1;for(let i=0;i<=20;i++){if(i===0)p=2**-20;else p*= (21-i)/i;let z=(i-10)/Math.sqrt(5),v=p*Math.sqrt(5);if(z>=-5&&z<=5)body+=rect(X(z)-7,130-v*210,14,v*210,blue)}
-body+=`<path d="${curve(X,y=>130-y*210/Math.sqrt(2*Math.PI),0,1,-5,5)}" stroke="${orange}" stroke-width="2.5" fill="none"/>`+txt(100,19,"二項分布",blue)+txt(360,19,"正規分布",orange)+[-4,-2,0,2,4].map(x=>txt(X(x),147,String(x),muted,11)).join("");
+body+=`<path d="${curve(X,y=>130-y*210/Math.sqrt(2*Math.PI),0,1,-5,5)}" stroke="${orange}" stroke-width="3.2" fill="none"/>`+txt(100,19,"二項分布",blue)+txt(360,19,"正規分布",orange)+[-4,-2,0,2,4].map(x=>txt(X(x),147,String(x),muted,11)).join("");
 return fig("二項分布と正規分布の比較",svg("標準化したB(20,0.5)と正規分布の密度曲線",body),"例：B(20,0.5) を標準化した形。棒は確率を標準化後の刻み幅で割った高さ。近似は厳密な一致ではありません。");
 }
 function get(id){
