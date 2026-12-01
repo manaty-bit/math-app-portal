@@ -1146,9 +1146,9 @@
       "url": "https://manaty-bit.github.io/twin-cipher/",
       "sourceUrl": "https://github.com/manaty-bit/twin-cipher",
       "description": {
-        "ja": "式を操り、謎を解き明かせ！ 加減法・代入法からA＝B＝C型、3元1次連立方程式まで、解法を選びながら学ぼう。",
-        "en": "Crack the cipher by transforming equations! Choose your approach, from elimination and substitution to chained equalities and three-variable systems.",
-        "zh": "操作方程，破解谜题！自主选择解法，从加减消元法、代入消元法到连等式与三元一次方程组。"
+        "ja": "式を操り、謎を解き明かせ！ 加減法・代入法から比の性質、A＝B＝C型、3元1次連立方程式まで学ぼう。",
+        "en": "Learn elimination, substitution, ratios, chained equalities and three-variable systems.",
+        "zh": "学习加减消元法、代入消元法、比例、连等式与三元一次方程组。"
       },
       "grades": [
         "j2"
@@ -1173,19 +1173,19 @@
       },
       "details": {
         "learning": {
-          "ja": "等式の性質を使い、文字の消去と代入によって連立方程式を解く。発展では等式の分け方や消去する文字も選ぶ。",
-          "en": "Solve systems using equivalent transformations, elimination and substitution. In advanced stages, choose how to split chained equalities and which variable to eliminate.",
-          "zh": "利用等式的性质，通过消元与代入解方程组；在拓展关卡中选择连等式的拆分方式与消元对象。"
+          "ja": "等式の性質を使い、文字の消去と代入によって連立方程式を解く。発展では等式の分け方や消去する文字も選ぶ。 比の性質を使って方程式に直す練習もできる。",
+          "en": "Solve systems using equivalent transformations, elimination and substitution. In advanced stages, choose how to split chained equalities and which variable to eliminate. Convert ratios into linear equations.",
+          "zh": "利用等式的性质，通过消元与代入解方程组；在拓展关卡中选择连等式的拆分方式与消元对象。 练习将比例化为一次方程。"
         },
         "game": {
-          "ja": "全9ステージと、出題範囲を選べる時間無制限のコンボ演習・サクサク版。代入や分配法則を段階的に学び、苦手な問題を類題で復習する。英語・中国語切替は試験対応。",
-          "en": "Nine guided stages plus untimed combo and rapid practice with selectable topics. Learn substitution and distribution step by step, and revisit missed topics. English and Chinese interfaces are experimental.",
-          "zh": "9个引导关卡，以及可选范围、不限时的连击练习和快速版。分步学习代入与分配律，通过类似题复习错题。英文与中文界面为试验版。"
+          "ja": "全10ステージと、出題範囲を選べる時間無制限のコンボ演習・サクサク版。代入や分配法則を段階的に学び、苦手な問題を類題で復習する。英語・中国語切替は試験対応。 サクサク版では比の基本・かっこあり・2本とも比を整数解・分数解別に選べる。",
+          "en": "Ten guided stages plus untimed combo and rapid practice with selectable topics. Learn substitution and distribution step by step, and revisit missed topics. English and Chinese interfaces are experimental. Rapid practice includes basic, bracketed and paired ratios.",
+          "zh": "10个引导关卡，以及可选范围、不限时的连击练习和快速版。分步学习代入与分配律，通过类似题复习错题。英文与中文界面为试验版。 快速练习包含基础比例、含括号比例与两个比例的题目。"
         },
         "stage": {
-          "ja": "全9ステージ。06 A=B=C型、07 3元1次連立方程式、08 総合チャレンジ。ランダム演習は01から指定ステージまで、または個別の出題範囲を選択。",
-          "en": "Nine stages, ending with chained equalities (06), three-variable systems (07), and mixed review (08). Random practice supports inclusive stage ranges or individual topics.",
-          "zh": "共9个关卡，06连等式、07三元一次方程组、08综合挑战。随机练习可选择连续关卡范围或自定义关卡。"
+          "ja": "全10ステージ。06 A=B=C型、07 3元1次連立方程式、08 比の性質と連立方程式、09 総合チャレンジ。ランダム演習は範囲選択に対応。",
+          "en": "Ten stages, ending with chained equalities (06), three-variable systems (07), ratios (08), and mixed review (09). Random practice supports topic selection.",
+          "zh": "共10个关卡，06连等式、07三元一次方程组、08比例与联立方程组、09综合挑战。随机练习可选范围。"
         },
         "classroom": {
           "ja": "操作と同じ途中式をノートに書き、なぜその文字を消すか説明する。",
@@ -1196,8 +1196,8 @@
         "nameInput": true
       },
       "publishedAt": "2026-11-28",
-      "updatedAt": "2026-11-30",
-      "version": "1.4 RC",
+      "updatedAt": "2026-12-02",
+      "version": "1.5 RC",
       "history": [
         {
           "date": "2026-11-28",
@@ -1252,13 +1252,22 @@
             "zh": "v1.4 RC：优化解法选择、分步代入、简化解题路径、快速练习范围与错题复习，以及学习认证。"
           },
           "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/0b4b74b6c5992563d02134ef9f339cce89c745c5"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "v1.5 RC：比の性質を使う連立方程式を追加。サクサク版はA=B=C型・3元・比の問題、整数解・分数解に対応。数式表示を統一。",
+            "en": "v1.5 RC: ratio equations; rapid practice for chained equalities, three-variable systems and ratios, with integer and fractional solutions; consistent math typography.",
+            "zh": "v1.5 RC：新增比例与联立方程组，快速练习支持连等式、三元方程组及比例的整数解和分数解，统一数学字体。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/254c31466703e6d6762e43519f11edf1717f968b"
         }
       ],
       "variants": [],
       "keywords": {
-        "ja": "ツインサイファー 加減法 代入法 二元一次 三元一次 連等式",
-        "en": "twin cipher elimination substitution simultaneous linear equations",
-        "zh": "消元法 代入法 三元一次 连等式"
+        "ja": "ツインサイファー 加減法 代入法 二元一次 三元一次 連等式 比 比例式",
+        "en": "twin cipher elimination substitution simultaneous linear equations ratio proportion",
+        "zh": "消元法 代入法 三元一次 连等式 比例"
       }
     },
     {
