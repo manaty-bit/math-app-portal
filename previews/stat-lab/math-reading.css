@@ -60,3 +60,7 @@ math{font-size:1.15em;white-space:nowrap}math[display="block"]{display:block;mar
 @media(max-width:760px){.stat-detail-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.stat-detail-body{padding:13px}.stat-formula-detail .formula{font-size:19px}.stat-detail-head h2{font-size:20px}.stat-detail-body p,.stat-detail-body li{font-size:15px}.stat-derivation-row{font-size:16px;grid-template-columns:minmax(42px,max-content) 15px minmax(0,1fr);gap:3px}.stat-detail-foot .grow{display:none}.stat-ref-card .previewFormula{font-size:16px}}
 
 .stat-detail-body{overflow-x:auto}.stat-detail-body .caution{overflow-wrap:anywhere}.stat-review-figure{margin-top:9px;border-top:1px solid currentColor;padding-top:7px}.stat-review-figure summary{font-weight:750;font-size:14px;cursor:pointer}.stat-review-figure[open] summary{margin-bottom:7px}
+
+/* Same math face as other MANATY LAB applications, including numeric graph labels. */
+math,math mi,math mn,math mo,math mtext,.math,.stat-math,svg text.stat-math-label{font-family:StatMathFull,StatMath,"Latin Modern Math","Cambria Math",serif!important;font-weight:700}
+math mi{font-style:normal}math mi[mathvariant="normal"]{font-style:normal}.stat-math-label{font-variant-numeric:lining-nums}math{font-synthesis:weight} 
