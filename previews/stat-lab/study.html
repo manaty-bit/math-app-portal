@@ -25,4 +25,63 @@ function renderQuiz(){let q=current,it=L.items.find(x=>x.id===q.topic),name=mode
 function end(ok){finished=true;$("choices").querySelectorAll("button").forEach(b=>b.disabled=true);$("feedback").className="feedback "+(ok?"good":"");$("feedback").innerHTML=(ok?"正解！ ":"解説： ")+current.why+(current.mode==="quick"||current.mode==="error"||current.mode==="method"?V.get(current.topic):"");$("hint").disabled=$("solution").disabled=true;$("next").disabled=false}
 function report(){let items=Object.entries(record).filter(([k,v])=>v&&Number.isFinite(v.n)&&v.n>0);let total=items.reduce((a,[k,v])=>a+v.n,0),c=items.reduce((a,[k,v])=>a+v.c,0);app.innerHTML=title("学習記録・弱点分析","この端末に保存した初回解答の記録です。少ない出題数から習熟を断定しません。")+'<div class="metrics"><div class="metric"><span>累計解答</span><strong>'+total+'</strong></div><div class="metric"><span>初回正答率</span><strong>'+(total?Math.round(c/total*100)+"%":"—")+'</strong></div><div class="metric"><span>復習対象</span><strong>'+weak().length+'</strong></div></div><h2>能力別の初回正答率</h2>'+allModes.map(m=>{let arr=items.filter(([k])=>k.startsWith(m+":")),n=arr.reduce((a,[k,v])=>a+v.n,0),c=arr.reduce((a,[k,v])=>a+v.c,0);return '<div class="reportRow"><span>'+modeLabel(m)+'</span><div class="progress"><i style="width:'+(n?100*c/n:0)+'%"></i></div><span class="small">'+(n?Math.round(100*c/n)+"%（"+c+"/"+n+"）":"未実施")+'</span></div>'}).join("")+'<h2>優先復習</h2>'+weak().slice(0,8).map(([k,v])=>{let [m,id]=k.split(":");return '<div class="reportRow"><span>'+esc(modeLabel(m))+'：'+esc(L.items.find(x=>x.id===id)?.name||id)+'</span><span class="small">未解消 '+v.miss+'</span><span>'+v.c+'/'+v.n+'</span></div>'}).join("")+'<div class="row" style="margin-top:12px"><button class="primary" id="retry">弱点復習を始める</button><button id="reset">記録を削除</button></div>';$("retry").onclick=()=>go("retry");$("reset").onclick=()=>{if(confirm("STAT LABの端末内演習記録をすべて削除しますか？")){record={};try{localStorage.removeItem(K)}catch{}report()}}}
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.mode));$("mobileMode").innerHTML=[...document.querySelectorAll("#nav button")].map(b=>"<option value="+b.dataset.mode+">"+b.textContent+"</option>").join("");$("mobileMode").onchange=e=>go(e.target.value);let p=new URLSearchParams(location.search),initial=p.get("mode"),id=p.get("id");go(["textbook","home","formula","glossary","referenceTable","mastery","retry",...E.modes].includes(initial)?initial:"textbook",L.items.some(x=>x.id===id)?id:"");
-</script></body></html>
+</script><style id="stat-readability-v16">
+/* v1.6: readability on desktop, classroom projection, and mobile. */
+:root{--ink:#182f46;--muted:#40566a;--line:#b8c8d6;--teal:#076a68;--navy:#244b78;--navy-dark:#182f46}
+body{color:var(--ink);font-weight:500}
+button,select,.link{border-color:#9eafbf;font-weight:700}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a36312;outline-offset:3px}
+button.primary,button.active,.link.active{background:#244b78;color:#fff;border-color:#244b78}
+button.primary:hover,button.active:hover,.link.active:hover{background:#19395e;color:#fff}
+.eyebrow{font-size:12px;font-weight:800;color:#244b78;letter-spacing:.09em}
+.metric small,.metric span{font-size:12px;font-weight:700;color:#40566a}
+.metric b,.metric strong{font-weight:800;color:#182f46}
+math{font-weight:700;color:#182f46;font-size:1.2em}
+math mi,math mn,math mo{font-weight:inherit}
+.foot{color:#40566a}
+.choice:not(.good):not(.bad):disabled,.option:not(.good):not(.bad):disabled{opacity:1;color:#40566a;background:#f2f5f7;border-color:#b8c8d6}
+.choice.good,.option.good,.choice.bad,.option.bad{font-weight:750;border-width:2px}
+.feedback{font-size:16px;line-height:1.6;font-weight:550}
+.feedback.good{color:#104b36;border-left-width:5px}
+.feedback.bad{color:#81253a;border-left-width:5px}
+.feedback strong,.feedback b{font-weight:800}
+th,td{border-color:#b8c8d6;font-variant-numeric:tabular-nums}
+th{color:#182f46;background:#e2ebf4;font-weight:800}
+td{color:#182f46;font-weight:600}
+@media(max-width:760px){.eyebrow{font-size:11px}.metric small,.metric span{font-size:11px}.feedback{font-size:15px}}
+
+.small{font-size:13px;color:#40566a;line-height:1.55}
+.side h2{font-size:14px;color:#304a61;font-weight:800}
+.side button{font-weight:700}
+.homeTile small{font-size:13px;font-weight:550;color:#40566a}
+.homeTile .code{font-size:11px;font-weight:800}
+.homeTile strong,.sectionName strong{font-weight:800}
+.textbookChapter h2{font-size:17px;font-weight:800}
+.secNumber{font-size:13px}
+.sectionActions .link{font-size:13px}
+.ref summary{font-size:17px;font-weight:800;color:#182f46}
+.ref p,.ref ol{font-size:15px;line-height:1.65;color:#263d52}
+.ref .formula,.previewFormula{font-size:17px;color:#182f46}
+.ref .formula{border-color:#b8c8d6}
+.ref .caution{font-size:14px;font-weight:600;color:#674111}
+.learningFigure{background:#fff;border-color:#b8c8d6}
+.learningFigure figcaption{font-size:15px;font-weight:800}
+.learningFigure p{font-size:14px;color:#40566a;line-height:1.55;font-weight:550}
+.statFigure text,.miniGraph text{font-weight:700}
+.stem{font-size:21px;font-weight:800;line-height:1.55}
+.option{font-size:17px;font-weight:650}
+.letter{font-size:13px;font-weight:800}
+.option:has(svg){min-height:138px}.option .miniGraph{max-height:150px}
+.tablewrap{border-color:#9eafbf}
+table{font-size:14px}th,td{padding:5px 6px}
+thead th,tbody th{color:#182f46;font-weight:800}
+thead th{background:#d7e5f3}tbody th{background:#e5edf5}
+td button{font-size:14px;font-weight:650;color:#182f46}
+.tableQuiz th,.tableQuiz td{font-size:13px;padding:4px 5px}
+.tableQuiz td.selectedCell{background:#c8e8e5;color:#0b514d;outline:3px solid #076a68;outline-offset:-3px;font-weight:850}
+.tableQuiz th.selectedHead{background:#c3dced;color:#173c63;font-weight:850}
+.tablewrap td button.marked{background:#244b78;color:#fff;font-weight:850;outline:2px solid #173c63}
+.tableSide{border:1px solid #b8c8d6}
+@media(min-width:1000px) and (max-height:800px){.stem{font-size:19px}.option{font-size:16px}.feedback{font-size:15px}.learningFigure p{font-size:13px}.feedback .statFigure{max-height:160px}.tableQuiz .tablewrap{max-height:320px}}
+@media(max-width:760px){.stem{font-size:18px}.option{font-size:16px}.tableQuiz th,.tableQuiz td{font-size:13px}.tableQuiz .choices{grid-template-columns:1fr}.homeTile small{font-size:12px}}
+</style></body></html>
