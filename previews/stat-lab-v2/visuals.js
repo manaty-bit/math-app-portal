@@ -7,11 +7,15 @@ let X=x=>40+(x+4)*50,Y=y=>120-70*y,path=curve(X,Y,0,1,-4,4),lo=kind==="tail"?1.9
 let shape=kind==="tail"?[[ -4,-1.96],[1.96,4]]:[[lo,hi]];
 return fig(kind==="tail"?"両側5%検定の棄却域":"確率は曲線の下の面積",svg("標準正規分布の密度曲線と色付き領域",line(25,120,452,120,ink)+line(X(0),15,X(0),120,muted,"4 3")+shape.map(([a,b])=>`<path d="M${X(a)} 120 ${curve(X,Y,0,1,a,b).replace("M","L")} L${X(b)} 120Z" fill="${kind==="tail"?red:green}" opacity=".33"/>`).join("")+`<path d="${path}" stroke="${green}" stroke-width="3.5" fill="none"/>`+txt(X(0),139,"0")+[lo,...(kind==="tail"?[-1.96]:[hi])].map(a=>line(X(a),120,X(a),Y(Math.exp(-a*a/2)),muted,"3 3")+txt(X(a),139,String(a).replace("-","−"))).join("")+txt(450,138,"z")+ (kind==="tail"?txt(65,94,"2.5%",red)+txt(415,94,"2.5%",red):txt(240,98,"面積＝確率",green))),kind==="tail"?"左右の端に2.5%ずつ。境界は約 ±1.96。":"例えば中央の −1.5≦Z≦1.5 の面積。高さそのものは確率ではありません。");
 }
+function distributionTable(values,probs,label="X",rows=[]){
+const cell=v=>typeof v==="string"&&/^\d+\/\d+$/.test(v)?'<math><mfrac><mn>'+v.split("/")[0]+'</mn><mn>'+v.split("/")[1]+'</mn></mfrac></math>':String(v);
+const row=(head,vals,total)=>'<tr><th scope="row">'+head+'</th>'+vals.map(v=>'<td>'+cell(v)+'</td>').join("")+'<td class="probTotal">'+cell(total)+'</td></tr>';
+return '<div class="probTableWrap"><table class="probTable" aria-label="確率分布表"><tbody>'+row('<math><mi>'+label+'</mi></math>',values,"計")+row('<math><mi>P</mi></math>',probs,1)+rows.map(([h,v,t])=>row(h,v,t)).join("")+'</tbody></table></div>';
+}
+function distFigure(title,values,probs,caption,rows=[],label="X"){return fig(title,distributionTable(values,probs,label,rows),caption)}
 function bars(type){
-let vals=type==="bin"?[1,4,6,4,1].map(x=>x/16):[.25,.5,.25],xv=type==="bin"?[0,1,2,3,4]:[1,2,3],X=i=>96+i*(type==="bin"?72:144),Y=p=>130-p*185;
-let body=line(53,130,435,130,ink)+line(53,30,53,130,ink)+txt(20,24,"P",muted)+txt(445,149,"x",muted);
-for(let i=0;i<vals.length;i++)body+=rect(X(i)-18,Y(vals[i]),36,130-Y(vals[i]),green)+txt(X(i),Y(vals[i])-7,String(vals[i]))+txt(X(i),148,String(xv[i]));
-return fig(type==="bin"?"成功回数の分布 B(4, 0.5)":"値と確率の対応",svg("離散型確率分布の棒グラフ",body),type==="bin"?"4回の独立試行。中央の2回成功が最も起こりやすい。":"例：X＝1,2,3 の確率が 0.25,0.50,0.25。棒の高さは確率で、総和は1。");
+if(type==="bin")return distFigure("二項分布の確率分布表 B(4, 1/2)",[0,1,2,3,4],["1/16","1/4","3/8","1/4","1/16"],"公平な硬貨4枚の表の枚数。各確率の計は1。");
+return distFigure("確率分布表",[1,2,3],["1/4","1/2","1/4"],"上段に確率変数のとる値、下段にそれぞれの値をとる確率。計は1。");
 }
 function spread(type){
 let X=x=>50+x*38,body="";
@@ -60,7 +64,8 @@ body+=`<path d="${curve(X,y=>130-y*210/Math.sqrt(2*Math.PI),0,1,-5,5)}" stroke="
 return fig("二項分布と正規分布の比較",svg("標準化したB(20,0.5)と正規分布の密度曲線",body),"例：B(20,0.5) を標準化した形。棒は確率を標準化後の刻み幅で割った高さ。近似は厳密な一致ではありません。");
 }
 function get(id){
-if(["prob","expect"].includes(id))return bars("dist");
+if(id==="prob")return bars("dist");
+if(id==="expect")return distFigure("期待値の計算",[1,2,3],["1/4","1/2","1/4"],"各値と確率の積を足すと、期待値は2。",[["値×確率",["1/4","1","3/4"],2]]);
 if(["vardef","varcalc"].includes(id))return spread();
 if(["linE","linV"].includes(id))return transform();
 if(["binP","binEV"].includes(id))return bars("bin");
@@ -68,7 +73,7 @@ if(id==="normal")return normal();
 if(id==="standard")return standard();
 if(id==="approx")return approximation();
 if(["sample","se","sampledist"].includes(id))return sample();
-if(id==="propdist")return bars("bin").replace("成功回数の分布 B(4, 0.5)","標本比率は成功回数を標本の大きさで割った値").replace("4回の独立試行。中央の2回成功が最も起こりやすい。","4回の独立試行で成功回数を4で割ると、標本比率は0、0.25、0.5、0.75、1になる。各確率は棒グラフと同じ。");
+if(id==="propdist")return distFigure("標本比率の確率分布表",[0,"1/4","1/2","3/4",1],["1/16","1/4","3/8","1/4","1/16"],"成功確率1/2の独立な4回の試行。成功回数を4で割った値を標本比率とする。",[],"p̂");
 if(["ciMean","ciProp"].includes(id))return intervals();
 if(["critical","testMean","testProp"].includes(id))return normal("tail");
 return "";
@@ -90,14 +95,14 @@ if(marker!==null)body+=t(X(marker),20,"観測値",orange,12);
 return card(title,body,caption);
 };
 switch(name){
-case "確率変数":return card("試行結果を数値に対応させる",[1,2,3,4,5,6].map((v,i)=>{let x=20+i*74;return box(x,22,58,36,"出目 "+v)+line(x+29,60,x+29,91,muted)+t(x+29,82,"↓",muted,16)+box(x,98,58,36,"X＝"+v,"#d8eeee")}).join(""),"サイコロの出目という試行結果を、確率変数 X の値1〜6に対応させる。");
-case "確率分布":return card("サイコロの確率分布",line(32,125,455,125,ink)+line(32,29,32,125,ink)+t(18,22,"P",muted)+[1,2,3,4,5,6].map((v,i)=>{let x=67+i*68;return rect(x-17,61,34,64,green)+t(x,51,"1/6",ink,13)+t(x,145,String(v))}).join(""),"公平なサイコロでは、出目1〜6の確率はすべて1/6。確率の総和は1。");
-case "離散型確率変数":return card("数えられる値だけを取る",axis(35,445,[[95,"0"],[240,"1"],[385,"2"]])+[95,240,385].map(x=>circle(x,108,blue,7)).join("")+t(240,43,"コイン2回の表の回数")+t(240,77,"0・1・2 のいずれか",green),"この例では0.5回や1.5回という値は取らない。");
+case "確率変数":return card("試行結果を数値に対応させる",[1,2,3,4,5,6].map((v,i)=>{let x=20+i*74;return box(x,22,58,36,"出目 "+v)+line(x+29,60,x+29,91,muted)+t(x+29,82,"↓",muted,16)+box(x,98,58,36,"X＝"+v,"#d8eeee")}).join(""),"さいころの出目という試行結果を、確率変数 X の値1〜6に対応させる。");
+case "確率分布":return distFigure("さいころの確率分布表",[1,2,3,4,5,6],Array(6).fill("1/6"),"公平なさいころの出目と確率の対応。確率分布表の右端に計1を示す。");
+case "離散型確率変数":return card("数えられる値だけを取る",axis(35,445,[[95,"0"],[240,"1"],[385,"2"]])+[95,240,385].map(x=>circle(x,108,blue,7)).join("")+t(240,43,"硬貨2回の表の回数")+t(240,77,"0・1・2 のいずれか",green),"この例では0.5回や1.5回という値は取らない。");
 case "連続型確率変数":return card("連続した区間で値を取る",axis(35,445,[[50,"0"],[240,"5"],[430,"10"]])+line(50,105,430,105,green)+circle(50,105,green,4)+circle(430,105,green,4)+t(240,43,"測定時間のモデル")+t(240,78,"区間内の任意の実数",green),"0〜10秒の連続モデルでは、整数の間の値も取る。");
-case "期待値":return card("確率で重み付けして平均する",box(35,30,115,45,"1 × 0.25")+box(182,30,115,45,"2 × 0.50")+box(329,30,115,45,"3 × 0.25")+t(166,58,"＋")+t(313,58,"＋")+t(240,104,"↓",muted,20)+box(165,116,150,38,"期待値 2","#d8eeee"),"値と確率を掛けて足すと、0.25＋1＋0.75＝2。");
+case "期待値":return distFigure("値と確率の積の和",[1,2,3],["1/4","1/2","1/4"],"各列の値と確率を掛け、その和を求める。期待値は2。",[["積",["1/4","1","3/4"],2]]);
 case "分散":return spread();
 case "標準偏差":return card("分散から元の単位へ",box(38,48,155,65,"分散 9 cm²")+arr(200,80,279,80)+box(286,48,155,65,"標準偏差 3 cm","#d8eeee")+t(240,41,"平方根",green),"分散の単位は元の単位の2乗。標準偏差は元の単位と同じ。");
-case "独立":return card("独立な2回のコイン投げ",box(25,61,85,37,"1回目")+line(110,79,192,36,muted)+line(110,79,192,122,muted)+box(192,18,76,36,"表 1/2")+box(192,104,76,36,"裏 1/2")+[36,122].map(y=>line(268,y,366,y-17,muted)+line(268,y,366,y+17,muted)+t(410,y-13,"表 1/2",green,12)+t(410,y+21,"裏 1/2",blue,12)).join(""),"1回目が表でも裏でも、2回目が表になる確率は1/2。");
+case "独立":return card("独立な2回の硬貨投げ",box(25,61,85,37,"1回目")+line(110,79,192,36,muted)+line(110,79,192,122,muted)+box(192,18,76,36,"表 1/2")+box(192,104,76,36,"裏 1/2")+[36,122].map(y=>line(268,y,366,y-17,muted)+line(268,y,366,y+17,muted)+t(410,y-13,"表 1/2",green,12)+t(410,y+21,"裏 1/2",blue,12)).join(""),"1回目が表でも裏でも、2回目が表になる確率は1/2。");
 case "ベルヌーイ試行":return card("1回の試行は成功か失敗",box(25,62,100,40,"1回の試行")+line(125,82,238,38,muted)+line(125,82,238,125,muted)+box(238,18,205,40,"成功 X＝1（確率 p）","#d8eeee")+box(238,105,205,40,"失敗 X＝0（確率 1−p）"),"成功を1、失敗を0に対応させる。");
 case "二項分布":return bars("bin");
 case "正規分布":return normal();
