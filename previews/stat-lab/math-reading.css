@@ -63,4 +63,4 @@ math{font-size:1.15em;white-space:nowrap}math[display="block"]{display:block;mar
 
 /* Same math face as other MANATY LAB applications, including numeric graph labels. */
 math,math mi,math mn,math mo,math mtext,.math,.stat-math,svg text.stat-math-label{font-family:StatMathFull,StatMath,"Latin Modern Math","Cambria Math",serif!important;font-weight:700}
-math mi{font-style:normal}math mi[mathvariant="normal"]{font-style:normal}.stat-math-label{font-variant-numeric:lining-nums}math{font-synthesis:weight} 
+math mi[mathvariant="normal"]{font-style:normal}.stat-math-label{font-variant-numeric:lining-nums}math{font-synthesis:weight} 
