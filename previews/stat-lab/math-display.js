@@ -4,10 +4,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const m=(tag,t)=>'<'+tag+'>'+t+'</'+tag+'>',row=t=>m('mrow',t),mo=t=>m('mo',esc(t)),mn=t=>m('mn',esc(t)),mi=t=>m('mi',esc(t));
 const supMap={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁺':'+','⁻':'−','ⁿ':'n','ᵏ':'k','ⁱ':'i'},subMap={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ᵢ':'i','ⱼ':'j','ₙ':'n','ₖ':'k'};
 const supRe=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏⁱ]/,subRe=/[₀₁₂₃₄₅₆₇₈₉ᵢⱼₙₖ]/;
-const chars=/[A-Za-z0-9α-ωΑ-Ω\u0302\u0304\u0305₀-₉ᵢⱼₙₖ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏⁱ≦≧≤≥≠∩∪⊂⊆∈∉＝=＋+−\-×÷·±∓√∼≈≒↔→∞⋯…%.,:;|()[\]{}\/_^ \t]+/gu;
+const chars=/[A-Za-z0-9α-ωΑ-Ω\u0302\u0304\u0305₀-₉ᵢⱼₙₖ⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏⁱ≦≧≤≥＜＞≠∩∪⊂⊆∈∉＝=＋+−\-×÷·±∓√∼≈≒↔→∞⋯…%.,:;|()[\]{}\/_^ \t]+/gu;
 function parse(s){
- const a=Array.from(s.replace(/＋/g,'+').replace(/＝/g,'=').replace(/-/g,'−').replace(/[ \t]/g,''));let i=0;
- const sep=/^[=≦≧≤≥≠∩∪⊂⊆∈∉≈≒∼↔→,;:+−±∓×÷·]$/;const close={'(':')','[':']','{':'}'};
+ const a=Array.from(s.replace(/＋/g,'+').replace(/＝/g,'=').replace(/＜/g,'<').replace(/＞/g,'>').replace(/-/g,'−').replace(/[ \t]/g,''));let i=0;
+ const sep=/^[=<>≦≧≤≥＜＞≠∩∪⊂⊆∈∉≈≒∼↔→,;:+−±∓×÷·]$/;const close={'(':')','[':']','{':'}'};
  function atom(){
   let c=a[i++];if(c===undefined)return '';let x='';
   if(close[c]){let inner=seq(close[c]);let end=a[i]===close[c]?a[i++]:'';x=row(mo(c)+inner+(end?mo(end):''))}
@@ -26,7 +26,7 @@ function parse(s){
  return seq();
 }
 function math(s){return '<math xmlns="http://www.w3.org/1998/Math/MathML">'+parse(s)+'</math>'}
-function candidate(s){let t=s.trim();if(!t||/^(?:[.,:;…⋯]|[-−+])+$/.test(t))return false;if(/\b(?:Wald|BASIC|STANDARD|STEP|COMBO|STAT|LAB|CSV|SVG|HTML|MathML|TeX|https?)\b/i.test(t))return false;if(/[A-Za-z]{5,}/.test(t))return false;return /[0-9α-ωΑ-Ω]/u.test(t)||/[=＝≦≧≤≥≠∩∪⊂⊆∈∉＋+−×÷±√∼≈≒↔\/^_⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏⁱ₀-₉ᵢⱼₙₖ\u0302\u0304]/u.test(t)||/^[A-Za-z]$/.test(t)||/^[EVPNB]\s*[\(\{]/.test(t)||t==='nCk'}
+function candidate(s){let t=s.trim();if(!t||/^(?:[.,:;…⋯]|[-−+])+$/.test(t))return false;if(/\b(?:Wald|BASIC|STANDARD|STEP|COMBO|STAT|LAB|CSV|SVG|HTML|MathML|TeX|https?)\b/i.test(t))return false;if(/[A-Za-z]{5,}/.test(t))return false;return /[0-9α-ωΑ-Ω]/u.test(t)||/[=＝≦≧≤≥＜＞≠∩∪⊂⊆∈∉＋+−×÷±√∼≈≒↔\/^_⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿᵏⁱ₀-₉ᵢⱼₙₖ\u0302\u0304]/u.test(t)||/^[A-Za-z]$/.test(t)||/^[EVPNB]\s*[\(\{]/.test(t)||t==='nCk'}
 function text(s){let raw=String(s),out='',pos=0;for(const hit of raw.matchAll(chars)){out+=esc(raw.slice(pos,hit.index));let v=hit[0],leading=v.match(/^\s*/)[0],trailing=v.match(/\s*$/)[0],t=v.trim();out+=t&&candidate(t)?esc(leading)+math(t)+esc(trailing):esc(v);pos=hit.index+v.length}return out+esc(raw.slice(pos))}
 function html(s){let template=document.createElement('template');template.innerHTML=String(s);let walker=document.createTreeWalker(template.content,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);for(const node of nodes){if(node.parentElement?.closest('math,svg,script,style,table,button[data-z]'))continue;let converted=text(node.nodeValue);if(converted.includes('<math')){let t=document.createElement('template');t.innerHTML=converted;node.replaceWith(t.content)}}return template.innerHTML}
 const derivation=(steps)=>'<div class="stat-derivation">'+steps.map(([a,b])=>'<div class="stat-derivation-row"><span>'+(a?math(a):'')+'</span><span>'+math('＝')+'</span><span>'+math(b)+'</span></div>').join('')+'</div>';
