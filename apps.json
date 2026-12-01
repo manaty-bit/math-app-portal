@@ -1258,6 +1258,79 @@
         }
       ],
       "variants": []
+    },
+    {
+      "id": "function-combo",
+      "title": "FUNCTION COMBO",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/function-combo/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/function-combo",
+      "description": {
+        "ja": "三角関数・指数関数・対数関数を横断するコンボ演習。累乗根・公式・方程式・不等式を試験範囲に合わせて練習。",
+        "en": "Practice trigonometric, exponential and logarithmic equations, inequalities, roots and identities in a customizable combo drill.",
+        "zh": "按考试范围练习三角函数、指数函数、对数函数的方程、不等式、方根与公式，挑战连续答对。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "trigonometric-functions",
+        "exponential-logarithmic"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "yellow",
+        "illustration": "log"
+      },
+      "details": {
+        "learning": {
+          "ja": "累乗根、指数法則、対数の性質、三角関数の公式から方程式・不等式まで。",
+          "en": "Roots, exponent rules, logarithm properties and trigonometric identities, equations and inequalities.",
+          "zh": "方根、指数法则、对数性质、三角恒等式及方程与不等式。"
+        },
+        "game": {
+          "ja": "通常版とサクサク版。出題範囲選択、時間制限なしのコンボ、正誤にかかわらず解説と注意点を表示。",
+          "en": "Standard and rapid modes, customizable topic ranges, untimed combos and explanations for every answer.",
+          "zh": "普通版与快速版，可选范围，不限时连击，每题均有解析。"
+        },
+        "stage": {
+          "ja": "三角関数・指数関数・対数関数の全21ステージ。今回の試験範囲プリセットあり。",
+          "en": "21 stages across three units, with an exam-scope preset.",
+          "zh": "三个单元共21关，含考试范围预设。"
+        },
+        "classroom": {
+          "ja": "試験範囲に合わせてステージを選び、注意点と解説を確認してから次の問題へ。",
+          "en": "Select the relevant topics, review each explanation, then continue.",
+          "zh": "选择考试相关范围，阅读解析后再进入下一题。"
+        }
+      },
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "version": "1.4",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "初回公開。累乗根、指数・対数の性質、試験範囲プリセットを追加。",
+            "en": "Initial publication with roots, exponent and logarithm rules, and exam-scope preset.",
+            "zh": "首次发布，新增方根、指数与对数性质、考试范围预设。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/d27bc1fccda489d6458d79f5325a1ff5d93276d5"
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "ファンクションコンボ 三角関数 指数関数 対数関数 累乗根 方程式 不等式",
+        "en": "function combo trigonometry exponents logarithms roots equations inequalities",
+        "zh": "三角函数 指数 对数 方根 方程 不等式"
+      }
     }
   ]
 }
