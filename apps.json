@@ -1038,9 +1038,9 @@
       "url": "https://manaty-bit.github.io/line-pilot/",
       "sourceUrl": "https://github.com/manaty-bit/line-pilot",
       "description": {
-        "ja": "傾きと切片を操って目標点を通そう！ 1次関数の式とグラフを学ぶゲーム。2点に直線を重ねるLINE LOCKも搭載。（基礎先行版）",
-        "en": "Control slope and y-intercept to hit targets and connect equations with graphs. Includes LINE LOCK, a two-point alignment game (basic-course preview).",
-        "zh": "操控斜率与纵截距，让直线穿过目标，学习一次函数的表达式与图像。附带 LINE LOCK 双点对准游戏（基础课程预览版）。"
+        "ja": "傾き・切片を操って一次関数を学ぶ。LINE GATEでは斜めの線分や三角形・多角形を切断する直線の条件を探究し、値の範囲を演習できる。",
+        "en": "Explore linear functions through slope and intercept controls. LINE GATE adds parameter-range practice with slanted segments and cuts through triangles and polygons.",
+        "zh": "操控斜率与截距学习一次函数。LINE GATE 新增倾斜线段、三角形及多边形切割的参数范围探究与练习。"
       },
       "grades": [
         "j2"
@@ -1065,14 +1065,14 @@
       },
       "details": {
         "learning": {
-          "ja": "傾き・切片、グラフと式の相互変換。",
-          "en": "Slope, y-intercept, and translating between equations and graphs.",
-          "zh": "斜率、纵截距以及表达式与图像的相互转换。"
+          "ja": "傾き・切片、式とグラフ、直線と線分・図形の共有点、切断条件と値の範囲。",
+          "en": "Slope, intercept, equations and graphs, intersections and parameter ranges for geometric cuts.",
+          "zh": "斜率、截距、表达式与图像、交点及图形切割的参数范围。"
         },
         "game": {
-          "ja": "基礎5ステージ、LINE SHOT、60秒チャレンジ、自由操縦、6段階のLINE LOCK。標準・図形融合コースは未実装。",
-          "en": "Five basic stages, LINE SHOT, a 60-second challenge, free exploration and six levels of LINE LOCK. Standard and geometry courses are not yet implemented.",
-          "zh": "五个基础关卡、直线射击、60秒挑战、自由探索和六级 LINE LOCK 双点对准游戏。标准与几何拓展课程尚未实现。"
+          "ja": "基礎5ステージ、LINE SHOT、60秒チャレンジ、自由操縦、LINE LOCK、LINE GATEの27形式。その他の標準・図形融合コースは開発中。",
+          "en": "Five basic stages, LINE SHOT, a 60-second challenge, free exploration, LINE LOCK and 27 LINE GATE templates. Other advanced courses are under development.",
+          "zh": "五个基础关卡、直线射击、60秒挑战、自由探索、LINE LOCK 与 LINE GATE 的27种题型。其他进阶课程仍在开发。"
         },
         "classroom": {
           "ja": "傾きと切片を別々に変更し、直線の変化を説明してから、グラフを見て式をノートに書く。",
@@ -1080,17 +1080,26 @@
           "zh": "分别调整斜率与截距，解释直线的变化，再根据图像写出表达式。"
         },
         "devices": {
-          "ja": "PC・スマートフォン（Chromiumの画面サイズで検証、実機は未確認）",
-          "en": "Desktop and phone-sized screens (Chromium viewport testing; physical phones unverified)",
-          "zh": "电脑与手机尺寸（已通过 Chromium 视口测试，尚未验证手机真机）"
+          "ja": "PC・スマートフォン向け。LINE GATEの実機表示は未確認。",
+          "en": "Designed for desktop and mobile; LINE GATE device testing pending.",
+          "zh": "适配电脑和手机，LINE GATE 尚未完成真机测试。"
         },
         "certificate": false,
         "nameInput": false
       },
       "publishedAt": "2026-11-28",
-      "updatedAt": "2026-11-28",
-      "version": "0.6",
+      "updatedAt": "2026-12-02",
+      "version": "0.7",
       "history": [
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "LINE GATEを追加。線分・図形の切断条件と値の範囲を27形式で学習。",
+            "en": "Added LINE GATE with 27 parameter-range and geometry-cut templates.",
+            "zh": "新增 LINE GATE，包含27种图形切割与参数范围题型。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/line-pilot/commit/feca46cc0bcb52df7614222463b5c172418ac5ff"
+        },
         {
           "date": "2026-11-28",
           "summary": {
