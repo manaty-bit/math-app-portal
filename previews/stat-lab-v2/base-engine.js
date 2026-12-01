@@ -2,8 +2,8 @@
 const E=(function engine(){
 const topics=["確率変数・確率分布","期待値・分散・標準偏差","確率変数の変換・独立性","二項分布","正規分布・標準化","二項分布の正規近似","標本平均の分布","母平均の推定","母比率の推定","母平均の仮説検定","母比率の仮説検定"];
 const pick=a=>a[Math.floor(Math.random()*a.length)], ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), f=(x,d=6)=>String(+x.toFixed(d)), fix=(x,d=4)=>x.toFixed(d), zvals=[[0.5,.1915],[1,.3413],[1.5,.4332],[1.96,.4750],[2,.4772],[2.5,.4938],[3,.4987]];
-const math=s=>`<math xmlns="http://www.w3.org/1998/Math/MathML">${s}</math>`, mi=s=>`<mi>${s}</mi>`, mn=s=>`<mn>${s}</mn>`, mo=s=>`<mo>${s}</mo>`, row=s=>`<mrow>${s}</mrow>`, frac=(a,b)=>`<mfrac>${row(a)}${row(b)}</mfrac>`, root=a=>`<msqrt>${a}</msqrt>`, sup=(a,b)=>`<msup>${row(a)}${row(b)}</msup>`, bar=s=>`<mover accent="true">${mi(s)}<mo>¯</mo></mover>`, comb=(n,k)=>{let x=1;for(let i=1;i<=k;i++)x=x*(n-i+1)/i;return x}, normalTable=()=>`<div class="tablewrap"><table><caption>標準正規分布表（一部）　P(0≦Z≦z)</caption><tr><th>z</th>${zvals.map(v=>`<th>${v[0].toFixed(2)}</th>`).join("")}</tr><tr><th>確率</th>${zvals.map(v=>`<td>${v[1].toFixed(4)}</td>`).join("")}</tr></table></div>`;
-const dist=(xs,ps)=>`<div class="tablewrap"><table><tr><th><i>X</i></th>${xs.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>P</th>${ps.map(x=>`<td>${f(x)}</td>`).join("")}</tr></table></div>`;
+const math=s=>`<math xmlns="http://www.w3.org/1998/Math/MathML">${s}</math>`, mi=s=>`<mi>${s}</mi>`, mn=s=>`<mn>${s}</mn>`, mo=s=>`<mo>${s}</mo>`, row=s=>`<mrow>${s}</mrow>`, frac=(a,b)=>`<mfrac>${row(a)}${row(b)}</mfrac>`, root=a=>`<msqrt>${a}</msqrt>`, sup=(a,b)=>`<msup>${row(a)}${row(b)}</msup>`, bar=s=>`<mover accent="true">${mi(s)}<mo>¯</mo></mover>`, comb=(n,k)=>{let x=1;for(let i=1;i<=k;i++)x=x*(n-i+1)/i;return x}, normalTable=()=>`<div class="tablewrap"><table><caption>標準正規分布表（一部）　p(u)＝P(0≦Z≦u)</caption><tr><th>u</th>${zvals.map(v=>`<th>${v[0].toFixed(2)}</th>`).join("")}</tr><tr><th>p(u)</th>${zvals.map(v=>`<td>${v[1].toFixed(4)}</td>`).join("")}</tr></table></div>`;
+const dist=(xs,ps)=>`<div class="probTableWrap"><table class="probTable" aria-label="確率分布表"><tr><th scope="row"><i>X</i></th>${xs.map(x=>`<td>${x}</td>`).join("")}<td class="probTotal">計</td></tr><tr><th scope="row"><i>P</i></th>${ps.map(x=>`<td>${f(x)}</td>`).join("")}<td class="probTotal">1</td></tr></table></div>`;
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 function numeric(q,a,wr,why,hint,d=6,unit=""){
 let correct=f(a,d)+unit, vals=[correct,...wr.filter(Number.isFinite).map(v=>f(v,d)+unit)];
@@ -83,12 +83,12 @@ function make(t){
 let title=E.topics[t],context="",qs=[];
 if(t===0||t===1){
 let a=pick([2,4,6]),b=a/2,c=pick([1,2,3]),m=4*c;
-context=`2種類の装置A・Bの1回当たりの得点を確率変数 X、Y とする。得点の確率分布は次の通り。${baseTable(["装置","得点と確率（低）","得点と確率（中央）","得点と確率（高）"],[["A",`${m-b}：0.25`,`${m}：0.50`,`${m+b}：0.25`],["B",`${m-a}：0.25`,`${m}：0.50`,`${m+a}：0.25`]])}安定性を重視して装置を選ぶことにした。`;
+context=`2種類の装置A・Bの1回当たりの得点を確率変数 X、Y とする。得点の確率分布は次の通り。${[["X",m-b,m,m+b],["Y",m-a,m,m+a]].map(([label,...xs])=>`<div class="probTableWrap"><table class="probTable"><tr><th scope="row"><i>${label}</i></th>${xs.map(x=>`<td>${x}</td>`).join("")}<td class="probTotal">計</td></tr><tr><th scope="row"><i>P</i></th><td><math><mfrac><mn>1</mn><mn>4</mn></mfrac></math></td><td><math><mfrac><mn>1</mn><mn>2</mn></mfrac></math></td><td><math><mfrac><mn>1</mn><mn>4</mn></mfrac></math></td><td class="probTotal">1</td></tr></table></div>`).join("")}安定性を重視して装置を選ぶことにした。`;
 qs=[q("期待値の比較として正しいものはどれか。","E(X)＝E(Y)",["E(X)＜E(Y)","E(X)＞E(Y)","E(X)とE(Y)は確率分布から求められない"],`いずれも ${m} を中心に対称で、期待値は ${m}。`,"それぞれの分布の中心に注目。"),q("分散 V(Y) は V(X) の何倍か。","4倍",["2倍","1/2倍","1/4倍"],"平均との差がBはAの2倍なので、偏差の2乗の期待値は4倍。","分散では偏差を2乗する。"),q(`1回の得点が ${m-b} 以上になる確率を比較すると、どちらを選ぶべきか。`,"A（確率1）",["B（確率1）","A（確率0.75）","B（確率0.75）"],`Aは最小値も ${m-b} なので全て該当。Bは最小値 ${m-a} が条件を満たさず、確率0.75。`,"境界を含む値の確率を足す。")];
 }
 if(t===4){
 let m=pick([50,60,70]),s=pick([4,6,8]),a=m+s,b=m+2*s;
-context=`ある試験の得点 X が正規分布 N(${m}, ${s*s}) に従うと仮定する。標準正規分布表の一部を示す。${baseTable(["z","0.50","1.00","1.50","2.00"],[["P(0≦Z≦z)","0.1915","0.3413","0.4332","0.4772"]])}上位者の表彰基準を検討している。`;
+context=`ある試験の得点 X が正規分布 N(${m}, ${s*s}) に従うと仮定する。標準正規分布表の一部を示す。${baseTable(["u","0.50","1.00","1.50","2.00"],[["p(u)","0.1915","0.3413","0.4332","0.4772"]])}上位者の表彰基準を検討している。`;
 qs=[q(`得点が ${a} 以上 ${b} 以下になる確率を小数第4位まで求めよ。`,"0.1359",["0.4772","0.8185","0.0228"],"標準化すると 1≦Z≦2。0.4772−0.3413＝0.1359。","二つの境界を標準化する。"),q("上位約2.28%を表彰する基準点として最も適切なのはどれか。",String(b),[String(m-s),String(a),String(m+3*s)],`右側の確率が0.0228になるのは z＝2。基準点は ${m}＋2×${s}＝${b}。`,"片側の確率と標準正規分布表を対応させる。"),q("平均を変えずに標準偏差だけ2倍になると、元の基準点以上の割合はどう変化するか。","約15.87%になる",["約2.28%のまま","約4.56%になる","約84.13%になる"],"基準点の標準化した値は2から1になる。右側確率は0.5−0.3413＝0.1587。","同じ得点でも標準化した値が変わる。")];
 }
 if(t===7){
