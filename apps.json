@@ -385,6 +385,74 @@
   ],
   "apps": [
     {
+      "id": "proportion-quest",
+      "title": "PROPORTION QUEST",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/proportion-quest/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/proportion-quest",
+      "description": {
+        "ja": "座標・対称移動から比例と反比例へ。表・式・グラフを結びつけて学ぶ、中学1年の操作型教材。",
+        "en": "Explore coordinates, symmetry, direct and inverse proportion by connecting tables, formulas and graphs.",
+        "zh": "从坐标、对称到正反比例，通过表格、关系式与图像互动学习。"
+      },
+      "grades": [
+        "j1"
+      ],
+      "units": [
+        "j1-proportion"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja",
+        "en",
+        "zh"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "proportionquest"
+      },
+      "details": {
+        "learning": {
+          "ja": "座標、対称移動、関数と変域、比例・反比例の式・表・グラフ、活用と発展。",
+          "en": "Coordinates, symmetry, functions and ranges, formulas, tables, graphs and applications of direct and inverse proportion.",
+          "zh": "坐标、对称、函数与取值范围、正反比例的关系式、表格、图像及应用。"
+        },
+        "game": {
+          "ja": "実験・学習・演習・チャレンジの4モード。12ステージ、3難易度、グラフ上の点の配置、正答率とコンボ。",
+          "en": "Four modes: Lab, Guide, Training and Challenge. Twelve stages, three difficulties, plotting points, accuracy and streaks.",
+          "zh": "实验、学习、练习、挑战四种模式。12关、3档难度、描点、正确率与连续答对数。"
+        },
+        "classroom": {
+          "ja": "座標操作とグラフの実験から入り、式や表を相互に読み取る演習へ。",
+          "en": "Start with coordinate and graph exploration, then practise interpreting formulas and tables.",
+          "zh": "先操作坐标与图像，再练习关系式和表格的相互转换。"
+        },
+        "stage": {
+          "ja": "中学1年 比例・反比例",
+          "en": "Grade 7 direct and inverse proportion",
+          "zh": "初一 正比例与反比例"
+        },
+        "certificate": true,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "version": "1.0",
+      "history": [],
+      "variants": [],
+      "keywords": {
+        "ja": "比例 反比例 座標 対称移動 双曲線 関数 変域 グラフ",
+        "en": "direct inverse proportion coordinates symmetry hyperbola functions graph",
+        "zh": "正比例 反比例 坐标 对称 双曲线 函数 图像"
+      }
+    },
+    {
       "id": "tashihiki-dash",
       "title": "たしひきダッシュ！",
       "status": "available",

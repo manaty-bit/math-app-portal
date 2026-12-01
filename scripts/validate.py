@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 GRADES = {"e12", "j1", "j2", "j3", "high"}
 LANGUAGES = {"ja", "en", "zh"}
 ACCENTS = {"mint", "violet", "peach", "sky", "yellow"}
-ILLUSTRATIONS = {"tashihiki-dash", "mole", "detective", "blocks", "trig", "log", "numberline", "linepilot", "twincipher"}
+ILLUSTRATIONS = {"tashihiki-dash", "mole", "detective", "blocks", "trig", "log", "numberline", "linepilot", "twincipher", "proportionquest"}
 
 
 def require(condition, message):
