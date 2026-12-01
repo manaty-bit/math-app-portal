@@ -1070,9 +1070,9 @@
           "zh": "斜率、截距、表达式与图像、交点及图形切割的参数范围。"
         },
         "game": {
-          "ja": "基礎5ステージ、LINE SHOT、60秒チャレンジ、自由操縦、LINE LOCK、LINE GATEの27形式。その他の標準・図形融合コースは開発中。",
-          "en": "Five basic stages, LINE SHOT, a 60-second challenge, free exploration, LINE LOCK and 27 LINE GATE templates. Other advanced courses are under development.",
-          "zh": "五个基础关卡、直线射击、60秒挑战、自由探索、LINE LOCK 与 LINE GATE 的27种题型。其他进阶课程仍在开发。"
+          "ja": "基礎5ステージ、LINE SHOT、60秒チャレンジ、自由操縦、LINE LOCK、LINE GATEの27形式。直線のドラッグ、数直線とグラフの連動、分数入力、段階解説。その他の応用コースは開発中。",
+          "en": "Five basic stages, LINE SHOT, a 60-second challenge, free exploration, LINE LOCK and 27 LINE GATE templates, with dragging, linked number lines, fraction input and guided explanations.",
+          "zh": "五个基础关卡、直线射击、60秒挑战、自由探索、LINE LOCK 与 LINE GATE 的27种题型，支持拖动、数轴联动、分数输入与分步解析。"
         },
         "classroom": {
           "ja": "傾きと切片を別々に変更し、直線の変化を説明してから、グラフを見て式をノートに書く。",
@@ -1080,17 +1080,26 @@
           "zh": "分别调整斜率与截距，解释直线的变化，再根据图像写出表达式。"
         },
         "devices": {
-          "ja": "PC・スマートフォン向け。LINE GATEの実機表示は未確認。",
-          "en": "Designed for desktop and mobile; LINE GATE device testing pending.",
-          "zh": "适配电脑和手机，LINE GATE 尚未完成真机测试。"
+          "ja": "PC・スマートフォン向けにレイアウトを調整。v0.8の実ブラウザ・実機検証は未実施。",
+          "en": "Responsive layout for desktop and mobile; v0.8 browser and device testing pending.",
+          "zh": "调整电脑与手机布局，v0.8 尚未完成浏览器及真机测试。"
         },
         "certificate": false,
         "nameInput": false
       },
       "publishedAt": "2026-11-28",
       "updatedAt": "2026-12-02",
-      "version": "0.7",
+      "version": "0.8",
       "history": [
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "COCKPIT UPDATE：PC・スマホ用画面、数直線連動、分数キーパッド、直線の直接操作、段階解説を追加。",
+            "en": "COCKPIT UPDATE: compact layout, linked number line, fraction keypad, direct line control and guided explanations.",
+            "zh": "COCKPIT UPDATE：紧凑布局、数轴联动、分数键盘、直线拖动和分步解析。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/line-pilot/commit/5edc1cdd50531284f656e9cc125c804888978177"
+        },
         {
           "date": "2026-12-02",
           "summary": {
