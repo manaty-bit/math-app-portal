@@ -1,7 +1,8 @@
 "use strict";
+function tidyMath(s){return String(s).replace(/(?<![\d.])1(?=[abnpk](?:<sub>|<sup>|[₀-₉ₐₑₖₙₚ₊₋ⁿ²³]|\b))/g,"").replace(/\+\s*[-−]\s*(?=\d)/g," − ").replace(/(?<![\d.])(-)(?=\d)/g,"−")}
 function bank(id){
  const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), sub=(x,i)=>x+"<sub>"+i+"</sub>", pow=(a,b)=>a+"<sup>"+b+"</sup>", frac=(a,b)=>'<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>', a=sub("a","n"),an=sub("a","n+1"),a2=sub("a","n+2"),p=sub("p","n"),pn=sub("p","n+1"),S=sub("S","n"),sum=(n,e,l=1)=>'<span class="sigma"><span>'+n+'</span><span>∑</span><span>k='+l+'</span></span> '+e,sign=x=>x<0?" − "+(-x):x===0?"":" + "+x;
- const Q=(prompt,formula,answer,wrong,explain)=>({prompt,formula,answer:String(answer),wrong:wrong.map(String),explain});
+ const Q=(prompt,formula,answer,wrong,explain)=>({prompt,formula:tidyMath(formula),answer:typeof answer==="number"?String(answer):tidyMath(answer),wrong:wrong.map(x=>typeof x==="number"?String(x):tidyMath(x)),explain});
  const N=(prompt,formula,answer,explain)=>{let w=prompt.includes("百分率")?[1,-1,3,-3,5,-5].map(x=>answer+x).filter(x=>x>=0&&x<=100).slice(0,3):[answer+1,answer-1,answer+3];return Q(prompt,formula,answer,w,explain)};
  const F=(name,level,rule,gen)=>({name,level,rule,gen});
  if(id==="sequence-lab")return [
@@ -47,7 +48,7 @@ function bank(id){
  F("ランダムウォーク",2,"右に r 回、左に l 回なら位置変化は r−l。",()=>{let n=r(2,8),k=r(0,n);return N("最終位置を求めよ。","原点から右に "+k+" 回、左に "+(n-k)+" 回進む。",2*k-n,"右は＋1、左は−1。")}),
  F("吸収状態・到達確率",3,"公平な歩行では uₖ=(uₖ₋₁+uₖ₊₁)/2。",()=>{let m=r(5,10),k=r(1,m-1);return Q("0または"+m+"で停止する公平な±1歩行で、"+k+"から開始して"+m+"に到達する確率を選べ。","u₀=0，"+sub("u",m)+"=1",frac(k,m),[frac(k+1,m),frac(k,m+1),frac(k,m+2)],"uₖ は等差数列。両端の条件から uₖ=k/"+m+"。")}),
  F("初到達確率",3,"直前まで未到達である経路だけを数える。",()=>{let m=r(2,6);return Q("0から公平な±1歩行を開始。初めて+"+m+"に到達する時刻が"+m+"となる確率を選べ。","右・左の確率は各1/2",frac(1,2**m),[frac(1,2**(m-1)),frac(1,2**(m+1)),frac(1,2**(m+2))],"最短の "+m+" 歩で到達するには全て右へ進むしかない。")}),
- F("連続出現と待ち時間",3,"成功・直前の結果などを状態として区別する。",()=>{let x=r(2,6);return Q("各回独立に確率1/"+x+"で成功する。初成功が第2回である確率を選べ。","失敗→成功",frac(x-1,x*x),[frac(x,x*x),frac(x-1,x),frac(x-1,x*x+1)],"1回目失敗×2回目成功。")}),
+ F("初成功までの待ち時間",3,"成功・直前の結果などを状態として区別する。",()=>{let x=r(2,6);return Q("各回独立に確率1/"+x+"で成功する。初成功が第2回である確率を選べ。","失敗→成功",frac(x-1,x*x),[frac(x,x*x),frac(x-1,x),frac(x-1,x*x+1)],"1回目失敗×2回目成功。")}),
  F("期待値漸化式",3,"期待残り回数は、1＋遷移後の期待残り回数の加重平均。",()=>{let m=r(4,9),k=r(1,m-1);return N("公平な±1歩行。"+k+"から出発し0または"+m+"で停止するまでの期待歩数を求めよ。","E₀=0，"+sub("E",m)+"=0",k*(m-k),"Eₖ=1+(Eₖ₋₁+Eₖ₊₁)/2 を境界条件で解くと Eₖ=k("+m+"−k)。")})];
  return [
  F("帰納法の論理",1,"P(1) と任意の k≧1 に対する P(k)⇒P(k+1) を示す。",()=>Q("全自然数について示すために必要な組を選べ。","P(n)：示したい命題","P(1) と、任意の k≧1 で P(k)⇒P(k+1)",["P(1) と P(2)","P(k)⇒P(k+1) だけ","P(1) だけ"],"出発点と次へつながることの両方が必要。")),
@@ -63,7 +64,7 @@ function bank(id){
  F("誤った証明を見抜く",2,"基底、仮定の範囲、帰納段階、結論を確認。",()=>{let i=r(0,2);return [Q("この証明の欠陥を選べ。","P(1) は成立。P(2) も成立。よって全自然数で成立。","帰納段階がない",["基底がない","変数がない","欠陥はない"],"有限個の確認では全自然数の証明にならない。"),Q("この証明の欠陥を選べ。","任意の k≧1 で P(k)⇒P(k+1)。よって全自然数で成立。","最初の場合の確認がない",["帰納段階がない","k が自然数でない","欠陥はない"],"P(1) の確認がなければ連鎖を始められない。"),Q("この証明の欠陥を選べ。","P(1) は成立。P(k+1) を仮定し P(k+1) を示す。","証明すべき命題を仮定している",["最初の場合がない","k が自然数でない","欠陥はない"],"仮定するのは P(k) であり、P(k+1) ではない。")][i]})];
 }
 function extraBank(id){
-const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pow=(x,n)=>x+"<sup>"+n+"</sup>",frac=(x,y)=>'<span class="frac"><span>'+x+'</span><span>'+y+'</span></span>',F=(name,level,rule,gen)=>({name,level,rule,gen}),Q=(prompt,formula,answer,wrong,explain)=>({prompt,formula,answer:String(answer),wrong:wrong.map(String),explain}),N=(prompt,formula,a,explain)=>Q(prompt,formula,a,[a+1,a-1,a+3],explain);
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pow=(x,n)=>x+"<sup>"+n+"</sup>",frac=(x,y)=>'<span class="frac"><span>'+x+'</span><span>'+y+'</span></span>',F=(name,level,rule,gen)=>({name,level,rule,gen}),Q=(prompt,formula,answer,wrong,explain)=>({prompt,formula:tidyMath(formula),answer:typeof answer==="number"?String(answer):tidyMath(answer),wrong:wrong.map(x=>typeof x==="number"?String(x):tidyMath(x)),explain}),N=(prompt,formula,a,explain)=>Q(prompt,formula,a,[a+1,a-1,a+3],explain);
 if(id==="sequence-lab")return [
 F("等差数列の一般項を立式",2,"初項＋公差×(n−1)。",()=>{let x=r(2,9),d=r(2,6);return Q("一般項を選べ。","等差数列：初項 "+x+"，公差 "+d,x+"+"+d+"(n−1)",[x+"+"+d+"n",x+"+"+d+"(n+1)",x+"−"+d+"(n−1)"],"初項から公差をn−1回加える。")}),
 F("等比数列の一般項を立式",2,"aₙ=a₁rⁿ⁻¹。負の公比は括弧に入れる。",()=>{let x=r(2,6),d=[-3,-2,2,3][r(0,3)],b=d<0?"("+d+")":String(d);return Q("一般項を選べ。","等比数列：初項 "+x+"，公比 "+d,x+"·"+pow(b,"n−1"),[x+"·"+pow(b,"n"),x+"·"+pow(b,"n+1"),x+"+"+d+"(n−1)"],"初項に公比をn−1回掛ける。")}),
@@ -82,7 +83,7 @@ if(id==="probability-flow")return [
 F("状態遷移・流入経路",2,"Aに到着する全ての経路を集める。",()=>{let x=r(1,4),y=r(1,4);return Q("Aに到着する経路の組を選べ。","A→B "+x*10+"%，B→A "+y*10+"%。残りは同じ状態に留まる。","A→A と B→A",["A→B と B→A","A→A と A→B","A→A だけ"],"到着先Aに注目。")}),
 F("連続成功・状態分類",3,"連続成功数を状態とし、失敗すれば0に戻る。",()=>{let t=r(2,4);return Q("表が"+t+"回連続で出たら終了。途中の状態を区別する方法は？","硬貨を繰り返し投げる。","直前までの連続した表の回数（0〜"+t+"）",["これまでの表の総数だけ","直前の裏の総数だけ","試行回数だけ"],"現在の連続回数が必要。"+t+"は吸収状態。")}),
 F("三状態・立式",3,"到着先ごとに流入を集める。",()=>Q("n回後のA,B,Cの確率を pₙ,qₙ,rₙ とする。Aへの漸化式を選べ。","A→B、B→C、C→A は各1/2、残りは留まる。","pₙ₊₁="+frac(1,2)+"(pₙ+rₙ)",["pₙ₊₁="+frac(1,2)+"(pₙ+qₙ)","pₙ₊₁="+frac(1,2)+"+qₙ","pₙ₊₁="+frac(1,2)+"+rₙ"],"Aへの流入はAからの残留とCからの移動。")),
-F("不公平な歩行・立式",3,"右へp、左へ1−p。境界条件を明示。",()=>{let x=r(3,6);return Q("位置kから右端に先に到達する確率uₖの漸化式を選べ。","右に進む確率 "+frac(1,x)+"，左 "+frac(x-1,x)+"。0とmで停止。","uₖ="+frac(1,x)+"uₖ₊₁+"+frac(x-1,x)+"uₖ₋₁",["uₖ="+frac(1,x)+"uₖ₊₁","uₖ="+frac(1,x)+"uₖ₋₁","uₖ=uₖ₊₁+uₖ₋₁"],"最初の一歩で場合分けする。u₀=0、uₘ=1。")}),
+F("不公平な歩行・立式",3,"右へp、左へ1−p。境界条件を明示。",()=>{let x=r(3,6);return Q("位置kから右端に先に到達する確率uₖの漸化式を選べ。","右に進む確率 "+frac(1,x)+"，左 "+frac(x-1,x)+"。0とmで停止（0＜k＜m）。","uₖ="+frac(1,x)+"uₖ₊₁+"+frac(x-1,x)+"uₖ₋₁",["uₖ="+frac(1,x)+"uₖ₊₁","uₖ="+frac(1,x)+"uₖ₋₁","uₖ=uₖ₊₁+uₖ₋₁"],"最初の一歩で場合分けする。u₀=0、uₘ=1。")}),
 F("期待値・次の一手",3,"所要回数には今の1回を加える。",()=>{let x=r(3,6);return Q("成功までの試行回数の期待値Eの式を選べ。","各回独立に成功確率 "+frac(1,x),"E=1+"+frac(x-1,x)+"E",["E="+frac(x-1,x)+"E","E=1+"+frac(1,x)+"E","E=1−"+frac(x-1,x)+"E"],"今の1回は必ず使う。失敗した場合だけEが追加される。")})];
 return [
 F("初項の確認を計算",1,"左辺・右辺を範囲の最小値で評価。",()=>{let m=r(2,6);return Q("n=1 のときの左右の値を選べ。",m+"+"+2*m+"+…+"+m+"n="+frac(m+"n(n+1)",2),m+"，"+m,[m+"，"+2*m,2*m+"，"+m,2*m+"，"+2*m],"左辺は第1項、右辺も "+m+"。")}),
