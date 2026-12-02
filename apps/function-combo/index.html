@@ -687,7 +687,15 @@ function curateRapid(){
  // Genuine half-angle problems: simple angle on the question, half-angle identity in solution.
  for(const u of [6,9,15,21,27,30,33,39,45,51,57,63,66,75,81,87,93,99,105,111,117,123,129,135,138])for(const fn of ['sin','cos','tan']){
   let cv=look(trigValue('cos',2*u));if(!cv)continue;let v=trigValue(fn,u);if(!Number.isFinite(v)||Math.abs(v)<1e-8)continue;
-  let num=fn==='cos'?'1 + '+par(cv[1]):'1 − '+par(cv[1]),den=fn==='tan'?'1 + '+par(cv[1]):'2',a=look(v),lab=a?a[1]:(v<0?'−':'')+sqrt(frac(num,den));
+  let num=fn==='cos'?'1 + '+par(cv[1]):'1 − '+par(cv[1]),den=fn==='tan'?'1 + '+par(cv[1]):'2',a=look(v),sign=v<0?'−':'',lab;
+  if(a)lab=a[1];
+  else if(fn==='tan'){
+   let t=Math.abs(v);lab=sign+(Math.abs(t-(2-Math.sqrt(3)))<1e-8?'2 − '+sqrt(3):Math.abs(t-(2+Math.sqrt(3)))<1e-8?'2 + '+sqrt(3):Math.abs(t-(Math.sqrt(2)-1))<1e-8?sqrt(2)+' − 1':Math.abs(t-(Math.sqrt(2)+1))<1e-8?sqrt(2)+' + 1':sqrt(frac(num,den)));
+   if(sign&&!a&&/ [−+] /.test(lab))lab=sign+par(lab.slice(1));
+  }else{
+   let w=(fn==='cos'?1:-1)*cv[0],t=2*w,root=Math.abs(Math.abs(t)-Math.SQRT2)<1e-8?sqrt(2):Math.abs(Math.abs(t)-Math.sqrt(3))<1e-8?sqrt(3):Math.abs(t-Math.round(t))<1e-8?n(Math.abs(Math.round(t))):null;
+   lab=sign+(root?frac(sqrt('2'+(t<0?' − ':' + ')+root),2):sqrt(frac(num,den)));
+  }
   let form=trigSq(fn,TH)+' = '+frac(fn==='cos'?'1 + '+trig('cos','2'+TH):'1 − '+trig('cos','2'+TH),fn==='tan'?'1 + '+trig('cos','2'+TH):2);
   val(4,'半角公式・特別角','半角の公式を用いて求めよ。',F(fn,u),[v,lab],[[-v,(v<0?'':'−')+sqrt(frac(num,den))],look(1/v)],'角の2倍の cos の値を使い、元の角の象限から符号を決める。',[form,F('cos',2*u)+' = '+cv[1],trigSq(fn,ang(u))+' = '+frac(num,den), '象限から符号を決める。']);
  }
@@ -739,6 +747,39 @@ function curateRapid(){
   let center=a**h,upper=a**(h+1),lo=d,hi=(upper-center)**2+d;
   let domain=cmp(n(0),'≦',X)+' '+rs('≦')+' '+(h+1);
   add(11,'指数・最大最小','指数の部分を置き換え、平方完成せよ。','<i>y</i> = '+pow(a,'2'+X)+' − '+2*center+' × '+pow(a,X)+plus(center*center+d),maxP,'最大値 '+n(hi)+'，最小値 '+n(lo),[[hi+1,lo],[hi,lo-1],[hi-1,lo]].map(([x,y])=>'最大値 '+n(x)+'，最小値 '+n(y)),tips.expquad,[T+' = '+pow(a,X),'1 '+rs('≦')+' '+T+' '+rs('≦')+' '+upper,'<i>y</i> = '+pow(par(T+' − '+center),2)+plus(d),'頂点と両端の値を比較する。'],domain);
+ }
+ 
+ // More varied textbook forms without proof questions.
+ for(const a of [2,3,5])for(const k of [1,2])for(const d of [-1,1,2]){
+  let h=a**k,lo=-Math.abs(d),hi=h+Math.abs(d);
+  let terms=[lg(a,1),lg(a,h),lg(a,rational(1,h))],ordered=[terms[2],terms[0],terms[1]];
+  add(20,'対数・大小比較','底と真数の大小関係を確認せよ。',terms.join('， '),'小さい順に不等号で表せ。',ordered.join(' &lt; '),[[terms[0],terms[1],terms[2]],[terms[1],terms[0],terms[2]],[terms[2],terms[1],terms[0]],[terms[0],terms[2],terms[1]]].map(x=>x.join(' &lt; ')),logValTip,[n(-k)+' &lt; 0 &lt; '+k]);
+ }
+ for(const a of [2,3,5])for(const h of [1,2,3])for(const k of [1,2,3])if(h!==k){
+  const f=lg(a**h,a**k);
+  val(20,'底の変換','底の変換公式を用いて求めよ。',f,R(k,h),[R(h,k),R(k*h),R(k-h)],logPropTip,[frac(lg(a,a**k),lg(a,a**h)),frac(k,h)]);
+ }
+ for(const a of [2,3,5])for(const b of [2,3,4,5,6,7])for(const h of [1,2])if(a**h*b<=125){
+  const f=lg(a,a**h*b)+' − '+lg(a,b);
+  val(21,'対数の商','対数の商の性質を用いて求めよ。',f,R(h),[R(-h),R(h+1),R(h-1)],logPropTip,[lg(a,frac(a**h*b,b)),lg(a,a**h)]);
+ }
+ // log equations requiring combining two variable arguments (with explicit original domain).
+ for(const a of [2,3,5])for(const u of [1,2,3])for(const v of [1,2,3])for(const rel of ['=','≧','<']){
+  let root=u+1,c=u+v+1,f=cmp(lg(a,par(lin(1,-u)))+' + '+lg(a,par(lin(1,v))),rel,lg(a,c));
+  mark(13,'対数・積の方程式不等式','真数条件を確認し、対数を一つにまとめよ。',()=>oneReal(m,13,f,rel,pt(root),tips.prod,[cmp(X,'>',u),cmp(par(lin(1,-u))+par(lin(1,v)),rel,c),cmp(par(lin(1,-root))+par(lin(1,v+1)),rel,0),cmp(lin(1,v+1),'>',0),cmp(X,rel,root)],pt(u)));
+ }
+ // Explicit exponent mixed-base forms, with fractional solutions and both kinds of monotonicity.
+ for(const a of [2,3])for(const k of [2,3])for(const h of [-2,-1,1,2,3])for(const rel of ['=','≧','<']){
+  if(a**Math.max(k,Math.abs(h))>125)continue;
+  let f=cmp(pow(a**k,X),rel,ap(a,h));
+  mark(7,'底をそろえる','両辺の底をそろえて解け。',()=>oneReal(m,7,f,rel,pt(h/k,rational(h,k)),tips.exp,[cmp(pow(a,k+X),rel,pow(a,n(h))),cmp(k+X,rel,n(h))]));
+  let inv=par(frac(1,a)),g=cmp(pow(par(frac(1,a**k)),X),rel,ap(a,h,true));
+  if(rel!=='=')mark(9,'底が1未満','底が1より小さいことに注意せよ。',()=>oneReal(m,9,g,rev(rel),pt(h/k,rational(h,k)),tips.down,[cmp(pow(inv,k+X),rel,pow(inv,n(h))),cmp(k+X,rev(rel),n(h))]));
+ }
+ // Log values using a supplied log rather than direct numerical evaluation.
+ for(const a of [2,3,5])for(const b of [3,5,7])if(a!==b)for(const h of [1,2,3])for(const k of [1,2]){
+  const P='<i>p</i>',f=lg(a,a**h*b**k),ans=n(h)+' + '+(k===1?'':k)+P;
+  add(21,'対数・与えられた値','積・累乗の性質を用いて表せ。',f,'次の式を p を用いて表せ。',ans,[n(h+k)+P,n(h)+' − '+(k===1?'':k)+P,n(k)+' + '+(h===1?'':h)+P,n(h*k)+P].filter(x=>x!==ans),logPropTip,[lg(a,a**h)+' + '+lg(a,b**k),n(h)+' + '+(k===1?'':k)+lg(a,b),ans],cmp(lg(a,b),'=',P));
  }
  for(const i of [22,23,24,25])for(const p of banks[m][i])if(!p.family)p.family=p.prompt;
  return banks.rapid.map(b=>b.length);
