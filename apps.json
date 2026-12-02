@@ -1177,9 +1177,9 @@
           "zh": "利用等式的性质，通过消元与代入解方程组；在拓展关卡中选择连等式的拆分方式与消元对象。 练习将比例化为一次方程。"
         },
         "game": {
-          "ja": "導入のSTAGE 00と8つの学習ステージ、範囲選択式の時間無制限ランダム演習・サクサク版。整数解と分数解を分けて選択できる。英語・中国語切替は試験対応。",
-          "en": "Introductory stage 00, eight learning stages, and untimed random and rapid practice. Select integer and fractional solution topics separately. English and Chinese interfaces are experimental.",
-          "zh": "导入关卡00、8个学习关卡，以及可选范围的不限时随机练习和快速版。可分别选择整数解和分数解。英文和中文界面为试验版。"
+          "ja": "導入のSTAGE 00と8つの学習ステージ、範囲選択式の時間無制限ランダム演習・サクサク版。整数解と分数解を分けて選択できる。英語・中国語切替は試験対応。 両ランダム演習のヒントから、同じ解法の類題と途中式付き解説を確認できる。",
+          "en": "Introductory stage 00, eight learning stages, and untimed random and rapid practice. Select integer and fractional solution topics separately. English and Chinese interfaces are experimental. Both random practice modes offer worked examples with the same method and different answers.",
+          "zh": "导入关卡00、8个学习关卡，以及可选范围的不限时随机练习和快速版。可分别选择整数解和分数解。英文和中文界面为试验版。 两种随机练习均可查看相同解法、不同答案的例题和步骤解析。"
         },
         "stage": {
           "ja": "00 条件の探索、01 加減法、02 係数をそろえる、03 代入法、04 負の数・いろいろな係数（大きな係数・小数係数・分数係数）、05 分数解、06 比の性質、07 A=B=C型、08 3元1次連立方程式。",
@@ -1196,7 +1196,7 @@
       },
       "publishedAt": "2026-11-28",
       "updatedAt": "2026-12-02",
-      "version": "1.7 RC",
+      "version": "1.8 RC",
       "history": [
         {
           "date": "2026-11-28",
@@ -1278,6 +1278,15 @@
             "zh": "v1.7 RC：放大快速练习范围选择，分组整数解和分数解，恢复关卡00，关卡04增加分数和小数系数。"
           },
           "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/b44826e2a3ebe3b4a66a8ab45fa8683c8799dbb8"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "v1.8 RC：通常のランダム演習とサクサク版に、類題の問題・途中式・解答解説を表示するヒントを追加。入力途中の解答を保持。",
+            "en": "v1.8 RC: worked-example hints in both practice modes, with intermediate steps, different answers and preserved input.",
+            "zh": "v1.8 RC：两种随机练习增加带步骤的类似例题提示，保留当前输入。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/7172628b448c3159af0381228aec3104739f80ca"
         }
       ],
       "variants": [],
