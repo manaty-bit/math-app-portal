@@ -1599,6 +1599,231 @@
       "version": "1.0 preview",
       "history": [],
       "variants": []
+    },
+    {
+      "id": "sequence-lab",
+      "title": "SEQUENCE LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/sequence-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/sequence-lab",
+      "description": {
+        "ja": "等差・等比数列、Σ、階差数列、群数列、いろいろな数列の和を学習・実験・演習で攻略。",
+        "en": "Explore and practise arithmetic and geometric sequences, sums, differences and grouped sequences.",
+        "zh": "通过学习、实验和练习掌握等差、等比、求和、差分与分组数列。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "sequences"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "numberline"
+      },
+      "details": {
+        "learning": {
+          "ja": "等差・等比数列、Σ、階差数列、群数列、いろいろな数列の和を学習・実験・演習で攻略。",
+          "en": "Explore and practise arithmetic and geometric sequences, sums, differences and grouped sequences.",
+          "zh": "通过学习、实验和练习掌握等差、等比、求和、差分与分组数列。"
+        },
+        "game": {
+          "ja": "学習・実験・単元別演習・総合演習・公式集・誤答復習。類題ヒントと自力初回正答率・コンボ。日本語試用版。",
+          "en": "Six modes, including exploration, practice, reference and review; worked hints and first-attempt accuracy. Japanese preview.",
+          "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
+        },
+        "stage": {
+          "ja": "15ステージ",
+          "en": "15 stages",
+          "zh": "15关"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "version": "0.1 preview",
+      "history": [],
+      "variants": []
+    },
+    {
+      "id": "recursion-lab",
+      "title": "RECURSION LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/recursion-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/recursion-lab",
+      "description": {
+        "ja": "隣接二項間・三項間・連立漸化式、逆数型・対数型などの解法と変換を学ぶ。",
+        "en": "Learn recurrence transformations, including first-order, second-order and coupled recurrences.",
+        "zh": "学习一阶、二阶与联立递推、倒数型与对数型变换。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "sequences"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "sky",
+        "illustration": "twincipher"
+      },
+      "details": {
+        "learning": {
+          "ja": "隣接二項間・三項間・連立漸化式、逆数型・対数型などの解法と変換を学ぶ。",
+          "en": "Learn recurrence transformations, including first-order, second-order and coupled recurrences.",
+          "zh": "学习一阶、二阶与联立递推、倒数型与对数型变换。"
+        },
+        "game": {
+          "ja": "学習・実験・単元別演習・総合演習・公式集・誤答復習。類題ヒントと自力初回正答率・コンボ。日本語試用版。",
+          "en": "Six modes, including exploration, practice, reference and review; worked hints and first-attempt accuracy. Japanese preview.",
+          "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
+        },
+        "stage": {
+          "ja": "16ステージ",
+          "en": "16 stages",
+          "zh": "16关"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "version": "0.1 preview",
+      "history": [],
+      "variants": []
+    },
+    {
+      "id": "probability-flow",
+      "title": "PROBABILITY FLOW",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/probability-flow/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/probability-flow",
+      "description": {
+        "ja": "確率漸化式、状態遷移、ランダムウォーク、吸収状態、初到達と期待値を学ぶ。",
+        "en": "Explore probability recurrences, state transitions, random walks, absorption and expectations.",
+        "zh": "学习概率递推、状态转移、随机游走、吸收与期望。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "sequences",
+        "combinatorics-probability"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "yellow",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "確率漸化式、状態遷移、ランダムウォーク、吸収状態、初到達と期待値を学ぶ。",
+          "en": "Explore probability recurrences, state transitions, random walks, absorption and expectations.",
+          "zh": "学习概率递推、状态转移、随机游走、吸收与期望。"
+        },
+        "game": {
+          "ja": "学習・実験・単元別演習・総合演習・公式集・誤答復習。類題ヒントと自力初回正答率・コンボ。日本語試用版。",
+          "en": "Six modes, including exploration, practice, reference and review; worked hints and first-attempt accuracy. Japanese preview.",
+          "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
+        },
+        "stage": {
+          "ja": "11ステージ",
+          "en": "11 stages",
+          "zh": "11关"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "version": "0.1 preview",
+      "history": [],
+      "variants": []
+    },
+    {
+      "id": "induction-lab",
+      "title": "INDUCTION LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/induction-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/induction-lab",
+      "description": {
+        "ja": "数学的帰納法の仕組み、等式・不等式・整除性、誤った証明の発見を練習。",
+        "en": "Learn mathematical induction, identities, inequalities, divisibility and proof analysis.",
+        "zh": "学习数学归纳法、等式、不等式、整除性与错误证明分析。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "sequences"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "proof",
+        "practice",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "数学的帰納法の仕組み、等式・不等式・整除性、誤った証明の発見を練習。",
+          "en": "Learn mathematical induction, identities, inequalities, divisibility and proof analysis.",
+          "zh": "学习数学归纳法、等式、不等式、整除性与错误证明分析。"
+        },
+        "game": {
+          "ja": "学習・実験・単元別演習・総合演習・公式集・誤答復習。類題ヒントと自力初回正答率・コンボ。日本語試用版。",
+          "en": "Six modes, including exploration, practice, reference and review; worked hints and first-attempt accuracy. Japanese preview.",
+          "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
+        },
+        "stage": {
+          "ja": "11ステージ",
+          "en": "11 stages",
+          "zh": "11关"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "version": "0.1 preview",
+      "history": [],
+      "variants": []
     }
   ]
 }
