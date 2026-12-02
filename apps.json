@@ -1417,9 +1417,9 @@
           "zh": "方根、指数法则、对数性质、三角恒等式及方程与不等式。"
         },
         "game": {
-          "ja": "通常版とサクサク版。出題範囲選択、時間制限なしのコンボ、正誤にかかわらず解説と注意点を表示。サクサク版も教科書レベルの複合計算に対応。",
-          "en": "Standard and rapid modes, customizable topic ranges, untimed combos and explanations for every answer. Rapid mode includes textbook-level compound calculations.",
-          "zh": "普通版与快速版，可选范围，不限时连击，每题均有解析。快速版也包含教材级综合计算。"
+          "ja": "通常版とサクサク版。出題範囲選択、時間制限なしのコンボ、正誤にかかわらず解説と注意点を表示。サクサク版も三角・指数・対数の教科書レベルの複合問題に対応。",
+          "en": "Standard and rapid modes, customizable topic ranges, untimed combos and explanations for every answer. Rapid mode includes textbook-level trigonometric, exponential and logarithmic problems.",
+          "zh": "普通版与快速版，可选范围，不限时连击，每题均有解析。快速版覆盖三角、指数和对数的教材级综合题。"
         },
         "stage": {
           "ja": "全22ステージ。三角関数全範囲から対数の性質までの試験範囲、対数の値・性質のみのプリセットあり。",
@@ -1434,7 +1434,7 @@
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "1.6",
+      "version": "1.7",
       "history": [
         {
           "date": "2026-12-02",
@@ -1462,6 +1462,15 @@
             "zh": "快速版新增教材级综合计算、指数与对数互换、大小比较及换元，并改善数学排版。"
           },
           "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/ac7e247367e46d21037def5c9c0c683d30d1cccb"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "サクサク版の三角関数全7ステージを拡充。特殊角、相互関係、加法定理、倍角・半角、合成、最大・最小、2次式への置き換えを追加。",
+            "en": "Expanded all seven rapid trigonometry stages with exact values, identities, angle formulas, composition, extrema and quadratic substitution.",
+            "zh": "扩充快速版全部七个三角函数关卡，增加特殊角、基本关系、和角公式、倍角半角、合成、最值和二次式换元。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/480aec7b0c2caecbe1537633d10f0d6628e7d4a3"
         }
       ],
       "variants": [],
