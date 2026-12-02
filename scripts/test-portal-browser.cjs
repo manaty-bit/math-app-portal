@@ -1,6 +1,8 @@
+require('./test-sequence-suite.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 (async()=>{
+ await require('./test-sequence-suite-browser.cjs')();
  const browser=await chromium.launch();
  try{
 
