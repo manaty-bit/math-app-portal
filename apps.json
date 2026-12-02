@@ -1443,7 +1443,7 @@
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "2.0",
+      "version": "2.0.1",
       "history": [
         {
           "date": "2026-12-02",
@@ -1525,6 +1525,15 @@
             "zh": "快速版按教材解法类型重组，整理机械重复题，增加标准题型。"
           },
           "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/b6913899c4412d2f62f6317a2199de761124f012"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "数式フォント・変数・演算記号・指数・分数・根号・対数の底を統一し、問題文・選択肢・途中式の組版と余白を調整。",
+            "en": "Unified TeX typography, variable styling, operators, powers, fractions, radicals and logarithm bases across questions, choices and explanations.",
+            "zh": "统一数学字体、变量、运算符、指数、分数、根号及对数底数，并调整题目、选项和解题步骤排版。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/82cf5ccd83a35bea941282ca427c235d60cef658"
         }
       ],
       "variants": [],
