@@ -1417,9 +1417,9 @@
           "zh": "方根、指数法则、对数性质、三角恒等式及方程与不等式。"
         },
         "game": {
-          "ja": "通常版とサクサク版。出題範囲選択、時間制限なしのコンボ、正誤にかかわらず解説と注意点を表示。",
-          "en": "Standard and rapid modes, customizable topic ranges, untimed combos and explanations for every answer.",
-          "zh": "普通版与快速版，可选范围，不限时连击，每题均有解析。"
+          "ja": "通常版とサクサク版。出題範囲選択、時間制限なしのコンボ、正誤にかかわらず解説と注意点を表示。サクサク版も教科書レベルの複合計算に対応。",
+          "en": "Standard and rapid modes, customizable topic ranges, untimed combos and explanations for every answer. Rapid mode includes textbook-level compound calculations.",
+          "zh": "普通版与快速版，可选范围，不限时连击，每题均有解析。快速版也包含教材级综合计算。"
         },
         "stage": {
           "ja": "全22ステージ。三角関数全範囲から対数の性質までの試験範囲、対数の値・性質のみのプリセットあり。",
@@ -1434,7 +1434,7 @@
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "1.5",
+      "version": "1.6",
       "history": [
         {
           "date": "2026-12-02",
@@ -1453,6 +1453,15 @@
             "zh": "增加综合对数性质的数值计算，并新增不含对数方程与不等式的预设。"
           },
           "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/f710438a992adf8864695fc90a2a2280833af0cf"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "サクサク版に教科書レベルの複合計算・指数と対数の相互変換・大小比較・置き換えを追加。数式の組版も改善。",
+            "en": "Expanded rapid practice with textbook-level compound calculations, exponential/logarithmic conversions, comparisons and substitution; improved mathematical typography.",
+            "zh": "快速版新增教材级综合计算、指数与对数互换、大小比较及换元，并改善数学排版。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/ac7e247367e46d21037def5c9c0c683d30d1cccb"
         }
       ],
       "variants": [],
