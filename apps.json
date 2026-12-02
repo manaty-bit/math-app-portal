@@ -1161,8 +1161,7 @@
         "basics",
         "practice",
         "inquiry",
-        "advanced",
-        "timed"
+        "advanced"
       ],
       "languages": [
         "ja"
@@ -1178,14 +1177,14 @@
           "zh": "利用等式的性质，通过消元与代入解方程组；在拓展关卡中选择连等式的拆分方式与消元对象。 练习将比例化为一次方程。"
         },
         "game": {
-          "ja": "全10ステージと、出題範囲を選べる時間無制限のコンボ演習・サクサク版。代入や分配法則を段階的に学び、苦手な問題を類題で復習する。英語・中国語切替は試験対応。 サクサク版では比の基本・かっこあり・2本とも比を整数解・分数解別に選べる。",
-          "en": "Ten guided stages plus untimed combo and rapid practice with selectable topics. Learn substitution and distribution step by step, and revisit missed topics. English and Chinese interfaces are experimental. Rapid practice includes basic, bracketed and paired ratios.",
-          "zh": "10个引导关卡，以及可选范围、不限时的连击练习和快速版。分步学习代入与分配律，通过类似题复习错题。英文与中文界面为试验版。 快速练习包含基础比例、含括号比例与两个比例的题目。"
+          "ja": "全8ステージと、出題範囲を選べる時間無制限のランダム演習・サクサク版。比の問題は1つの出題枠に統合。サクサク版の加減法では、分数係数・小数係数もそれぞれ約5％出題する。英語・中国語切替は試験対応。",
+          "en": "Eight guided stages, plus untimed random and rapid practice with selectable topics. Ratio variants share a single topic. Rapid elimination includes fractional and decimal coefficients at about 5% each. English and Chinese interfaces are experimental.",
+          "zh": "8个引导关卡，以及可选范围、不限时的随机练习和快速版。比例题合并为一个主题。快速版加减法分别约5%出现分数系数与小数系数。英文与中文界面为试验版。"
         },
         "stage": {
-          "ja": "全10ステージ。06 A=B=C型、07 3元1次連立方程式、08 比の性質と連立方程式、09 総合チャレンジ。ランダム演習は範囲選択に対応。",
-          "en": "Ten stages, ending with chained equalities (06), three-variable systems (07), ratios (08), and mixed review (09). Random practice supports topic selection.",
-          "zh": "共10个关卡，06连等式、07三元一次方程组、08比例与联立方程组、09综合挑战。随机练习可选范围。"
+          "ja": "全8ステージ。01 加減法、02 係数をそろえる、03 代入法、04 負の数・大きな係数、05 分数解、06 比の性質と連立方程式、07 A=B=C型、08 3元1次連立方程式。",
+          "en": "Eight stages: 01 elimination, 02 matching coefficients, 03 substitution, 04 negatives and larger coefficients, 05 fractional solutions, 06 ratios, 07 chained equalities, 08 three-variable systems.",
+          "zh": "8个关卡：01 加减消元法、02 统一系数、03 代入法、04 负数与较大系数、05 分数解、06 比例与联立方程组、07 连等式、08 三元一次方程组。"
         },
         "classroom": {
           "ja": "操作と同じ途中式をノートに書き、なぜその文字を消すか説明する。",
@@ -1197,7 +1196,7 @@
       },
       "publishedAt": "2026-11-28",
       "updatedAt": "2026-12-02",
-      "version": "1.5 RC",
+      "version": "1.6 RC",
       "history": [
         {
           "date": "2026-11-28",
@@ -1261,6 +1260,15 @@
             "zh": "v1.5 RC：新增比例与联立方程组，快速练习支持连等式、三元方程组及比例的整数解和分数解，统一数学字体。"
           },
           "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/254c31466703e6d6762e43519f11edf1717f968b"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "v1.6 RC：全8ステージに再編し、比の出題枠を統合。60秒・総合チャレンジ・条件の探索を削除。サクサク版の加減法に分数・小数係数を各約5％追加。",
+            "en": "v1.6 RC: eight stages, unified ratio topic, removed timed challenge and redundant stages; occasional fractional and decimal coefficients in rapid elimination.",
+            "zh": "v1.6 RC：重组为8个关卡，合并比例主题，删除限时挑战及冗余关卡；快速加减法增加少量分数、小数系数。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/d0bd1a343dadb05c73c412077361b2061405b46a"
         }
       ],
       "variants": [],
