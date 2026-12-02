@@ -381,8 +381,12 @@
     .kids-gateway:hover{background:#ffe7ad}.kids-gateway-icons{display:flex;gap:.22rem;align-items:center;flex-shrink:0}.kids-gateway-icons b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.55rem;font-size:1.35rem;background:#f7c8d8;color:#7e3553}.kids-gateway-icons b:last-child{background:#cee6f3;color:#245d78}.kids-gateway-copy{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;flex:1;min-width:0}.kids-gateway-copy strong{font-size:1rem;letter-spacing:.02em}.kids-gateway-copy em{color:#ad4167;font-style:normal}.kids-gateway-copy>span{font-size:.84rem;color:#5f5844}.kids-gateway-action{font-weight:800;font-size:.83rem;color:#21695c;white-space:nowrap}
     @media(max-width:48rem){.kids-gateway{padding:.4rem .5rem;gap:.4rem;margin:.35rem auto .5rem;border-radius:.75rem}.kids-gateway-icons b{width:1.55rem;height:1.55rem;font-size:1.05rem}.kids-gateway-copy{display:grid;gap:0}.kids-gateway-copy strong{font-size:.78rem}.kids-gateway-copy>span{font-size:.67rem}.kids-gateway-action{font-size:.72rem}}
     #catalogFallback[hidden]{display:none!important}
+    #how{background:transparent;border-top:1px solid #d7e0d8;margin-top:1.25rem;padding-block:.8rem}
+    .privacy-layout{display:flex;gap:.6rem 1.25rem;align-items:baseline;flex-wrap:wrap}
+    .privacy-layout h2{font-size:1rem;margin:0;color:#176b60}
+    .privacy-layout p{font-size:.82rem;line-height:1.65;margin:0;flex:1 1 28rem;max-width:75ch}
   </style>
-  <script defer src="./app.js?v=20261202-catalog-fix"></script>
+  <script defer src="./app.js?v=20261202-catalog-privacy"></script>
 </head>
 <body>
   <a class="skip-link" href="#apps" data-i18n="skip">アプリ一覧へスキップ</a>
@@ -393,7 +397,7 @@
       </a>
       <nav class="desktop-nav" data-label="navigation">
         <a href="#apps" data-i18n="navApps">アプリを探す</a>
-        <a href="#how" data-i18n="teachers">先生方へ</a>
+        <a href="#how" data-i18n="teachers">安心して使うために</a>
       </nav>
       <div class="header-tools">
         <div class="languages" role="group" data-label="language">
@@ -415,7 +419,7 @@
         <p class="hero-description" data-i18n="heroDesc">現役数学教員がつくる、無料の学習教材。授業の導入から日々の復習まで、数学の「わかった！」を教室に。</p>
         <div class="hero-actions">
           <a class="button button-dark" href="#apps"><span data-i18n="heroExplore">ゲームを見つける</span></a>
-          <a class="button button-light" href="#how"><span data-i18n="teachers">先生方へ</span></a>
+          <a class="button button-light" href="#how"><span data-i18n="teachers">安心して使うために</span></a>
         </div>
         <div class="trust-row"><span class="trust-mark" aria-hidden="true">✓</span><span data-i18n="heroTrust">登録不要・無料・スマホでもPCでも</span></div>
       </div>
@@ -464,9 +468,9 @@
     </section>
 
     <section class="teacher-section" id="how" aria-labelledby="teacherTitle">
-      <div class="container teacher-layout">
-        <div><h2 id="teacherTitle" data-i18n="teachers">先生方へ</h2><p data-i18n="teacherBody">教材の詳細から、前提知識や授業での活用例、名前入力や賞状の有無を確認できます。</p></div>
-        <a class="button button-dark" href="#apps" data-i18n="find">教材を探す</a>
+      <div class="container privacy-layout">
+        <h2 id="teacherTitle" data-i18n="teachers">安心して使うために</h2>
+        <p data-i18n="teacherBody">学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。</p>
       </div>
     </section>
 
