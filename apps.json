@@ -1177,14 +1177,14 @@
           "zh": "利用等式的性质，通过消元与代入解方程组；在拓展关卡中选择连等式的拆分方式与消元对象。 练习将比例化为一次方程。"
         },
         "game": {
-          "ja": "全8ステージと、出題範囲を選べる時間無制限のランダム演習・サクサク版。比の問題は1つの出題枠に統合。サクサク版の加減法では、分数係数・小数係数もそれぞれ約5％出題する。英語・中国語切替は試験対応。",
-          "en": "Eight guided stages, plus untimed random and rapid practice with selectable topics. Ratio variants share a single topic. Rapid elimination includes fractional and decimal coefficients at about 5% each. English and Chinese interfaces are experimental.",
-          "zh": "8个引导关卡，以及可选范围、不限时的随机练习和快速版。比例题合并为一个主题。快速版加减法分别约5%出现分数系数与小数系数。英文与中文界面为试验版。"
+          "ja": "導入のSTAGE 00と8つの学習ステージ、範囲選択式の時間無制限ランダム演習・サクサク版。整数解と分数解を分けて選択できる。英語・中国語切替は試験対応。",
+          "en": "Introductory stage 00, eight learning stages, and untimed random and rapid practice. Select integer and fractional solution topics separately. English and Chinese interfaces are experimental.",
+          "zh": "导入关卡00、8个学习关卡，以及可选范围的不限时随机练习和快速版。可分别选择整数解和分数解。英文和中文界面为试验版。"
         },
         "stage": {
-          "ja": "全8ステージ。01 加減法、02 係数をそろえる、03 代入法、04 負の数・大きな係数、05 分数解、06 比の性質と連立方程式、07 A=B=C型、08 3元1次連立方程式。",
-          "en": "Eight stages: 01 elimination, 02 matching coefficients, 03 substitution, 04 negatives and larger coefficients, 05 fractional solutions, 06 ratios, 07 chained equalities, 08 three-variable systems.",
-          "zh": "8个关卡：01 加减消元法、02 统一系数、03 代入法、04 负数与较大系数、05 分数解、06 比例与联立方程组、07 连等式、08 三元一次方程组。"
+          "ja": "00 条件の探索、01 加減法、02 係数をそろえる、03 代入法、04 負の数・いろいろな係数（大きな係数・小数係数・分数係数）、05 分数解、06 比の性質、07 A=B=C型、08 3元1次連立方程式。",
+          "en": "00 explore conditions; 01 elimination; 02 match coefficients; 03 substitution; 04 negatives, larger, decimal and fractional coefficients; 05 fractional solutions; 06 ratios; 07 chained equalities; 08 three-variable systems.",
+          "zh": "00 探索条件；01 加减消元法；02 统一系数；03 代入法；04 负数、较大系数、小数和分数系数；05 分数解；06 比例；07 连等式；08 三元一次方程组。"
         },
         "classroom": {
           "ja": "操作と同じ途中式をノートに書き、なぜその文字を消すか説明する。",
@@ -1196,7 +1196,7 @@
       },
       "publishedAt": "2026-11-28",
       "updatedAt": "2026-12-02",
-      "version": "1.6 RC",
+      "version": "1.7 RC",
       "history": [
         {
           "date": "2026-11-28",
@@ -1269,6 +1269,15 @@
             "zh": "v1.6 RC：重组为8个关卡，合并比例主题，删除限时挑战及冗余关卡；快速加减法增加少量分数、小数系数。"
           },
           "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/d0bd1a343dadb05c73c412077361b2061405b46a"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "v1.7 RC：サクサク版の範囲選択を拡大、整数解と分数解を2群に整理。STAGE 00を復活し、STAGE 04に分数・小数係数を追加。",
+            "en": "v1.7 RC: larger rapid selector, separate solution groups, restored stage 00, and fractional/decimal coefficients in stage 04.",
+            "zh": "v1.7 RC：放大快速练习范围选择，分组整数解和分数解，恢复关卡00，关卡04增加分数和小数系数。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/b44826e2a3ebe3b4a66a8ab45fa8683c8799dbb8"
         }
       ],
       "variants": [],
