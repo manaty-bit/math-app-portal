@@ -17,4 +17,6 @@ if(id==='sequence-lab')await page.locator('#pair').click();if(id==='recursion-la
 await page.locator('nav button[data-mode=reference]').click();assert.equal(await page.locator('#reference .lesson').count(),count);await fit();
 await page.locator('nav button[data-mode=review]').click();assert.equal(await page.locator('#choices button').count(),4);await fit();
 assert.deepEqual(errors,[]);console.log('SEQUENCE SUITE PASS',id,width);await page.close();
-}}finally{await browser.close()}};
+}
+ for(const id of ['sequence-lab','recursion-lab','probability-flow','induction-lab']){const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));const response=await page.goto('https://manaty-bit.github.io/math-app-portal/apps/'+id+'/',{timeout:30000});assert.ok(response&&response.ok(),'public launch '+id);await page.locator('#choices button').first().waitFor({timeout:15000});assert.equal(await page.locator('#choices button').count(),4);assert.deepEqual(errors,[]);console.log('SEQUENCE SUITE PUBLIC LAUNCH PASS',id,response.status());await page.close()}
+}finally{await browser.close()}};
