@@ -7,13 +7,15 @@ const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.sc
 assert.equal(await page.locator('#stages button').count(),count);assert.equal(await page.locator('#choices button').count(),4);
 assert.ok(await page.locator('header img').evaluate(e=>e.complete&&e.naturalWidth>0));
 assert.ok(await page.evaluate(async()=>{const f=await document.fonts.load('16px "ML Latin Modern Math"');return f.length>0&&f[0].status==='loaded'}));
-assert.ok(await page.locator('#scopebox').isHidden());await fit();
+assert.ok(await page.locator('#scopebox').isHidden());assert.ok(await page.locator('#formula .ml-math').count());if(id==='sequence-lab'||id==='recursion-lab'){assert.ok(await page.locator('#formula .ml-var').count());assert.equal(await page.locator('#formula .ml-var').first().evaluate(e=>getComputedStyle(e).fontStyle),'italic');}if(id==='probability-flow'){assert.ok((await page.locator('#choices button').allTextContents()).every(x=>x.includes('%')));}await fit();
 await page.locator('#choices button[data-correct=true]').click();assert.equal(await page.locator('#accuracy').textContent(),'100%');assert.equal(await page.locator('#combo').textContent(),'1');assert.equal(await page.locator('#choices .good').count(),1);
 await page.locator('#next').click();await page.locator('#hint').click();assert.ok(await page.locator('#hintdialog').isVisible());await page.locator('#closehint').click();await page.locator('#choices button[data-correct=true]').click();assert.equal(await page.locator('#combo').textContent(),'0');
 await page.locator('nav button[data-mode=combo]').click();assert.ok(await page.locator('#scopebox').isVisible());await page.locator('#level').selectOption('1');await fit();
 await page.locator('nav button[data-mode=learn]').click();assert.ok(await page.locator('#lesson').isVisible());await page.locator('#stages button').last().click();assert.ok(await page.locator('#lesson').isVisible());await fit();
 await page.locator('nav button[data-mode=explore]').click();assert.ok(await page.locator('#viz svg').first().isVisible());
 if(id==='sequence-lab')await page.locator('#pair').click();if(id==='recursion-lab')await page.locator('#kind').selectOption('c');if(id==='probability-flow'){await page.locator('#sim').click();assert.match(await page.locator('#simout').textContent(),/理論値/)}if(id==='induction-lab')await page.locator('#run').click();await fit();
+// Exercise every stage, not only the opening stage, at all three viewport widths.
+await page.locator('nav button[data-mode=practice]').click();for(let stage=0;stage<count;stage++){await page.locator('#stages button').nth(stage).click();assert.equal(await page.locator('#choices button').count(),4);assert.equal(await page.locator('#choices button[data-correct=true]').count(),1);await fit();}
 await page.locator('nav button[data-mode=reference]').click();assert.equal(await page.locator('#reference .lesson').count(),count);await fit();
 await page.locator('nav button[data-mode=review]').click();assert.equal(await page.locator('#choices button').count(),4);await fit();
 assert.deepEqual(errors,[]);console.log('SEQUENCE SUITE PASS',id,width);await page.close();
