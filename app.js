@@ -295,6 +295,8 @@
     if (append) $('appGrid').insertAdjacentHTML('beforeend',markup);
     else $('appGrid').innerHTML = markup;
     $('more').hidden = matches.length <= state.visible;
+    const fallback = $('catalogFallback');
+    if (fallback) fallback.hidden = ready;
     if (append && matches.length > offset) $('appGrid').children[offset].querySelector('button').focus();
   }
   function renderNews() {
@@ -323,7 +325,7 @@
     renderNews();
     renderCatalog();
     try {
-      const response = await fetch('./apps.json', {cache:'no-cache'});
+      const response = await fetch('./apps.json', {cache:'no-store'});
       if (!response.ok) throw new Error('Catalog unavailable');
       const {version, units, purposes, apps} = await response.json();
       if (version !== 3 || !Array.isArray(units) || !Array.isArray(purposes) || !Array.isArray(apps)) throw new Error('Invalid catalog');
