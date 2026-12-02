@@ -22,14 +22,21 @@ function formatNotation(source){
  ];
  for(const [a,b] of replacements)s=s.split(a).join(b);
  s=s.replace(/(?<![A-Za-z0-9])(\d+|k)\/(\d+)(?![A-Za-z0-9])/g,(_,a,b)=>fraction(a,b));
- s=s.replace(/log₍(\d+)₎/g,"log<sub>$1</sub>");
+ s=s.replace(/＋/g,"+").replace(/log₍(\d+)₎/g,"log<sub>$1</sub>");
  s=s.replace(/[₀₁₂₃₄₅₆₇₈₉ₙₖᵢⱼₘₚₐ₊₋]+/g,m=>"<sub>"+[...m].map(c=>subMap[c]).join("")+"</sub>");
  s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿᵏᵐⁱ⁺⁻]+/g,m=>"<sup>"+[...m].map(c=>supMap[c]).join("")+"</sup>");
  const runs=/[A-Za-z0-9α-ωΑ-Ω∑+−\-×÷·⋅=≠≦≧≤≥±→⇒∧%(){}\[\],.⋯…!]+(?: +[A-Za-z0-9α-ωΑ-Ω∑+−\-×÷·⋅=≠≦≧≤≥±→⇒∧%(){}\[\],.⋯…!]+)*/g;
- return s.split(/(<\/?(?:span|sub|sup|br)\b[^>]*>)/gi).map((part,i)=>i%2?part:part.replace(runs,m=>{
+ const formatted=s.split(/(<\/?(?:span|sub|sup|br)\b[^>]*>)/gi).map((part,i)=>i%2?part:part.replace(runs,m=>{
    m=m.replace(/-/g,"−").replace(/≤/g,"≦").replace(/≥/g,"≧").replace(/…|\.{3}/g,"⋯").replace(/·/g,"⋅");
    return '<span class="ml-math">'+m.replace(/log|[A-Za-zα-ωΑ-Ω]/g,t=>t==="log"?t:'<i class="ml-var">'+t+'</i>')+'</span>';
  })).join("");
+ // Keep each base attached to its index or exponent on narrow screens.
+ return formatted.replace(/(<span class="ml-math">)([^<]*(?:<i class="ml-var">[^<]+<\/i>[^<]*)*)(<\/span>)((?:<s(?:ub|up)>[\s\S]*?<\/s(?:ub|up)>)+)/g,(all,open,body,close,indices)=>{
+   const m=body.match(/(<i class="ml-var">[^<]+<\/i>|[0-9]+(?:\.[0-9]+)?|[)\]}])$/);
+   if(!m)return all;
+   const prefix=body.slice(0,-m[0].length);
+   return (prefix?open+prefix+close:"")+'<span class="ml-atom">'+open+m[0]+close+indices+'</span>';
+ });
 }
 
 function bank(id){
@@ -44,7 +51,7 @@ function bank(id){
  F("等差数列の和",1,"Sₙ=n(a₁+aₙ)/2",()=>{let x=r(-3,8),d=r(1,5),n=r(4,12),z=x+(n-1)*d;return N("初項から第"+n+"項までの和を求めよ。","初項 "+x+"　公差 "+d,n*(x+z)/2,"末項は "+z+"。項数×(初項＋末項)÷2。")}),
  F("等比数列・一般項",1,"aₙ=a₁rⁿ⁻¹",()=>{let x=r(1,4),d=[-3,-2,2,3][r(0,3)],n=r(3,6);return N("第"+n+"項を求めよ。","初項 "+x+"　公比 "+d,x*d**(n-1),"初項に公比を "+(n-1)+" 回掛ける。")}),
  F("等比数列の和",2,"r≠1 のとき Sₙ=a₁(1−rⁿ)/(1−r)、r=1 のとき na₁。",()=>{let x=r(1,4),d=[-2,1,2,3][r(0,3)],n=r(3,6);return N("初項から第"+n+"項までの和を求めよ。","初項 "+x+"　公比 "+d,Array.from({length:n},(_,i)=>x*d**i).reduce((a,b)=>a+b,0),d===1?"すべての項が "+x+" なので "+n+" 倍。":"Sₙ=a₁(1−rⁿ)/(1−r) に代入する。")}),
- F("Σ・項数",1,"∑1 は項数。上下の添字に注意。",()=>{let l=r(1,4),n=l+r(2,6),c=r(2,7);return N("和を求めよ。",sum(n,c,l),c*(n-l+1),"項数は "+n+"−"+l+"＋1。")}),
+ F("Σ・項数",1,"<span class=\"ml-sum\"><span class=\"ml-sum-top\">n</span><span class=\"ml-sum-sign\">∑</span><span class=\"ml-sum-bottom\">k=m</span></span> 1 = n−m+1（m≦n）。総和記号の上下限に注意。",()=>{let l=r(1,4),n=l+r(2,6),c=r(2,7);return N("和を求めよ。",sum(n,c,l),c*(n-l+1),"項数は "+n+"−"+l+"＋1。")}),
  F("自然数・平方・立方の和",2,"∑k=n(n+1)/2、∑k²=n(n+1)(2n+1)/6、∑k³={n(n+1)/2}²",()=>{let n=r(3,9),e=r(1,3);return N("和を求めよ。",sum(n,e===1?"k":pow("k",e)),Array.from({length:n},(_,i)=>(i+1)**e).reduce((a,b)=>a+b,0),"対応する "+e+" 乗の和の公式を使う。")}),
  F("Σの線形性",2,"和は項ごとに分配できる。",()=>{let n=r(3,9),c=r(2,5),d=r(1,7);return N("和を求めよ。",sum(n,"("+c+"k + "+d+")"),c*n*(n+1)/2+d*n,"∑k に "+c+" を掛け、定数項の和 "+d+"×"+n+" を加える。")}),
  F("階差数列",2,"n≧2 では aₙ=a₁+∑(aₖ₊₁−aₖ)（k=1〜n−1）。",()=>{let x=r(1,8),c=r(1,5),n=r(3,9);return N("第"+n+"項を求めよ。",sub("a",1)+" = "+x+"，"+an+" − "+a+" = "+(c===1?"":c)+"n",x+c*n*(n-1)/2,"階差を k=1 から "+(n-1)+" まで足す。")}),
