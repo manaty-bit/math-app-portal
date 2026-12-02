@@ -385,6 +385,70 @@
   ],
   "apps": [
     {
+      "id": "angle-lab",
+      "title": "ANGLE LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/angle-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/angle-lab",
+      "description": {
+        "ja": "角度のしくみを、見抜く力へ。中学1〜2年の角度問題を図形操作・演習・証明アニメーションで学ぶ。",
+        "en": "Explore angles through interactive diagrams, practice and animated proofs. Japanese edition.",
+        "zh": "通过互动图形、练习与动态证明学习初中角度问题。日语版。"
+      },
+      "grades": [
+        "j1",
+        "j2"
+      ],
+      "units": [
+        "j1-plane-geometry",
+        "j2-congruence"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "proof",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "対頂角、平行線、三角形・多角形の内角と外角、折れ線、星形、角の二等分線。",
+          "en": "Vertical angles, parallel lines, interior and exterior angles, zigzags, stars and angle bisectors.",
+          "zh": "对顶角、平行线、内角与外角、折线、星形及角平分线。"
+        },
+        "game": {
+          "ja": "21ステージ、理解・演習・総合演習・弱点復習。9テーマの証明シアター。",
+          "en": "21 stages with guided learning, practice, mixed review and weak-area review, plus nine animated proofs.",
+          "zh": "21关，理解、练习、综合练习与薄弱复习，另有9个动态证明主题。"
+        },
+        "classroom": {
+          "ja": "授業用大画面で、図と文章を同期してコマ送り・自動再生。",
+          "en": "Classroom presentation mode with synchronized diagrams and explanations, manual steps and autoplay.",
+          "zh": "课堂大屏模式，图文同步，支持逐帧与自动播放。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "version": "0.4",
+      "history": [],
+      "variants": [],
+      "keywords": {
+        "ja": "角度 対頂角 錯角 同位角 多角形 内角 外角 星形 補助線 証明",
+        "en": "angles parallel lines polygons stars proof geometry",
+        "zh": "角度 对顶角 同位角 内错角 多边形 内角 外角 星形 证明"
+      }
+    },
+    {
       "id": "proportion-quest",
       "title": "PROPORTION QUEST",
       "status": "available",
