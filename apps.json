@@ -1417,14 +1417,14 @@
           "zh": "方根、指数法则、对数性质、三角恒等式及方程与不等式。"
         },
         "game": {
-          "ja": "通常版とサクサク版。出題範囲選択、時間制限なしのコンボ、正誤にかかわらず解説と注意点を表示。サクサク版も三角・指数・対数の教科書レベルの複合問題に対応。",
-          "en": "Standard and rapid modes, customizable topic ranges, untimed combos and explanations for every answer. Rapid mode includes textbook-level trigonometric, exponential and logarithmic problems.",
-          "zh": "普通版与快速版，可选范围，不限时连击，每题均有解析。快速版覆盖三角、指数和对数的教材级综合题。"
+          "ja": "通常版とサクサク版。出題範囲選択、時間制限なしのコンボ、公式確認のみ・度数法と弧度法の演習。サクサク版は3倍角を除外。誤答時は正解との比較・公式・途中式・注意点を表示。",
+          "en": "Standard and rapid untimed practice, selectable scope, formula recall and degree-radian conversion. Rapid mode excludes triple-angle formulas. Incorrect answers show a comparison, rules, working and review points.",
+          "zh": "普通版与快速版，不限时，可选范围、公式复习、角度与弧度转换。快速版不含三倍角。答错后显示答案对比、公式、解题步骤和注意点。"
         },
         "stage": {
-          "ja": "全22ステージ。三角関数全範囲から対数の性質までの試験範囲、対数の値・性質のみのプリセットあり。",
-          "en": "22 stages, with an exam-scope preset through logarithm properties and a logarithm-calculation-only preset.",
-          "zh": "共22关，含截至对数性质的考试范围及仅对数值与性质的练习预设。"
+          "ja": "通常版26ステージ、サクサク版24ステージ。公式確認・弧度法を追加。",
+          "en": "26 standard stages and 24 rapid stages, including formula recall and radian practice.",
+          "zh": "普通版26关，快速版24关，含公式复习和弧度练习。"
         },
         "classroom": {
           "ja": "試験範囲に合わせてステージを選び、注意点と解説を確認してから次の問題へ。",
@@ -1434,7 +1434,7 @@
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "1.7",
+      "version": "1.8",
       "history": [
         {
           "date": "2026-12-02",
@@ -1471,6 +1471,15 @@
             "zh": "扩充快速版全部七个三角函数关卡，增加特殊角、基本关系、和角公式、倍角半角、合成、最值和二次式换元。"
           },
           "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/480aec7b0c2caecbe1537633d10f0d6628e7d4a3"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "公式確認・度数法と弧度法を追加し、サクサク版の3倍角を除外。誤答解説を段階表示に改善。",
+            "en": "Added formula recall and degree-radian conversion, excluded triple angles from rapid mode, and expanded incorrect-answer explanations.",
+            "zh": "新增公式复习及角度弧度转换，快速版去除三倍角，并改进错题分步解析。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/515983e7ea5ded2e707b1cce831476825d9d8bbc"
         }
       ],
       "variants": [],
