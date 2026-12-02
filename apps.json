@@ -1434,7 +1434,7 @@
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "1.9",
+      "version": "1.9.1",
       "history": [
         {
           "date": "2026-12-02",
@@ -1498,6 +1498,15 @@
             "zh": "快速版新增1,013道基础短计算题，混合练习优先基础与标准题，普通版保持不变。"
           },
           "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/fbd2a9deaddf8aa27ac36e55f230b8f9f73ec08f"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "サクサク版の問題文に、加法定理・指数法則・対数の性質など解法の手がかりを追加。問題文の手がかりはコンボに影響しない。",
+            "en": "Added concise method cues to rapid practice prompts without combo penalties.",
+            "zh": "快速版题目增加解法提示，不影响连击。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/0863ebef52345a8362d7c4f6d29b7e736dfbbe12"
         }
       ],
       "variants": [],
