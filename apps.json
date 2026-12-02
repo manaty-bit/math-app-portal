@@ -1434,7 +1434,7 @@
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "1.8",
+      "version": "1.8.1",
       "history": [
         {
           "date": "2026-12-02",
@@ -1480,6 +1480,15 @@
             "zh": "新增公式复习及角度弧度转换，快速版去除三倍角，并改进错题分步解析。"
           },
           "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/515983e7ea5ded2e707b1cce831476825d9d8bbc"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "数学・動作検証に基づき三角関数の条件と途中式を改善。指数・根号・長い数式の組版、スマートフォンの選択肢表示を調整。",
+            "en": "Improved trigonometric conditions and working, exponent and radical typography, long formulas and mobile answer layout following QA.",
+            "zh": "根据数学与功能检查，改进三角函数条件和步骤、指数根号排版、长公式及手机选项布局。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/98149c2ebb6b7874da03be196c561b31f33ea3ba"
         }
       ],
       "variants": [],
