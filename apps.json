@@ -1643,17 +1643,26 @@
           "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
         },
         "stage": {
-          "ja": "15ステージ",
-          "en": "15 stages",
-          "zh": "15关"
+          "ja": "21ステージ",
+          "en": "21 stages",
+          "zh": "21关"
         },
         "certificate": false,
         "nameInput": false
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "0.1 preview",
-      "history": [],
+      "version": "0.2 preview",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "一般項・立式・証明を増強。数値入力と段階的な解法ビルダー、操作実験を追加。",
+            "en": "Expanded exercises and added numerical input, guided builders and interactive experiments.",
+            "zh": "扩充题型，新增数字输入、分步解法及交互实验。"
+          }
+        }
+      ],
       "variants": []
     },
     {
@@ -1699,17 +1708,26 @@
           "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
         },
         "stage": {
-          "ja": "16ステージ",
-          "en": "16 stages",
-          "zh": "16关"
+          "ja": "22ステージ",
+          "en": "22 stages",
+          "zh": "22关"
         },
         "certificate": false,
         "nameInput": false
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "0.1 preview",
-      "history": [],
+      "version": "0.2 preview",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "一般項・立式・証明を増強。数値入力と段階的な解法ビルダー、操作実験を追加。",
+            "en": "Expanded exercises and added numerical input, guided builders and interactive experiments.",
+            "zh": "扩充题型，新增数字输入、分步解法及交互实验。"
+          }
+        }
+      ],
       "variants": []
     },
     {
@@ -1756,17 +1774,26 @@
           "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
         },
         "stage": {
-          "ja": "11ステージ",
-          "en": "11 stages",
-          "zh": "11关"
+          "ja": "16ステージ",
+          "en": "16 stages",
+          "zh": "16关"
         },
         "certificate": false,
         "nameInput": false
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "0.1 preview",
-      "history": [],
+      "version": "0.2 preview",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "一般項・立式・証明を増強。数値入力と段階的な解法ビルダー、操作実験を追加。",
+            "en": "Expanded exercises and added numerical input, guided builders and interactive experiments.",
+            "zh": "扩充题型，新增数字输入、分步解法及交互实验。"
+          }
+        }
+      ],
       "variants": []
     },
     {
@@ -1812,17 +1839,26 @@
           "zh": "六种模式，含实验、练习、参考与复习；提供提示、首次正确率与连击。日语试用版。"
         },
         "stage": {
-          "ja": "11ステージ",
-          "en": "11 stages",
-          "zh": "11关"
+          "ja": "16ステージ",
+          "en": "16 stages",
+          "zh": "16关"
         },
         "certificate": false,
         "nameInput": false
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "0.1 preview",
-      "history": [],
+      "version": "0.2 preview",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "一般項・立式・証明を増強。数値入力と段階的な解法ビルダー、操作実験を追加。",
+            "en": "Expanded exercises and added numerical input, guided builders and interactive experiments.",
+            "zh": "扩充题型，新增数字输入、分步解法及交互实验。"
+          }
+        }
+      ],
       "variants": []
     }
   ]
