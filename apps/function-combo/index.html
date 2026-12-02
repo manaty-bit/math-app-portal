@@ -293,6 +293,102 @@ function buildFoundation(){
 
 
 
+
+function buildTrigWorksheetRapid(){
+ const m='rapid', audit=[], mark=(stage,fn)=>{let b=banks[m][stage],start=b.length;fn();for(let i=start;i<b.length;i++)b[i].worksheet=true;return b.length-start};
+ const P=(v,s)=>({v,s:String(s)}), R=(a,b=1)=>P(a/b,rational(a,b));
+ const rt=(a,b=1,sign=1)=>P(sign*Math.sqrt(a)/b,(sign<0?'−':'')+(b===1?sqrt(a):frac(sqrt(a),b)));
+ const pool=[...[-3,-2,-1,0,1,2,3].map(x=>R(x)),...[-3,-2,-1,1,2,3].flatMap(x=>[R(x,2),R(x,3)]),...SVAL.map(([v,s])=>P(v,s)),...TVAL.map(([v,s])=>P(v,s))];
+ const sumRoot=(sign,op)=>P(sign*(Math.sqrt(6)+op*Math.sqrt(2))/4,(sign<0?'−':'')+frac(sqrt(6)+(op>0?' + ':' − ')+sqrt(2),4));
+ const tanRoot=(sign,op)=>P(sign*(2+op*Math.sqrt(3)),(sign<0?'−':'')+par('2'+(op>0?' + ':' − ')+sqrt(3)));
+ for(const sign of [-1,1])for(const op of [-1,1])pool.push(sumRoot(sign,op),tanRoot(sign,op));
+ function lookup(v){return pool.find(x=>Math.abs(x.v-v)<1e-9)}
+ function value(stage,f,expected,actual,tip,steps,extras=[],domain='',p=calcPrompt){
+  if(!expected||!Number.isFinite(actual)||Math.abs(expected.v-actual)>1e-8)throw Error('trig value mismatch: '+f);
+  let opts=[];for(const x of [...extras,...pool].filter(Boolean)){if(Math.abs(x.v-expected.v)<1e-9||opts.some(y=>Math.abs(y.v-x.v)<1e-9))continue;opts.push(x)}
+  if(opts.length<3)throw Error('trig alternatives insufficient');
+  if(mark(stage,()=>addQ(m,stage,f,p,expected.s,opts.map(x=>x.s),tip,[...steps,expected.s],domain)))audit.push({stage,kind:'value'});
+ }
+ const angle=u=>u<0?par(pi(u)):pi(u), F=(fn,u)=>trig(fn,angle(u)), rad=u=>u*Math.PI/72;
+ const qn=['','第1象限','第2象限','第3象限','第4象限'];
+ // Exact special angles, including 15 and 75 degrees via the addition formula.
+ for(const fn of ['sin','cos','tan'])for(const u of [-150,-126,-102,-90,-78,-66,-54,-42,-30,-18,-6,6,30,42,66,78,102,114,138,150,174]){
+  const actual=trigValue(fn,u),expected=lookup(actual);if(!expected)continue;
+  let normalized=((u%144)+144)%144,reference=normalized%36;
+  let stage=(reference===6||reference===30)?1:0;
+  let tip=stage===1?'加法定理を利用し、既知の角の和や差に分ける。角の符号にも注意する。':'単位円を利用し、角の位置と三角関数の符号を確認する。';
+  let step=stage===1?F(fn,normalized)+' の角を '+pi(18)+' と '+pi(reference===6?12:12)+' などの和・差に分ける。':F(fn,normalized);
+  // Give an exact decomposition for the reference angle, not an arbitrary decomposition of the full angle.
+  if(stage===1){let ref=normalized<=36?normalized:normalized<=72?72-normalized:normalized<=108?normalized-72:144-normalized;step=pi(ref)+' = '+pi(18)+(ref<18?' − ':' + ')+pi(12)}
+  value(stage,F(fn,u),expected,actual,tip,[step],[lookup(-actual),lookup(Math.abs(actual)),lookup(1/actual)]);
+ }
+ // sin, cos and tan from a Pythagorean triple and the quadrant; double/half-angle values.
+ for(const [a,b,d] of [[3,4,5],[5,12,13],[8,15,17]])for(let q=1;q<=4;q++){
+  let sn=q<=2?a:-a,cs=q===1||q===4?b:-b,s=sn/d,t=cs/d;
+  let domain=qn[q]+'の角 '+TH+'，'+cmp(trig('sin',TH),'=',rational(sn,d));
+  value(0,trig('cos',TH),R(cs,d),t,'相互関係 sin²θ + cos²θ = 1 と象限による符号を利用する。',[trigSq('cos',TH)+' = 1 − '+pow(par(rational(sn,d)),2)],[R(-cs,d),R(sn,d),R(cs,sn)],domain);
+  value(0,trig('tan',TH),R(sn,cs),s/t,'tan θ = sin θ / cos θ。象限を確認する。',[frac(trig('sin',TH),trig('cos',TH))+' = '+frac(rational(sn,d),rational(cs,d))],[R(cs,sn),R(-sn,cs),R(sn,d)],domain);
+  value(2,trig('sin','2'+TH),R(2*sn*cs,d*d),2*s*t,tips.double,['2sin '+TH+' cos '+TH+' = 2 × '+par(rational(sn,d))+' × '+par(rational(cs,d))],[R(-2*sn*cs,d*d),R(sn*cs,d*d),R(cs*cs-sn*sn,d*d)],domain);
+  value(2,trig('cos','2'+TH),R(cs*cs-sn*sn,d*d),t*t-s*s,tips.double,[trigSq('cos',TH)+' − '+trigSq('sin',TH)],[R(sn*sn-cs*cs,d*d),R(2*sn*cs,d*d),R(cs*cs,d*d)],domain);
+  value(3,trig('sin','3'+TH),R(3*sn*d*d-4*sn**3,d**3),3*s-4*s**3,tips.triple,['3sin '+TH+' − 4'+pow('sin',3)+' '+TH],[R(3*sn,d),R(4*sn**3,d**3),R(4*sn**3-3*sn*d*d,d**3)],domain);
+ }
+ for(const u of [24,48,96,120])for(const fn of ['sin','cos','tan']){
+  let v=trigValue(fn,u/2),exp=lookup(v);if(!exp)continue;
+  let cos=lookup(trigValue('cos',u)),domain=qn[Math.floor(u/36)+1]+'の角 '+TH+'，'+cmp(trig('cos',TH),'=',cos.s);
+  let step=fn==='sin'?trigSq('sin',frac(TH,2))+' = '+frac('1 − cos '+TH,2):fn==='cos'?trigSq('cos',frac(TH,2))+' = '+frac('1 + cos '+TH,2):trigSq('tan',frac(TH,2))+' = '+frac('1 − cos '+TH,'1 + cos '+TH);
+  value(4,trig(fn,frac(TH,2)),exp,v,tips.half,[step,'半角の象限から符号を決める。'],[lookup(-v),lookup(1/v),lookup(-1/v)],domain);
+ }
+ // Exact solutions: verify the displayed equation/inequality against its transformed form at all grid endpoints and midpoints.
+ function solve(stage,fn,k,shift,target,rel,f,tip,steps,end,quad,original){
+  const transformed=z=>{let v=trigValue(fn,k*z+shift);return quad?(v-quad[0])*(v-quad[1]):v-target[0]};
+  for(let j=0;j<2*end;j++){let z=j/2,actual=original(z),expected=transformed(z);if(!Number.isFinite(actual)||!Number.isFinite(expected)||cmpval(actual,rel,0)!==cmpval(expected,rel,0))throw Error('trig equation mismatch: '+f)}
+  if(mark(stage,()=>trigQ(m,stage,fn,k,shift,target,rel,f,tip,steps,end,quad)))audit.push({stage,kind:'solution'});
+ }
+ // Addition formula, double-angle identity, triple-angle identity and half-angle inequalities.
+ for(const shift of [-24,-12,12,24])for(const [v,label] of SVAL.filter(x=>Math.abs(x[0])<.99))for(const rel of ['=','<','>','≦','≧']){
+  const s=lookup(trigValue('sin',shift)),co=lookup(trigValue('cos',shift));if(!s||!co)continue;
+  const a=pi(Math.abs(shift)),arg=trigArg(1,shift);
+  let f=trig('cos',TH)+' '+trig('cos',a)+(shift>0?' − ':' + ')+trig('sin',TH)+' '+trig('sin',a);
+  solve(1,'cos',1,shift,[v,label],rel,cmp(f,rel,label),tips.angle,[cmp(trig('cos',arg),rel,label)],144,null,z=>Math.cos(rad(z))*co.v-Math.sin(rad(z))*s.v-v);
+ }
+ for(const [v,label] of SVAL.filter(x=>Math.abs(x[0])<.99))for(const rel of ['=','<','>','≦','≧']){
+  solve(2,'cos',2,0,[v,label],rel,cmp(trigSq('cos',TH)+' − '+trigSq('sin',TH),rel,label),tips.double,[cmp(trig('cos','2'+TH),rel,label)],72,null,z=>Math.cos(rad(z))**2-Math.sin(rad(z))**2-v);
+  solve(2,'sin',2,0,[v,label],rel,cmp('2sin '+TH+' cos '+TH,rel,label),tips.double,[cmp(trig('sin','2'+TH),rel,label)],72,null,z=>2*Math.sin(rad(z))*Math.cos(rad(z))-v);
+  if(rel==='='||Math.abs(v)===.5||v===0)for(const fn of ['sin','cos']){
+   const f=fn==='sin'?'3sin '+TH+' − 4'+pow('sin',3)+' '+TH:'4'+pow('cos',3)+' '+TH+' − 3cos '+TH;
+   solve(3,fn,3,0,[v,label],rel,cmp(f,rel,label),tips.triple,[cmp(trig(fn,'3'+TH),rel,label)],72,null,z=>{let t=trigValue(fn,z);return(fn==='sin'?3*t-4*t**3:4*t**3-3*t)-v});
+  }
+ }
+ for(const k of [1,2,3])for(const rel of ['=','<','>','≦','≧']){
+  let v=k/4,target=2*v-1,label=rational(k-2,2);
+  solve(4,'cos',1,0,[target,label],rel,cmp(trigSq('cos',frac(TH,2)),rel,rational(k,4)),tips.half,[trigSq('cos',frac(TH,2))+' = '+frac('1 + cos '+TH,2),cmp(trig('cos',TH),rel,label)],144,null,z=>2*(Math.cos(rad(z)/2)**2-v));
+ }
+ // Composition with coefficients 1 and √3, including positive/negative phases.
+ const term=(coef,fn,first)=>{let sign=coef<0?'−':'+',abs=Math.abs(coef),label=abs<1.000001?'':sqrt(3);return(first?(coef<0?'−':''):' '+sign+' ')+label+trig(fn,TH)};
+ for(const shift of [-60,-48,-24,-12,12,24,48,60]){
+  const a=2*Math.cos(rad(shift)),b=2*Math.sin(rad(shift)),expr=term(a,'sin',true)+term(b,'cos',false),composed='2'+trig('sin',trigArg(1,shift));
+  mark(5,()=>addQ(m,5,expr,'三角関数の合成をせよ。',composed,[-shift,shift+36,shift+72].map(s=>'2'+trig('sin',trigArg(1,s))),tips.syn,[composed]));
+  for(const [v,label] of SVAL.filter(x=>[0,.5,1].some(k=>Math.abs(Math.abs(x[0])-k)<1e-9)))for(const rel of ['=','<','>','≦','≧']){
+   solve(5,'sin',1,shift,[v,label],rel,cmp(expr,rel,n(2*v)),tips.syn,[expr+' = '+composed,cmp(trig('sin',trigArg(1,shift)),rel,label)],144,null,z=>(a*Math.sin(rad(z))+b*Math.cos(rad(z)))/2-v);
+  }
+  for(const offset of [-2,-1,1,2]){
+   let f=expr+plus(offset), ans='最大値 '+n(offset+2)+'，最小値 '+n(offset-2),alts=[[2,-2],[offset+1,offset-1],[offset+3,offset-3],[offset+2,offset-1]].map(([u,v])=>'最大値 '+n(u)+'，最小値 '+n(v));
+   mark(5,()=>addQ(m,5,f,'最大値と最小値を求めよ。',ans,alts,tips.syn,[composed+plus(offset), 'sin の値の範囲は −1 以上 1 以下。']));
+  }
+ }
+ // Quadratic equations and inequalities in sin θ or cos θ with small integer coefficients.
+ for(const fn of ['sin','cos'])for(const u of [-2,-1,0,1,2])for(const v of [-1,0,1,2]){
+  if(u>=v)continue;let A=4,B=-2*(u+v),C=u*v,g=gcd(gcd(A,Math.abs(B)),Math.abs(C));A/=g;B/=g;C/=g;
+  const t=trig(fn,TH),coef=(k,s,first=false)=>k===0?'':(first?(k<0?'−':''):(k<0?' − ':' + '))+(Math.abs(k)===1?'':Math.abs(k))+s;
+  let expr=coef(A,trigSq(fn,TH),true)+coef(B,t)+plus(C);
+  for(const rel of ['=','<','>','≦','≧']){
+   const fact=par(T+ (u===0?'':u<0?' + '+rational(-u,2):' − '+rational(u,2)))+par(T+(v===0?'':v<0?' + '+rational(-v,2):' − '+rational(v,2)));
+   solve(6,fn,1,0,[0,'0'],rel,cmp(expr,rel,0),tips.quadtr,[T+' = '+t,cmp(fact,rel,0),'−1 ≦ '+T+' ≦ 1 を確認する。'],144,[u/2,v/2],z=>{let x=trigValue(fn,z);return A*x*x+B*x+C});
+  }
+ }
+ return audit;
+}
+
 function buildWorksheetRapid(){
  const m='rapid', simp='次の式を簡単にせよ。', positive='（文字は正の数とする）';
  const mark=(stage,fn)=>{let b=banks[m][stage],start=b.length;fn();for(let i=start;i<b.length;i++)b[i].worksheet=true};
@@ -505,8 +601,8 @@ function changeMode(m){if(mode===m)return;if(!confirmReset())return;mode=m;scope
 function showReview(){modal('誤答の復習',misses.length?misses.map(p=>`<div class="review-item"><p>${math(p.f)} ${p.domain?`（${math(p.domain)}）`:''}</p><p>正解：${math(p.ans)}</p><p>${p.tip}</p><p>${p.steps.map(s=>math(s)).join(' → ')}</p></div>`).join(''):'<p>今回の誤答はありません。</p>')}
 function showRules(){modal('公式・使い方',`<p>時間制限なし。初回正解でコンボ＋1、誤答・ヒントで0。範囲・モード別に最高コンボを保存します。</p><div class="review-item"><strong>三角関数</strong><p>${math('sin '+par(A+' + '+TH)+' = sin '+A+' cos '+TH+' + cos '+A+' sin '+TH)}</p><p>${math('cos 2'+TH+' = 2'+trigSq('cos',TH)+' − 1')}</p><p>${math('sin 3'+TH+' = 3sin '+TH+' − 4'+pow('sin',3)+' '+TH)}</p><p>${math(trigSq('sin',frac(TH,2))+' = '+frac('1 − cos '+TH,2))}</p><p>角の範囲を確認する。tan の定義されない角は除外。</p></div><div class="review-item"><strong>指数関数</strong><p>${math(pow('<i>a</i>','<i>m</i>')+' × '+pow('<i>a</i>','<i>n</i>')+' = '+pow('a','m+n'))}</p><p>${math(pow('<i>a</i>',frac('<i>m</i>','<i>n</i>'))+' = '+pow(par(pow('<i>a</i>',frac(1,'<i>n</i>'))),'<i>m</i>'))}</p><p>${math(nth('n',pow('a','m'))+' = '+pow('a',frac('m','n')))} （a ＞ 0）</p><p>偶数乗根の根号は非負の値。奇数乗根は負の数も扱える。</p><p>底が1未満では不等号の向きを逆にする。</p></div><div class="review-item"><strong>対数関数</strong><p>${math(lg('a','M')+' + '+lg('a','N')+' = '+lg('a','MN'))}</p><p>${math(lg('a','M')+' − '+lg('a','N')+' = '+lg('a',frac('M','N')))}</p><p>${math('p'+lg('a','M')+' = '+lg('a',pow('M','p')))}</p><p>${math(lg('a','M')+' = '+frac(lg('b','M'),lg('b','a')))}</p><p>真数条件 M > 0、底 a > 0、a ≠ 1。</p></div>`)}
 function supDummy(){return ''} // replaced below with exact fractional exponent rule
-function showTerms(){modal('利用条件・学習記録','<p>MANATY LAB · FUNCTION COMBO v1.6（公開版）</p><p>氏名入力なし。通信なし。記録はブラウザ内に保存されます。</p><p>学校・家庭の学習用。再配布等はMANATY LAB共通利用条件に従ってください。</p><button id="erase">記録を削除</button>');$('erase').onclick=()=>{if(confirm('最高記録を削除しますか？')){records={};save();reset();$('overlay').hidden=true;selectProblem()}}}
-function init(){buildTrig();buildExp();buildLog();buildFoundation();buildLogValues();buildWorksheetRapid();for(const m of ['rapid','normal']){if(scopes[m].join(',')==='0,7,12')scopes[m]=TEST_SCOPE.slice();scopes[m]=sanitize(scopes[m],m);}scope=scopes[mode].length?scopes[mode].slice():eligible();scopes[mode]=scope.slice();$('stageTitle').textContent='UNIT / 出題単元';$('practice').textContent='通常版';$('challenge').textContent='⚡ サクサク版';$('rangeLabel').textContent='出題範囲';$('comboCaption').textContent='連続正解';$('bestCaption').textContent='最高記録';$('accuracyLabel').textContent='正答率';$('clockLabel').textContent='解答数';$('hint').textContent='ヒント';$('restart').textContent='リセット';$('review').textContent='誤答の復習';$('next').textContent='次の問題へ →';$('rules').textContent='公式・使い方';$('terms').textContent='利用条件・記録';$('keyboard').textContent='1〜4：解答　Enter：次の問題';$('practice').onclick=()=>changeMode('normal');$('challenge').onclick=()=>changeMode('rapid');$('rangeOpen').onclick=()=>openScope();$('style').onclick=()=>{fun=!fun;save();render()};$('hint').onclick=hint;$('restart').onclick=()=>{if(confirmReset()){reset();selectProblem()}};$('review').onclick=showReview;$('next').onclick=()=>{if(answered)selectProblem()};$('rules').onclick=showRules;$('terms').onclick=showTerms;$('close').onclick=()=>{$('overlay').hidden=true};$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('overlay').hidden=true;return}if(!$('overlay').hidden||e.repeat||e.ctrlKey||e.metaKey)return;if(/^[1-4]$/.test(e.key)){e.preventDefault();answer(+e.key-1)}else if(e.key==='Enter'&&answered&&(document.activeElement.tagName!=='BUTTON'||document.activeElement.id==='next'||document.activeElement.classList.contains('answer'))){e.preventDefault();selectProblem()}});window.addEventListener('resize',fitMath);selectProblem()}
+function showTerms(){modal('利用条件・学習記録','<p>MANATY LAB · FUNCTION COMBO v1.7（公開版）</p><p>氏名入力なし。通信なし。記録はブラウザ内に保存されます。</p><p>学校・家庭の学習用。再配布等はMANATY LAB共通利用条件に従ってください。</p><button id="erase">記録を削除</button>');$('erase').onclick=()=>{if(confirm('最高記録を削除しますか？')){records={};save();reset();$('overlay').hidden=true;selectProblem()}}}
+function init(){buildTrig();buildExp();buildLog();buildFoundation();buildLogValues();buildWorksheetRapid();buildTrigWorksheetRapid();for(const m of ['rapid','normal']){if(scopes[m].join(',')==='0,7,12')scopes[m]=TEST_SCOPE.slice();scopes[m]=sanitize(scopes[m],m);}scope=scopes[mode].length?scopes[mode].slice():eligible();scopes[mode]=scope.slice();$('stageTitle').textContent='UNIT / 出題単元';$('practice').textContent='通常版';$('challenge').textContent='⚡ サクサク版';$('rangeLabel').textContent='出題範囲';$('comboCaption').textContent='連続正解';$('bestCaption').textContent='最高記録';$('accuracyLabel').textContent='正答率';$('clockLabel').textContent='解答数';$('hint').textContent='ヒント';$('restart').textContent='リセット';$('review').textContent='誤答の復習';$('next').textContent='次の問題へ →';$('rules').textContent='公式・使い方';$('terms').textContent='利用条件・記録';$('keyboard').textContent='1〜4：解答　Enter：次の問題';$('practice').onclick=()=>changeMode('normal');$('challenge').onclick=()=>changeMode('rapid');$('rangeOpen').onclick=()=>openScope();$('style').onclick=()=>{fun=!fun;save();render()};$('hint').onclick=hint;$('restart').onclick=()=>{if(confirmReset()){reset();selectProblem()}};$('review').onclick=showReview;$('next').onclick=()=>{if(answered)selectProblem()};$('rules').onclick=showRules;$('terms').onclick=showTerms;$('close').onclick=()=>{$('overlay').hidden=true};$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('overlay').hidden=true;return}if(!$('overlay').hidden||e.repeat||e.ctrlKey||e.metaKey)return;if(/^[1-4]$/.test(e.key)){e.preventDefault();answer(+e.key-1)}else if(e.key==='Enter'&&answered&&(document.activeElement.tagName!=='BUTTON'||document.activeElement.id==='next'||document.activeElement.classList.contains('answer'))){e.preventDefault();selectProblem()}});window.addEventListener('resize',fitMath);selectProblem()}
 if(typeof document!=='undefined')init();
 
 </script></body></html>
