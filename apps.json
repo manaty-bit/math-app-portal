@@ -1196,7 +1196,7 @@
       },
       "publishedAt": "2026-11-28",
       "updatedAt": "2026-12-02",
-      "version": "1.8 RC",
+      "version": "1.8.1 RC",
       "history": [
         {
           "date": "2026-11-28",
@@ -1287,6 +1287,15 @@
             "zh": "v1.8 RC：两种随机练习增加带步骤的类似例题提示，保留当前输入。"
           },
           "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/7172628b448c3159af0381228aec3104739f80ca"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "v1.8.1 RC：類題・解答解説の数式フォント、分数の負号、不要な0、演算記号の間隔、分数のかっこを統一。",
+            "en": "v1.8.1 RC: standardized math typography, fraction signs, zero terms, operator spacing and parentheses in worked solutions.",
+            "zh": "v1.8.1 RC：统一例题与解答的数学字体、分数负号、零项、运算符间距和括号。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/twin-cipher/commit/1b8bdb5f9b3b397b53c732e3269924d6d2318bc3"
         }
       ],
       "variants": [],
