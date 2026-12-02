@@ -6,7 +6,6 @@
       navApps:'アプリを探す',navAbout:'MANATY LABについて',headerPlay:'遊んでみる',
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'遊びから生まれる、<br>数学の<span class="highlight">「わかった！」</span>',
       heroDesc:'触って、試して、気づいていく。数学がちょっと好きになる、無料の学習ゲームを集めました。',heroExplore:'ゲームを見つける',heroTrust:'登録不要・無料・スマホでもPCでも',
-      miniLabel:'ちょこっと体験',miniReset:'もう一度',miniCorrect:'ぴったり！',miniPosition:'いまの位置',heroVisualNote:'正解は、遊びの中にある。',
       searchLabel:'アプリを検索',searchPlaceholder:'単元・アプリ名で検索',filterAll:'すべて',kidsGateDesc:'小学生の算数のあそびば',kidsGateOpen:'算数であそぶ',gradeE12:'算数（小1・2）',gradeJ1:'中学1年',gradeJ2:'中学2年',gradeJ3:'中学3年',gradeHigh:'高校数学',
       source:'コード',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'数学に、<br><span>遊び心を。</span>',aboutBody:'MANATY LABは、数学をもっと身近に感じるための個人制作の学習アプリプロジェクトです。現役の数学教員の視点をもとに、「おもしろい」と「なるほど」を両立するゲームを少しずつ公開しています。',aboutLink:'ゲームを探してみる',
@@ -16,7 +15,6 @@
       navApps:'Explore games',navAbout:'About MANATY LAB',headerPlay:'Start playing',
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'Play your way to<br>an <span class="highlight">“Aha!” moment.</span>',
       heroDesc:'Touch, experiment, and discover. Find free math games that make learning surprisingly fun.',heroExplore:'Explore games',heroTrust:'Free to play · No account · Phone or desktop',
-      miniLabel:'TRY IT OUT',miniReset:'Reset',miniCorrect:'You got it!',miniPosition:'Position',heroVisualNote:'Discover answers through play.',
       searchLabel:'Search games',searchPlaceholder:'Search by game or topic',filterAll:'All',kidsGateDesc:'Math playground for elementary school',kidsGateOpen:'Play arithmetic',gradeE12:'Arithmetic (grades 1–2)',gradeJ1:'Grade 7',gradeJ2:'Grade 8',gradeJ3:'Grade 9',gradeHigh:'High school',
       source:'Code',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'A little more<br><span>play in math.</span>',aboutBody:'MANATY LAB is an independent collection of educational math apps. Built from the perspective of an active math teacher, each game aims to bring together fun and genuine understanding.',aboutLink:'Discover the games',
@@ -26,7 +24,6 @@
       navApps:'探索游戏',navAbout:'关于 MANATY LAB',headerPlay:'开始体验',
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'在游戏中探索，<br>发现数学的<span class="highlight">“原来如此！”</span>',
       heroDesc:'动手操作、反复尝试、主动发现。这里有让数学变得更有趣的免费学习游戏。',heroExplore:'探索数学游戏',heroTrust:'免费体验 · 无需注册 · 手机电脑皆可',
-      miniLabel:'先来试一试',miniReset:'重来',miniCorrect:'答对了！',miniPosition:'当前位置',heroVisualNote:'在游戏中找到答案。',
       searchLabel:'搜索游戏',searchPlaceholder:'按游戏或数学主题搜索',filterAll:'全部',kidsGateDesc:'小学生的算术乐园',kidsGateOpen:'玩算术游戏',gradeE12:'小学算术（1–2年级）',gradeJ1:'初一',gradeJ2:'初二',gradeJ3:'初三',gradeHigh:'高中数学',
       source:'代码',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'让数学多一点<br><span>游戏的乐趣。</span>',aboutBody:'MANATY LAB 是独立制作的数学学习应用项目。我们以一线数学教师的教学经验为基础，陆续推出既有趣又能帮助理解数学概念的小游戏。',aboutLink:'探索游戏',
@@ -86,24 +83,6 @@
     }
     return `<svg ${base}><circle cx="280" cy="98" r="103" fill="#b9e3ca"/><path d="M33 146H370" stroke="#2b6156" stroke-width="6" stroke-linecap="round"/><g font-family="system-ui" font-weight="900" font-size="20" fill="#2e6559" text-anchor="middle"><text x="78" y="181">−4</text><text x="145" y="181">−2</text><text x="212" y="181">0</text><text x="279" y="181">+2</text><text x="346" y="181">+4</text></g><path d="M78 134V158M145 134V158M212 129V163M279 134V158M346 134V158" stroke="#2f695d" stroke-width="4"/><path d="M145 95 Q212 15 279 95" fill="none" stroke="#ed986c" stroke-width="8" stroke-dasharray="10 11" stroke-linecap="round"/><circle cx="146" cy="145" r="30" fill="#ffa46f" stroke="#224943" stroke-width="5"/><circle cx="136" cy="137" r="3.7" fill="#224943"/><circle cx="157" cy="137" r="3.7" fill="#224943"/><path d="M134 152Q146 162 159 151" stroke="#224943" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="m143 112 -11 -15m15 15 12 -14" stroke="#224943" stroke-width="4" stroke-linecap="round"/></svg>`;
   }
-  const ns='http://www.w3.org/2000/svg';
-  function drawMini(){
-    const ticks=$('miniTicks'),runner=$('miniRunner');ticks.replaceChildren();runner.replaceChildren();
-    const x=n=>34+(n+5)*40.2;
-    for(let n=-5;n<=5;n++){
-      const line=document.createElementNS(ns,'line');line.setAttribute('x1',x(n));line.setAttribute('x2',x(n));line.setAttribute('y1','77');line.setAttribute('y2','93');line.setAttribute('stroke','#53887b');line.setAttribute('stroke-width',n===0?'3.5':'2');ticks.append(line);
-      if(n%2===0){const t=document.createElementNS(ns,'text');t.setAttribute('x',x(n));t.setAttribute('y','117');t.setAttribute('text-anchor','middle');t.setAttribute('font-size','14');t.setAttribute('font-weight','850');t.setAttribute('font-family','system-ui,sans-serif');t.setAttribute('fill','#426f63');t.textContent=n>0?'+'+n:String(n).replace('-','−');ticks.append(t);}
-    }
-    const px=x(state.position);
-    const c=document.createElementNS(ns,'circle');c.setAttribute('cx',px);c.setAttribute('cy','84');c.setAttribute('r','23');c.setAttribute('fill','#ffa271');c.setAttribute('stroke','#235850');c.setAttribute('stroke-width','4');runner.append(c);
-    const g=document.createElementNS(ns,'g');g.setAttribute('stroke','#244b45');g.setAttribute('stroke-width','3');g.setAttribute('fill','none');g.setAttribute('stroke-linecap','round');
-    const hair=document.createElementNS(ns,'path');hair.setAttribute('d',`M${px} 60l-7 -12m8 12 8 -12`);g.append(hair);const smile=document.createElementNS(ns,'path');smile.setAttribute('d',`M${px-10} 89q10 11 20 0`);g.append(smile);runner.append(g);
-    for(const off of [-8,8]){const eye=document.createElementNS(ns,'circle');eye.setAttribute('cx',px+off);eye.setAttribute('cy','78');eye.setAttribute('r','2.7');eye.setAttribute('fill','#244b45');runner.append(eye);}
-    $('miniStatus').textContent=state.position>0?'+'+state.position:String(state.position).replace('-','−');
-    const right=state.position===1;$('miniResult').textContent=right?'1':'？';$('miniResult').style.color=right?'#1a8264':'#c77b59';
-    $('miniTrack').setAttribute('aria-label',text('miniPosition')+': '+state.position+(right?' — '+text('miniCorrect'):''));
-    $('miniStatus').textContent=text('miniPosition')+': '+$('miniStatus').textContent+(right?' · '+text('miniCorrect'):'');
-  }
 
   const messages = {
     ja: {
@@ -115,7 +94,7 @@
       available:'公開済み', coming:'準備中', details:'詳細を見る', close:'閉じる', addFavorite:'{name}をお気に入りに追加', removeFavorite:'{name}をお気に入りから削除', storageError:'このブラウザではお気に入りを保存できません。', launch:'教材を開く', openApp:'教材を開く（新しいタブ）',
       teachers:'先生方へ', teacherBody:'教材の詳細から、前提知識や授業での活用例、名前入力や賞状の有無を確認できます。',
       learning:'学べること', game:'ゲーム内容', stage:'推奨する学習段階', languages:'教材の対応言語', devices:'対応端末', duration:'所要時間の目安', classroom:'授業での活用例', certificate:'賞状・認定証', nameInput:'名前入力', version:'バージョン', history:'更新履歴', variants:'バリエーション',
-      unknown:'未確認', yes:'あり', no:'なし', langJa:'日本語', langEn:'英語', langZh:'中国語（簡体字）', reference:'出典', left:'左へ1進む', right:'右へ1進む', miniInstruction:'−2から右に3つ進むと？'
+      unknown:'未確認', yes:'あり', no:'なし', langJa:'日本語', langEn:'英語', langZh:'中国語（簡体字）', reference:'出典'
     },
     en: {
       skip:'Skip to the library', navigation:'Main navigation', home:'MANATY LAB home', language:'Site language',
@@ -126,7 +105,7 @@
       available:'Published', coming:'In preparation', details:'View details', close:'Close', addFavorite:'Add {name} to favorites', removeFavorite:'Remove {name} from favorites', storageError:'This browser cannot save favorites.', launch:'Open game', openApp:'Open game (new tab)',
       teachers:'For teachers', teacherBody:'Open game details for prerequisites, classroom ideas, and information on names and certificates.',
       learning:'What you’ll learn', game:'How it works', stage:'Recommended learning stage', languages:'Game languages', devices:'Supported devices', duration:'Approximate time', classroom:'Classroom idea', certificate:'Awards and certificates', nameInput:'Name entry', version:'Version', history:'Update history', variants:'Variants',
-      unknown:'Unverified', yes:'Yes', no:'No', langJa:'Japanese', langEn:'English', langZh:'Simplified Chinese', reference:'Source', left:'Move one step left', right:'Move one step right', miniInstruction:'Start at −2 and take 3 steps right. Where do you land?'
+      unknown:'Unverified', yes:'Yes', no:'No', langJa:'Japanese', langEn:'English', langZh:'Simplified Chinese', reference:'Source'
     },
     zh: {
       skip:'跳转到教材列表', navigation:'主导航', home:'MANATY LAB 首页', language:'网站语言',
@@ -137,7 +116,7 @@
       available:'已发布', coming:'筹备中', details:'查看详情', close:'关闭', addFavorite:'收藏{name}', removeFavorite:'取消收藏{name}', storageError:'此浏览器无法保存收藏。', launch:'打开教材', openApp:'打开教材（新标签页）',
       teachers:'教师专区', teacherBody:'打开教材详情，查看所需的基础知识、课堂活动建议，以及姓名输入和证书信息。',
       learning:'学习内容', game:'玩法', stage:'推荐学习阶段', languages:'教材支持的语言', devices:'支持设备', duration:'预计用时', classroom:'课堂活动建议', certificate:'奖状与证书', nameInput:'姓名输入', version:'版本', history:'更新记录', variants:'版本变体',
-      unknown:'尚未确认', yes:'有', no:'无', langJa:'日语', langEn:'英语', langZh:'简体中文', reference:'来源', left:'向左移动一步', right:'向右移动一步', miniInstruction:'从 −2 向右走 3 步，会到哪里？'
+      unknown:'尚未确认', yes:'有', no:'无', langJa:'日语', langEn:'英语', langZh:'简体中文', reference:'来源'
     }
   };
   const grades = ['j1','j2','j3','high'];
@@ -145,7 +124,7 @@
   const languageLabels = {ja:'langJa',en:'langEn',zh:'langZh'};
   const pageSize = 12;
   const state = {
-    lang:'ja', position:-2, status:'loading', apps:[], units:new Map(), purposes:new Map(),
+    lang:'ja', status:'loading', apps:[], units:new Map(), purposes:new Map(),
     favorites:new Set(), visible:pageSize
   };
   const filterIds = ['grade','unit','purpose','sort','searchInput','onlyFavorites','onlyPublished','resetFilters'];
@@ -188,7 +167,7 @@
       link.hidden = !href;
       if (href) link.href = href;
     }
-    drawMini();
+
   }
   function replaceOptions(select, options) {
     const previous = select.value;
@@ -214,6 +193,14 @@
   // Approved beta library illustrations. Individual silhouettes, shared 16:9 canvas.
   function libraryThumbnail(app) {
     const designs = {
+      "proportion-quest": ["#E2F0E6","<rect x=\"14\" y=\"9\" width=\"212\" height=\"117\" rx=\"11\" fill=\"#fffaf0\"/><g stroke=\"#d5e4d9\" stroke-width=\"1\"><path d=\"M24 13V121\"/><path d=\"M48 13V121\"/><path d=\"M72 13V121\"/><path d=\"M96 13V121\"/><path d=\"M120 13V121\"/><path d=\"M144 13V121\"/><path d=\"M168 13V121\"/><path d=\"M192 13V121\"/><path d=\"M216 13V121\"/><path d=\"M17 18H223\"/><path d=\"M17 42H223\"/><path d=\"M17 66H223\"/><path d=\"M17 90H223\"/><path d=\"M17 114H223\"/></g><path d=\"M20 69H220M120 13V121\" stroke=\"#203b45\" stroke-width=\"2\"/><path d=\"M48 117L192 21\" stroke=\"#176b60\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M132 17 Q141 44 156 51 T216 63 M24 75Q86 77 99 87T108 121\" stroke=\"#b98637\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"188\" y=\"115\" fill=\"#203b45\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">x</text><text x=\"109\" y=\"26\" fill=\"#203b45\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">y</text><circle cx=\"156\" cy=\"45\" r=\"4\" fill=\"#176b60\"/>"],
+      "proof-steps": ["#DAE8F3","<rect x=\"18\" y=\"10\" width=\"204\" height=\"115\" rx=\"9\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><path d=\"M33 73L64 30L99 73Z M141 73L176 30L207 73Z\" stroke=\"#427b9c\" stroke-width=\"3.5\" fill=\"#cde5f1\" stroke-linejoin=\"round\"/><path d=\"M47 50l9 6M155 50l9 6M77 51l9 -6M190 51l9 -6M60 68v10M174 68v10\" stroke=\"#427b9c\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"120\" y=\"56\" fill=\"#427b9c\" font-size=\"26\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">≡</text><path d=\"M47 93H190 M47 106H152\" stroke=\"#aac7d9\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M32 92l5 5 9 -12 M32 105l5 5 9 -12\" stroke=\"#176b60\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/>"],
+      "function-combo": ["#F5E4C2","<g stroke=\"#203b45\" stroke-width=\"2\" fill=\"#fffaf0\"><rect x=\"14\" y=\"14\" width=\"66\" height=\"107\" rx=\"10\"/><rect x=\"87\" y=\"14\" width=\"66\" height=\"107\" rx=\"10\"/><rect x=\"160\" y=\"14\" width=\"66\" height=\"107\" rx=\"10\"/></g><g stroke=\"#b8c0b7\" stroke-width=\"1.5\"><path d=\"M22 66H72M47 30V102 M95 83H145M105 30V102 M168 83H218M178 30V102\"/></g><path d=\"M22 66Q34 34 47 66T72 66\" stroke=\"#775a98\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M96 79Q115 78 124 63T145 34\" stroke=\"#176b60\" stroke-width=\"3.5\" fill=\"none\"/><path d=\"M180 101Q184 74 195 63T218 52\" stroke=\"#b98637\" stroke-width=\"3.5\" fill=\"none\"/><text x=\"47\" y=\"114\" fill=\"#775a98\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">sin</text><text x=\"120\" y=\"114\" fill=\"#176b60\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">aˣ</text><text x=\"193\" y=\"114\" fill=\"#b98637\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">log</text>"],
+      "construct-lab": ["#D7E9DB","<rect x=\"13\" y=\"10\" width=\"214\" height=\"115\" rx=\"11\" fill=\"#fffaf0\"/><circle cx=\"86\" cy=\"69\" r=\"44\" stroke=\"#176b60\" stroke-width=\"2.8\" fill=\"none\" stroke-dasharray=\"5 3\"/><path d=\"M43 69H129M86 25V113\" stroke=\"#9abda8\" stroke-width=\"1.5\"/><path d=\"M86 69L130 69L108 31Z\" stroke=\"#176b60\" stroke-width=\"2.5\" fill=\"#deeee2\"/><path d=\"M163 26L131 101M163 26L192 101\" stroke=\"#203b45\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"163\" cy=\"26\" r=\"8\" fill=\"#d4ac70\" stroke=\"#203b45\" stroke-width=\"2\"/><path d=\"M130 101L128 109M192 101L195 110\" stroke=\"#203b45\" stroke-width=\"3\" stroke-linecap=\"round\"/><g transform=\"rotate(-12 181 111)\"><rect x=\"140\" y=\"105\" width=\"78\" height=\"13\" rx=\"3\" fill=\"#f2d698\" stroke=\"#b98637\" stroke-width=\"2\"/><path d=\"M150 106v6m12 -6v4m12 -4v6m12 -6v4m12 -4v6m12 -6v4\" stroke=\"#b98637\" stroke-width=\"1.5\"/></g>"],
+      "sequence-lab": ["#E2EFE5","<path d=\"M20 104H220\" stroke=\"#203b45\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"27\" y=\"97\" width=\"27\" height=\"7\" rx=\"4\" fill=\"#4e987d\" stroke=\"#176b60\" stroke-width=\"1.5\"/><text x=\"40\" y=\"91\" fill=\"#176b60\" font-size=\"15\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"40\" y=\"122\" fill=\"#203b45\" font-size=\"12\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">1</text><rect x=\"66\" y=\"83\" width=\"27\" height=\"21\" rx=\"4\" fill=\"#8bbcb0\" stroke=\"#176b60\" stroke-width=\"1.5\"/><text x=\"79\" y=\"77\" fill=\"#176b60\" font-size=\"15\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">3</text><text x=\"79\" y=\"122\" fill=\"#203b45\" font-size=\"12\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">2</text><rect x=\"105\" y=\"69\" width=\"27\" height=\"35\" rx=\"4\" fill=\"#4e987d\" stroke=\"#176b60\" stroke-width=\"1.5\"/><text x=\"118\" y=\"63\" fill=\"#176b60\" font-size=\"15\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">5</text><text x=\"118\" y=\"122\" fill=\"#203b45\" font-size=\"12\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">3</text><rect x=\"144\" y=\"55\" width=\"27\" height=\"49\" rx=\"4\" fill=\"#8bbcb0\" stroke=\"#176b60\" stroke-width=\"1.5\"/><text x=\"157\" y=\"49\" fill=\"#176b60\" font-size=\"15\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">7</text><text x=\"157\" y=\"122\" fill=\"#203b45\" font-size=\"12\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">4</text><rect x=\"183\" y=\"41\" width=\"27\" height=\"63\" rx=\"4\" fill=\"#4e987d\" stroke=\"#176b60\" stroke-width=\"1.5\"/><text x=\"196\" y=\"35\" fill=\"#176b60\" font-size=\"15\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">9</text><text x=\"196\" y=\"122\" fill=\"#203b45\" font-size=\"12\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">5</text><path d=\"M47 87L63 77 M60.195636974912176 83.41370002600061L63 77 56.005998201590174 76.71027798868542\" fill=\"none\" stroke=\"#b98637\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M86 73L102 63 M99.19563697491218 69.41370002600061L102 63 95.00599820159017 62.71027798868542\" fill=\"none\" stroke=\"#b98637\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M125 59L141 49 M138.19563697491216 55.41370002600061L141 49 134.0059982015902 48.71027798868542\" fill=\"none\" stroke=\"#b98637\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M164 45L180 35 M177.19563697491216 41.41370002600061L180 35 173.0059982015902 34.71027798868542\" fill=\"none\" stroke=\"#b98637\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"120\" y=\"20\" fill=\"#b98637\" font-size=\"18\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">+2</text>"],
+      "recursion-lab": ["#D9E7F4","<rect x=\"15\" y=\"46\" width=\"62\" height=\"44\" rx=\"9\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><text x=\"46\" y=\"74\" fill=\"#427b9c\" font-size=\"22\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">a₁</text><rect x=\"87\" y=\"46\" width=\"62\" height=\"44\" rx=\"9\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><text x=\"118\" y=\"74\" fill=\"#427b9c\" font-size=\"22\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">a₂</text><rect x=\"159\" y=\"46\" width=\"62\" height=\"44\" rx=\"9\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><text x=\"190\" y=\"74\" fill=\"#427b9c\" font-size=\"22\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">a₃</text><path d=\"M46 46V29H118V46M118 90V109H190V90\" stroke=\"#427b9c\" stroke-width=\"3\" fill=\"none\" stroke-linejoin=\"round\"/><path d=\"M112 40L118 46 124 40 M184 96L190 90 196 96\" stroke=\"#427b9c\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"82\" y=\"23\" fill=\"#b98637\" font-size=\"16\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">×2</text><text x=\"154\" y=\"126\" fill=\"#b98637\" font-size=\"16\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">×2</text>"],
+      "probability-flow": ["#F7E8C7","<g stroke=\"#b98637\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M45 68L105 32M45 68L105 103M105 32L184 15M105 32L184 49M105 103L184 86M105 103L184 120\"/></g><circle cx=\"45\" cy=\"68\" r=\"16\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"32\" r=\"11\" fill=\"#91c2a6\" stroke=\"#203b45\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"103\" r=\"11\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"15\" r=\"11\" fill=\"#91c2a6\" stroke=\"#203b45\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"49\" r=\"11\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"86\" r=\"11\" fill=\"#91c2a6\" stroke=\"#203b45\" stroke-width=\"2\"/><circle cx=\"184\" cy=\"120\" r=\"11\" fill=\"#fffaf0\" stroke=\"#203b45\" stroke-width=\"2\"/><text x=\"45\" y=\"74\" fill=\"#203b45\" font-size=\"17\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">1</text><text x=\"76\" y=\"41\" fill=\"#b98637\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">½</text><text x=\"76\" y=\"103\" fill=\"#b98637\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">½</text><text x=\"217\" y=\"20\" fill=\"#203b45\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">¼</text><text x=\"217\" y=\"54\" fill=\"#203b45\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">¼</text><text x=\"217\" y=\"91\" fill=\"#203b45\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">¼</text><text x=\"217\" y=\"125\" fill=\"#203b45\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">¼</text>"],
+      "induction-lab": ["#E8DDF1","<path d=\"M15 109H225\" stroke=\"#775a98\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><g transform=\"translate(29 104) rotate(25)\"><rect x=\"-12\" y=\"-65\" width=\"24\" height=\"65\" rx=\"5\" fill=\"#edc57d\" stroke=\"#775a98\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-39\" fill=\"#775a98\" font-size=\"16\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">1</text><circle cx=\"0\" cy=\"-17\" r=\"3\" fill=\"#fffaf0\"/></g><g transform=\"translate(67 104) rotate(13)\"><rect x=\"-12\" y=\"-65\" width=\"24\" height=\"65\" rx=\"5\" fill=\"#bda7d5\" stroke=\"#775a98\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-39\" fill=\"#775a98\" font-size=\"16\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">2</text><circle cx=\"0\" cy=\"-17\" r=\"3\" fill=\"#fffaf0\"/></g><g transform=\"translate(105 104) rotate(0)\"><rect x=\"-12\" y=\"-65\" width=\"24\" height=\"65\" rx=\"5\" fill=\"#bda7d5\" stroke=\"#775a98\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-39\" fill=\"#775a98\" font-size=\"16\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">3</text><circle cx=\"0\" cy=\"-17\" r=\"3\" fill=\"#fffaf0\"/></g><g transform=\"translate(143 104) rotate(0)\"><rect x=\"-12\" y=\"-65\" width=\"24\" height=\"65\" rx=\"5\" fill=\"#bda7d5\" stroke=\"#775a98\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-39\" fill=\"#775a98\" font-size=\"16\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">4</text><circle cx=\"0\" cy=\"-17\" r=\"3\" fill=\"#fffaf0\"/></g><g transform=\"translate(181 104) rotate(0)\"><rect x=\"-12\" y=\"-65\" width=\"24\" height=\"65\" rx=\"5\" fill=\"#bda7d5\" stroke=\"#775a98\" stroke-width=\"2.5\"/><text x=\"0\" y=\"-39\" fill=\"#775a98\" font-size=\"16\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">5</text><circle cx=\"0\" cy=\"-17\" r=\"3\" fill=\"#fffaf0\"/></g><path d=\"M43 25L198 25 M192.22265069563224 28.95249731376525L198 25 192.22265069563224 21.04750268623475\" fill=\"none\" stroke=\"#775a98\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"120\" y=\"16\" fill=\"#775a98\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">k → k+1</text><text x=\"120\" y=\"126\" fill=\"#775a98\" font-size=\"14\" font-family=\"Cambria Math, Latin Modern Math, serif\" font-weight=\"600\" text-anchor=\"middle\">1 → 2 → 3 → ⋯</text>"],
       "tashihiki-dash": ["#F9E6BB","<g fill=\"none\" stroke=\"#21695C\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M28 94H212M36 88v12M64 88v12M92 86v14M120 88v12M148 88v12M176 86v14M204 88v12\"/><path d=\"M64 76V64H148\" stroke=\"#D96A8C\"/><path d=\"m138 56 10 8-10 8\" stroke=\"#D96A8C\"/></g><g fill=\"#182E39\" font-family=\"Arial,sans-serif\" font-size=\"24\" font-weight=\"700\" text-anchor=\"middle\"><text x=\"120\" y=\"36\">7 + 3 = 10</text></g><g fill=\"#73C9B5\" stroke=\"#21695C\" stroke-width=\"1.5\"><circle cx=\"45\" cy=\"116\" r=\"7\"/><circle cx=\"64\" cy=\"116\" r=\"7\"/><circle cx=\"83\" cy=\"116\" r=\"7\"/><circle cx=\"102\" cy=\"116\" r=\"7\"/><circle cx=\"121\" cy=\"116\" r=\"7\"/><circle cx=\"140\" cy=\"116\" r=\"7\"/><circle cx=\"159\" cy=\"116\" r=\"7\"/></g><g fill=\"#F0A2B8\" stroke=\"#D96A8C\" stroke-width=\"1.5\"><circle cx=\"178\" cy=\"116\" r=\"7\"/><circle cx=\"197\" cy=\"116\" r=\"7\"/><circle cx=\"216\" cy=\"116\" r=\"7\"/></g>"],
       "proof-rush": [
         "#D8ECDD",
@@ -436,14 +423,6 @@
       state.visible += pageSize;
       renderCatalog({append:true});
     });
-    $('miniLeft').addEventListener('click',() => step(-1));
-    $('miniRight').addEventListener('click',() => step(1));
-    $('miniReset').addEventListener('click',() => { state.position = -2; drawMini(); });
-    document.querySelector('.mini-controls').addEventListener('keydown',event => {
-      if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
-      event.preventDefault();
-      step(event.key === 'ArrowLeft' ? -1 : 1);
-    });
     document.addEventListener('click',event => {
       const button = event.target.closest('[data-detail],[data-favorite]');
       if (!button) return;
@@ -453,10 +432,6 @@
       renderDetail(app);
       $('details').showModal();
     });
-  }
-  function step(move) {
-    state.position = Math.max(-5,Math.min(5,state.position + move));
-    drawMini();
   }
   try {
     const lang = localStorage.getItem('manaty-lab-lang');
