@@ -1417,9 +1417,9 @@
           "zh": "方根、指数法则、对数性质、三角恒等式及方程与不等式。"
         },
         "game": {
-          "ja": "通常版とサクサク版。サクサク版は基本・短い計算を優先し、公式確認と反復演習を充実。3倍角なし。時間制限なし、出題範囲選択、誤答時は段階的な解説を表示。",
-          "en": "Standard and rapid practice. Rapid prioritizes short foundational calculations and formula recall, without triple-angle formulas. Untimed practice, selectable scope and detailed explanations for mistakes.",
-          "zh": "普通版与快速版。快速版优先基础短计算及公式复习，不含三倍角。不限时、可选范围，错题提供分步解析。"
+          "ja": "通常版と教科書型サクサク版。サクサク版は問題数より解法の種類を重視し、基本・標準問題を反復。三角関数・指数・対数の計算、方程式、不等式、最大最小、公式確認。証明・3倍角なし。時間制限なし、範囲選択、段階的な解説。",
+          "en": "Standard mode and curated textbook-style rapid practice. Balanced exercise families, calculations, equations, inequalities, extrema and formula recall. Rapid mode excludes proofs and triple angles. Untimed with selectable scope and worked feedback.",
+          "zh": "普通版及教材型快速练习。重视解法类型与基础标准练习，含计算、方程、不等式、最值和公式确认。快速版不含证明及三倍角，不限时，可选范围，提供分步解析。"
         },
         "stage": {
           "ja": "通常版26ステージ、サクサク版24ステージ。公式確認・弧度法を追加。",
@@ -1434,7 +1434,7 @@
       },
       "publishedAt": "2026-12-02",
       "updatedAt": "2026-12-02",
-      "version": "1.9.1",
+      "version": "2.0",
       "history": [
         {
           "date": "2026-12-02",
@@ -1507,6 +1507,15 @@
             "zh": "快速版题目增加解法提示，不影响连击。"
           },
           "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/0863ebef52345a8362d7c4f6d29b7e736dfbbe12"
+        },
+        {
+          "date": "2026-12-02",
+          "summary": {
+            "ja": "サクサク版を教科書型の解法別問題群に再編。相互関係、加法定理、半角公式、合成、大小比較、最大最小などを充実し、機械的な類題を整理。",
+            "en": "Rebuilt rapid mode around curated textbook exercise families and removed artificial repetitions.",
+            "zh": "快速版按教材解法类型重组，整理机械重复题，增加标准题型。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/math-app-portal/commit/b6913899c4412d2f62f6317a2199de761124f012"
         }
       ],
       "variants": [],
