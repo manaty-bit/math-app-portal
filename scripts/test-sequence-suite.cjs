@@ -1,3 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');const src=fs.readFileSync('apps/sequence-suite/shared.js','utf8');const c=vm.createContext({});vm.runInContext(src.slice(0,src.indexOf('\n(function runtime')),c);for(const id of ["sequence-lab","recursion-lab","probability-flow","induction-lab"]){let n=0;for(const f of [...c.bank(id),...c.extraBank(id)]){for(let i=0;i<200;i++){const q=f.gen();assert.ok(q.prompt&&q.formula&&q.answer&&q.explain);assert.equal(new Set([q.answer,...q.wrong]).size,4);n++}}console.log(id,n)}
 
 for(const id of ["sequence-lab","recursion-lab","probability-flow","induction-lab"])for(const f of [...c.bank(id),...c.extraBank(id)])for(let i=0;i<100;i++){let q=f.gen(),s=c.inputSpec(q,f.name);if(!s)continue;assert.ok(c.exactInput(s.slots,s).ok);assert.equal(c.exactInput(s.slots.map(()=>''),s).valid,false);if(s.kind==='fraction'){assert.ok(c.exactInput(s.slots.map(x=>String(BigInt(x)*2n)),s).ok);assert.equal(c.exactInput([s.slots[0],'0'],s).valid,false)}}
+
+for(const id of ["sequence-lab","recursion-lab","probability-flow","induction-lab"])for(const f of [...c.bank(id),...c.extraBank(id)])for(let i=0;i<20;i++){const s=c.inputSpec(f.gen(),f.name);if(s?.unordered)assert.ok(c.exactInput([...s.slots].reverse(),s).ok)}
+assert.equal(c.proofVariants().length,4);
