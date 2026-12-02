@@ -7,7 +7,7 @@ const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.sc
 assert.equal(await page.locator('#stages button').count(),count);assert.equal(await page.locator('#choices button').count(),4);
 assert.ok(await page.locator('header img').evaluate(e=>e.complete&&e.naturalWidth>0));
 assert.ok(await page.evaluate(async()=>{const f=await document.fonts.load('16px "ML Latin Modern Math"');return f.length>0&&f[0].status==='loaded'}));
-assert.ok(await page.locator('#scopebox').isHidden());await fit();
+assert.ok(await page.locator('#scopebox').isHidden());assert.ok(await page.locator('#formula .ml-math').count());if(id==='sequence-lab'||id==='recursion-lab'){assert.ok(await page.locator('#formula .ml-var').count());assert.equal(await page.locator('#formula .ml-var').first().evaluate(e=>getComputedStyle(e).fontStyle),'italic');}if(id==='probability-flow'){assert.ok((await page.locator('#choices button').allTextContents()).every(x=>x.includes('%')));}await fit();
 await page.locator('#choices button[data-correct=true]').click();assert.equal(await page.locator('#accuracy').textContent(),'100%');assert.equal(await page.locator('#combo').textContent(),'1');assert.equal(await page.locator('#choices .good').count(),1);
 await page.locator('#next').click();await page.locator('#hint').click();assert.ok(await page.locator('#hintdialog').isVisible());await page.locator('#closehint').click();await page.locator('#choices button[data-correct=true]').click();assert.equal(await page.locator('#combo').textContent(),'0');
 await page.locator('nav button[data-mode=combo]').click();assert.ok(await page.locator('#scopebox').isVisible());await page.locator('#level').selectOption('1');await fit();
