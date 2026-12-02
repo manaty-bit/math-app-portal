@@ -1542,6 +1542,63 @@
         "en": "function combo trigonometry exponents logarithms roots equations inequalities",
         "zh": "三角函数 指数 对数 方根 方程 不等式"
       }
+    },
+    {
+      "id": "construct-lab",
+      "title": "CONSTRUCT LAB",
+      "status": "coming",
+      "url": null,
+      "sourceUrl": null,
+      "description": {
+        "ja": "コンパスと定規を動かして、円や図形、基本作図から最短経路・高校数学まで探究する作図の実験室。",
+        "en": "Explore geometry with an interactive compass and straightedge, from basic constructions to shortest paths and advanced challenges.",
+        "zh": "操作圆规和直尺，从基本作图到最短路径和高中数学，探索几何。"
+      },
+      "grades": [
+        "j1",
+        "j2",
+        "j3",
+        "high"
+      ],
+      "units": [
+        "j1-plane-geometry",
+        "j2-triangles-quadrilaterals",
+        "j3-circle",
+        "geometry-measurement"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "interactive",
+        "inquiry",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "円・正三角形・ひし形・たこ形、垂直二等分線、角の二等分線、垂線、外心・内心、反転による最短経路、平方根の作図。",
+          "en": "Circles, polygons, bisectors, perpendiculars, triangle centers, shortest paths by reflection, and square-root constructions.",
+          "zh": "圆、多边形、垂直平分线、角平分线、垂线、三角形的心、反射最短路径及平方根作图。"
+        },
+        "game": {
+          "ja": "針・鉛筆・定規を操作する自由作図、25課題、段階実演。時間制限なし。",
+          "en": "Free drawing, 25 tasks, step-by-step demonstrations and no time limit.",
+          "zh": "自由作图、25项任务、分步演示，不限时。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": null,
+      "updatedAt": null,
+      "version": "1.0 preview",
+      "history": [],
+      "variants": []
     }
   ]
 }
