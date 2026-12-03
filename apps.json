@@ -1546,13 +1546,13 @@
     {
       "id": "construct-lab",
       "title": "CONSTRUCT LAB",
-      "status": "coming",
-      "url": null,
-      "sourceUrl": null,
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "description": {
-        "ja": "コンパスと定規を動かして、円や図形、基本作図から最短経路・高校数学まで探究する作図の実験室。",
-        "en": "Explore geometry with an interactive compass and straightedge, from basic constructions to shortest paths and advanced challenges.",
-        "zh": "操作圆规和直尺，从基本作图到最短路径和高中数学，探索几何。"
+        "ja": "コンパスと定規を操作して、基本作図から高校入試の応用作図まで学べる作図の実験室。60課題と自由作図、一手ずつの解答実演。",
+        "en": "Explore compass-and-straightedge geometry, from basic constructions to entrance-exam practice. Includes 60 tasks, free drawing and step-by-step solutions.",
+        "zh": "操作圆规与直尺，从基本作图到升学考试应用。包含60项任务、自由作图和逐步解答。"
       },
       "grades": [
         "j1",
@@ -1571,10 +1571,13 @@
         "basics",
         "interactive",
         "inquiry",
-        "advanced"
+        "advanced",
+        "practice"
       ],
       "languages": [
-        "ja"
+        "ja",
+        "en",
+        "zh"
       ],
       "thumbnail": {
         "accent": "mint",
@@ -1582,23 +1585,47 @@
       },
       "details": {
         "learning": {
-          "ja": "円・正三角形・ひし形・たこ形、垂直二等分線、角の二等分線、垂線、外心・内心、反転による最短経路、平方根の作図。",
-          "en": "Circles, polygons, bisectors, perpendiculars, triangle centers, shortest paths by reflection, and square-root constructions.",
-          "zh": "圆、多边形、垂直平分线、角平分线、垂线、三角形的心、反射最短路径及平方根作图。"
+          "ja": "基本図形、垂直二等分線・角の二等分線・垂線・平行線、12種類の角度、条件を満たす点と円、三角形の心、図形の移動、最短経路、面積の二等分・等積変形、発展作図。",
+          "en": "Basic figures, bisectors, perpendiculars and parallels, 12 angles, locus points and circles, triangle centers, transformations, shortest paths, equal-area constructions and advanced topics.",
+          "zh": "基本图形、垂直平分线、角平分线、垂线与平行线、12种角度、满足条件的点与圆、三角形的心、图形变换、最短路径、面积二等分与等积变形及拓展作图。"
         },
         "game": {
-          "ja": "針・鉛筆・定規を操作する自由作図、25課題、段階実演。時間制限なし。",
-          "en": "Free drawing, 25 tasks, step-by-step demonstrations and no time limit.",
-          "zh": "自由作图、25项任务、分步演示，不限时。"
+          "ja": "定規・コンパスで自由に作図し、課題の完成条件を判定。解答は一手ずつ進め、前の手順に戻ることもできる。線の色・太さ変更、塗りつぶし、授業画面、時間制限なし。",
+          "en": "Use virtual compass and straightedge, check construction conditions, and review solutions one operation at a time with backward navigation. Line color and width, fill, classroom view and no time limit.",
+          "zh": "使用虚拟圆规和直尺作图，判定完成条件，逐步查看解答并可返回上一步。支持线条颜色、粗细、填充、课堂视图，不限时。"
         },
         "certificate": false,
-        "nameInput": false
+        "nameInput": false,
+        "stage": {
+          "ja": "60課題＋自由作図",
+          "en": "60 tasks + free drawing",
+          "zh": "60项任务＋自由作图"
+        },
+        "classroom": {
+          "ja": "授業画面で作図領域を拡大し、解答の手順を一手ずつ提示できる。",
+          "en": "Expand the board in classroom view and demonstrate solution operations one at a time.",
+          "zh": "课堂视图扩大作图区，并逐步演示解答。"
+        }
       },
-      "publishedAt": null,
-      "updatedAt": null,
-      "version": "1.0 preview",
-      "history": [],
-      "variants": []
+      "publishedAt": "2026-12-03",
+      "updatedAt": "2026-12-03",
+      "version": "1.4.0 preview",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "summary": {
+            "ja": "60課題と自由作図、3言語、一手ずつの解答実演を備えた試用版を掲載。",
+            "en": "Listed the preview with 60 tasks, free drawing, three languages and one-operation solution demonstrations.",
+            "zh": "发布试用版，包含60项任务、自由作图、三种语言及逐步解答。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "作図 コンパス 定規 垂直二等分線 角の二等分線 接線 外接円 内接円 等積変形 対称移動",
+        "en": "construction compass straightedge perpendicular bisector angle bisector tangent circumcircle incircle reflection area",
+        "zh": "作图 圆规 直尺 垂直平分线 角平分线 切线 外接圆 内切圆 对称 等积变形"
+      }
     },
     {
       "id": "sequence-lab",
