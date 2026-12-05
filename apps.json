@@ -1550,9 +1550,9 @@
       "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
       "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "description": {
-        "ja": "コンパスと定規を操作して、基本作図から高校入試の応用作図まで学べる作図の実験室。60課題と自由作図、一手ずつの解答実演。",
-        "en": "Explore compass-and-straightedge geometry, from basic constructions to entrance-exam practice. Includes 60 tasks, free drawing and step-by-step solutions.",
-        "zh": "操作圆规与直尺，从基本作图到升学考试应用。包含60项任务、自由作图和逐步解答。"
+        "ja": "定規とコンパスで学ぶ60課題と自由作図。段階式ヒント、WHY解説、作図跡の確認、学習マップと類題で自力解決を支援。",
+        "en": "60 geometry tasks and free drawing with compass and straightedge. Staged hints, WHY explanations, construction evidence checks, learning map and variations support independent learning.",
+        "zh": "使用圆规与直尺学习60项任务及自由作图。分级提示、WHY原理、作图痕迹检查、学习地图及变式支持自主学习。"
       },
       "grades": [
         "j1",
@@ -1590,9 +1590,9 @@
           "zh": "基本图形、垂直平分线、角平分线、垂线与平行线、12种角度、满足条件的点与圆、三角形的心、图形变换、最短路径、面积二等分与等积变形及拓展作图。"
         },
         "game": {
-          "ja": "定規・コンパスで自由に作図し、課題の完成条件を判定。解答は一手ずつ進め、前の手順に戻ることもできる。線の色・太さ変更、塗りつぶし、授業画面、時間制限なし。",
-          "en": "Use virtual compass and straightedge, check construction conditions, and review solutions one operation at a time with backward navigation. Line color and width, fill, classroom view and no time limit.",
-          "zh": "使用虚拟圆规和直尺作图，判定完成条件，逐步查看解答并可返回上一步。支持线条颜色、粗细、填充、课堂视图，不限时。"
+          "ja": "判定のある55問と学習・探究課題5問、自由作図。3段階のヒント、一手ずつの解答、18課題のWHY解説、35題型の図形配置を変えた類題、補助線・完成線の区別、入試向け作図跡チェック（参考判定）。学習記録は端末内に保存。",
+          "en": "55 graded tasks, five exploration tasks and free drawing. Three-stage hints, step-by-step solutions, WHY for 18 tasks, geometric variations for 35 task types, auxiliary/final line roles and advisory construction-mark checks. Progress stays on the device.",
+          "zh": "55项可判定任务、5项探索任务及自由作图。三级提示、逐步解答、18项WHY原理、35类题型的图形变式、辅助线与完成线及作图痕迹参考检查。学习记录仅保存在本机。"
         },
         "certificate": false,
         "nameInput": false,
@@ -1608,8 +1608,8 @@
         }
       },
       "publishedAt": "2026-12-03",
-      "updatedAt": "2026-12-03",
-      "version": "1.4.0 preview",
+      "updatedAt": "2026-12-05",
+      "version": "2.0.0 preview",
       "history": [
         {
           "date": "2026-12-03",
@@ -1617,6 +1617,14 @@
             "ja": "60課題と自由作図、3言語、一手ずつの解答実演を備えた試用版を掲載。",
             "en": "Listed the preview with 60 tasks, free drawing, three languages and one-operation solution demonstrations.",
             "zh": "发布试用版，包含60项任务、自由作图、三种语言及逐步解答。"
+          }
+        },
+        {
+          "date": "2026-12-05",
+          "summary": {
+            "ja": "3段階ヒント、学習マップ・復習、WHY解説、類題、補助線・完成線、参考作図跡チェックを追加。",
+            "en": "Added staged hints, learning map and review, WHY explanations, variations, line roles and advisory construction-mark checks.",
+            "zh": "新增分级提示、学习地图与复习、WHY原理、变式、线条类型与作图痕迹参考检查。"
           }
         }
       ],
