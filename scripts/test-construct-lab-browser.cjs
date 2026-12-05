@@ -40,7 +40,7 @@ module.exports=async function(){
    }
    if(width===390){
     await select(0);await click('point');await page.locator('#board').scrollIntoViewIfNeeded();
-    const p=await page.evaluate(()=>{const v=svg.createSVGPoint();v.x=300;v.y=250;return v.matrixTransform(svg.getScreenCTM()).toJSON()});
+    const p=await page.evaluate(()=>{const v=svg.createSVGPoint();v.x=300;v.y=250;const q=v.matrixTransform(svg.getScreenCTM());return {x:q.x,y:q.y}});
     await page.touchscreen.tap(p.x,p.y);assert.equal(await page.evaluate(()=>shapes.filter(s=>s.k==='p').length),1);
    }
    assert.deepEqual(errors,[]);console.log('CONSTRUCT LAB PASS',width,'ja/en/zh');await page.close();
