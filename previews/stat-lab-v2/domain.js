@@ -4,10 +4,10 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const plain=x=>({kind:"text",value:String(x??"")});
 const trusted=x=>({kind:"trusted",value:String(x??"")}); // only generated, reviewed local content
 function optionContent(x){let s=String(x);if(/^<(math|svg)[\s>]/.test(s))return trusted(s);
-if(/^[−-]?\d+\/\d+$/.test(s)){let [a,b]=s.split("/");return trusted('<math><mfrac><mn>'+esc(a.replace("-","−"))+'</mn><mn>'+esc(b)+'</mn></mfrac></math>')}
+const match=s.match(/^([−-]?)(\d+)\/(\d+)(倍)?$/);if(match&&+match[3]!==0){let sign=match[1]?'<mo>−</mo>':'';return trusted('<math>'+sign+'<mfrac><mn>'+esc(match[2])+'</mn><mn>'+esc(match[3])+'</mn></mfrac></math>'+(match[4]||''))}
 return plain(s)}
 function render(x){return x.kind==="trusted"?x.value:esc(x.value)}
-function numeric(s){s=String(s).trim().replace(/−/g,"-");if(/^[+-]?\d+(?:\.\d+)?$/.test(s))return Number(s);if(/^[+-]?\d+\/\d+$/.test(s)){let [a,b]=s.split("/").map(Number);return a/b}return null}
+function numeric(s){s=String(s).trim().replace(/−/g,"-");if(/^[+-]?\d+(?:\.\d+)?$/.test(s))return Number(s);if(/^[+-]?\d+\/\d+$/.test(s)){let [a,b]=s.split("/").map(Number);return b!==0?a/b:null}return null}
 function normalize(raw,meta={}){
 const id=meta.id||"q",options=raw.options.map((v,i)=>({id:id+"-o"+i,content:optionContent(v),source:String(v)})),correctIndex=raw.options.indexOf(raw.correct);
 if(options.length!==4||correctIndex<0||new Set(options.map(o=>o.source)).size!==4)throw Error("Invalid options");
