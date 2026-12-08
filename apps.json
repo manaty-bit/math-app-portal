@@ -158,7 +158,7 @@
       "id": "j3-quadratic-equations",
       "grade": "j3",
       "label": {
-        "ja": "二次方程式",
+        "ja": "2次方程式",
         "en": "Quadratic equations",
         "zh": "二次方程"
       }
@@ -384,6 +384,80 @@
     }
   ],
   "apps": [
+    {
+      "id": "quad-lab",
+      "title": "QUAD LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab",
+      "description": {
+        "ja": "平方根・因数分解・解の公式。式の形に合う解き方を選び、2次方程式を自力で解けるようにする。日本語版。",
+        "en": "Practise quadratic equations using square roots, factoring and the quadratic formula. Japanese-language edition.",
+        "zh": "通过平方根、因式分解和求根公式练习一元二次方程。日语版。"
+      },
+      "grades": [
+        "j3"
+      ],
+      "units": [
+        "j3-quadratic-equations"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "平方根、因数分解、解の公式、式変形。偶数版の公式とたすき掛けは発展。",
+          "en": "Square roots, factoring, quadratic formula and transformations; optional advanced techniques.",
+          "zh": "平方根、因式分解、求根公式与方程变形，另有拓展内容。"
+        },
+        "game": {
+          "ja": "学習・演習モード、入力式・4択、段階式ヒント、解法選択、間違い探し、弱点復習、学習カルテ、確認プリント、数学のことばと記号。",
+          "en": "Guided and independent practice, structured input, hints, error analysis, review, printable exercises and a notation glossary.",
+          "zh": "分步学习、独立练习、结构化输入、提示、纠错、复习、可打印练习与符号词汇表。"
+        },
+        "classroom": {
+          "ja": "学習モードで解法を確認し、演習モードで反復。確認プリントで紙上の計算力を確認。",
+          "en": "Introduce solution methods with guided practice, then consolidate through independent and printed exercises.",
+          "zh": "分步学习解法后独立练习，并通过纸笔练习巩固。"
+        },
+        "stage": {
+          "ja": "中学3年 2次方程式",
+          "en": "Grade 9 quadratic equations",
+          "zh": "初三 一元二次方程"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "version": "2.1",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "summary": {
+            "ja": "日本式数学表記・読み方一覧・発展内容の区分を整え、問題生成と画面を検査。",
+            "en": "Japanese notation, reading glossary, advanced-topic separation and validation.",
+            "zh": "统一日式数学表记，增加读法词汇表，区分拓展内容并进行验证。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "2次方程式 二次方程式 因数分解 平方根 解の公式 たすき掛け 重解",
+        "en": "quadratic equations factoring roots quadratic formula",
+        "zh": "一元二次方程 因式分解 平方根 求根公式"
+      }
+    },
     {
       "id": "angle-lab",
       "title": "ANGLE LAB",
