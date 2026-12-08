@@ -385,6 +385,366 @@
   ],
   "apps": [
     {
+      "id": "math-history",
+      "title": "MATH HISTORY",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/math-history/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/math-history",
+      "description": {
+        "ja": "古代文明から現代数学まで、72の場面と368スライドで数学史を旅する。日本語ベータ版。",
+        "en": "Explore the history of mathematics in 72 episodes and 368 slides. Japanese beta.",
+        "zh": "通过72个场景和368张幻灯片探索从古代到现代的数学史。日语测试版。"
+      },
+      "grades": [
+        "j1",
+        "j2",
+        "j3",
+        "high"
+      ],
+      "units": [],
+      "purposes": [
+        "intro",
+        "inquiry",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "gold",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "数学の発展、数学者、数式・図形の背景、現代数学の課題。",
+          "en": "Explore the history of mathematics in 72 episodes and 368 slides. Japanese beta.",
+          "zh": "通过72个场景和368张幻灯片探索从古代到现代的数学史。日语测试版。"
+        },
+        "game": {
+          "ja": "72話、368スライド、テーマ別探索、授業リスト、教員ノート、読み方一覧。",
+          "en": "Explore the history of mathematics in 72 episodes and 368 slides. Japanese beta.",
+          "zh": "通过72个场景和368张幻灯片探索从古代到现代的数学史。日语测试版。"
+        },
+        "classroom": {
+          "ja": "教員が数学の背景や発展を物語として紹介する。史実・伝承・検証中の情報は区別する。",
+          "en": "Explore the history of mathematics in 72 episodes and 368 slides. Japanese beta.",
+          "zh": "通过72个场景和368张幻灯片探索从古代到现代的数学史。日语测试版。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "version": "3.3 β",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "summary": {
+            "ja": "日本語の数学表記、読み方、既存機能の点検を行いベータ版として掲載。",
+            "en": "Japanese notation and reading guide, checked existing features; beta release.",
+            "zh": "统一日语数学表记、读法并检查现有功能，发布测试版。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "数学史 数学者 歴史 探究 数学の発展 リーマン予想 フィールズ賞",
+        "en": "Explore the history of mathematics in 72 episodes and 368 slides. Japanese beta.",
+        "zh": "通过72个场景和368张幻灯片探索从古代到现代的数学史。日语测试版。"
+      }
+    },
+    {
+      "id": "math-discovery",
+      "title": "MATH DISCOVERY",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/math-discovery/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/math-discovery",
+      "description": {
+        "ja": "30テーマの数学のしくみと公式の導出を、図形やアニメーションで発見する。日本語ベータ版。",
+        "en": "Discover 30 mathematical ideas and visual proofs through interactive animations. Japanese beta.",
+        "zh": "通过互动动画探索30个数学主题与直观证明。日语测试版。"
+      },
+      "grades": [
+        "j1",
+        "j2",
+        "j3",
+        "high"
+      ],
+      "units": [
+        "j1-plane-geometry",
+        "j2-triangles-quadrilaterals",
+        "j3-pythagoras",
+        "sequences",
+        "vectors",
+        "calculus",
+        "combinatorics-probability",
+        "trigonometric-functions"
+      ],
+      "purposes": [
+        "intro",
+        "proof",
+        "interactive",
+        "inquiry",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "自然数・平方和、図形、三角関数、確率、積分、ベクトルなどの公式の理由。",
+          "en": "Discover 30 mathematical ideas and visual proofs through interactive animations. Japanese beta.",
+          "zh": "通过互动动画探索30个数学主题与直观证明。日语测试版。"
+        },
+        "game": {
+          "ja": "30テーマ。段階表示、パラメーター操作、発問と答え、読み方一覧。",
+          "en": "Discover 30 mathematical ideas and visual proofs through interactive animations. Japanese beta.",
+          "zh": "通过互动动画探索30个数学主题与直观证明。日语测试版。"
+        },
+        "classroom": {
+          "ja": "授業の導入・発問・証明の視覚化に使う。発展テーマには学年を越える内容を含む。",
+          "en": "Discover 30 mathematical ideas and visual proofs through interactive animations. Japanese beta.",
+          "zh": "通过互动动画探索30个数学主题与直观证明。日语测试版。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "version": "0.7 β",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "summary": {
+            "ja": "日本語の数学表記、読み方、既存機能の点検を行いベータ版として掲載。",
+            "en": "Japanese notation and reading guide, checked existing features; beta release.",
+            "zh": "统一日语数学表记、读法并检查现有功能，发布测试版。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "数学の発見 証明 平方和 三平方の定理 パップス ギュルダン 公式 導出 数学アニメーション",
+        "en": "Discover 30 mathematical ideas and visual proofs through interactive animations. Japanese beta.",
+        "zh": "通过互动动画探索30个数学主题与直观证明。日语测试版。"
+      }
+    },
+    {
+      "id": "vector-lab",
+      "title": "VECTOR LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/vector-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/vector-lab",
+      "description": {
+        "ja": "係数と点の存在範囲、内積、平面・空間ベクトルを操作して理解する。数学Cの日本語ベータ版。",
+        "en": "Explore vectors, coefficients, dot products, geometric regions and 3D models. Japanese beta.",
+        "zh": "通过操作理解系数、点的范围、内积及平面和空间向量。日语测试版。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "vectors"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "数学Cのベクトル。基本演算、内積、1次独立、係数比較、存在範囲、空間ベクトル。外積等は発展。",
+          "en": "Explore vectors, coefficients, dot products, geometric regions and 3D models. Japanese beta.",
+          "zh": "通过操作理解系数、点的范围、内积及平面和空间向量。日语测试版。"
+        },
+        "game": {
+          "ja": "9つの主要画面、教科書範囲と発展の演習、3Dモデル・公式集・読み方一覧。",
+          "en": "Explore vectors, coefficients, dot products, geometric regions and 3D models. Japanese beta.",
+          "zh": "通过操作理解系数、点的范围、内积及平面和空间向量。日语测试版。"
+        },
+        "classroom": {
+          "ja": "係数平面と図形の対応を操作し、空間図形の問題につなげる。",
+          "en": "Explore vectors, coefficients, dot products, geometric regions and 3D models. Japanese beta.",
+          "zh": "通过操作理解系数、点的范围、内积及平面和空间向量。日语测试版。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "version": "0.4.2 β",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "summary": {
+            "ja": "日本語の数学表記、読み方、既存機能の点検を行いベータ版として掲載。",
+            "en": "Japanese notation and reading guide, checked existing features; beta release.",
+            "zh": "统一日语数学表记、读法并检查现有功能，发布测试版。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "数学C ベクトル 内積 1次独立 係数比較 存在範囲 空間ベクトル 球 外積",
+        "en": "Explore vectors, coefficients, dot products, geometric regions and 3D models. Japanese beta.",
+        "zh": "通过操作理解系数、点的范围、内积及平面和空间向量。日语测试版。"
+      }
+    },
+    {
+      "id": "calc-studio",
+      "title": "CALC STUDIO",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calc-studio/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calc-studio",
+      "description": {
+        "ja": "導関数・接線・増減表・定積分と面積を、操作と演習で学ぶ。数学Ⅱの日本語ベータ版。",
+        "en": "Explore derivatives, tangents, monotonicity, definite integrals and areas. Japanese beta.",
+        "zh": "通过互动和练习学习导数、切线、增减表、定积分与面积。日语测试版。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "数学Ⅱの微分法・積分法。平均変化率、接線、極値、最大最小、定積分と面積。",
+          "en": "Explore derivatives, tangents, monotonicity, definite integrals and areas. Japanese beta.",
+          "zh": "通过互动和练习学习导数、切线、增减表、定积分与面积。日语测试版。"
+        },
+        "game": {
+          "ja": "24学習項目、14実験、演習・COMBO・公式集・読み方一覧。",
+          "en": "Explore derivatives, tangents, monotonicity, definite integrals and areas. Japanese beta.",
+          "zh": "通过互动和练习学习导数、切线、增减表、定积分与面积。日语测试版。"
+        },
+        "classroom": {
+          "ja": "グラフで変化を観察し、数式と増減表を結びつける。",
+          "en": "Explore derivatives, tangents, monotonicity, definite integrals and areas. Japanese beta.",
+          "zh": "通过互动和练习学习导数、切线、增减表、定积分与面积。日语测试版。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "version": "3.1 β",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "summary": {
+            "ja": "日本語の数学表記、読み方、既存機能の点検を行いベータ版として掲載。",
+            "en": "Japanese notation and reading guide, checked existing features; beta release.",
+            "zh": "统一日语数学表记、读法并检查现有功能，发布测试版。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "数学Ⅱ 微分法 積分法 導関数 接線 増減表 極値 最大値 最小値 定積分 面積",
+        "en": "Explore derivatives, tangents, monotonicity, definite integrals and areas. Japanese beta.",
+        "zh": "通过互动和练习学习导数、切线、增减表、定积分与面积。日语测试版。"
+      }
+    },
+    {
+      "id": "stat-lab",
+      "title": "STAT LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/previews/stat-lab-v2/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/previews/stat-lab-v2",
+      "description": {
+        "ja": "確率分布・期待値・分散・正規分布・推定・検定を、学習・演習・実験で身につける。日本語ベータ版。",
+        "en": "Learn probability distributions, expectation, variance, normal distributions and statistical inference. Japanese beta.",
+        "zh": "通过学习、练习与实验掌握概率分布、期望、方差、正态分布与统计推断。日语测试版。"
+      },
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "high-statistical-inference"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "数学Bの統計的な推測。離散型の確率分布表、期待値、分散、二項分布、正規分布、推定と検定。",
+          "en": "Learn probability distributions, expectation, variance, normal distributions and statistical inference. Japanese beta.",
+          "zh": "通过学习、练习与实验掌握概率分布、期望、方差、正态分布与统计推断。日语测试版。"
+        },
+        "game": {
+          "ja": "8章22節、22公式、44用語、21実験。演習・大問・弱点復習・読み方一覧。",
+          "en": "Learn probability distributions, expectation, variance, normal distributions and statistical inference. Japanese beta.",
+          "zh": "通过学习、练习与实验掌握概率分布、期望、方差、正态分布与统计推断。日语测试版。"
+        },
+        "classroom": {
+          "ja": "確率分布表と実験を比較し、単元別に演習する。",
+          "en": "Learn probability distributions, expectation, variance, normal distributions and statistical inference. Japanese beta.",
+          "zh": "通过学习、练习与实验掌握概率分布、期望、方差、正态分布与统计推断。日语测试版。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-09",
+      "updatedAt": "2026-12-09",
+      "version": "2.1 β",
+      "history": [
+        {
+          "date": "2026-12-09",
+          "summary": {
+            "ja": "日本語の数学表記、読み方、既存機能の点検を行いベータ版として掲載。",
+            "en": "Japanese notation and reading guide, checked existing features; beta release.",
+            "zh": "统一日语数学表记、读法并检查现有功能，发布测试版。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "統計的な推測 確率分布 期待値 分散 標準偏差 正規分布 仮説検定 信頼区間",
+        "en": "Learn probability distributions, expectation, variance, normal distributions and statistical inference. Japanese beta.",
+        "zh": "通过学习、练习与实验掌握概率分布、期望、方差、正态分布与统计推断。日语测试版。"
+      }
+    },
+    {
       "id": "quad-lab",
       "title": "QUAD LAB",
       "status": "available",
