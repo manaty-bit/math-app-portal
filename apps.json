@@ -401,7 +401,12 @@
         "j3",
         "high"
       ],
-      "units": [],
+      "units": [
+        "j1-plane-geometry",
+        "j3-pythagoras",
+        "numbers-and-algebra",
+        "calculus"
+      ],
       "purposes": [
         "intro",
         "inquiry",
@@ -412,7 +417,7 @@
         "ja"
       ],
       "thumbnail": {
-        "accent": "gold",
+        "accent": "yellow",
         "illustration": "blocks"
       },
       "details": {
