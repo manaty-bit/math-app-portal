@@ -40,4 +40,8 @@ python3 -m http.server 8000
 
 ## サムネイル制作
 
-新規教材・更新時の専用図案は [サムネイル制作仕様書 v1.4](docs/thumbnail-spec.md) に従って `app.js` の `libraryThumbnail` に追加します。現行25件の静的確認用一覧は [thumbnail-preview.html](docs/thumbnail-preview.html)（制作時点のスナップショット）です。公開前にPC・スマホの目視確認を行ってください。
+新規教材・更新時の専用図案は [サムネイル制作仕様書 v1.5](docs/thumbnail-spec.md) に従って `app.js` の `libraryThumbnail` に追加します。現行25件の静的確認用一覧は [thumbnail-preview.html](docs/thumbnail-preview.html)（制作時点のスナップショット）です。公開前にPC・スマホの目視確認を行ってください。
+
+## 全教材の共通図形規定（必須）
+
+[共通図形ラベル配置規定 FIG-LABEL v1.0](docs/geometry-label-standard.md) を、アプリ制作、図形問題生成、作図、TEACHING STUDIO、サムネイル、プリントの制作・更新・公開前QAに適用します。角ラベルは外接矩形中心を角の二等分線上、線分ラベルは垂直二等分線上に置き、描画領域との距離を計測します。既存の制作規定・数式書体は維持します。
