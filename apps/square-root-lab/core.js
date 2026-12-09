@@ -20,7 +20,10 @@ if(kind==="rationalize"){x=level===1?sf[rand(sf.length)]:a*a*r;k=level===1?betwe
 return q;
 }
 function checkExercise(q,a,b,d){if(q.kind==="compare")return a===q.answer;if(!/^-?\d{1,6}$/.test(a)||!/^\d{1,6}$/.test(b)||!/^\d{1,6}$/.test(d))return false;return [Number(a),Number(b),Number(d)].every((v,i)=>v===q.answer[i]);}
-return {gcd,simplify,normalize,generate,check,kinds,generateExercise,checkExercise};
+function sumTerms(terms){const m=new Map();for(const t of terms){const [a,r]=normalize(t.k,t.n);m.set(r,(m.get(r)||0)+a);}return [...m].filter(x=>x[1]!==0).sort((a,b)=>a[0]-b[0]).map(([r,a])=>[a,r]);}
+function generateSum(level,seed){if(![1,2,3].includes(level))throw new RangeError("level");let s=seed>>>0;function rand(n){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)%n;}const pool=[2,3,5,6,7,10,11,13];const r=pool[rand(level===1?4:8)],v=pool.filter(x=>x!==r),u=v[rand(v.length)];const terms=Array.from({length:level===3?4:level===2?3:2},(_,i)=>{const a=level===1?1:1+rand(4),k=(1+rand(5))*(i&&rand(2)?-1:1);return {k,n:a*a*(i%2?u:r)};});return {kind:"sum",level,terms,answer:sumTerms(terms)};}
+function checkSum(q,rows){if(!Array.isArray(rows)||rows.length<1||rows.length>4)return false;const seen=new Set(),out=[];for(const pair of rows){if(!Array.isArray(pair)||pair.length!==2)return false;const [a,b]=pair;if(!/^-?\d{1,6}$/.test(a)||!/^\d{1,6}$/.test(b))return false;const k=Number(a),r=Number(b);if(r<1||simplify(r)[0]!==1||seen.has(r))return false;if(k===0){if(rows.length!==1||r!==1)return false;continue;}seen.add(r);out.push([k,r]);}out.sort((a,b)=>a[1]-b[1]);return JSON.stringify(out)===JSON.stringify(q.answer);}
+return {gcd,simplify,normalize,generate,check,kinds,generateExercise,checkExercise,generateSum,checkSum};
 };
 const api=makeCore();if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.RootLab=api;
 })(globalThis);
