@@ -32,7 +32,7 @@
       "id": "j1-linear-equations",
       "grade": "j1",
       "label": {
-        "ja": "一次方程式",
+        "ja": "１次方程式",
         "en": "Linear equations",
         "zh": "一元一次方程"
       }
@@ -95,7 +95,7 @@
       "id": "j2-linear-functions",
       "grade": "j2",
       "label": {
-        "ja": "1次関数",
+        "ja": "１次関数",
         "en": "Linear functions",
         "zh": "一次函数"
       }
@@ -158,7 +158,7 @@
       "id": "j3-quadratic-equations",
       "grade": "j3",
       "label": {
-        "ja": "2次方程式",
+        "ja": "２次方程式",
         "en": "Quadratic equations",
         "zh": "二次方程"
       }
@@ -229,7 +229,7 @@
     {
       "id": "quadratic-functions",
       "label": {
-        "ja": "2次関数",
+        "ja": "２次関数",
         "en": "Quadratic functions",
         "zh": "二次函数"
       },
@@ -756,7 +756,7 @@
       "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
       "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab",
       "description": {
-        "ja": "平方根・因数分解・解の公式。式の形に合う解き方を選び、2次方程式を自力で解けるようにする。日本語版。",
+        "ja": "平方根・因数分解・解の公式。式の形に合う解き方を選び、２次方程式を自力で解けるようにする。日本語版。",
         "en": "Practise quadratic equations using square roots, factoring and the quadratic formula. Japanese-language edition.",
         "zh": "通过平方根、因式分解和求根公式练习一元二次方程。日语版。"
       },
@@ -796,7 +796,7 @@
           "zh": "分步学习解法后独立练习，并通过纸笔练习巩固。"
         },
         "stage": {
-          "ja": "中学3年 2次方程式",
+          "ja": "中学3年 ２次方程式",
           "en": "Grade 9 quadratic equations",
           "zh": "初三 一元二次方程"
         },
@@ -818,7 +818,7 @@
       ],
       "variants": [],
       "keywords": {
-        "ja": "2次方程式 二次方程式 因数分解 平方根 解の公式 たすき掛け 重解",
+        "ja": "２次方程式 ２次方程式 因数分解 平方根 解の公式 たすき掛け 重解",
         "en": "quadratic equations factoring roots quadratic formula",
         "zh": "一元二次方程 因式分解 平方根 求根公式"
       }
@@ -1526,7 +1526,7 @@
         {
           "date": "2026-11-25",
           "summary": {
-            "ja": "初回公開。てんびん操作で一次方程式を学ぶ教材。",
+            "ja": "初回公開。てんびん操作で１次方程式を学ぶ教材。",
             "en": "Initial release of the balance-based linear equation activity.",
             "zh": "首次发布，通过操作天平学习一元一次方程。"
           },
@@ -1560,7 +1560,7 @@
       "url": "https://manaty-bit.github.io/line-pilot/",
       "sourceUrl": "https://github.com/manaty-bit/line-pilot",
       "description": {
-        "ja": "傾き・切片を操って一次関数を学ぶ。LINE GATEでは斜めの線分や三角形・多角形を切断する直線の条件を探究し、値の範囲を演習できる。",
+        "ja": "傾き・切片を操って１次関数を学ぶ。LINE GATEでは斜めの線分や三角形・多角形を切断する直線の条件を探究し、値の範囲を演習できる。",
         "en": "Explore linear functions through slope and intercept controls. LINE GATE adds parameter-range practice with slanted segments and cuts through triangles and polygons.",
         "zh": "操控斜率与截距学习一次函数。LINE GATE 新增倾斜线段、三角形及多边形切割的参数范围探究与练习。"
       },
