@@ -88,7 +88,7 @@
     ja: {
       skip:'教材一覧へスキップ', navigation:'メインナビゲーション', home:'MANATY LAB トップ', language:'表示言語',
       filterMore:'絞り込み', news:'新しい教材', noNews:'日付を確認できた新着情報はありません。', newRelease:'新規公開', updated:'アップデート', find:'教材を探す', library:'演習・学習教材', exploreTitle:'数学を楽しむ・探究する', exploreDescription:'数学の歴史や公式のしくみを、図解やアニメーションで発見する教材です。', exploreCount:'{matches}教材', practiceCount:'{matches}件 / 演習・学習教材 全{total}本',
-      byGrade:'学年から探す', byUnit:'単元から探す', byPurpose:'学習目的から探す', sortLabel:'表示順', recommended:'掲載順', newest:'新着順', latest:'更新順',
+      byGrade:'学年から探す', byUnit:'単元から探す', byPurpose:'学習目的から探す', sortLabel:'表示順', recommended:'おすすめ順（作り込み重視）', newest:'新着順', latest:'更新順',
       favorites:'お気に入り', onlyPublished:'公開済みのみ', clear:'条件をクリア', count:'検索結果 {matches}件 / 公開教材 全{total}本',
       retry:'再試行', more:'さらに表示', loading:'教材一覧を読み込み中です。', fetchError:'教材一覧を読み込めませんでした。接続を確認して再試行してください。', noMatches:'条件に合う教材がありません。検索条件を変更してください。',
       available:'公開済み', coming:'準備中', details:'詳細を見る', close:'閉じる', addFavorite:'{name}をお気に入りに追加', removeFavorite:'{name}をお気に入りから削除', storageError:'このブラウザではお気に入りを保存できません。', launch:'教材を開く', openApp:'教材を開く（新しいタブ）',
@@ -99,7 +99,7 @@
     en: {
       skip:'Skip to the library', navigation:'Main navigation', home:'MANATY LAB home', language:'Site language',
       filterMore:'Filters', news:'New games', noNews:'No dated announcements are available.', newRelease:'New release', updated:'Update', find:'Find a game', library:'Practice & learning', exploreTitle:'Explore mathematics', exploreDescription:'Discover mathematical history and the ideas behind formulas through visual stories and animations.', exploreCount:'{matches} resources', practiceCount:'{matches} results / {total} published practice resources',
-      byGrade:'Browse by grade', byUnit:'Browse by topic', byPurpose:'Browse by goal', sortLabel:'Sort by', recommended:'Catalog order', newest:'Newest releases', latest:'Latest updates',
+      byGrade:'Browse by grade', byUnit:'Browse by topic', byPurpose:'Browse by goal', sortLabel:'Sort by', recommended:'Recommended (development maturity)', newest:'Newest releases', latest:'Latest updates',
       favorites:'Favorites', onlyPublished:'Published only', clear:'Clear filters', count:'{matches} results / {total} published games',
       retry:'Try again', more:'Show more', loading:'Loading the game library…', fetchError:'The game library could not load. Check your connection and try again.', noMatches:'No games match these filters. Try changing your selection.',
       available:'Published', coming:'In preparation', details:'View details', close:'Close', addFavorite:'Add {name} to favorites', removeFavorite:'Remove {name} from favorites', storageError:'This browser cannot save favorites.', launch:'Open game', openApp:'Open game (new tab)',
@@ -110,7 +110,7 @@
     zh: {
       skip:'跳转到教材列表', navigation:'主导航', home:'MANATY LAB 首页', language:'网站语言',
       filterMore:'筛选', news:'新上线教材', noNews:'暂无日期已确认的动态。', newRelease:'新上线', updated:'更新', find:'查找教材', library:'练习与学习教材', exploreTitle:'探索数学', exploreDescription:'通过图解和动画探索数学史与公式背后的原理。', exploreCount:'{matches} 项教材', practiceCount:'{matches} 项结果 / 已发布练习教材 {total} 项',
-      byGrade:'按年级查找', byUnit:'按单元查找', byPurpose:'按学习目标查找', sortLabel:'排序', recommended:'目录顺序', newest:'最新发布', latest:'最近更新',
+      byGrade:'按年级查找', byUnit:'按单元查找', byPurpose:'按学习目标查找', sortLabel:'排序', recommended:'推荐顺序（教材成熟度）', newest:'最新发布', latest:'最近更新',
       favorites:'收藏', onlyPublished:'仅显示已发布', clear:'清除筛选', count:'找到 {matches} 项 / 已发布 {total} 项',
       retry:'重试', more:'显示更多', loading:'正在加载教材列表…', fetchError:'无法加载教材列表。请检查网络连接后重试。', noMatches:'没有符合条件的教材，请调整筛选条件。',
       available:'已发布', coming:'筹备中', details:'查看详情', close:'关闭', addFavorite:'收藏{name}', removeFavorite:'取消收藏{name}', storageError:'此浏览器无法保存收藏。', launch:'打开教材', openApp:'打开教材（新标签页）',
@@ -269,6 +269,8 @@
       </div>
     </article>`;
   }
+  // Editorial ordering, not a numerical quality rating. Unreviewed entries start at the bottom.
+  function catalogPriority(app) { return Number.isInteger(app.displayPriority) && app.displayPriority >= 0 && app.displayPriority <= 100 ? app.displayPriority : 0; }
   function matchApps() {
     const grade = $('grade').value;
     const unit = $('unit').value;
@@ -282,7 +284,7 @@
       (!purpose || app.purposes.includes(purpose)) &&
       tokens.every(token => app.search.includes(token))
     ).sort((a,b) => Number(b.status === 'available') - Number(a.status === 'available') ||
-      (dateKey ? (b[dateKey] ?? '').localeCompare(a[dateKey] ?? '') : 0));
+      (dateKey ? (b[dateKey] ?? '').localeCompare(a[dateKey] ?? '') : catalogPriority(b)-catalogPriority(a)));
   }
   const explorationIds = new Set(['math-history','math-discovery']);
   function renderCatalog({append = false} = {}) {
