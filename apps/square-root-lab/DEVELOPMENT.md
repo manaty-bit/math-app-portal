@@ -16,3 +16,6 @@ Acceptance: independent generator checks >=1000 cases, fixed examples all checke
 ## 2026-12-09 23:00 — v0.3 UX patch
 - Integer/zero answer accepts blank radicand as 1; quick mode immediately advances after correct submission; simplification prompts preserve radical notation even for 0 or 1.
 - Inline JS syntax passed; simulated DOM 35 integer-answer submissions, one quick advance and one radical rendering assertion passed. No real browser test. Existing core unchanged. Main diverged by one commit at inspection; no merge or catalog change. Next: unlike radicals and visual lessons, real browser QA. Publication blocked.
+
+## 2026-12-10 — v0.3 lesson extension
+- Added two fixed learning steps on unlike radicals and the false rule √2+√3=√5; inline JS syntax and numerical inequality checked. No exercise generator changes; 17 lesson steps, 7 generators. No diagram or browser QA. Next: implement multi-term answer entry and generator, visual lessons. Publication remains blocked.
