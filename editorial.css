@@ -57,7 +57,7 @@ select,.search-box { border-radius:2px; }
 .list-heading { margin-block:2.25rem 1rem; }
 .app-grid { gap:1.5rem; }
 .app-card { border:0; border-bottom:1px solid var(--line); border-radius:0; background:transparent; }
-.app-art { height:auto; aspect-ratio:16 / 9; border-radius:2px; }
+.app-art { height:clamp(9rem,15vw,12rem); border-radius:2px; }
 .app-content { padding:1rem 0 1.25rem; gap:.55rem; }
 .app-content h3 { font-size:1.3rem; letter-spacing:-.02em; }
 .app-content p { font-size:.92rem; line-height:1.7; }
@@ -87,5 +87,5 @@ dialog,.detail-grid div { border-radius:3px; }
   .grade-shortcuts button { min-height:4.6rem; }
   .news-section { margin-bottom:1.8rem; }
   .app-grid { gap:1.15rem; }
-  .app-art { height:auto; aspect-ratio:16 / 9; }
+  .app-art { height:10rem; }
 }
