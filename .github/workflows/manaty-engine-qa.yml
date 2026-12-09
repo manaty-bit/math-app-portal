@@ -1,0 +1,42 @@
+name: MANATY ENGINE QA
+on:
+  pull_request:
+    paths:
+      - 'tools/manaty-engine/**'
+      - 'apps/square-root-lab/**'
+      - 'apps.json'
+      - 'scripts/validate.py'
+      - '.github/workflows/manaty-engine-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: manaty-qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Catalog validation
+        run: python3 scripts/validate.py
+      - name: Engine tests
+        run: node tools/manaty-engine/test.cjs
+      - name: ROOT LAB math tests
+        run: |
+          if test -d apps/square-root-lab; then
+            node apps/square-root-lab/test.cjs
+          else
+            echo 'ROOT LAB NOT PRESENT — not tested'
+          fi
+      - name: Install isolated browser test dependency
+        if: ${{ hashFiles('apps/square-root-lab/index.html') != '' }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/manaty-qa" --no-save --ignore-scripts playwright@1.56.1
+          "$RUNNER_TEMP/manaty-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: ROOT LAB real browser tests
+        if: ${{ hashFiles('apps/square-root-lab/index.html') != '' }}
+        run: NODE_PATH="$RUNNER_TEMP/manaty-qa/node_modules" node tools/manaty-engine/root-browser.cjs
