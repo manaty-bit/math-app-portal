@@ -209,7 +209,7 @@
     const supers=s=>'<tspan baseline-shift="super" font-size="65%">'+s+'</tspan>';
     const drawings={
       'math-history': ['sand',()=>line('M40 88H280',green,2)+[55,125,195,265].map((a,i)=>dot(a,88,i===3?orange:green,4)+line('M'+a+' 85V73',green,1.5)).join('')+poly('39,59 55,24 71,59',paper)+line('M107 57L125 23L143 57Z',green,2)+line('M181 22H209M181 57H209M186 22L204 57M204 22L186 57',green,2)+math(265,54,'∫',40,orange)],
-      'math-discovery': ['mint',()=>Array.from({length:5},(_,i)=>Array.from({length:6},(_,j)=>'<rect x="'+(35+j*15)+'" y="'+(15+i*15)+'" width="13" height="13" rx="1" fill="'+(j<=i?green:orange)+'"/>').join('')).join('')+math(214,36,'1 + 2 + ⋯ + '+n,20,green)+math(214,76,'='+n+'('+n+' + 1)',22)+line('M180 81H281',ink,1.5)+math(229,104,'2',22)],
+      'math-discovery': ['mint',()=>Array.from({length:5},(_,i)=>Array.from({length:6},(_,j)=>'<rect x="'+(35+j*15)+'" y="'+(15+i*15)+'" width="13" height="13" rx="1" fill="'+(j<=i?green:orange)+'"/>').join('')).join('')+math(214,36,'1 + 2 + ⋯ + '+n,20,green)+math(152,92,'=',23)+math(229,76,n+'('+n+' + 1)',22)+line('M180 81H278',ink,1.5)+math(229,104,'2',22)],
       'vector-lab': ['sky',()=>line('M70 100H272M70 100L27 63M70 100V9',ink,1.5)+poly('70,100 154,91 219,33 135,42',colors.mint,green,1.8)+arrow(70,100,154,91,blue,3)+arrow(70,100,135,42,orange,3)+arrow(70,100,219,33,green,4)+line('M154 91L219 33M135 42L219 33',green,1.5,'stroke-dasharray="4 4"')+math(152,108,'a',18,blue)+math(101,56,'b',18,orange)+math(235,28,'a + b',20,green)],
       'calc-studio': ['sky',()=>axes(69,100)+'<path d="M99 100L99 97.75Q164 88 229 36L229 100Z" fill="#F4E9C9"/>'+line('M69 100Q159 100 249 19',green,3)+line('M114 100L249 39.25',orange,3)+dot(159,79.75,orange)+math(254,60,'<tspan font-style="italic">f</tspan>′('+x+')',19,orange)+math(198,94,'∫',28,green)],
       'stat-lab': ['sky',()=>line('M35 99H285',ink,1.5)+'<path d="M45 99C99 99 113 14 160 14C207 14 221 99 275 99Z" fill="#FAF9F5"/><path d="M160 14C207 14 221 99 275 99H160Z" fill="#F4E9C9"/>'+line('M45 99C99 99 113 14 160 14C207 14 221 99 275 99',blue,3)+line('M160 14V99',green,1.5,'stroke-dasharray="4 4"')+math(160,115,'μ',16)+math(226,54,'P',23,orange)],
@@ -236,7 +236,7 @@
     };
     const design=drawings[app.id];
     if (!design) return artSvg(app.thumbnail.illustration);
-    return '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="'+colors[design[0]]+'"/><g transform="translate(0 53)" font-family="STIX Two Math, Latin Modern Math, Cambria Math, Times New Roman, serif">'+design[1]()+'</g></svg>';
+    return '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="320" height="180" fill="'+colors[design[0]]+'"/><g transform="translate(12.8 61) scale(.92)" font-family="STIX Two Math, Latin Modern Math, Cambria Math, Times New Roman, serif">'+design[1]()+'</g></svg>';
   }
   function card(app) {
     const available = app.status === 'available';
