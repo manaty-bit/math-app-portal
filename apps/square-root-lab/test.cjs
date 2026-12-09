@@ -18,6 +18,9 @@ seen[kind+"-"+level]=unique.size;
 for(const [args,answer] of [[[0,4,3],[0,1,1]],[[2,12,4],[1,3,1]],[[1,2,-2],[-1,2,2]],[[-6,18,9],[-2,2,1]]])eq(normalize(...args),answer,"edge");
 for(const x of [-1,1.5,NaN,Infinity]){let ok=false;try{simplify(x)}catch{ok=true}assert(ok,"invalid");}
 assert(!check(12,"","3"),"blank");assert(!check(12,"1","12"),"unsimplified");
-return {legacyExhaustive:401,legacySeeded:1000,newSeeded:cases,unique:seen,edge:10};
+
+let sumCases=0;
+for(let level=1;level<=3;level++)for(let seed=0;seed<1000;seed++){const q=api.generateSum(level,seed);const value=q.terms.reduce((s,t)=>s+t.k*Math.sqrt(t.n),0),answer=q.answer.reduce((s,[a,r])=>s+a*Math.sqrt(r),0);assert(Math.abs(value-answer)<1e-9,"sum value");const rows=q.answer.length?q.answer.map(x=>x.map(String)):[["0","1"]];assert(api.checkSum(q,rows)&&api.checkSum(q,[...rows].reverse()),"sum correct");const wrong=rows.map(x=>[...x]);wrong[0][0]=String(Number(wrong[0][0])+1);assert(!api.checkSum(q,wrong),"sum wrong");sumCases++;}
+return {sumCases,legacyExhaustive:401,legacySeeded:1000,newSeeded:cases,unique:seen,edge:10};
 };
 console.log(JSON.stringify(runTests(require("./core.js"),(x,m)=>assert.ok(x,m)),null,2));
