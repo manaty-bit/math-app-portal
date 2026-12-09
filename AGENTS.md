@@ -4,3 +4,5 @@
 - For every mathematical diagram (SVG, Canvas, HTML, print, LaTeX, thumbnails, exercises, proofs, constructions, TEACHING STUDIO), apply [`docs/geometry-label-standard.md`](docs/geometry-label-standard.md) (FIG-LABEL). This is mandatory for new and revised content. Preserve existing mathematical notation and educational rules.
 - Do not position angle or segment labels by arbitrary coordinates. Use measured text bounding boxes, angle bisectors or perpendicular bisectors, and clearance checks. Verify actual rendering; document any unverified cases.
 - For portal thumbnails also read `docs/thumbnail-spec.md`. Follow the existing release process in README.
+
+- FIG-LABEL v1.1 also requires geometric placement of vertex/point names, intersections, axes/ticks/coordinates, curve and function labels, arcs/regions/3D, mathematical marks/dimensions, and chart labels/legends.
