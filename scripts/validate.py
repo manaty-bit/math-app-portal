@@ -71,6 +71,10 @@ def validate(data):
     for identifier, app in apps.items():
         require(nonempty(app["title"]), f"{identifier}: missing title")
         require(app["status"] in {"available", "coming"}, f"{identifier}: invalid status")
+        if "displayPriority" in app:
+            priority = app["displayPriority"]
+            require(type(priority) is int and 0 <= priority <= 100,
+                    f"{identifier}: displayPriority must be an integer from 0 to 100")
         unique_list(app["grades"], GRADES, f"{identifier}.grades")
         unique_list(app["units"], units, f"{identifier}.units")
         require(all(units[unit]["grade"] in app["grades"] for unit in app["units"]),
