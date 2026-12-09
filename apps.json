@@ -457,7 +457,8 @@
         "ja": "数学史 数学者 歴史 探究 数学の発展 リーマン予想 フィールズ賞",
         "en": "Explore the history of mathematics in 72 episodes and 368 slides. Japanese beta.",
         "zh": "通过72个场景和368张幻灯片探索从古代到现代的数学史。日语测试版。"
-      }
+      },
+      "displayPriority": 80
     },
     {
       "id": "math-discovery",
@@ -537,7 +538,8 @@
         "ja": "数学の発見 証明 平方和 三平方の定理 パップス ギュルダン 公式 導出 数学アニメーション",
         "en": "Discover 30 mathematical ideas and visual proofs through interactive animations. Japanese beta.",
         "zh": "通过互动动画探索30个数学主题与直观证明。日语测试版。"
-      }
+      },
+      "displayPriority": 40
     },
     {
       "id": "vector-lab",
@@ -607,7 +609,8 @@
         "ja": "数学C ベクトル 内積 1次独立 係数比較 存在範囲 空間ベクトル 球 外積",
         "en": "Explore vectors, coefficients, dot products, geometric regions and 3D models. Japanese beta.",
         "zh": "通过操作理解系数、点的范围、内积及平面和空间向量。日语测试版。"
-      }
+      },
+      "displayPriority": 28
     },
     {
       "id": "calc-studio",
@@ -677,7 +680,8 @@
         "ja": "数学Ⅱ 微分法 積分法 導関数 接線 増減表 極値 最大値 最小値 定積分 面積",
         "en": "Explore derivatives, tangents, monotonicity, definite integrals and areas. Japanese beta.",
         "zh": "通过互动和练习学习导数、切线、增减表、定积分与面积。日语测试版。"
-      }
+      },
+      "displayPriority": 36
     },
     {
       "id": "stat-lab",
@@ -747,7 +751,8 @@
         "ja": "統計的な推測 確率分布 期待値 分散 標準偏差 正規分布 仮説検定 信頼区間",
         "en": "Learn probability distributions, expectation, variance, normal distributions and statistical inference. Japanese beta.",
         "zh": "通过学习、练习与实验掌握概率分布、期望、方差、正态分布与统计推断。日语测试版。"
-      }
+      },
+      "displayPriority": 32
     },
     {
       "id": "quad-lab",
@@ -821,7 +826,8 @@
         "ja": "２次方程式 ２次方程式 因数分解 平方根 解の公式 たすき掛け 重解",
         "en": "quadratic equations factoring roots quadratic formula",
         "zh": "一元二次方程 因式分解 平方根 求根公式"
-      }
+      },
+      "displayPriority": 84
     },
     {
       "id": "angle-lab",
@@ -886,7 +892,8 @@
         "ja": "角度 対頂角 錯角 同位角 多角形 内角 外角 星形 補助線 証明",
         "en": "angles parallel lines polygons stars proof geometry",
         "zh": "角度 对顶角 同位角 内错角 多边形 内角 外角 星形 证明"
-      }
+      },
+      "displayPriority": 68
     },
     {
       "id": "proportion-quest",
@@ -954,7 +961,8 @@
         "ja": "比例 反比例 座標 対称移動 双曲線 関数 変域 グラフ",
         "en": "direct inverse proportion coordinates symmetry hyperbola functions graph",
         "zh": "正比例 反比例 坐标 对称 双曲线 函数 图像"
-      }
+      },
+      "displayPriority": 72
     },
     {
       "id": "tashihiki-dash",
@@ -1024,7 +1032,8 @@
         "ja": "算数 小学生 小学1年 小学2年 足し算 引き算 数直線 おはじき 繰り上がり 繰り下がり",
         "en": "elementary arithmetic addition subtraction number line counters",
         "zh": "小学 算术 加减法 数轴 计数片"
-      }
+      },
+      "displayPriority": 52
     },
     {
       "id": "proof-rush",
@@ -1088,7 +1097,8 @@
       "updatedAt": null,
       "version": null,
       "history": [],
-      "variants": []
+      "variants": [],
+      "displayPriority": 48
     },
     {
       "id": "detective",
@@ -1152,7 +1162,8 @@
       "updatedAt": null,
       "version": null,
       "history": [],
-      "variants": []
+      "variants": [],
+      "displayPriority": 44
     },
     {
       "id": "proof-builder",
@@ -1226,7 +1237,8 @@
           "sourceUrl": "https://github.com/manaty-bit/shoumei-builder/commit/5bfde41a992a95f8cd62dfb1c9f2aeca7c6f7cfb"
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 64
     },
     {
       "id": "trig-bloom",
@@ -1304,7 +1316,8 @@
           "sourceUrl": "https://github.com/manaty-bit/trig-bloom/commit/dd8a14b398d969679c96e72d2d9ebb7965109d2c"
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 56
     },
     {
       "id": "log-lab",
@@ -1389,7 +1402,8 @@
           "sourceUrl": "https://github.com/manaty-bit/test1/commit/d378e9a4c538818a09d67b7eccfd0a4f5f82b3e7"
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 88
     },
     {
       "id": "number-line-dash",
@@ -1461,7 +1475,8 @@
           "sourceUrl": "https://github.com/manaty-bit/number-line-dash/commit/9bbe727610f29f9934dd174d6c5f65398632843d"
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 76
     },
     {
       "id": "balance-rescue",
@@ -1551,7 +1566,8 @@
           "sourceUrl": "https://github.com/manaty-bit/balance-rescue/commit/151616fad7282ae198be0bd65e6c0aa68da0594a"
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 96
     },
     {
       "id": "line-pilot",
@@ -1659,7 +1675,8 @@
           "sourceUrl": "https://github.com/manaty-bit/line-pilot/commit/f03b562f33490f3eb4a97a536d475f10ef8bca5d"
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 60
     },
     {
       "id": "twin-cipher",
@@ -1825,7 +1842,8 @@
         "ja": "ツインサイファー 加減法 代入法 二元一次 三元一次 連等式 比 比例式",
         "en": "twin cipher elimination substitution simultaneous linear equations ratio proportion",
         "zh": "消元法 代入法 三元一次 连等式 比例"
-      }
+      },
+      "displayPriority": 100
     },
     {
       "id": "proof-steps",
@@ -1909,7 +1927,8 @@
           "sourceUrl": "https://github.com/manaty-bit/proof-steps/commit/91b3eeaec5dd4b48ca0276cb19fc5a43d6f9071a"
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 80
     },
     {
       "id": "function-combo",
@@ -2063,7 +2082,8 @@
         "ja": "ファンクションコンボ 三角関数 指数関数 対数関数 累乗根 方程式 不等式",
         "en": "function combo trigonometry exponents logarithms roots equations inequalities",
         "zh": "三角函数 指数 对数 方根 方程 不等式"
-      }
+      },
+      "displayPriority": 92
     },
     {
       "id": "construct-lab",
@@ -2155,7 +2175,8 @@
         "ja": "作図 コンパス 定規 垂直二等分線 角の二等分線 接線 外接円 内接円 等積変形 対称移動",
         "en": "construction compass straightedge perpendicular bisector angle bisector tangent circumcircle incircle reflection area",
         "zh": "作图 圆规 直尺 垂直平分线 角平分线 切线 外接圆 内切圆 对称 等积变形"
-      }
+      },
+      "displayPriority": 40
     },
     {
       "id": "sequence-lab",
@@ -2220,7 +2241,8 @@
           }
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 24
     },
     {
       "id": "recursion-lab",
@@ -2285,7 +2307,8 @@
           }
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 20
     },
     {
       "id": "probability-flow",
@@ -2351,7 +2374,8 @@
           }
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 16
     },
     {
       "id": "induction-lab",
@@ -2416,7 +2440,8 @@
           }
         }
       ],
-      "variants": []
+      "variants": [],
+      "displayPriority": 12
     }
   ]
 }
