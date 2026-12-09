@@ -191,7 +191,6 @@
     replaceOptions($('sort'), ['recommended','newest'].map(key => new Option(text(key), key)));
   }
   // Approved beta library illustrations. Individual silhouettes, shared 16:9 canvas.
-  // MANATY LAB thumbnail system v1. See docs/thumbnail-spec.md.
   function libraryThumbnail(app) {
     const designs = {
       "math-history": ["#F5E4C2","<rect x=\"24\" y=\"14\" width=\"192\" height=\"107\" rx=\"7\" fill=\"#FCF6E9\" stroke=\"#182E39\" stroke-width=\"2.5\"/><path d=\"M46 99H194\" fill=\"none\" stroke=\"#182E39\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"51\" cy=\"99\" r=\"4\" fill=\"#B98637\" stroke=\"#B98637\" stroke-width=\"1\"/><circle cx=\"120\" cy=\"99\" r=\"4\" fill=\"#B98637\" stroke=\"#B98637\" stroke-width=\"1\"/><circle cx=\"189\" cy=\"99\" r=\"4\" fill=\"#B98637\" stroke=\"#B98637\" stroke-width=\"1\"/><path d=\"M34 80L51 40L68 80Z\" fill=\"#F2D698\" stroke=\"#B98637\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M92 80V46H148V80M91 46L120 26L149 46M86 82H154M105 49V78M120 49V78M135 49V78\" fill=\"none\" stroke=\"#21695C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"189\" y=\"79\" text-anchor=\"middle\" font-family=\"KaTeX_Main, Latin Modern Math, Cambria Math, serif\" font-size=\"52\" font-weight=\"600\" fill=\"#427b9c\">∫</text>"],
