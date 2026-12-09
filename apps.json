@@ -1465,14 +1465,14 @@
     },
     {
       "id": "balance-rescue",
-      "title": "てんびんレスキュー",
+      "title": "BALANCE LAB",
       "status": "available",
       "url": "https://manaty-bit.github.io/balance-rescue/",
       "sourceUrl": "https://github.com/manaty-bit/balance-rescue",
       "description": {
-        "ja": "てんびんの両皿に同じ操作をして、x を救出！ 等式の性質から一次方程式の解き方を学ぼう。",
-        "en": "Apply the same operation to both sides of a balance to rescue x and learn to solve linear equations.",
-        "zh": "对天平两侧进行相同的运算，解救 x，学习一元一次方程的解法。"
+        "ja": "等式の性質で、式を操る。両辺の自由操作、誘導クイズ、ランダム演習で1次方程式を学ぼう。",
+        "en": "Explore equivalent transformations with a balance, guided quizzes and random practice.",
+        "zh": "通过天平自由操作、引导练习和随机练习学习一元一次方程。"
       },
       "grades": [
         "j1"
@@ -1497,14 +1497,14 @@
       },
       "details": {
         "learning": {
-          "ja": "等式の性質を使い、一次方程式を同値変形して解く。",
+          "ja": "等式の性質を使い、整数・小数・分数・文字の項を含む同値変形で1次方程式を解く。",
           "en": "Use properties of equality to solve linear equations through equivalent transformations.",
           "zh": "利用等式的性质，通过等价变形解一元一次方程。"
         },
         "game": {
-          "ja": "クイズ版・落ちゲー版、全6ステージ、60秒チャレンジ。",
-          "en": "Quiz and Balance Drop modes, six stages, and a 60-second challenge.",
-          "zh": "问答模式、卡片下落模式、六个关卡及60秒挑战。"
+          "ja": "てんびん操作・誘導クイズ（共用432問）、ランダム演習864問。最近の出題を避ける抽選、60秒チャレンジ、学習記録。",
+          "en": "Free balance operations and guided quizzes share 432 problems; random practice offers 864. Recent questions are deprioritized. Includes a 60-second challenge and learning records.",
+          "zh": "天平操作和引导练习共432题，随机练习864题，优先抽取近期未出现的题目，包含60秒挑战与学习记录。"
         },
         "classroom": {
           "ja": "両辺に同じ操作をする理由を説明し、式の変形をノートに書く。",
@@ -1520,8 +1520,8 @@
         "nameInput": true
       },
       "publishedAt": "2026-11-25",
-      "updatedAt": "2026-11-25",
-      "version": null,
+      "updatedAt": "2026-12-09",
+      "version": "2.0",
       "history": [
         {
           "date": "2026-11-25",
@@ -1531,6 +1531,15 @@
             "zh": "首次发布，通过操作天平学习一元一次方程。"
           },
           "sourceUrl": "https://github.com/manaty-bit/balance-rescue/commit/844def7f0622c7460084c7141e4e8401e430f1d3"
+        },
+        {
+          "date": "2026-12-09",
+          "summary": {
+            "ja": "Ver.2.0：BALANCE LABに改名。自由操作、分数・文字項、誘導クイズ、問題バンク拡充。",
+            "en": "Version 2.0: renamed to BALANCE LAB; free operations, fractions and variable terms, guided quizzes and expanded question banks.",
+            "zh": "2.0版：更名为BALANCE LAB，新增自由操作、分数和字母项、引导练习及扩充题库。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/balance-rescue/commit/058ee117a38e61608ea84b112bb08e66f4e185a6"
         }
       ],
       "variants": []
