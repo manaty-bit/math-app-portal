@@ -40,4 +40,4 @@ python3 -m http.server 8000
 
 ## サムネイル制作
 
-新規教材・更新時の専用図案は [サムネイル制作仕様書 v1.1](docs/thumbnail-spec.md) に従って `app.js` の `libraryThumbnail` に追加します。現行25件の静的確認用一覧は [thumbnail-preview.html](docs/thumbnail-preview.html)（制作時点のスナップショット）です。公開前にPC・スマホの目視確認を行ってください。
+新規教材・更新時の専用図案は [サムネイル制作仕様書 v1.2](docs/thumbnail-spec.md) に従って `app.js` の `libraryThumbnail` に追加します。現行25件の静的確認用一覧は [thumbnail-preview.html](docs/thumbnail-preview.html)（制作時点のスナップショット）です。公開前にPC・スマホの目視確認を行ってください。
