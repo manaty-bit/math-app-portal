@@ -1,0 +1,6 @@
+# MANATY LAB development instructions
+
+- Read `README.md` and relevant existing production specifications before changes.
+- For every mathematical diagram (SVG, Canvas, HTML, print, LaTeX, thumbnails, exercises, proofs, constructions, TEACHING STUDIO), apply [`docs/geometry-label-standard.md`](docs/geometry-label-standard.md) (FIG-LABEL). This is mandatory for new and revised content. Preserve existing mathematical notation and educational rules.
+- Do not position angle or segment labels by arbitrary coordinates. Use measured text bounding boxes, angle bisectors or perpendicular bisectors, and clearance checks. Verify actual rendering; document any unverified cases.
+- For portal thumbnails also read `docs/thumbnail-spec.md`. Follow the existing release process in README.
