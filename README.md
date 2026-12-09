@@ -37,3 +37,7 @@ python3 -m http.server 8000
 1. 変更をDraft PRで提出し、データ検証、PC・タブレット・スマートフォンでの操作、既存教材のリンクを確認します。
 2. 教員承認後にマージし、GitHub Pagesの `main` / `(root)` の配信成功を確認します。
 3. 既存の公開URLから3言語、検索、詳細、お気に入り、既存の起動リンクを確認します。
+
+## サムネイル制作
+
+新規教材・更新時の専用図案は [サムネイル制作仕様書 v1.0](docs/thumbnail-spec.md) に従って `app.js` の `libraryThumbnail` に追加します。現行25件の静的確認用一覧は [thumbnail-preview.html](docs/thumbnail-preview.html)（制作時点のスナップショット）です。公開前にPC・スマホの目視確認を行ってください。
