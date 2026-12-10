@@ -39,7 +39,7 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  for(let j=1;j<rows.length;j++)await page.locator("#addTerm").click();
  for(let j=0;j<rows.length;j++){await page.locator("#sum"+j+"a").fill(String(rows[j][0]));await page.locator("#sum"+j+"b").fill(rows[j][1]===1?"":String(rows[j][1]));}
  await layout();await page.locator("#submit").click();
- }else{const [a,r,d]=question.answer;await page.locator("#a").fill(String(a));await page.locator("#b").fill(r===1?"":String(r));await page.locator("#d").fill(String(d));await page.locator("#submit").click();}
+ }else{const [a,r,d]=question.answer;await page.locator("#a").fill(String(a));await page.locator("#b").fill(r===1?"":String(r));assert.equal(await page.locator("#d").isVisible(),false);if(d!==1){await page.locator('[data-key="分数"]').click();await page.locator("#d").fill(String(d));await layout();}await page.locator("#submit").click();}
  assert.match(await page.locator("#feedback").innerText(),/正解/);
  assert.equal(await page.evaluate(()=>attempts),before.attempts+1);await layout();flows++;
  }
@@ -72,7 +72,9 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  await layout();regressions++;
  await page.locator("#next").click();
  await page.locator("#kind").selectOption("rationalize");
- await page.locator("#keypad").getByText("分数",{exact:true}).click();
+ assert.equal(await page.locator("#d").isVisible(),false);
+ await page.locator("#a").fill("3");await page.locator("#b").fill("2");
+ await page.locator('[data-key="分数"]').click();assert.equal(await page.locator("#d").isVisible(),true);assert.equal(await page.locator("#d").inputValue(),"");
  assert.equal(await page.locator("#d").evaluate(el=>el===document.activeElement&&el.classList.contains("active-slot")),true);
  await page.locator("#keypad").getByText("2",{exact:true}).click();
  assert.equal(await page.locator("#d").inputValue(),"2");
@@ -83,6 +85,10 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  await page.locator("#keypad").getByText("次の枠",{exact:true}).click();assert.equal(await page.locator("#a").evaluate(el=>el===document.activeElement),true);
  await page.locator("#keypad").getByText("√",{exact:true}).click();assert.equal(await page.locator("#b").evaluate(el=>el===document.activeElement),true);
  await page.locator("#keypad").getByText("8",{exact:true}).click();await page.locator("#keypad").getByText("クリア",{exact:true}).click();assert.equal(await page.locator("#b").inputValue(),"");
+ await page.locator("#b").fill("2");await page.locator('[data-key="分数"]').click();
+ assert.equal(await page.locator("#d").isVisible(),false);assert.equal(await page.locator("#d").inputValue(),"1");assert.equal(await page.locator("#a").inputValue(),"3");assert.equal(await page.locator("#b").inputValue(),"2");
+ await page.locator('[data-key="分数"]').click();assert.equal(await page.locator("#d").inputValue(),"");await page.locator("#submit").click();assert.match(await page.locator("#feedback").innerText(),/入力/);
+ await page.locator("#skip").click();await page.locator("#next").click();assert.equal(await page.locator("#d").isVisible(),false);
  await layout();regressions++;
  await page.locator("#kind").selectOption("compare");
  await page.locator("#style").selectOption("quick");
