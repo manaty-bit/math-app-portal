@@ -55,6 +55,9 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  await layout();await page.locator("#submit").click();
  }else{const [a,r,d]=question.answer;await page.locator("#a").fill(String(a));await page.locator("#b").fill(r===1?"":String(r));assert.equal(await page.locator("#d").isVisible(),false);if(d!==1){await page.locator('[data-key="分数"]').click();await page.locator("#d").fill(String(d));await layout();}await page.locator("#submit").click();}
  assert.match(await page.locator("#feedback").innerText(),/正解/);
+ assert.equal(await page.locator("#feedback").getAttribute("data-state"),"correct");
+ assert.equal(await page.locator("#stats span").count(),4);
+ assert.equal(await page.locator("#stats span").last().locator("b").innerText(),String(await page.evaluate(()=>maxCombo)));
  assert.equal(await page.evaluate(()=>attempts),before.attempts+1);await layout();flows++;
  }
  }
@@ -69,11 +72,13 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  const retryStart=await page.evaluate(()=>({attempts,correct,combo}));
  await page.locator("#submit").click();
  assert.match(await page.locator("#feedback").innerText(),/入力/);
+ assert.equal(await page.locator("#feedback").getAttribute("data-state"),"hint");
  assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo})),retryStart);
  await page.locator("#a").fill(String(retryQ.answer[0]+1));
  await page.locator("#b").fill(String(retryQ.answer[1]));
  await page.locator("#submit").click();
  assert.match(await page.locator("#feedback").innerText(),/もう一度/);
+ assert.equal(await page.locator("#feedback").getAttribute("data-state"),"retry");
  const wrong=await page.evaluate(()=>({attempts,correct,combo}));
  assert.deepEqual(wrong,{attempts:retryStart.attempts+1,correct:retryStart.correct,combo:0});
  await page.locator("#hint").click();await page.locator("#hint").click();
