@@ -2,6 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROOT LAB | MANATY LAB</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef5f1;color:#203b35;font:16px/1.55 system-ui,sans-serif}body.fun{background:#fff1d8}main,header{max-width:900px;margin:auto;padding:12px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:#17634f}h1{font-size:24px;margin:0}button,input,select{font:inherit;border:1px solid #91afa0;border-radius:9px;padding:8px;min-height:44px;color:#203b35;background:white}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #16765d;outline-offset:2px}button.primary,button[aria-pressed="true"]{background:#17634f;color:white}button:disabled{opacity:.55;cursor:default}nav,.actions,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}section{background:white;border:1px solid #d5e3dc;border-radius:16px;padding:clamp(12px,3vw,22px);margin:10px 0}h2{margin:0;font-size:20px}p{margin:8px 0}.math{text-align:center;font-size:clamp(25px,6vw,42px);padding:10px 0;overflow-wrap:anywhere}math{font-family:"Latin Modern Math","Cambria Math",math;max-width:100%}.fields{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}.fields label{display:grid;gap:3px;text-align:center;font-size:13px}.fields input{width:90px;max-width:100%;font-size:22px;text-align:center}.fraction{display:grid;gap:4px}.fraction label+label{border-top:2px solid #203b35;padding-top:4px}.radical{display:flex;align-items:center;gap:2px;font-size:34px}.radical label{border-top:2px solid #203b35;padding-top:4px}.feedback{min-height:48px;background:#eef5f1;padding:10px;border-radius:8px}.stats{display:flex;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.stats span{background:#eef5f1;padding:4px 9px;border-radius:8px}.keypad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px auto;max-width:450px}.keypad button{padding:5px;font-size:20px}.compare{display:flex;gap:8px;justify-content:center}.compare button{min-width:65px;font-size:27px}.controls label{display:grid;gap:3px;font-size:12px;flex:1;min-width:120px}.controls select{width:100%}.muted,footer{font-size:13px;color:#456359}[hidden]{display:none!important}.answer-line{min-height:32px}.cardstep{color:#456359;font-size:13px}.result-list{display:grid;gap:5px}.result-list div{display:flex;justify-content:space-between;border-bottom:1px solid #e1e8e4;padding:5px}.keypad button:last-child{font-size:15px}@media(max-width:480px){main,header{padding:8px}section{padding:12px;margin:8px 0}.fields input{width:74px}.controls{gap:5px}.controls label{min-width:90px}.actions button{flex:1}.keypad{gap:4px}.keypad button{min-height:44px}header small{font-size:11px}h1{font-size:20px}}
+/* Fit MathML to its actual available width without hiding or clipping content. */
+.math{min-width:0;max-width:100%}.math math{max-width:none;display:inline-block}
+.controls label,.controls select,.fields label{min-width:0}
+.controls label{flex:1 1 120px}
+@media(max-width:480px){.controls label{flex:1 1 90px}}
 </style></head><body><header><a href="../../">MANATY LAB</a><h1><button id="home">ROOT LAB</button></h1><button id="theme" aria-pressed="false">SIMPLE</button><small>中3・平方根 / 試作 v0.3</small></header>
 <main><nav aria-label="学習モード"><button id="learn">学習</button><button id="practice">演習</button><button id="end">学習結果</button></nav>
 <section id="lesson"><div id="lessonCount" class="cardstep"></div><h2 id="topic"></h2><div id="example" class="math"></div><p id="explanation"></p><div class="actions"><button id="prev">戻る</button><button id="step" class="primary">次へ</button></div></section>
@@ -59,4 +64,22 @@ function hint(){if(done)return;hints++;const first={sum:"それぞれの根号�
 for(const k of [...allKinds,"random"]){const o=document.createElement("option");o.value=k;o.textContent=names[k];$("kind").append(o);}for(const id of ["a","b","d"]){$(id).addEventListener("focus",()=>focus=id);$(id).addEventListener("input",()=>{if(id==="d")denFresh=false;});}
 for(const key of ["7","8","9","4","5","6","1","2","3","0","−","削除"]){const b=document.createElement("button");b.type="button";b.textContent=key;b.addEventListener("click",()=>{if(done)return;const f=$(focus);if(key==="削除"){f.value=f.value.slice(0,-1);if(focus==="d")denFresh=false;}else if(key==="−"){if(focus==="a"||/^sum\d+a$/.test(focus))f.value=f.value.startsWith("-")?f.value.slice(1):"-"+f.value;}else if(f.value.length<f.maxLength){f.value=(denFresh&&focus==="d"?key:f.value+key);if(focus==="d")denFresh=false;}f.focus();});$("keypad").append(b);}
 $("compare").addEventListener("click",e=>{const b=e.target.closest("button[data-sign]");if(b)submit(b.dataset.sign);});$("answer").addEventListener("submit",e=>{e.preventDefault();submit();});$("hint").onclick=hint;$("next").onclick=newQuestion;$("skip").onclick=()=>{if(done)return;record(false);$("feedback").textContent="解説： "+names[q.kind]+"の手順を確認しよう。";finish();$("worked").hidden=false;};for(const id of ["kind","level","style"])$(id).onchange=newQuestion;$("learn").onclick=()=>mode("lesson");$("practice").onclick=$("resume").onclick=()=>mode("quiz");$("end").onclick=()=>mode("results");$("home").onclick=()=>{i=0;lesson();mode("lesson");};$("prev").onclick=()=>{if(i>0)i--;lesson();};$("step").onclick=()=>{if(i<lessons.length-1){i++;lesson();}else mode("quiz");};$("reset").onclick=()=>{if(!confirm("この画面の学習記録をリセットしますか？"))return;attempts=correct=combo=maxCombo=0;history={};showResults();stats();};$("theme").onclick=()=>{const on=document.body.classList.toggle("fun");$("theme").textContent=on?"FUN":"SIMPLE";$("theme").setAttribute("aria-pressed",String(on));};lesson();mode("lesson");
+function fitMath(){
+ for(const box of document.querySelectorAll(".math")){
+  if(!box.getClientRects().length)continue;
+  const m=box.querySelector("math");if(!m)continue;
+  m.style.fontSize="";
+  const available=box.clientWidth;
+  const natural=m.getBoundingClientRect().width;
+  if(natural>available&&available>0){
+   const base=parseFloat(getComputedStyle(m).fontSize);
+   m.style.fontSize=Math.max(12,base*(available-2)/natural)+"px";
+  }
+ }
+}
+const mathObserver=new MutationObserver(fitMath);
+mathObserver.observe(document.querySelector("main"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+window.addEventListener("resize",fitMath);
+if(document.fonts)document.fonts.ready.then(fitMath);
+fitMath();
 </script></body></html>
