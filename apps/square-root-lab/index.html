@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef5f1;color:#203b35;font:16px/1.55 system-ui,sans-serif}body.fun{background:#fff1d8}main,header{max-width:900px;margin:auto;padding:12px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:#17634f}h1{font-size:24px;margin:0}button,input,select{font:inherit;border:1px solid #91afa0;border-radius:9px;padding:8px;min-height:44px;color:#203b35;background:white}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #16765d;outline-offset:2px}button.primary,button[aria-pressed="true"]{background:#17634f;color:white}button:disabled{opacity:.55;cursor:default}nav,.actions,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}section{background:white;border:1px solid #d5e3dc;border-radius:16px;padding:clamp(12px,3vw,22px);margin:10px 0}h2{margin:0;font-size:20px}p{margin:8px 0}.math{text-align:center;font-size:clamp(25px,6vw,42px);padding:10px 0;overflow-wrap:anywhere}math{font-family:"Latin Modern Math","Cambria Math",math;max-width:100%}.fields{display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap}.fields label{display:grid;gap:3px;text-align:center;font-size:13px}.fields input{width:90px;max-width:100%;font-size:22px;text-align:center}.fraction{display:grid;gap:4px;max-width:100%;min-width:0}.fraction .numerator{display:flex;align-items:flex-end;justify-content:center;gap:6px;min-width:0}.fraction>.denominator{border-top:2px solid #203b35;padding-top:4px;justify-items:center}.fraction .numerator label{min-width:0}.fraction .radical{align-items:flex-end}.fraction .radical span{height:44px;line-height:44px}.radical{display:flex;align-items:center;gap:2px;font-size:34px}.radical label{border-top:2px solid #203b35;padding-top:4px}.feedback{min-height:48px;background:#eef5f1;padding:10px;border-radius:8px}.stats{display:flex;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.stats span{background:#eef5f1;padding:4px 9px;border-radius:8px}.keypad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:10px auto;max-width:450px}.keypad button{padding:5px;font-size:20px}.compare{display:flex;gap:8px;justify-content:center}.compare button{min-width:65px;font-size:27px}.controls label{display:grid;gap:3px;font-size:12px;flex:1;min-width:120px}.controls select{width:100%}.muted,footer{font-size:13px;color:#456359}[hidden]{display:none!important}.answer-line{min-height:32px}.cardstep{color:#456359;font-size:13px}.result-list{display:grid;gap:5px}.result-list div{display:flex;justify-content:space-between;border-bottom:1px solid #e1e8e4;padding:5px}.keypad button:last-child{font-size:15px}@media(max-width:480px){main,header{padding:8px}section{padding:12px;margin:8px 0}.fields input{width:74px}.controls{gap:5px}.controls label{min-width:90px}.actions button{flex:1}.keypad{gap:4px}.keypad button{min-height:44px}header small{font-size:11px}h1{font-size:20px}}
 /* Fit MathML to its actual available width without hiding or clipping content. */
-.math{min-width:0;max-width:100%}.math math{max-width:none;display:inline math}
+.math{min-width:0;max-width:100%;white-space:nowrap;overflow-wrap:normal}.math math{max-width:none;display:inline math;width:max-content;min-width:max-content}
 .controls label,.controls select,.fields label{min-width:0}
 .controls label{flex:1 1 120px}
 @media(max-width:480px){.controls label{flex:1 1 90px}}
@@ -154,15 +154,20 @@ for(const k of [...allKinds,"random"]){const o=document.createElement("option");
 for(const key of ["7","8","9","−","4","5","6","削除","1","2","3","次の枠","0","クリア","√","分数"]){const b=document.createElement("button");b.type="button";b.textContent=key;b.dataset.key=key;if(key==="分数"){b.setAttribute("aria-controls","denominator");b.setAttribute("aria-expanded","false");}b.className=key==="次の枠"?"key-next":["削除","クリア"].includes(key)?"key-edit":["−","√","分数"].includes(key)?"key-op":"";b.addEventListener("click",()=>{if(done)return;const slots=availableSlots();if(!slots.includes(focus))markSlot(slots[0]);if(key==="次の枠"){selectSlot(slots[(slots.indexOf(focus)+1)%slots.length]);return;}if(key==="√"){selectSlot(q.kind==="sum"?focus.replace(/a$/,"b"):"b");return;}if(key==="分数"){if(q.kind!=="sum")setFraction(!fractionMode,true);return;}const f=$(focus);if(key==="クリア"){f.value="";if(focus==="d")denFresh=false;}else if(key==="削除"){f.value=f.value.slice(0,-1);if(focus==="d")denFresh=false;}else if(key==="−"){if(focus==="a"||/^sum\d+a$/.test(focus))f.value=f.value.startsWith("-")?f.value.slice(1):"-"+f.value;}else if(f.value.length<f.maxLength){f.value=(denFresh&&focus==="d"?key:f.value+key);if(focus==="d")denFresh=false;}f.focus();});$("keypad").append(b);}
 $("compare").addEventListener("click",e=>{const b=e.target.closest("button[data-sign]");if(b)submit(b.dataset.sign);});$("answer").addEventListener("submit",e=>{e.preventDefault();if(q&&q.kind!=="compare")submit();});$("hint").onclick=hint;$("next").onclick=newQuestion;$("skip").onclick=()=>{if(done)return;record(false);setFeedback("解説： "+names[q.kind]+"の手順を確認しよう。","hint");finish();$("worked").hidden=false;};for(const id of ["kind","level","style"])$(id).onchange=newQuestion;$("learn").onclick=()=>mode("lesson");$("practice").onclick=$("resume").onclick=()=>mode("quiz");$("end").onclick=()=>mode("results");$("home").onclick=()=>mode("stageHome");$("startLearn").onclick=()=>mode("lesson");function startStage(k,style){$("kind").value=k;$("style").value=style;newQuestion();mode("quiz");}$("startQuick").onclick=()=>startStage("random","quick");$("stageHome").addEventListener("click",e=>{const b=e.target.closest("button[data-stage]");if(b)startStage(b.dataset.stage,"normal");});$("prev").onclick=()=>{if(i>0)i--;lesson();};$("step").onclick=()=>{if($("step").disabled)return;if(i<lessons.length-1){i++;lesson();}else mode("quiz");};$("reset").onclick=()=>{if(!confirm("この画面の学習記録をリセットしますか？"))return;attempts=correct=combo=maxCombo=0;history={};newQuestion();showResults();};$("theme").onclick=()=>{const on=document.body.classList.toggle("fun");$("theme").textContent=on?"FUN":"SIMPLE";$("theme").setAttribute("aria-pressed",String(on));};lesson();mode("stageHome");
 function fitMath(){
- for(const box of document.querySelectorAll(".math")){
+ for(const box of document.querySelectorAll('.math')){
   if(!box.getClientRects().length)continue;
-  const m=box.querySelector("math");if(!m)continue;
-  m.style.fontSize="";
-  const available=box.clientWidth;
-  const natural=m.getBoundingClientRect().width;
-  if(natural>available&&available>0){
-   const base=parseFloat(getComputedStyle(m).fontSize);
-   m.style.fontSize=Math.max(12,base*(available-2)/natural)+"px";
+  const m=box.querySelector('math');if(!m)continue;
+  m.style.fontSize='';
+  for(let i=0;i<6;i++){
+   const r=box.getBoundingClientRect(),left=r.left+box.clientLeft,right=left+box.clientWidth;
+   if(right-left<=4)break;
+   const rects=[m,...m.querySelectorAll('*')].map(e=>e.getBoundingClientRect());
+   const lo=Math.min(...rects.map(x=>x.left)),hi=Math.max(...rects.map(x=>x.right));
+   if(lo>=left-0.5&&hi<=right+0.5)break;
+   const size=parseFloat(getComputedStyle(m).fontSize),span=Math.max(hi-lo,2*Math.max((left+right)/2-lo,hi-(left+right)/2));
+   const next=Math.max(12,size*Math.min(.95,(right-left-4)/span));
+   if(next>=size)break;
+   m.style.fontSize=next+'px';
   }
  }
 }
