@@ -71,6 +71,11 @@ def validate(data):
     for identifier, app in apps.items():
         require(nonempty(app["title"]), f"{identifier}: missing title")
         require(app["status"] in {"available", "coming"}, f"{identifier}: invalid status")
+        if "releaseTier" in app:
+            require(app["releaseTier"] in {"recommended", "beta", "development"},
+                    f"{identifier}: invalid releaseTier")
+            require(app["releaseTier"] == "development" or app["status"] == "available",
+                    f"{identifier}: launchable tier requires available status")
         if "displayPriority" in app:
             priority = app["displayPriority"]
             require(type(priority) is int and 0 <= priority <= 100,
