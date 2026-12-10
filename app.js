@@ -91,7 +91,7 @@
       byGrade:'学年から探す', byUnit:'単元から探す', byPurpose:'学習目的から探す', sortLabel:'表示順', recommended:'おすすめ順（作り込み重視）', newest:'新着順', latest:'更新順',
       favorites:'お気に入り', onlyPublished:'公開済みのみ', clear:'条件をクリア', count:'検索結果 {matches}件 / 公開教材 全{total}本',
       retry:'再試行', more:'さらに表示', loading:'教材一覧を読み込み中です。', fetchError:'教材一覧を読み込めませんでした。接続を確認して再試行してください。', noMatches:'条件に合う教材がありません。検索条件を変更してください。',
-      available:'公開済み', coming:'準備中', details:'詳細を見る', close:'閉じる', addFavorite:'{name}をお気に入りに追加', removeFavorite:'{name}をお気に入りから削除', storageError:'このブラウザではお気に入りを保存できません。', launch:'教材を開く', openApp:'教材を開く（新しいタブ）',
+      tierRecommended:'おすすめ', tierBeta:'β版', tierDevelopment:'開発中', tierRecommendedDesc:'比較的作り込みが進んだ教材です。', tierBetaDesc:'試用版です。改善・検証を続けています。', tierDevelopmentDesc:'開発・品質検証中のため、現在は起動できません。', betaLaunch:'β版を試す', tierCount:'{matches}件', available:'公開済み', coming:'開発中', details:'詳細を見る', close:'閉じる', addFavorite:'{name}をお気に入りに追加', removeFavorite:'{name}をお気に入りから削除', storageError:'このブラウザではお気に入りを保存できません。', launch:'教材を開く', openApp:'教材を開く（新しいタブ）',
       teachers:"安心して使うために", teacherBody:"学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。",
       learning:'学べること', game:'ゲーム内容', stage:'推奨する学習段階', languages:'教材の対応言語', devices:'対応端末', duration:'所要時間の目安', classroom:'授業での活用例', certificate:'賞状・認定証', nameInput:'名前入力', version:'バージョン', history:'更新履歴', variants:'バリエーション',
       unknown:'未確認', yes:'あり', no:'なし', langJa:'日本語', langEn:'英語', langZh:'中国語（簡体字）', reference:'出典'
@@ -102,7 +102,7 @@
       byGrade:'Browse by grade', byUnit:'Browse by topic', byPurpose:'Browse by goal', sortLabel:'Sort by', recommended:'Recommended (development maturity)', newest:'Newest releases', latest:'Latest updates',
       favorites:'Favorites', onlyPublished:'Published only', clear:'Clear filters', count:'{matches} results / {total} published games',
       retry:'Try again', more:'Show more', loading:'Loading the game library…', fetchError:'The game library could not load. Check your connection and try again.', noMatches:'No games match these filters. Try changing your selection.',
-      available:'Published', coming:'In preparation', details:'View details', close:'Close', addFavorite:'Add {name} to favorites', removeFavorite:'Remove {name} from favorites', storageError:'This browser cannot save favorites.', launch:'Open game', openApp:'Open game (new tab)',
+      tierRecommended:'Recommended', tierBeta:'Beta', tierDevelopment:'In development', tierRecommendedDesc:'Our more developed learning resources.', tierBetaDesc:'Trial versions undergoing improvement and testing.', tierDevelopmentDesc:'These resources are not currently available to launch.', betaLaunch:'Try beta', tierCount:'{matches} resources', available:'Published', coming:'In development', details:'View details', close:'Close', addFavorite:'Add {name} to favorites', removeFavorite:'Remove {name} from favorites', storageError:'This browser cannot save favorites.', launch:'Open game', openApp:'Open game (new tab)',
       teachers:"Privacy & certificates", teacherBody:"MANATY LAB is designed not to collect learning activity or entered names on its own servers or use them for AI or machine-learning training. In apps that support certificates, create and save a certificate in your browser to submit as an assignment.",
       learning:'What you’ll learn', game:'How it works', stage:'Recommended learning stage', languages:'Game languages', devices:'Supported devices', duration:'Approximate time', classroom:'Classroom idea', certificate:'Awards and certificates', nameInput:'Name entry', version:'Version', history:'Update history', variants:'Variants',
       unknown:'Unverified', yes:'Yes', no:'No', langJa:'Japanese', langEn:'English', langZh:'Simplified Chinese', reference:'Source'
@@ -113,13 +113,13 @@
       byGrade:'按年级查找', byUnit:'按单元查找', byPurpose:'按学习目标查找', sortLabel:'排序', recommended:'推荐顺序（教材成熟度）', newest:'最新发布', latest:'最近更新',
       favorites:'收藏', onlyPublished:'仅显示已发布', clear:'清除筛选', count:'找到 {matches} 项 / 已发布 {total} 项',
       retry:'重试', more:'显示更多', loading:'正在加载教材列表…', fetchError:'无法加载教材列表。请检查网络连接后重试。', noMatches:'没有符合条件的教材，请调整筛选条件。',
-      available:'已发布', coming:'筹备中', details:'查看详情', close:'关闭', addFavorite:'收藏{name}', removeFavorite:'取消收藏{name}', storageError:'此浏览器无法保存收藏。', launch:'打开教材', openApp:'打开教材（新标签页）',
+      tierRecommended:'推荐', tierBeta:'β 测试版', tierDevelopment:'开发中', tierRecommendedDesc:'开发较成熟的学习教材。', tierBetaDesc:'正在改进与验证的试用版本。', tierDevelopmentDesc:'正在开发与验证，暂不可启动。', betaLaunch:'试用 β 版', tierCount:'{matches} 项', available:'已发布', coming:'开发中', details:'查看详情', close:'关闭', addFavorite:'收藏{name}', removeFavorite:'取消收藏{name}', storageError:'此浏览器无法保存收藏。', launch:'打开教材', openApp:'打开教材（新标签页）',
       teachers:"隐私与证书", teacherBody:"MANATY LAB 的设计不在自有服务器收集学习活动或输入的姓名，也不将其用于 AI 或机器学习训练。支持证书的教材可在浏览器内生成并保存证书，作为作业提交。",
       learning:'学习内容', game:'玩法', stage:'推荐学习阶段', languages:'教材支持的语言', devices:'支持设备', duration:'预计用时', classroom:'课堂活动建议', certificate:'奖状与证书', nameInput:'姓名输入', version:'版本', history:'更新记录', variants:'版本变体',
       unknown:'尚未确认', yes:'有', no:'无', langJa:'日语', langEn:'英语', langZh:'简体中文', reference:'来源'
     }
   };
-  const grades = ['j1','j2','j3','high'];
+  const grades = ['e12','j1','j2','j3','high'];
   const socialUrls = {youtube:null,x:null};
   const languageLabels = {ja:'langJa',en:'langEn',zh:'langZh'};
   const pageSize = 12;
@@ -247,13 +247,20 @@
     if (!design) return artSvg(app.thumbnail.illustration);
     return `<svg viewBox="0 0 240 135" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="240" height="135" fill="${design[0]}"/><g transform="translate(9 5.0625) scale(.925)">${design[1]}</g></svg>`;
   }
+  const tiers = ['recommended','beta','development'];
+  const tierKeys = {recommended:'tierRecommended',beta:'tierBeta',development:'tierDevelopment'};
+  function releaseTier(app) {
+    return app.status === 'available' && ['recommended','beta'].includes(app.releaseTier) ? app.releaseTier : 'development';
+  }
+  function canLaunch(app) { return releaseTier(app) !== 'development' && Boolean(safeUrl(app.url)); }
+  function launchLabel(app) { return text(releaseTier(app) === 'beta' ? 'betaLaunch' : 'launch'); }
   function card(app) {
-    const available = app.status === 'available';
+    const available = canLaunch(app);
     const favorite = state.favorites.has(app.id);
-    return `<article class="app-card" data-app="${esc(app.id)}">
+    return `<article class="app-card tier-${releaseTier(app)}" data-app="${esc(app.id)}">
       <div class="app-art art-${esc(app.thumbnail.accent)}">
         ${libraryThumbnail(app)}
-        <span class="status-chip ${available ? 'published' : ''}">${esc(text(available ? 'available' : 'coming'))}</span>
+        <span class="status-chip ${releaseTier(app) === 'recommended' ? 'published' : ''} tier-chip-${releaseTier(app)}">${esc(text(tierKeys[releaseTier(app)]))}</span>
         <button type="button" class="favorite" data-favorite="${esc(app.id)}" aria-pressed="${favorite}" aria-label="${esc(text(favorite ? 'removeFavorite' : 'addFavorite',{name:app.title}))}"><span aria-hidden="true">${favorite ? '★' : '☆'}</span></button>
       </div>
       <div class="app-content">
@@ -263,7 +270,7 @@
         <ul class="tags">${app.purposes.map(id => `<li>${esc(local(state.purposes.get(id).label))}</li>`).join('')}</ul>
         <p class="game-language">${esc(text('languages'))} · ${esc(languageList(app))}</p>
         <div class="app-actions">
-          ${available ? appLink(app.url,text('launch'),'app-play',text('openApp')) : ''}
+          ${available ? appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp')) : ''}
           <button type="button" class="quiet" data-detail="${esc(app.id)}">${esc(text('details'))}</button>
         </div>
       </div>
@@ -278,41 +285,44 @@
     const tokens = normalize($('searchInput').value).split(/\s+/).filter(Boolean);
     const dateKey = {newest:'publishedAt',latest:'updatedAt'}[$('sort').value];
     return state.apps.filter(app =>
-      (!$('onlyPublished').checked || app.status === 'available') &&
+      (!$('onlyPublished').checked || canLaunch(app)) &&
       (!$('onlyFavorites').checked || state.favorites.has(app.id)) &&
       (!grade || app.grades.includes(grade)) && (!unit || app.units.includes(unit)) &&
       (!purpose || app.purposes.includes(purpose)) &&
       tokens.every(token => app.search.includes(token))
-    ).sort((a,b) => Number(b.status === 'available') - Number(a.status === 'available') ||
+    ).sort((a,b) => tiers.indexOf(releaseTier(a)) - tiers.indexOf(releaseTier(b)) ||
       (dateKey ? (b[dateKey] ?? '').localeCompare(a[dateKey] ?? '') : catalogPriority(b)-catalogPriority(a)));
   }
   const explorationIds = new Set(['math-history','math-discovery']);
-  function renderCatalog({append = false} = {}) {
+  function renderCatalog() {
     const ready = state.status === 'ready';
     const matches = ready ? matchApps() : [];
-    const practice = matches.filter(app => !explorationIds.has(app.id));
-    const exploration = matches.filter(app => explorationIds.has(app.id));
     const status = ready ? (matches.length ? '' : text('noMatches')) : text(state.status === 'error' ? 'fetchError' : 'loading');
     filterIds.forEach(id => $(id).disabled = !ready);
     $('catalogStatus').textContent = status;
     $('catalogStatus').hidden = !status;
     $('retry').hidden = state.status !== 'error';
     $('appCount').hidden = !ready;
-    $('appCount').textContent = ready ? text('practiceCount',{matches:practice.length,total:state.apps.filter(app => app.status === 'available' && !explorationIds.has(app.id)).length}) : '';
-    const offset = append ? $('appGrid').children.length : 0;
-    const markup = practice.slice(offset,state.visible).map(card).join('');
-    if (append) $('appGrid').insertAdjacentHTML('beforeend',markup);
-    else $('appGrid').innerHTML = markup;
-    $('more').hidden = practice.length <= state.visible;
-    $('explorationSection').hidden = !ready || !exploration.length;
-    $('explorationCount').textContent = text('exploreCount',{matches:exploration.length});
-    if (!append) $('explorationGrid').innerHTML = exploration.map(card).join('');
+    $('appCount').textContent = ready ? text('tierCount',{matches:matches.length}) : '';
+    const groups = {recommended:'appGrid',beta:'betaGrid',development:'developmentGrid'};
+    for (const tier of tiers) {
+      const items = matches.filter(app => releaseTier(app) === tier);
+      const practice = items.filter(app => !explorationIds.has(app.id));
+      const exploration = items.filter(app => explorationIds.has(app.id));
+      const section = $(tier + 'Section');
+      section.hidden = !ready || !items.length;
+      $(tier + 'Count').textContent = text('tierCount',{matches:items.length});
+      $(groups[tier]).innerHTML = practice.map(card).join('');
+      const explore = $(tier + 'Explore');
+      explore.hidden = !exploration.length;
+      $(tier + 'ExploreGrid').innerHTML = exploration.map(card).join('');
+    }
+    $('more').hidden = true;
     const fallback = $('catalogFallback');
     if (fallback) fallback.hidden = ready;
-    if (append && practice.length > offset) $('appGrid').children[offset].querySelector('button').focus();
   }
   function renderNews() {
-    const events = state.apps.filter(app => app.status === 'available').map(app => ({app, date:app.publishedAt, label:'newRelease'})).filter(event => event.date).sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
+    const events = state.apps.filter(canLaunch).map(app => ({app, date:app.publishedAt, label:'newRelease'})).filter(event => event.date).sort((a,b) => b.date.localeCompare(a.date)).slice(0,3);
     $('newsList').innerHTML = events.length ? events.map(({app,date,label}) =>
       `<button type="button" class="news-card" data-detail="${esc(app.id)}"><span><time datetime="${esc(date)}">${esc(dateLabel(date))}</time> · <span class="news-label">${esc(text(label))}</span></span><strong>${esc(app.title)}</strong></button>`
     ).join('') : `<p>${esc(text(state.status === 'loading' ? 'loading' : state.status === 'error' ? 'fetchError' : 'noNews'))}</p>`;
@@ -326,11 +336,11 @@
       const label = typeof value === 'boolean' ? text(value ? 'yes' : 'no') : (typeof value === 'string' ? value : local(value));
       return `<div><dt>${esc(text(key))}</dt><dd>${esc(label || text('unknown'))}</dd></div>`;
     };
-    const available = app.status === 'available';
+    const available = canLaunch(app);
     const variants = (available ? app.variants : []).map(variant => `<li>${appLink(variant.url,local(variant.label))}</li>`).join('');
-    $('detailBody').innerHTML = `<dl class="detail-grid">${details.map(row).join('')}</dl>
+    $('detailBody').innerHTML = `<p class="detail-tier">${esc(text(tierKeys[releaseTier(app)]))} · ${esc(text(tierKeys[releaseTier(app)]+'Desc'))}</p><dl class="detail-grid">${details.map(row).join('')}</dl>
       ${variants ? `<h3>${esc(text('variants'))}</h3><ul>${variants}</ul>` : ''}
-      ${available ? `<div class="detail-actions">${appLink(app.url,text('launch'),'app-play',text('openApp'))} ${appLink(app.sourceUrl,text('source'))}</div>` : ''}`;
+      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'))} ${appLink(app.sourceUrl,text('source'))}</div>` : ''}`;
   }
   async function loadCatalog() {
     state.status = 'loading';
@@ -392,7 +402,7 @@
     }
     if ($('onlyFavorites').checked) {
       renderCatalog();
-      ($('appGrid').querySelector('.favorite') ?? $('explorationGrid').querySelector('.favorite') ?? $('onlyFavorites')).focus();
+      (document.querySelector('#apps .app-grid .favorite') ?? $('onlyFavorites')).focus();
       return;
     }
     const favorite = state.favorites.has(app.id);
