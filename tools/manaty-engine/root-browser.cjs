@@ -8,7 +8,7 @@ const {pathToFileURL}=require("node:url");
 const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
 (async()=>{
  if(!fs.existsSync(app)){console.log("ROOT LAB NOT PRESENT — browser gate not applicable to this branch");return;}
- const browser=await chromium.launch({headless:true});let flows=0;
+ const browser=await chromium.launch({headless:true});let flows=0,regressions=0;
  try{
  for(const [width,height] of [[1366,768],[1024,768],[768,1024],[390,844],[320,568],[844,390]]){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
@@ -43,9 +43,64 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  }
  }
  await page.locator("#end").click();assert.match(await page.locator("#summary").innerText(),/24/);await layout();
+
+ // Regression: invalid input, retry, two hints, keypad denominator, quick mode, skip and reset.
+ await page.locator("#resume").click();
+ await page.locator("#style").selectOption("normal");
+ await page.locator("#kind").selectOption("simplify");
+ await page.locator("#level").selectOption("1");
+ const retryQ=await page.evaluate(()=>q);
+ const retryStart=await page.evaluate(()=>({attempts,correct,combo}));
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/入力/);
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo})),retryStart);
+ await page.locator("#a").fill(String(retryQ.answer[0]+1));
+ await page.locator("#b").fill(String(retryQ.answer[1]));
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/もう一度/);
+ const wrong=await page.evaluate(()=>({attempts,correct,combo}));
+ assert.deepEqual(wrong,{attempts:retryStart.attempts+1,correct:retryStart.correct,combo:0});
+ await page.locator("#hint").click();await page.locator("#hint").click();
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo})),wrong);
+ await page.locator("#a").fill(String(retryQ.answer[0]));
+ await page.locator("#b").fill(retryQ.answer[1]===1?"":String(retryQ.answer[1]));
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/正解/);
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo})),{attempts:wrong.attempts+1,correct:wrong.correct+1,combo:1});
+ await layout();regressions++;
+ await page.locator("#next").click();
+ await page.locator("#kind").selectOption("rationalize");
+ await page.locator("#d").focus();
+ await page.locator("#keypad").getByText("2",{exact:true}).click();
+ assert.equal(await page.locator("#d").inputValue(),"2");
+ await page.locator("#keypad").getByText("3",{exact:true}).click();
+ assert.equal(await page.locator("#d").inputValue(),"23");
+ await page.locator("#keypad").getByText("削除",{exact:true}).click();
+ assert.equal(await page.locator("#d").inputValue(),"2");
+ regressions++;
+ await page.locator("#kind").selectOption("compare");
+ await page.locator("#style").selectOption("quick");
+ const quickBefore=await page.evaluate(()=>({q,attempts,correct,seed}));
+ await page.locator("#compare button").filter({hasText:quickBefore.q.answer}).first().click();
+ assert.match(await page.locator("#feedback").innerText(),/正解！ 次の問題/);
+ const quickAfter=await page.evaluate(()=>({attempts,correct,seed,done}));
+ assert.deepEqual(quickAfter,{attempts:quickBefore.attempts+1,correct:quickBefore.correct+1,seed:quickBefore.seed+1,done:false});
+ await layout();regressions++;
+ const skipStart=await page.evaluate(()=>attempts);
+ await page.locator("#skip").click();
+ assert.equal(await page.evaluate(()=>attempts),skipStart+1);
+ assert.equal(await page.locator("#worked").isVisible(),true);
+ assert.equal(await page.locator("#next").isEnabled(),true);
+ await layout();regressions++;
+ await page.locator("#end").click();
+ page.once("dialog",dialog=>dialog.accept());
+ await page.locator("#reset").click();
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo,maxCombo,history})),{attempts:0,correct:0,combo:0,maxCombo:0,history:{}});
+ assert.match(await page.locator("#summary").innerText(),/0 \/ 0/);
+ await layout();regressions++;
  await page.locator("#theme").click();await layout();assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  await page.close();
  }
- console.log(JSON.stringify({rootLabCorrectFlows:flows,viewports:6}));
+ console.log(JSON.stringify({rootLabCorrectFlows:flows,regressionFlows:regressions,viewports:6}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
