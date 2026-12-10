@@ -392,6 +392,7 @@ const aromatic22=(function aromatic22Factory(){
   OH:{atoms:['O','H'],bonds:[[0,1,1]]},
   NH2:{atoms:['N','H','H'],bonds:[[0,1,1],[0,2,1]]},
   Cl:{atoms:['Cl'],bonds:[]},
+  NO2:{atoms:['N','O','O'],bonds:[[0,1,2],[0,2,1]],formal:[1,0,-1]},
   COOH:{atoms:['C','O','O','H'],bonds:[[0,1,2],[0,2,1],[2,3,1]]},
   CHO:{atoms:['C','O','H'],bonds:[[0,1,2],[0,2,1]]},
   OCH3:{atoms:['O','C','H','H','H'],bonds:[[0,1,1],[1,2,1],[1,3,1],[1,4,1]]},
@@ -404,6 +405,7 @@ const aromatic22=(function aromatic22Factory(){
  ['phenol','フェノール','Phenol','苯酚','C6H6O',[[0,'OH']],1],
  ['aniline','アニリン','Aniline','苯胺','C6H7N',[[0,'NH2']],1],
  ['chlorobenzene','クロロベンゼン','Chlorobenzene','氯苯','C6H5Cl',[[0,'Cl']],1],
+ ['nitrobenzene','ニトロベンゼン','Nitrobenzene','硝基苯','C6H5NO2',[[0,'NO2']],1],
  ['benzoic','安息香酸','Benzoic acid','苯甲酸','C7H6O2',[[0,'COOH']],1],
  ['benzaldehyde','ベンズアルデヒド','Benzaldehyde','苯甲醛','C7H6O',[[0,'CHO']],2],
  ['anisole','アニソール','Anisole','苯甲醚','C7H8O',[[0,'OCH3']],2],
@@ -424,10 +426,10 @@ const aromatic22=(function aromatic22Factory(){
   for(let i=0;i<6;i++){
    const g=d.subs.find(s=>s[0]===i)?.[1],theta=-Math.PI/2+i*Math.PI/3,ux=Math.cos(theta),uy=Math.sin(theta),vx=-uy,vy=ux;
    if(!g){link(ring[i],add('H',...xy(i,130)),1);continue}
-   const spec=groups[g],ids=spec.atoms.map((el,j)=>{const depth=j===0?125:el==='H'?174:167,off=j===0?0:((j-1)%3-1)*42;return add(el,300+depth*ux+off*vx,205+depth*uy+off*vy)});
+   const spec=groups[g],ids=spec.atoms.map((el,j)=>{const depth=j===0?125:el==='H'?174:167,off=j===0?0:((j-1)%3-1)*42;const id=add(el,300+depth*ux+off*vx,205+depth*uy+off*vy);atoms.at(-1).formalCharge=spec.formal?.[j]||0;return id});
    link(ring[i],ids[0],1);spec.bonds.forEach(([a,b,n])=>link(ids[a],ids[b],n));
   }
-  for(const a of atoms){a.nonbondingElectrons=builderValence[a.element]-bonds.filter(b=>b.a===a.id||b.b===a.id).reduce((n,b)=>n+b.order,0);a.formalCharge=0;a.e=a.nonbondingElectrons}
+  for(const a of atoms){a.formalCharge=a.formalCharge||0;a.nonbondingElectrons=builderValence[a.element]-bonds.filter(b=>b.a===a.id||b.b===a.id).reduce((n,b)=>n+b.order,0)-a.formalCharge;a.e=a.nonbondingElectrons}
   return {atoms,bonds,charge:0};
  }
  function svg(d){
@@ -447,7 +449,7 @@ const aromatic22=(function aromatic22Factory(){
  const {c,h,bond}=t;let dx=h.x-c.x,dy=h.y-c.y,len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
  s.atoms=s.atoms.filter(a=>a.id!==h.id);s.bonds=s.bonds.filter(b=>b!==bond);
  const ids=spec.atoms.map((el,j)=>{const id='u'+s.next++,dist=j===0?52:el==='H'?103:95,off=j===0?0:((j-1)%3-1)*40;s.atoms.push({id,element:el,e:builderValence[el],x:Math.max(35,Math.min(565,c.x+dist*dx-off*dy)),y:Math.max(35,Math.min(360,c.y+dist*dy+off*dx))});return id});
- builderBond(s.atoms,s.bonds,c.id,ids[0],1);c.e=0;spec.bonds.forEach(([a,b,n])=>builderBond(s.atoms,s.bonds,ids[a],ids[b],n));s.sel=[];return true}
+ builderBond(s.atoms,s.bonds,c.id,ids[0],1);c.e=0;spec.bonds.forEach(([a,b,n])=>builderBond(s.atoms,s.bonds,ids[a],ids[b],n));ids.forEach((id,j)=>{const a=s.atoms.find(x=>x.id===id);const order=s.bonds.filter(b=>b.a===id||b.b===id).reduce((n,b)=>n+b.order,0);a.e=builderValence[a.element]-order-(spec.formal?.[j]||0)});s.sel=[];return true}
  return {data,records,groups,graph,svg,insert,target,substitute};
 })();
 const builderResearch21=(function makeBuilderResearch21(){
@@ -715,7 +717,7 @@ function similar17(bank,q){
  if(q.stage===1){const a=same.find(x=>x.id.endsWith(q.id.endsWith('-outer')?'-outer':'-all'));return a?{prompt:a.prompt,explain:a.explain}:null}
  if(q.stage===2){const sign=q.id.endsWith('+')?'+':'-';const a=same.find(x=>x.id.endsWith(sign));return a?{prompt:a.prompt,explain:a.explain}:null}
  if(q.kind==='coeff')return null; // generic hints remain; cannot omit a worked equation
- const a=same[0];return a?{prompt:a.prompt,explain:a.explain}:null;
+ const a=same[0];return a?{prompt:a.prompt,explain:a.explain,diagram22:a.diagram22}:null;
 }
 
 const courseBank16=buildCourse16({structures,reactions,atomicEntries,chargeOptions,getConfig,parseFormula,compareDipoles,solveReaction});
@@ -759,6 +761,8 @@ function aromaticQuestions22(){
  const desc=d=>d.subs.length?'ベンゼン環に '+d.subs.map(([i,g])=>g==='CHCH2'?'CH=CH2':g).join(' と ')+' が結合。':'置換基をもたないベンゼン環。';
  for(const d of data){
   add(d,'name-formula',d.name[0]+' の分子式はどれ？',d.formula,formulaOptions(d),['ベンゼン環は炭素6個。','環の水素を置換基で置き換えて原子数を数える。'],desc(d)+' 分子式は '+d.formula+'。');
+  const reverseOptions=[d.name[0],...data.filter(x=>x.id!==d.id&&x.formula!==d.formula).sort((a,b)=>Math.abs(a.level-d.level)-Math.abs(b.level-d.level)).slice(0,3).map(x=>x.name[0])];
+  add(d,'formula-name','次のうち、分子式が '+d.formula+' の物質は？',d.name[0],reverseOptions,['それぞれの置換基から原子数を数える。','分子式だけでは一般に異性体を区別できないので、選択肢を比較する。'],d.name[0]+' の分子式は '+d.formula+'。'+desc(d));
   add(d,'structure-name','この構造式の物質名は？',d.name[0],nameOptions(d),['環に結合する置換基の種類を確認。','置換基が2個なら結合位置の関係も確認。'],d.name[0]+'（'+d.formula+'）。'+desc(d),true);
   add(d,'structure-formula','この構造式の分子式は？',d.formula,formulaOptions(d),['骨格式の頂点は炭素。','置換されていない環の炭素には水素が1個ずつ結合。'],d.name[0]+' の分子式は '+d.formula+'。',true);
  }
@@ -905,7 +909,7 @@ const practice19=(function practiceUpgrade19(){
   if(q.kind==='choice')controls=`<div class="course-choices">${options.map((o,i)=>`<button data-choice16="${i}" aria-pressed="${s.answer===o}" ${s.checked?'disabled':''} class="${s.checked&&o===q.answer?'course-right':''}">${courseText16(o)}</button>`).join('')}</div>`;
   else if(q.kind==='number')controls=`<div class="p19-answer"><label class="course-input">答え <input id="courseNum" inputmode="${q.signed?'text':q.decimal?'decimal':'numeric'}" autocomplete="off" maxlength="12" value="${esc(s.answer??'')}" ${s.checked?'disabled':''} aria-label="答え">${esc(q.unit||'')}</label><div class="p19-keypad">${['7','8','9','4','5','6','1','2','3',q.signed?'−':q.decimal?'.':'AC','0','⌫'].map(k=>`<button data-p19-key="${k}" ${s.checked?'disabled':''}>${k}</button>`).join('')}${q.signed||q.decimal?`<button data-p19-key="AC" ${s.checked?'disabled':''}>AC</button>`:''}</div></div>`;
   else {const r=reactions.find(r=>r.id===q.reaction);controls=`<div class="course-coeff p19-equation">${[r.left,r.right].map((side,j)=>side.map((a,i)=>{const k=j?r.left.length+i:i;return `<span class="p19-term"><input data-coeff16="${k}" inputmode="numeric" autocomplete="off" maxlength="5" value="${esc(s.answer?.[k]??'')}" ${s.checked?'disabled':''} aria-label="係数 ${k+1}">${courseFormula16(a.formula)}</span>`}).join('<span>+</span>')).join(`<span>${r.condition_ja?.includes('可逆')?'⇄':'→'}</span>`)}</div><p class="muted">化学式は変えず、係数を入力。1も入力してください。条件・注記：${esc(r.condition_ja||'—')}</p>`}
-  body.innerHTML=`${dashboard19(s)}<div class="course-qmeta"><span>問題 ${s.attempts+(s.checked?0:1)} / ${s.mode==='random'?'∞':s.pool.length}</span><span>正解 ${s.correct}問 · 不正解 ${s.attempts-s.correct}問</span></div>${s.mode==='random'?'':`<progress max="${s.pool.length}" value="${s.index+(s.checked?1:0)}"></progress>`}<div class="p19-tags"><span>${esc(stageName18(q.stage-1))}</span><span>${levels[q.difficulty]}</span><span>${label(q)}</span></div><h2 class="course-prompt">${courseText16(q.prompt)}</h2>${q.diagram22||""}${controls}${s.inputError?'<p class="notice bad" role="alert">解答形式を確認してください。係数は正の整数です。</p>':''}<div class="tools course-actions p19-actions"><button id="courseHint" ${s.checked||s.hints>=q.hints.length?'disabled':''}>ヒント ${s.hints}/${q.hints.length}</button><button id="similar17" ${s.checked||s.similar||!similar?'disabled':''}>類題ヒント</button>${s.checked?'<button id="nextQ" class="active">次の問題 →</button>':'<button id="courseCheck" class="active">答え合わせ</button>'}<button id="courseEnd">学習を終える</button></div>${s.hints?`<div class="notice course-hints">${q.hints.slice(0,s.hints).map((h,i)=>`<p>ヒント ${i+1}：${courseText16(h)}</p>`).join('')}</div>`:''}${s.similar&&similar?`<div class="notice"><strong>類題（解説付き）</strong><p>${courseText16(similar.prompt)}</p><p>${courseText16(similar.explain)}</p></div>`:''}${s.checked?`<div class="notice ${s.ok?'good':'bad'}" role="status" id="courseFeedback"><strong>${s.ok?'正解！':'不正解'}</strong><p>正解：${answer(q)}</p>${courseEq16(q,true)}<p>${courseText16(q.explain)}</p>${q.model||q.reaction?'<button id="p19Inspect">図鑑・反応式で確認</button>':''}</div>`:''}`;
+  body.innerHTML=`${dashboard19(s)}<div class="course-qmeta"><span>問題 ${s.attempts+(s.checked?0:1)} / ${s.mode==='random'?'∞':s.pool.length}</span><span>正解 ${s.correct}問 · 不正解 ${s.attempts-s.correct}問</span></div>${s.mode==='random'?'':`<progress max="${s.pool.length}" value="${s.index+(s.checked?1:0)}"></progress>`}<div class="p19-tags"><span>${esc(stageName18(q.stage-1))}</span><span>${levels[q.difficulty]}</span><span>${label(q)}</span></div><h2 class="course-prompt">${courseText16(q.prompt)}</h2>${q.diagram22||""}${controls}${s.inputError?'<p class="notice bad" role="alert">解答形式を確認してください。係数は正の整数です。</p>':''}<div class="tools course-actions p19-actions"><button id="courseHint" ${s.checked||s.hints>=q.hints.length?'disabled':''}>ヒント ${s.hints}/${q.hints.length}</button><button id="similar17" ${s.checked||s.similar||!similar?'disabled':''}>類題ヒント</button>${s.checked?'<button id="nextQ" class="active">次の問題 →</button>':'<button id="courseCheck" class="active">答え合わせ</button>'}<button id="courseEnd">学習を終える</button></div>${s.hints?`<div class="notice course-hints">${q.hints.slice(0,s.hints).map((h,i)=>`<p>ヒント ${i+1}：${courseText16(h)}</p>`).join('')}</div>`:''}${s.similar&&similar?`<div class="notice"><strong>類題（解説付き）</strong><p>${courseText16(similar.prompt)}</p>${similar.diagram22||''}<p>${courseText16(similar.explain)}</p></div>`:''}${s.checked?`<div class="notice ${s.ok?'good':'bad'}" role="status" id="courseFeedback"><strong>${s.ok?'正解！':'不正解'}</strong><p>正解：${answer(q)}</p>${courseEq16(q,true)}<p>${courseText16(q.explain)}</p>${q.model||q.reaction?'<button id="p19Inspect">図鑑・反応式で確認</button>':''}</div>`:''}`;
   document.querySelectorAll('[data-choice16]').forEach(b=>b.onclick=()=>{if(s.checked)return;s.answer=options[+b.dataset.choice16];s.inputError=false;renderPractice()});
   document.querySelectorAll('[data-p19-key]').forEach(b=>b.onclick=()=>{const el=$('#courseNum');if(s.checked||!el)return;const k=b.dataset.p19Key;el.value=k==='AC'?'':k==='⌫'?el.value.slice(0,-1):k==='−'?(el.value.startsWith('-')?el.value.slice(1):'-'+el.value):k==='.'&&el.value.includes('.')?el.value:(el.value+k).slice(0,12);s.answer=el.value});
   set('courseHint',()=>{courseRead16();s.hints++;renderPractice()});set('similar17',()=>{courseRead16();s.similar=true;renderPractice()});set('courseCheck',courseSubmit16);set('nextQ',courseNext16);set('courseEnd',()=>{s.tab='result';renderPractice()});set('p19Inspect',()=>courseOpen16(q));
