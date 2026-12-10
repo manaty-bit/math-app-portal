@@ -16,8 +16,9 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  const external=[];await page.route(/^https?:\/\//,route=>{external.push(route.request().url());return route.abort();});
  await page.goto(pathToFileURL(app).href);await page.locator("#step").waitFor({state:"visible"});
  async function layout(){
- const sizes=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth}));
- assert(sizes.scroll<=sizes.client+1,JSON.stringify({width,height,...sizes}));
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+ const sizes=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,overflow:[...document.querySelectorAll("main *,header *")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right})),math:[...document.querySelectorAll(".math")].filter(e=>e.getClientRects().length).map(e=>({id:e.id,width:e.clientWidth,formula:e.querySelector("math")?.getBoundingClientRect().width}))}));
+ assert(sizes.scroll<=sizes.client+1 && sizes.math.every(m=>!m.formula||m.formula<=m.width+1),JSON.stringify({width,height,...sizes}));
  }
  await layout();await page.locator("#step").click();await page.locator("#prev").click();await page.locator("#practice").click();
  for(const kind of ["simplify","compare","multiply","divide","add","subtract","rationalize","sum"]){
