@@ -19,3 +19,7 @@ Acceptance: independent generator checks >=1000 cases, fixed examples all checke
 
 ## 2026-12-10 — v0.3 lesson extension
 - Added two fixed learning steps on unlike radicals and the false rule √2+√3=√5; inline JS syntax and numerical inequality checked. No exercise generator changes; 17 lesson steps, 7 generators. No diagram or browser QA. Next: implement multi-term answer entry and generator, visual lessons. Publication remains blocked.
+
+## 2026-12-10 — browser QA repair
+- v0.3: 17 learning steps, 8 exercise areas including multi-term sums, 3 levels. ENGINE QA integrated in PR #79; native CI math and engine tests passed on 1edd670. Browser run 48429308397 failed at 390×844 after submission: document width 457 vs 390. Portal smoke passed. See https://github.com/manaty-bit/math-app-portal/actions/runs/48429308397 .
+- Applied measured MathML fitting and flexible controls in index.html (1863990), without hiding overflow. Inline JS syntax passed. Enhanced browser diagnostics to check formula width and list overflowing elements; syntax passed. New CI result pending; do not claim fix verified. No diagram added; FIG-LABEL v1.1 and README checked. Teacher approval, thumbnail, visual inspection, fixed lesson audit, typography and deployment remain outstanding. Next: inspect new CI and repair any remaining overflow; extend wrong-answer/keypad/quick/reset tests. No catalog or main changes.
