@@ -14,7 +14,18 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  const external=[];await page.route(/^https?:\/\//,route=>{external.push(route.request().url());return route.abort();});
- await page.goto(pathToFileURL(app).href);await page.locator("#step").waitFor({state:"visible"});
+ await page.goto(pathToFileURL(app).href);await page.locator("#stageHome").waitFor({state:"visible"});
+ assert.equal(await page.locator("#stageHome button[data-stage]").count(),9);
+ for(const k of ["simplify","compare","multiply","divide","add","subtract","rationalize","sum","random"]){
+  await page.locator('#stageHome [data-stage="'+k+'"]').click();
+  assert.equal(await page.locator("#quiz").isVisible(),true);
+  assert.equal(await page.locator("#kind").inputValue(),k);
+  assert.equal(await page.locator("#style").inputValue(),"normal");
+  await page.locator("#home").click();
+ }
+ await page.locator("#startQuick").click();
+ assert.equal(await page.locator("#kind").inputValue(),"random");assert.equal(await page.locator("#style").inputValue(),"quick");
+ await page.locator("#home").click();await page.locator("#startLearn").click();await page.locator("#step").waitFor({state:"visible"});
  async function layout(){
  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
  const sizes=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,overflow:[...document.querySelectorAll("main *,header *")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right})),math:[...document.querySelectorAll(".math")].filter(e=>e.getClientRects().length).map(e=>({id:e.id,width:e.clientWidth,formula:e.querySelector("math")?.getBoundingClientRect().width}))}));
@@ -22,6 +33,7 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  const root=await page.evaluate(()=>{const input=document.querySelector("#b"),svg=document.querySelector(".radical-stroke");if(!input?.getClientRects().length)return null;const b=input.getBoundingClientRect(),p=svg.querySelector("path"),ctm=p.getScreenCTM(),point=(x,y)=>new DOMPoint(x,y).matrixTransform(ctm);const start=point(27,2),end=point(119,2),bottom=point(15,47);return {d:p.getAttribute("d"),paths:svg.querySelectorAll("path").length,startX:start.x,endX:end.x,startY:start.y,endY:end.y,bottomX:bottom.x,bottomY:bottom.y,left:b.left,right:b.right,top:b.top,bottom:b.bottom};});
  if(root){assert.equal(root.paths,1);assert.equal(root.d,"M2 27 H8 L15 47 L27 2 H119");assert(Math.abs(root.startY-root.endY)<0.5 && root.startY<=root.top-2 && root.startY>=root.top-8 && root.startX<=root.left+1 && root.endX>=root.right-2 && root.bottomX<root.left && root.bottomY<=root.bottom+1 && root.bottomY>root.top,JSON.stringify({width,height,root}));}
  }
+ await page.locator("#home").click();await layout();await page.locator("#startLearn").click();
  const lessonTotal=await page.evaluate(()=>lessons.length);assert.equal(lessonTotal,50);assert.equal(await page.evaluate(()=>introLessons.length),15);
  for(let j=0;j<lessonTotal;j++){assert.equal(await page.locator("#lessonCount").innerText(),(j+1)+" / "+lessonTotal);assert.equal(await page.locator("#example math").count(),1);if([2,3,4,5,12].includes(j)){assert.equal(await page.locator("#lessonAnswer").isVisible(),false);assert.equal(await page.locator("#explanation").isVisible(),false);assert.equal(await page.locator("#step").isEnabled(),false);await page.locator("#lessonReveal").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),true);assert.equal(await page.locator("#lessonAnswer math").count(),1);assert.equal(await page.locator("#explanation").isVisible(),true);assert.equal(await page.locator("#step").isEnabled(),true);if(j===5)assert.equal(await page.locator("#lessonAnswer math").textContent(),"0");await layout();}await layout();lessonFlows++;if(j<lessonTotal-1)await page.locator("#step").click();}
  await page.locator("#lessonJump").selectOption("0");assert.equal(await page.locator("#lessonCount").innerText(),"1 / "+lessonTotal);assert.match(await page.locator("#lessonPrompt").innerText(),/かけ算/);await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),false);await page.locator("#lessonReveal").click();await page.locator("#prev").click();await page.locator("#step").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),false);await page.locator("#lessonJump").selectOption({label:await page.locator("#lessonJump option").last().textContent()});while(await page.evaluate(()=>i<lessons.length-1))await page.locator("#step").click();await page.locator("#prev").click();assert.equal(await page.locator("#lessonCount").innerText(),(lessonTotal-1)+" / "+lessonTotal);await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#quiz").isVisible(),true);
