@@ -1,0 +1,111 @@
+"use strict";
+// Explicit opt-in browser suite for ROOT LAB. No student data or external requests.
+const assert=require("node:assert/strict");
+const {chromium}=require("playwright");
+const fs=require("node:fs");
+const path=require("node:path");
+const {pathToFileURL}=require("node:url");
+const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
+(async()=>{
+ if(!fs.existsSync(app)){console.log("ROOT LAB NOT PRESENT — browser gate not applicable to this branch");return;}
+ const browser=await chromium.launch({headless:true});let flows=0,regressions=0,lessonFlows=0,randomFlows=0;
+ try{
+ for(const [width,height] of [[1366,768],[1024,768],[768,1024],[390,844],[320,568],[844,390]]){
+ const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+ const errors=[];page.on("pageerror",e=>errors.push(e.message));
+ const external=[];await page.route(/^https?:\/\//,route=>{external.push(route.request().url());return route.abort();});
+ await page.goto(pathToFileURL(app).href);await page.locator("#step").waitFor({state:"visible"});
+ async function layout(){
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(resolve)));
+ const sizes=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,overflow:[...document.querySelectorAll("main *,header *")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right})),math:[...document.querySelectorAll(".math")].filter(e=>e.getClientRects().length).map(e=>({id:e.id,width:e.clientWidth,formula:e.querySelector("math")?.getBoundingClientRect().width}))}));
+ assert(sizes.scroll<=sizes.client+1 && sizes.math.every(m=>!m.formula||m.formula<=m.width+1),JSON.stringify({width,height,...sizes}));
+ }
+ for(let j=0;j<17;j++){assert.equal(await page.locator("#lessonCount").innerText(),(j+1)+" / 17");assert.equal(await page.locator("#example math").count(),1);await layout();lessonFlows++;if(j<16)await page.locator("#step").click();}
+ await page.locator("#prev").click();assert.equal(await page.locator("#lessonCount").innerText(),"16 / 17");await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#quiz").isVisible(),true);
+ for(const kind of ["simplify","compare","multiply","divide","add","subtract","rationalize","sum"]){
+ for(const level of ["1","2","3"]){
+ await page.locator("#style").selectOption({index:0});
+ await page.locator("#kind").selectOption(kind);await page.locator("#level").selectOption(level);
+ // q is the app's current question. Derive expected answers independently in the node unit suite.
+ const question=await page.evaluate(()=>q);
+ const before=await page.evaluate(()=>({attempts,combo}));
+ await page.locator("#hint").click();await page.locator("#hint").click();
+ assert.deepEqual(await page.evaluate(()=>({attempts,combo})),before);
+ await layout();
+ if(kind==="compare"){await page.locator("#compare button").filter({hasText:question.answer}).first().click();}
+ else if(kind==="sum"){
+ const rows=question.answer.length?question.answer:[[0,1]];
+ for(let j=1;j<rows.length;j++)await page.locator("#addTerm").click();
+ for(let j=0;j<rows.length;j++){await page.locator("#sum"+j+"a").fill(String(rows[j][0]));await page.locator("#sum"+j+"b").fill(rows[j][1]===1?"":String(rows[j][1]));}
+ await layout();await page.locator("#submit").click();
+ }else{const [a,r,d]=question.answer;await page.locator("#a").fill(String(a));await page.locator("#b").fill(r===1?"":String(r));await page.locator("#d").fill(String(d));await page.locator("#submit").click();}
+ assert.match(await page.locator("#feedback").innerText(),/正解/);
+ assert.equal(await page.evaluate(()=>attempts),before.attempts+1);await layout();flows++;
+ }
+ }
+ await page.locator("#end").click();assert.match(await page.locator("#summary").innerText(),/24/);await layout();
+
+ // Regression: invalid input, retry, two hints, keypad denominator, quick mode, skip and reset.
+ await page.locator("#resume").click();
+ await page.locator("#style").selectOption("normal");
+ await page.locator("#kind").selectOption("simplify");
+ await page.locator("#level").selectOption("1");
+ const retryQ=await page.evaluate(()=>q);
+ const retryStart=await page.evaluate(()=>({attempts,correct,combo}));
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/入力/);
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo})),retryStart);
+ await page.locator("#a").fill(String(retryQ.answer[0]+1));
+ await page.locator("#b").fill(String(retryQ.answer[1]));
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/もう一度/);
+ const wrong=await page.evaluate(()=>({attempts,correct,combo}));
+ assert.deepEqual(wrong,{attempts:retryStart.attempts+1,correct:retryStart.correct,combo:0});
+ await page.locator("#hint").click();await page.locator("#hint").click();
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo})),wrong);
+ await page.locator("#a").fill(String(retryQ.answer[0]));
+ await page.locator("#b").fill(retryQ.answer[1]===1?"":String(retryQ.answer[1]));
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/正解/);
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo})),{attempts:wrong.attempts+1,correct:wrong.correct+1,combo:1});
+ await layout();regressions++;
+ await page.locator("#next").click();
+ await page.locator("#kind").selectOption("rationalize");
+ await page.locator("#d").focus();
+ await page.locator("#keypad").getByText("2",{exact:true}).click();
+ assert.equal(await page.locator("#d").inputValue(),"2");
+ await page.locator("#keypad").getByText("3",{exact:true}).click();
+ assert.equal(await page.locator("#d").inputValue(),"23");
+ await page.locator("#keypad").getByText("削除",{exact:true}).click();
+ assert.equal(await page.locator("#d").inputValue(),"2");
+ regressions++;
+ await page.locator("#kind").selectOption("compare");
+ await page.locator("#style").selectOption("quick");
+ const quickBefore=await page.evaluate(()=>({q,attempts,correct,seed}));
+ await page.locator("#compare button").filter({hasText:quickBefore.q.answer}).first().click();
+ assert.match(await page.locator("#feedback").innerText(),/正解！ 次の問題/);
+ const quickAfter=await page.evaluate(()=>({attempts,correct,seed,done}));
+ assert.deepEqual(quickAfter,{attempts:quickBefore.attempts+1,correct:quickBefore.correct+1,seed:quickBefore.seed+1,done:false});
+ await layout();regressions++;
+ const skipStart=await page.evaluate(()=>attempts);
+ await page.locator("#skip").click();
+ assert.equal(await page.evaluate(()=>attempts),skipStart+1);
+ assert.equal(await page.locator("#worked").isVisible(),true);
+ assert.equal(await page.locator("#next").isEnabled(),true);
+ await layout();regressions++;
+ await page.locator("#end").click();
+ page.once("dialog",dialog=>dialog.accept());
+ await page.locator("#reset").click();
+ assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo,maxCombo,history})),{attempts:0,correct:0,combo:0,maxCombo:0,history:{}});
+ assert.match(await page.locator("#summary").innerText(),/0 \/ 0/);
+ await page.locator("#resume").click();assert.equal(await page.evaluate(()=>done),false);assert.equal(await page.locator("#skip").isEnabled(),true);
+ await page.locator("#style").selectOption("normal");await page.locator("#kind").selectOption("random");
+ const seen=new Set();for(let j=0;j<8;j++){seen.add(await page.evaluate(()=>q.kind));await layout();await page.locator("#skip").click();await page.locator("#next").click();randomFlows++;}
+ assert.equal(seen.size,8);
+ await layout();regressions++;
+ await page.locator("#theme").click();await layout();assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ await page.close();
+ }
+ console.log(JSON.stringify({rootLabCorrectFlows:flows,regressionFlows:regressions,lessonFlows,randomFlows,viewports:6}));
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

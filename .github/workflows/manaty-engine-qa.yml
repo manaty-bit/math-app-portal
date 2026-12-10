@@ -1,0 +1,74 @@
+name: MANATY ENGINE QA
+on:
+  pull_request:
+    paths:
+      - 'tools/manaty-engine/**'
+      - 'apps/square-root-lab/**'
+      - 'apps.json'
+      - 'scripts/validate.py'
+      - '.github/workflows/manaty-engine-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: manaty-qa-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Release preflight unit tests
+        if: ${{ hashFiles('tools/manaty-engine/test_preflight.py') != '' }}
+        working-directory: tools/manaty-engine
+        run: python3 -m unittest -v test_preflight
+      - name: PR integration tree verification
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # A PR event can contain an older base SHA than the generated merge commit.
+          # Verify the actual checked-out merge commit using its two parents.
+          read -r merge_sha base_sha head_sha extra <<< "$(git rev-list --parents -n 1 HEAD)"
+          test -n "$base_sha" && test -n "$head_sha" && test -z "$extra"
+          test "$head_sha" = "$EVENT_HEAD_SHA" || { echo "PR head differs from tested merge parent"; exit 1; }
+          if test "$base_sha" != "$EVENT_BASE_SHA"; then
+            echo "Event base differs from tested merge parent; validating actual checkout base $base_sha (event $EVENT_BASE_SHA)"
+          fi
+          echo "Tested merge=$merge_sha base=$base_sha head=$head_sha"
+          python3 tools/manaty-engine/preflight.py "$base_sha" "$head_sha" > "$RUNNER_TEMP/manaty-preflight.json" || { cat "$RUNNER_TEMP/manaty-preflight.json"; exit 1; }
+          cat "$RUNNER_TEMP/manaty-preflight.json"
+          python3 - <<'PY'
+          import json, os, subprocess
+          with open(os.path.join(os.environ['RUNNER_TEMP'], 'manaty-preflight.json')) as f:
+              result = json.load(f)
+          assert result['merge_tree_clean'] and result['release_approved'] is False
+          expected = result['details'].splitlines()[0]
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+          assert expected == actual, (expected, actual)
+          print('PASS: virtual merge tree matches checked-out integration tree')
+          PY
+      - name: Catalog validation
+        run: python3 scripts/validate.py
+      - name: Engine tests
+        run: node tools/manaty-engine/test.cjs
+      - name: ROOT LAB math tests
+        run: |
+          if test -d apps/square-root-lab; then
+            node apps/square-root-lab/test.cjs
+          else
+            echo 'ROOT LAB NOT PRESENT — not tested'
+          fi
+      - name: Install isolated browser test dependency
+        if: ${{ hashFiles('apps/square-root-lab/index.html') != '' }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/manaty-qa" --no-save --ignore-scripts playwright@1.56.1
+          "$RUNNER_TEMP/manaty-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: ROOT LAB real browser tests
+        if: ${{ hashFiles('apps/square-root-lab/index.html') != '' }}
+        run: NODE_PATH="$RUNNER_TEMP/manaty-qa/node_modules" node tools/manaty-engine/root-browser.cjs
