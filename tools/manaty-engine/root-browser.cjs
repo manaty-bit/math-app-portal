@@ -8,7 +8,7 @@ const {pathToFileURL}=require("node:url");
 const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
 (async()=>{
  if(!fs.existsSync(app)){console.log("ROOT LAB NOT PRESENT — browser gate not applicable to this branch");return;}
- const browser=await chromium.launch({headless:true});let flows=0,regressions=0;
+ const browser=await chromium.launch({headless:true});let flows=0,regressions=0,lessonFlows=0,randomFlows=0;
  try{
  for(const [width,height] of [[1366,768],[1024,768],[768,1024],[390,844],[320,568],[844,390]]){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
@@ -20,7 +20,8 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  const sizes=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,overflow:[...document.querySelectorAll("main *,header *")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>document.documentElement.clientWidth+1).slice(0,12).map(e=>({tag:e.tagName,id:e.id,right:e.getBoundingClientRect().right})),math:[...document.querySelectorAll(".math")].filter(e=>e.getClientRects().length).map(e=>({id:e.id,width:e.clientWidth,formula:e.querySelector("math")?.getBoundingClientRect().width}))}));
  assert(sizes.scroll<=sizes.client+1 && sizes.math.every(m=>!m.formula||m.formula<=m.width+1),JSON.stringify({width,height,...sizes}));
  }
- await layout();await page.locator("#step").click();await page.locator("#prev").click();await page.locator("#practice").click();
+ for(let j=0;j<17;j++){assert.equal(await page.locator("#lessonCount").innerText(),(j+1)+" / 17");assert.equal(await page.locator("#example math").count(),1);await layout();lessonFlows++;if(j<16)await page.locator("#step").click();}
+ await page.locator("#prev").click();assert.equal(await page.locator("#lessonCount").innerText(),"16 / 17");await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#quiz").isVisible(),true);
  for(const kind of ["simplify","compare","multiply","divide","add","subtract","rationalize","sum"]){
  for(const level of ["1","2","3"]){
  await page.locator("#style").selectOption({index:0});
@@ -97,10 +98,14 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  await page.locator("#reset").click();
  assert.deepEqual(await page.evaluate(()=>({attempts,correct,combo,maxCombo,history})),{attempts:0,correct:0,combo:0,maxCombo:0,history:{}});
  assert.match(await page.locator("#summary").innerText(),/0 \/ 0/);
+ await page.locator("#resume").click();assert.equal(await page.evaluate(()=>done),false);assert.equal(await page.locator("#skip").isEnabled(),true);
+ await page.locator("#style").selectOption("normal");await page.locator("#kind").selectOption("random");
+ const seen=new Set();for(let j=0;j<8;j++){seen.add(await page.evaluate(()=>q.kind));await layout();await page.locator("#skip").click();await page.locator("#next").click();randomFlows++;}
+ assert.equal(seen.size,8);
  await layout();regressions++;
  await page.locator("#theme").click();await layout();assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  await page.close();
  }
- console.log(JSON.stringify({rootLabCorrectFlows:flows,regressionFlows:regressions,viewports:6}));
+ console.log(JSON.stringify({rootLabCorrectFlows:flows,regressionFlows:regressions,lessonFlows,randomFlows,viewports:6}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
