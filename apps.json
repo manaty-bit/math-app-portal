@@ -458,7 +458,8 @@
         "en": "Explore the history of mathematics in 72 episodes and 368 slides. Japanese beta.",
         "zh": "通过72个场景和368张幻灯片探索从古代到现代的数学史。日语测试版。"
       },
-      "displayPriority": 80
+      "displayPriority": 80,
+      "releaseTier": "beta"
     },
     {
       "id": "math-discovery",
@@ -539,7 +540,8 @@
         "en": "Discover 30 mathematical ideas and visual proofs through interactive animations. Japanese beta.",
         "zh": "通过互动动画探索30个数学主题与直观证明。日语测试版。"
       },
-      "displayPriority": 40
+      "displayPriority": 40,
+      "releaseTier": "development"
     },
     {
       "id": "vector-lab",
@@ -610,7 +612,8 @@
         "en": "Explore vectors, coefficients, dot products, geometric regions and 3D models. Japanese beta.",
         "zh": "通过操作理解系数、点的范围、内积及平面和空间向量。日语测试版。"
       },
-      "displayPriority": 28
+      "displayPriority": 28,
+      "releaseTier": "development"
     },
     {
       "id": "calc-studio",
@@ -681,7 +684,8 @@
         "en": "Explore derivatives, tangents, monotonicity, definite integrals and areas. Japanese beta.",
         "zh": "通过互动和练习学习导数、切线、增减表、定积分与面积。日语测试版。"
       },
-      "displayPriority": 36
+      "displayPriority": 36,
+      "releaseTier": "development"
     },
     {
       "id": "stat-lab",
@@ -752,7 +756,8 @@
         "en": "Learn probability distributions, expectation, variance, normal distributions and statistical inference. Japanese beta.",
         "zh": "通过学习、练习与实验掌握概率分布、期望、方差、正态分布与统计推断。日语测试版。"
       },
-      "displayPriority": 32
+      "displayPriority": 32,
+      "releaseTier": "development"
     },
     {
       "id": "quad-lab",
@@ -827,7 +832,8 @@
         "en": "quadratic equations factoring roots quadratic formula",
         "zh": "一元二次方程 因式分解 平方根 求根公式"
       },
-      "displayPriority": 84
+      "displayPriority": 84,
+      "releaseTier": "recommended"
     },
     {
       "id": "angle-lab",
@@ -893,7 +899,8 @@
         "en": "angles parallel lines polygons stars proof geometry",
         "zh": "角度 对顶角 同位角 内错角 多边形 内角 外角 星形 证明"
       },
-      "displayPriority": 68
+      "displayPriority": 68,
+      "releaseTier": "beta"
     },
     {
       "id": "proportion-quest",
@@ -962,7 +969,8 @@
         "en": "direct inverse proportion coordinates symmetry hyperbola functions graph",
         "zh": "正比例 反比例 坐标 对称 双曲线 函数 图像"
       },
-      "displayPriority": 72
+      "displayPriority": 72,
+      "releaseTier": "recommended"
     },
     {
       "id": "tashihiki-dash",
@@ -1033,7 +1041,8 @@
         "en": "elementary arithmetic addition subtraction number line counters",
         "zh": "小学 算术 加减法 数轴 计数片"
       },
-      "displayPriority": 52
+      "displayPriority": 52,
+      "releaseTier": "beta"
     },
     {
       "id": "proof-rush",
@@ -1098,7 +1107,8 @@
       "version": null,
       "history": [],
       "variants": [],
-      "displayPriority": 48
+      "displayPriority": 48,
+      "releaseTier": "development"
     },
     {
       "id": "detective",
@@ -1163,7 +1173,8 @@
       "version": null,
       "history": [],
       "variants": [],
-      "displayPriority": 44
+      "displayPriority": 44,
+      "releaseTier": "development"
     },
     {
       "id": "proof-builder",
@@ -1238,7 +1249,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 64
+      "displayPriority": 64,
+      "releaseTier": "development"
     },
     {
       "id": "trig-bloom",
@@ -1317,7 +1329,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 56
+      "displayPriority": 56,
+      "releaseTier": "beta"
     },
     {
       "id": "log-lab",
@@ -1403,7 +1416,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 88
+      "displayPriority": 88,
+      "releaseTier": "recommended"
     },
     {
       "id": "number-line-dash",
@@ -1476,7 +1490,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 76
+      "displayPriority": 76,
+      "releaseTier": "recommended"
     },
     {
       "id": "balance-rescue",
@@ -1567,7 +1582,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 96
+      "displayPriority": 96,
+      "releaseTier": "recommended"
     },
     {
       "id": "line-pilot",
@@ -1676,7 +1692,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 60
+      "displayPriority": 60,
+      "releaseTier": "beta"
     },
     {
       "id": "twin-cipher",
@@ -1843,7 +1860,8 @@
         "en": "twin cipher elimination substitution simultaneous linear equations ratio proportion",
         "zh": "消元法 代入法 三元一次 连等式 比例"
       },
-      "displayPriority": 100
+      "displayPriority": 100,
+      "releaseTier": "recommended"
     },
     {
       "id": "proof-steps",
@@ -1928,7 +1946,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 80
+      "displayPriority": 80,
+      "releaseTier": "beta"
     },
     {
       "id": "function-combo",
@@ -2083,7 +2102,8 @@
         "en": "function combo trigonometry exponents logarithms roots equations inequalities",
         "zh": "三角函数 指数 对数 方根 方程 不等式"
       },
-      "displayPriority": 92
+      "displayPriority": 92,
+      "releaseTier": "recommended"
     },
     {
       "id": "construct-lab",
@@ -2176,7 +2196,8 @@
         "en": "construction compass straightedge perpendicular bisector angle bisector tangent circumcircle incircle reflection area",
         "zh": "作图 圆规 直尺 垂直平分线 角平分线 切线 外接圆 内切圆 对称 等积变形"
       },
-      "displayPriority": 40
+      "displayPriority": 40,
+      "releaseTier": "beta"
     },
     {
       "id": "sequence-lab",
@@ -2242,7 +2263,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 24
+      "displayPriority": 24,
+      "releaseTier": "development"
     },
     {
       "id": "recursion-lab",
@@ -2308,7 +2330,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 20
+      "displayPriority": 20,
+      "releaseTier": "development"
     },
     {
       "id": "probability-flow",
@@ -2375,7 +2398,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 16
+      "displayPriority": 16,
+      "releaseTier": "development"
     },
     {
       "id": "induction-lab",
@@ -2441,7 +2465,8 @@
         }
       ],
       "variants": [],
-      "displayPriority": 12
+      "displayPriority": 12,
+      "releaseTier": "development"
     }
   ]
 }
