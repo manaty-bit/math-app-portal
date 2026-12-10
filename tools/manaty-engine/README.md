@@ -16,3 +16,8 @@ Isolated candidate infrastructure; no existing production app or catalog edited.
 
 ## Next checkpoint
 Check workflow run results (including skips), review engine API/immutability and browser selectors against the current ROOT LAB; adapt to native Node/browser; add wrong answers, keypad, quick mode, narrow-screen overflow, screenshot evidence and FIG-LABEL measurement helpers. Extract math renderer/keypad/localization from proven existing apps separately. No public release or 90/100 score claimed.
+
+## 2026-12-10 — v2 integration checkpoint
+- Canonical owner: ENGINE #81 for workflow, engine.js, test.cjs and browser QA. ROOT LAB #79 owns apps/square-root-lab/**. At root head f882a5f and engine head 1d678b2, three shared blobs were identical; only root-browser.cjs differed. Adopted the newer ROOT suite unchanged in ENGINE commit b0cff21 (blob 6e404e79); JS syntax checked. All four shared blobs now match the inspected ROOT head. No production changes.
+- ROOT CI 48460629041 (job 148859816116) on f882a5f passed catalog, native engine/math and Chromium steps; portal smoke 48460629061 passed. Browser suite covers 144 correct + 30 regression + 102 lesson + 48 random flows across six viewports. ENGINE-only browser skip remains untested on that branch; new ENGINE CI pending.
+- Integration order: review/approve ENGINE independently, merge only if policy permits, then update ROOT against current main and verify shared blobs/diff and integrated CI; do not blindly merge overlapping PRs. Keep app-specific changes isolated. No force push, no catalog changes, no school ICT edits. Teacher approval, visual/font/thumbnail FIG-LABEL and actual deployment remain required for ROOT. Next: check ENGINE CI and prepare ROOT release evidence; no new PR needed.
