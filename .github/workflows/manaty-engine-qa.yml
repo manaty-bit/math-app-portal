@@ -21,10 +21,29 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Release preflight unit tests
         if: ${{ hashFiles('tools/manaty-engine/test_preflight.py') != '' }}
         working-directory: tools/manaty-engine
         run: python3 -m unittest -v test_preflight
+      - name: PR integration tree verification
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 tools/manaty-engine/preflight.py "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/manaty-preflight.json" || { cat "$RUNNER_TEMP/manaty-preflight.json"; exit 1; }
+          cat "$RUNNER_TEMP/manaty-preflight.json"
+          python3 - <<'PY'
+          import json, os, subprocess
+          with open(os.path.join(os.environ['RUNNER_TEMP'], 'manaty-preflight.json')) as f:
+              result = json.load(f)
+          assert result['merge_tree_clean'] and result['release_approved'] is False
+          expected = result['details'].splitlines()[0]
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD^{tree}'], text=True).strip()
+          assert expected == actual, (expected, actual)
+          print('PASS: virtual merge tree matches checked-out integration tree')
+          PY
       - name: Catalog validation
         run: python3 scripts/validate.py
       - name: Engine tests
