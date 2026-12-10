@@ -8,7 +8,7 @@
 .controls label{flex:1 1 120px}
 @media(max-width:480px){.controls label{flex:1 1 90px}}
 </style></head><body><header><a href="../../">MANATY LAB</a><h1><button id="home">ROOT LAB</button></h1><button id="theme" aria-pressed="false">SIMPLE</button><small>中3・平方根 / 試作 v0.3</small></header>
-<main><nav aria-label="学習モード"><button id="learn">学習</button><button id="practice">演習</button><button id="end">学習結果</button></nav>
+<main><nav aria-label="学習モード"><button id="learn">学習</button><button id="practice">演習</button><button id="end">学習を終える</button></nav>
 <section id="lesson"><div id="lessonCount" class="cardstep"></div><h2 id="topic"></h2><div id="example" class="math"></div><p id="explanation"></p><div class="actions"><button id="prev">戻る</button><button id="step" class="primary">次へ</button></div></section>
 <section id="quiz" hidden><div class="controls"><label>分野<select id="kind"></select></label><label>レベル<select id="level"><option value="1">基礎</option><option value="2">標準</option><option value="3">発展</option></select></label><label>演習スタイル<select id="style"><option value="normal">じっくり</option><option value="quick">サクサク</option></select></label></div>
 <h2 id="quizTitle"></h2><p id="instruction" class="muted"></p><div id="question" class="math"></div>
@@ -35,13 +35,13 @@ const lessons=[
 ["0の平方根",rt(0)+mo("=")+mn(0),"0の平方根は0だけです。実数の範囲では負の数の平方根はありません。"],
 ["根号の簡単化",rt(12)+mo("=")+'<msqrt>'+row(mn(4)+mo("×")+mn(3))+'</msqrt>',"根号の中から平方数の因数を探します。"],
 ["根号の簡単化",rt(12)+mo("=")+radical(2,3),"√4 = 2。2を根号の外に出します。"],
-["大小比較",rt(7)+mo("&lt;")+rt(8),"正の平方根は、根号の中の数が大きい方が大きくなります。負の数どうしでは向きが逆になります。"],
+["大小比較",rt(7)+mo("&lt;")+rt(8),"根号の中の数が大きいほど、正の平方根は大きくなります。負の平方根どうしでは大小関係が逆になります。"],
 ["乗法",rt(3)+mo("×")+rt(12)+mo("=")+rt(36),"根号の中の数をかけます。"],
 ["乗法",rt(36)+mo("=")+mn(6),"最後に根号を簡単にします。"],
-["除法",rt(18)+mo("÷")+rt(2)+mo("=")+rt(9)+mo("=")+mn(3),"根号の中の数を割ります。割る数は0ではありません。"],
+["除法",rt(18)+mo("÷")+rt(2)+mo("=")+rt(9)+mo("=")+mn(3),"根号の中の数を割ります。分母の根号の中は正の数です。"],
 ["加法・減法",radical(2,3)+mo("+")+radical(5,3)+mo("=")+radical(7,3),"根号の中が同じなら、根号の外の係数だけを計算します。"],
 ["加法・減法",rt(12)+mo("+")+rt(27)+mo("=")+radical(2,3)+mo("+")+radical(3,3),"まずそれぞれを簡単にして、同じ根号をそろえます。"],
-["加法・減法",radical(2,3)+mo("+")+radical(3,3)+mo("=")+radical(5,3),"係数を足して完成です。根号の中が異なる場合、1つの根号の項にはまとめられません。"],
+["加法・減法",radical(2,3)+mo("+")+radical(3,3)+mo("=")+radical(5,3),"係数を足して完成です。根号を簡単にした後、根号の中が異なる項は同類項としてまとめられません。"],
 ["異なる根号",rt(2)+mo("+")+rt(3),"√2と√3は根号の中が異なるため、同類項としてまとめられません。"],
 ["異なる根号",rt(2)+mo("+")+rt(3)+mo("≠")+rt(5),"加法では根号の中を足してはいけません。乗法の規則と区別しましょう。"],
 ["分母の有理化",fraction(mn(1),rt(3))+mo("=")+fraction(rt(3),row(rt(3)+mo("×")+rt(3))),"分子・分母に同じ√3をかけます。"],
