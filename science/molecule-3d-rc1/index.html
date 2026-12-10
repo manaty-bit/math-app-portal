@@ -546,6 +546,9 @@ const practice19=(function practiceUpgrade19(){
  }
  const add=(stage,id,prompt,answer,hints,explain,extra={})=>courseBank16.push({stage,id:'p19-'+stage+'-'+id,prompt,answer:String(answer),hints,explain,difficulty:1,kind:'number',...extra});
  const choose=(stage,id,prompt,answer,options,hints,explain,difficulty=1)=>add(stage,id,prompt,answer,hints,explain,{kind:'choice',options,difficulty});
+ for(const [el,z,shells] of [['Na',11,[2,8,1]],['Mg',12,[2,8,2]],['Al',13,[2,8,3]],['Si',14,[2,8,4]],['P',15,[2,8,5]],['S',16,[2,8,6]],['Cl',17,[2,8,7]],['Ar',18,[2,8,8]],['K',19,[2,8,8,1]],['Ca',20,[2,8,8,2]]]){
+  add(1,el+'-inner',`中性原子 ${el}（原子番号 ${z}）の最外殻以外の電子は合計何個？`,z-shells.at(-1),['全電子数は原子番号と同じ。','最外殻の電子数を引く。'],`電子配置は ${shells.join(', ')}。内側の電子数は ${z} − ${shells.at(-1)} = ${z-shells.at(-1)} 個。`,{unit:'個',difficulty:2,distractors:[z,shells.at(-1),z-shells.at(-1)+1]});
+ }
  for(const [formula,counts] of [['H2O',{H:2,O:1}],['CO2',{C:1,O:2}],['NH3',{N:1,H:3}],['CH4',{C:1,H:4}],['O2',{O:2}],['C2H6',{C:2,H:6}],['C2H4',{C:2,H:4}],['C2H2',{C:2,H:2}]]){
   for(const [el,n] of Object.entries(counts))for(const k of [1,3,4]){
    add(3,formula+'-'+el+'-'+k,`${formula} ${k}分子に含まれる ${el} 原子の数は？`,n*k,['右下の数字がなければ1個。',`1分子に ${el} 原子が ${n} 個ある。`],`${n} × ${k} = ${n*k} 個。`,{unit:'個',distractors:[n,k,n*k+1]});
@@ -612,7 +615,7 @@ const practice19=(function practiceUpgrade19(){
  courseSubmit16=()=>{const q=s.pool[s.index];if(!q||s.checked)return;courseRead16();if(!valid(q,s.answer)){s.inputError=true;renderPractice();return}if(q.kind==='number')s.answer=norm(s.answer);if(q.kind==='coeff')s.answer=s.answer.map(norm);s.inputError=false;s.ok=correct(q,s.answer);s.checked=true;s.attempts++;if(s.ok){s.correct++;s.combo++;s.best=Math.max(s.best,s.combo)}else s.combo=0;if(s.hints||s.similar)s.assisted++;s.history.push({id:q.id,stage:q.stage,correct:s.ok,hinted:!!(s.hints||s.similar)});renderPractice()};
  const set=(id,fn)=>{const el=$('#'+id);if(el)el.onclick=fn};
  const label=q=>q.kind==='number'?'数値入力':q.kind==='coeff'?'係数入力':q.options.length===4?'4択':q.options.length+'択';
- const answer=q=>Array.isArray(q.answer)?q.answer.join(' : '):courseText16((q.signed&&+q.answer>0?'+':'')+q.answer+(q.unit||''));
+ const answer=q=>Array.isArray(q.answer)?q.answer.join(' : '):courseText16((q.kind==='number'&&q.signed&&+q.answer>0?'+':'')+q.answer+(q.unit||''));
  function settings(){
   const e=eligible(),types={choice:0,number:0,coeff:0};e.forEach(q=>types[q.kind]++);
   return `<div class="p19-config"><h3>難易度 <small>最初は基礎がおすすめ</small></h3><div class="p19-levels">${Object.entries(levels).map(([v,n])=>`<button data-p19-level="${v}" aria-pressed="${s.level===v}"><strong>${n}</strong><small>${v==='1'?'頻出・基本操作':v==='2'?'典型・入試基礎':v==='3'?'応用・発展事項':'全範囲'}</small></button>`).join('')}</div><h3>解答形式</h3><div class="p19-formats">${Object.entries(formats).map(([v,n])=>`<button data-p19-format="${v}" aria-pressed="${s.format===v}">${n}</button>`).join('')}</div><h3>問題数</h3><div class="p19-formats">${[['10','10問'],['20','20問'],['all','全問'],['endless','エンドレス']].map(([v,n])=>`<button data-p19-length="${v}" aria-pressed="${s.length===v}">${n}</button>`).join('')}</div><p class="muted">候補 ${e.length}問（選択 ${types.choice}・数値 ${types.number}・係数 ${types.coeff}）／時間制限なし。${s.format==='quick'?'係数入力を除いてテンポよく練習。':''}</p><button id="p19Start" class="active p19-primary" ${e.length?'':'disabled'}>${e.length?'演習を開始 →':'該当問題なし：条件を変更'}</button></div>`;
