@@ -29,10 +29,19 @@ jobs:
       - name: PR integration tree verification
         if: ${{ github.event_name == 'pull_request' }}
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVENT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          python3 tools/manaty-engine/preflight.py "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/manaty-preflight.json" || { cat "$RUNNER_TEMP/manaty-preflight.json"; exit 1; }
+          # A PR event can contain an older base SHA than the generated merge commit.
+          # Verify the actual checked-out merge commit using its two parents.
+          read -r merge_sha base_sha head_sha extra <<< "$(git rev-list --parents -n 1 HEAD)"
+          test -n "$base_sha" && test -n "$head_sha" && test -z "$extra"
+          test "$head_sha" = "$EVENT_HEAD_SHA" || { echo "PR head differs from tested merge parent"; exit 1; }
+          if test "$base_sha" != "$EVENT_BASE_SHA"; then
+            echo "Event base differs from tested merge parent; validating actual checkout base $base_sha (event $EVENT_BASE_SHA)"
+          fi
+          echo "Tested merge=$merge_sha base=$base_sha head=$head_sha"
+          python3 tools/manaty-engine/preflight.py "$base_sha" "$head_sha" > "$RUNNER_TEMP/manaty-preflight.json" || { cat "$RUNNER_TEMP/manaty-preflight.json"; exit 1; }
           cat "$RUNNER_TEMP/manaty-preflight.json"
           python3 - <<'PY'
           import json, os, subprocess
