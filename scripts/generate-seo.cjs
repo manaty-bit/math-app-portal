@@ -36,16 +36,37 @@ function generate(catalog){
  }
  const link=a=>'<li><a href="'+esc(BASE+path(a))+'">'+esc(topic(a))+' — '+esc(a.title)+'</a>'+(a.releaseTier==='beta'?' <small>β版</small>':'')+'</li>';
  const groups=['recommended','beta'].map(t=>'<section><h2>'+(t==='recommended'?'おすすめ教材':'β版教材')+'</h2><ul class="resource-list">'+apps.filter(a=>a.releaseTier===t).map(link).join('')+'</ul></section>').join('');
- output['resources/index.html']=shell('無料の数学教材・単元別ガイド | MANATY LAB','小学校の算数から中学・高校数学まで。単元や教材の学習内容、授業での活用方法を紹介する無料数学教材ガイド。',BASE+'resources/','<p class="kicker">RESOURCE GUIDE</p><h1>無料の数学教材・単元別ガイド</h1><p>授業で使う教材、自学自習で使う教材を探せます。各教材の学習内容を確認してから、アプリを直接開くことができます。</p>'+groups,'../');
+ output['resources/index.html']=shell('無料の数学教材・単元別ガイド | MANATY LAB','小学校の算数から中学・高校数学まで。単元や教材の学習内容、授業での活用方法を紹介する無料数学教材ガイド。',BASE+'resources/','<p class="kicker">RESOURCE GUIDE</p><h1>無料の数学教材・単元別ガイド</h1><p>授業で使う教材、自学自習で使う教材を探せます。各教材の学習内容を確認してから、アプリを直接開くことができます。</p>'+ '<section class="guide-links"><h2>特集・授業活用</h2><p><a href="equation-series/">中学3年間の方程式シリーズ</a>　<a href="teaching-guide/">授業活用ガイド</a></p></section>'+groups,'../');
  for(const a of apps){
   const title=topic(a)+'｜'+a.title+' | MANATY LAB';
   const description=a.description.ja;
   const sections=[['学べること',a.details?.learning?.ja],['学習・演習の内容',a.details?.game?.ja],['学習の進め方',a.details?.stage?.ja],['授業での活用例',a.details?.classroom?.ja]].filter(x=>x[1]).map(([k,v])=>'<section><h2>'+esc(k)+'</h2><p>'+esc(v)+'</p></section>').join('');
   const related=apps.filter(b=>b.id!==a.id&&b.grades.some(g=>a.grades.includes(g))).slice(0,4);
   const body='<p class="breadcrumb"><a href="../../">ホーム</a> / <a href="../">教材ガイド</a></p><p class="kicker">'+esc(a.title)+'</p><h1>'+esc(topic(a))+'</h1><p class="status">'+(a.releaseTier==='beta'?'β版・試用教材':'おすすめ教材')+' · 無料</p><p>'+esc(description)+'</p><p><a class="launch" href="'+esc(a.url)+'">無料で教材を開く ↗</a></p><dl><dt>対象学年</dt><dd>'+esc(a.grades.map(g=>grades[g]||g).join('・'))+'</dd><dt>単元</dt><dd>'+esc(a.units.map(u=>unitMap.get(u)||u).join('、'))+'</dd><dt>対応確認済み言語</dt><dd>'+esc(a.languages.map(l=>({ja:'日本語',en:'英語',zh:'中国語（簡体字）'}[l]||l)).join('・')||'未確認')+'</dd></dl>'+sections+'<p><a class="launch" href="'+esc(a.url)+'">教材を開く ↗</a></p>'+(related.length?'<section><h2>関連教材</h2><ul class="resource-list">'+related.map(link).join('')+'</ul></section>':'');
-  output[path(a)+'index.html']=shell(title,description,BASE+path(a),body,'../../');
+  const further='<p><a href="../teaching-guide/">授業活用ガイド</a>' + (['balance-rescue','twin-cipher','quad-lab'].includes(a.id)?'　<a href="../equation-series/">中学3年間の方程式シリーズ</a>':'')+'</p>';
+  output[path(a)+'index.html']=shell(title,description,BASE+path(a),body+further,'../../');
  }
- const urls=[BASE,BASE+'resources/',...apps.map(a=>BASE+path(a))];
+
+ const seriesIds=['balance-rescue','twin-cipher','quad-lab'];
+ const seriesInfo={
+  'balance-rescue':{grade:'中学1年',title:'1次方程式',formula:'2x + 3 = 7',focus:'両辺に同じ操作をする意味を、てんびんと式を対応させながら理解する。',color:'mint'},
+  'twin-cipher':{grade:'中学2年',title:'連立方程式',formula:'x + y = 5\nx − y = 1',focus:'加減法・代入法で文字を消去する理由を考え、整数解や分数解の問題に取り組む。',color:'violet'},
+  'quad-lab':{grade:'中学3年',title:'2次方程式',formula:'x² − 5x + 6 = 0',focus:'平方根、因数分解、解の公式を学び、式の形に応じて解き方を選ぶ。',color:'peach'}
+ };
+ const series=seriesIds.map(id=>apps.find(a=>a.id===id)).filter(Boolean);
+ const seriesCards=series.map(a=>{const i=seriesInfo[a.id];return '<article class="series-card"><div class="series-art '+i.color+'" aria-hidden="true">'+esc(i.formula)+'</div><div class="series-info"><p class="kicker">'+esc(i.grade)+' · '+esc(a.title)+(a.releaseTier==='beta'?' · β版':'')+'</p><h2>'+esc(i.title)+'</h2><p>'+esc(i.focus)+'</p><div class="guide-actions"><a class="launch" href="'+esc(a.url)+'">無料で教材を開く ↗</a><a href="../'+esc(a.id)+'/">教材の詳細</a></div></div></article>';}).join('');
+ output['resources/equation-series/index.html']=shell('中学3年間の方程式｜無料の学習・演習教材 | MANATY LAB','1次方程式、連立方程式、2次方程式を等式の性質から体系的に学ぶ。書籍と一緒に使える無料の数学教材シリーズ。',BASE+'resources/equation-series/','<p class="breadcrumb"><a href="../../">ホーム</a> / <a href="../">教材ガイド</a></p><p class="kicker">FEATURED COLLECTION</p><h1>方程式を、基礎から理解する。</h1><p>中学3年間の方程式を、等式の性質から解の公式まで。学年順に学んでも、苦手な単元から始めても構いません。</p><div class="series-list">'+seriesCards+'</div><section class="book-guide"><h2>関連書籍</h2><p><strong>1冊でわかる 中学3年間の方程式</strong><br>鈴木真人 著・くろしお出版<br>2026年12月25日発売予定</p><p>書籍で考え方を確認し、アプリで反復練習する使い方もおすすめです。書籍の購入は教材の利用条件ではありません。</p><a href="https://www.amazon.co.jp/dp/4801110495" rel="noopener noreferrer">Amazonで見る ↗</a></section><p><a href="../teaching-guide/">授業活用ガイドを見る ↗</a></p>','../../');
+ const teachCards=apps.filter(a=>a.details?.classroom?.ja).map(a=>'<article class="classroom-example"><p class="kicker">'+esc(a.title)+(a.releaseTier==='beta'?' · β版':'')+'</p><h3>'+esc(topic(a))+'</h3><p>'+esc(a.details.classroom.ja)+'</p><a href="../'+esc(a.id)+'/">教材の詳細・起動</a></article>').join('');
+ const exampleLink=id=>{const a=apps.find(a=>a.id===id);return a?'<a href="../'+esc(a.id)+'/">'+esc(a.title)+'</a>':'';};
+ const examples=ids=>ids.map(exampleLink).filter(Boolean).join(' / ');
+ const teacherBody='<p class="breadcrumb"><a href="../../">ホーム</a> / <a href="../">教材ガイド</a></p><p class="kicker">TEACHING GUIDE</p><h1>授業での活用ガイド</h1><p>一人で問題を解くだけでなく、考えを言葉にする、仲間と学ぶ、自分で到達度を確かめる。MANATY LABを授業や家庭学習に取り入れるための実践例です。</p>'+
+ '<section class="method"><p class="kicker">01 / PAIR LEARNING</p><h2>2人で1台・理由を言いながら交互に操作</h2><p>ペアで1台の端末を使い、1操作ずつ交代します。無言で操作するのは禁止。操作する人は「何をしたいか」「なぜその操作をするか」を言葉にしてから実行し、もう一人は聞いて確認します。</p><div class="example"><p class="example-equation">2x + 3 = 7</p><p><strong>A：</strong>「左辺の +3 を消したいから、両辺から 3 を引く」</p><p class="example-equation">2x = 4</p><p><strong>B：</strong>「x の係数を 1 にしたいから、両辺を 2 で割る」</p><p class="example-equation">x = 2</p></div><h3>ねらい</h3><p>答えだけでなく、式変形の理由を言語化する。2人が同じ画面に注目するため、学習と関係のない別画面に移る行動を取りにくくし、互いの考えを確認できる。</p><p>教材例：'+examples(['balance-rescue','twin-cipher','construct-lab'])+'</p></section>'+
+ '<section class="method"><p class="kicker">02 / CLASS COMBO RELAY</p><h2>大縄跳びのように、クラスでコンボをつなぐ</h2><p>1台のPCを使い、画面を教室に投影。生徒が1人1回ずつ順番に操作し、連続正解（コンボ）を数珠つなぎにします。クラス全員で最高記録の更新を目指します。</p><div class="relay" aria-label="一人ずつ操作しコンボをつなぐ"><span>1人目<br><b>1 COMBO</b></span><span aria-hidden="true">→</span><span>2人目<br><b>2 COMBO</b></span><span aria-hidden="true">→</span><span>3人目<br><b>3 COMBO</b></span><span aria-hidden="true">→</span><span>…全員で挑戦</span></div><h3>運用のポイント</h3><p>コンボ表示がある教材・モードを選びます。ミスをした生徒を責めず、次の挑戦につなげます。待っている生徒も自分で考え、必要に応じて考え方を共有できるルールにします。</p><p>教材例：'+examples(['proportion-quest','proof-steps'])+'</p></section>'+
+ '<section class="method"><p class="kicker">03 / HOMEWORK</p><h2>ノーミスクリアの認定証を宿題に</h2><p>ノーミスクリアの認定証を発行できる教材・モードを使い、指定したステージに家庭で挑戦。クリアしたら認定証画像を保存し、学校で指定された課題提出先に提出します。</p><ol class="resource-list"><li>教員が教材・対象ステージ・達成条件を指定。</li><li>生徒はノーミスクリアを目指して繰り返し学習。</li><li>認定証画像を保存し、学校のLMSなど指定の提出先へ。</li></ol><p>認定証や達成条件の有無は教材・モードごとに事前に確認してください。氏名などが入った画像は公開SNSや意見フォームに送らないようにします。認定証だけでは本人の理解や不正の有無を完全には確認できないため、必要に応じて授業での説明や確認問題と組み合わせます。</p><p>認定証対応として登録されている教材：'+examples(apps.filter(a=>a.details?.certificate===true).map(a=>a.id))+'</p></section>'+
+ '<section><h2>教材別の授業活用例</h2><p>教材の学習内容に合わせて、導入・演習・探究を選びます。</p><div class="classroom-grid">'+teachCards+'</div></section><p><a href="../../#how">安心して使うために（データの扱い）</a></p>';
+ output['resources/teaching-guide/index.html']=shell('数学の授業活用ガイド｜ペア学習・コンボリレー・認定証課題 | MANATY LAB','数学の授業でICT教材を活用する実践例。2人1台で理由を説明するペア学習、クラスのコンボリレー、ノーミス認定証を使った家庭学習。',BASE+'resources/teaching-guide/',teacherBody,'../../');
+
+ const urls=[BASE,BASE+'resources/',BASE+'resources/equation-series/',BASE+'resources/teaching-guide/',...apps.map(a=>BASE+path(a))];
  output['sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n';
  return output;
 }
