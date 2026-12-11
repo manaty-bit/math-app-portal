@@ -6,7 +6,7 @@
       navApps:'アプリを探す',navAbout:'MANATY LABについて',headerPlay:'遊んでみる',
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'遊びから生まれる、<br>数学の<span class="highlight">「わかった！」</span>',
       heroDesc:'触って、試して、気づいていく。数学がちょっと好きになる、無料の学習ゲームを集めました。',heroExplore:'ゲームを見つける',heroTrust:'登録不要・無料・スマホでもPCでも',
-      searchLabel:'アプリを検索',searchPlaceholder:'単元・アプリ名で検索',filterAll:'すべて',kidsGateDesc:'小学生の算数のあそびば',kidsGateOpen:'算数であそぶ',gradeE12:'算数（小1・2）',gradeJ1:'中学1年',gradeJ2:'中学2年',gradeJ3:'中学3年',gradeHigh:'高校数学',
+      searchLabel:'アプリを検索',searchPlaceholder:'単元・アプリ名で検索',filterAll:'すべて',shortJ1:'中1',shortJ2:'中2',shortJ3:'中3',shortHigh:'高校',kidsGateDesc:'小学生の算数のあそびば',kidsGateOpen:'算数であそぶ',gradeE12:'算数（小1・2）',gradeJ1:'中学1年',gradeJ2:'中学2年',gradeJ3:'中学3年',gradeHigh:'高校数学',
       source:'コード',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'数学に、<br><span>遊び心を。</span>',aboutBody:'MANATY LABは、数学をもっと身近に感じるための個人制作の学習アプリプロジェクトです。現役の数学教員の視点をもとに、「おもしろい」と「なるほど」を両立するゲームを少しずつ公開しています。',aboutLink:'ゲームを探してみる',
       connectKicker:'STAY CURIOUS',connectTitle:'遊び方も、新作も。',connectSubtitle:'YouTubeで使い方を、Xで新しいアプリのお知らせを発信していく予定です。',youtubeDesc:'ゲームの使い方や、数学の「なるほど！」を動画で紹介していきます。',xDesc:'新作アプリや、制作の裏側を気軽にお知らせしていきます。',comingSoonSocial:'準備中',visitChannel:'チャンネルを見る ↗',visitX:'Xを見る ↗',footerMessage:'遊びから生まれる、数学の「わかった！」',footerNote:'個人運営の学習アプリサイトです。学校の公式サイトではありません。',termsLink:"利用条件・著作権",backToTop:'ページの先頭へ ↑'
@@ -15,7 +15,7 @@
       navApps:'Explore games',navAbout:'About MANATY LAB',headerPlay:'Start playing',
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'Play your way to<br>an <span class="highlight">“Aha!” moment.</span>',
       heroDesc:'Touch, experiment, and discover. Find free math games that make learning surprisingly fun.',heroExplore:'Explore games',heroTrust:'Free to play · No account · Phone or desktop',
-      searchLabel:'Search games',searchPlaceholder:'Search by game or topic',filterAll:'All',kidsGateDesc:'Math playground for elementary school',kidsGateOpen:'Play arithmetic',gradeE12:'Arithmetic (grades 1–2)',gradeJ1:'Grade 7',gradeJ2:'Grade 8',gradeJ3:'Grade 9',gradeHigh:'High school',
+      searchLabel:'Search games',searchPlaceholder:'Search by game or topic',filterAll:'All',shortJ1:'G7',shortJ2:'G8',shortJ3:'G9',shortHigh:'High',kidsGateDesc:'Math playground for elementary school',kidsGateOpen:'Play arithmetic',gradeE12:'Arithmetic (grades 1–2)',gradeJ1:'Grade 7',gradeJ2:'Grade 8',gradeJ3:'Grade 9',gradeHigh:'High school',
       source:'Code',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'A little more<br><span>play in math.</span>',aboutBody:'MANATY LAB is an independent collection of educational math apps. Built from the perspective of an active math teacher, each game aims to bring together fun and genuine understanding.',aboutLink:'Discover the games',
       connectKicker:'STAY CURIOUS',connectTitle:'New games. New ideas.',connectSubtitle:'We plan to share game tutorials on YouTube and new releases on X.',youtubeDesc:'Watch how to play and discover the math behind the games.',xDesc:'Follow upcoming games and behind-the-scenes updates.',comingSoonSocial:'Coming soon',visitChannel:'Visit channel ↗',visitX:'Visit X ↗',footerMessage:'Play your way to an “Aha!” moment.',footerNote:'An independent learning site, not an official school website.',termsLink:"Terms of use & copyright",backToTop:'Back to top ↑'
@@ -24,7 +24,7 @@
       navApps:'探索游戏',navAbout:'关于 MANATY LAB',headerPlay:'开始体验',
       heroEyebrow:'FREE MATH PLAYGROUND',heroTitle:'在游戏中探索，<br>发现数学的<span class="highlight">“原来如此！”</span>',
       heroDesc:'动手操作、反复尝试、主动发现。这里有让数学变得更有趣的免费学习游戏。',heroExplore:'探索数学游戏',heroTrust:'免费体验 · 无需注册 · 手机电脑皆可',
-      searchLabel:'搜索游戏',searchPlaceholder:'按游戏或数学主题搜索',filterAll:'全部',kidsGateDesc:'小学生的算术乐园',kidsGateOpen:'玩算术游戏',gradeE12:'小学算术（1–2年级）',gradeJ1:'初一',gradeJ2:'初二',gradeJ3:'初三',gradeHigh:'高中数学',
+      searchLabel:'搜索游戏',searchPlaceholder:'按游戏或数学主题搜索',filterAll:'全部',shortJ1:'初一',shortJ2:'初二',shortJ3:'初三',shortHigh:'高中',kidsGateDesc:'小学生的算术乐园',kidsGateOpen:'玩算术游戏',gradeE12:'小学算术（1–2年级）',gradeJ1:'初一',gradeJ2:'初二',gradeJ3:'初三',gradeHigh:'高中数学',
       source:'代码',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'让数学多一点<br><span>游戏的乐趣。</span>',aboutBody:'MANATY LAB 是独立制作的数学学习应用项目。我们以一线数学教师的教学经验为基础，陆续推出既有趣又能帮助理解数学概念的小游戏。',aboutLink:'探索游戏',
       connectKicker:'STAY CURIOUS',connectTitle:'新玩法，新作品。',connectSubtitle:'我们计划通过 YouTube 介绍玩法，并在 X 发布新应用动态。',youtubeDesc:'通过视频学习游戏玩法和背后的数学原理。',xDesc:'了解最新作品与制作过程。',comingSoonSocial:'筹备中',visitChannel:'访问频道 ↗',visitX:'访问 X ↗',footerMessage:'在游戏中发现数学的“原来如此！”',footerNote:'本网站为独立运营的学习平台，并非学校官方网站。',termsLink:"使用条款与著作权",backToTop:'返回顶部 ↑'
@@ -120,7 +120,7 @@
     }
   };
   const grades = ['e12','j1','j2','j3','high'];
-  const socialUrls = {youtube:null,x:null};
+  const socialUrls = {youtube:null,x:'https://x.com/manaty_sensei'};
   const languageLabels = {ja:'langJa',en:'langEn',zh:'langZh'};
   const pageSize = 12;
   const state = {
@@ -338,7 +338,7 @@
     };
     const available = canLaunch(app);
     const variants = (available ? app.variants : []).map(variant => `<li>${appLink(variant.url,local(variant.label))}</li>`).join('');
-    $('detailBody').innerHTML = `<p class="detail-tier">${esc(text(tierKeys[releaseTier(app)]))} · ${esc(text(tierKeys[releaseTier(app)]+'Desc'))}</p><dl class="detail-grid">${details.map(row).join('')}</dl>
+    $('detailBody').innerHTML = `<p class="detail-tier">${esc(text(tierKeys[releaseTier(app)]))} · ${esc(text(tierKeys[releaseTier(app)]+'Desc'))}</p><p class="detail-description">${esc(local(app.description))}</p><dl class="detail-grid">${details.map(row).join('')}</dl>
       ${variants ? `<h3>${esc(text('variants'))}</h3><ul>${variants}</ul>` : ''}
       ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'))} ${appLink(app.sourceUrl,text('source'))}</div>` : ''}`;
   }
@@ -420,10 +420,10 @@
     }
     document.querySelectorAll('[data-quick-grade]').forEach(button => button.addEventListener('click', () => {
       if (state.status !== 'ready') return;
-      $('grade').value = $('grade').value === button.dataset.quickGrade ? '' : button.dataset.quickGrade;
+      $('grade').value = button.dataset.quickGrade;
       $('unit').value = '';
       $('grade').dispatchEvent(new Event('input', {bubbles:true}));
-      $('apps-title').scrollIntoView({block:'start'});
+      // Keep search and grade controls in place when switching grades.
     }));
     document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click',() => setLang(button.dataset.lang)));
     const toggle = $('toggleFilters');
