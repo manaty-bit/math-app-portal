@@ -540,8 +540,16 @@
     .teacher-guide-entry{margin-block:1rem;padding:.85rem 1.1rem;border:1px solid #d0dfd3;border-radius:.75rem;background:#fffefa}
     .teacher-guide-entry h2{font-size:1rem;margin:0 0 .3rem;color:#176b60}.teacher-guide-entry p{font-size:.85rem;margin:0 0 .4rem}.teacher-guide-entry a,.book-feature a{font-size:.85rem;font-weight:700;color:#21695c}.book-feature{margin:.5rem 0}
     @media(max-width:480px){.feature-entry{font-size:.65rem;max-width:55%}}
+    .creator-message{min-width:0}
+    .creator-message .creator-kicker{font-size:.68rem;font-weight:800;letter-spacing:.07em;color:#21695c;margin:0 0 .3rem}
+    .hero-copy .creator-message h2,html:lang(ja) .hero-copy .creator-message h2,html:lang(zh) .hero-copy .creator-message h2{font-size:clamp(1.05rem,2.5vw,1.65rem);line-height:1.45;margin:.2rem 0 .6rem;letter-spacing:0}
+    .creator-message p{font-size:.88rem;line-height:1.8;margin:.45rem 0;color:#385651;overflow-wrap:anywhere}
+    .creator-message .creator-sign{font-size:.8rem;font-weight:750;text-align:right;margin:.7rem 0}
+    .creator-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:.6rem 0;color:#21695c}
+    .creator-links a{color:#21695c;font-size:.8rem;font-weight:700;text-underline-offset:.18em}
+    @media(max-width:48rem){.hero-wrap#about{display:block;padding:1rem}.hero-wrap#about .hero-brand-art{display:none}.creator-message p{font-size:.8rem}}
   </style>
-  <script defer src="./app.js?v=20261212-goatcounter"></script>
+  <script defer src="./app.js?v=20261212-creator"></script>
   <script defer src="./portal-analytics.js?v=20261212"></script>
 </head>
 <body>
@@ -628,11 +636,18 @@
       <div id="newsList"></div>
     </section>
 
-    <section class="hero-wrap container" aria-labelledby="hero-title">
+    <section class="hero-wrap container" id="about" aria-labelledby="developerTitle">
       <div class="hero-copy">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">MATH LEARNING RESOURCES</span></span>
-        <p class="hero-english">New possibilities for learning math.</p>
-        <p class="hero-description" data-i18n="heroDesc">現役数学教員がつくる、無料の学習教材。授業の導入から日々の復習まで、数学の「わかった！」を教室に。</p>
+        <div class="creator-message">
+          <p class="creator-kicker" data-i18n="developerKicker">MESSAGE FROM THE CREATOR</p>
+          <h2 id="developerTitle" data-i18n="developerTitle">数学の学びに、新しい選択肢を。</h2>
+          <p data-i18n="developerBody1">数学の授業では、答えを出せることだけでなく、なぜそうなるのかを自分の言葉で説明できることを大切にしています。</p>
+          <p data-i18n="developerBody2">MANATY LABは、現役の数学教員の視点から、操作して理解する教材、繰り返し練習できる教材、仲間と学べる教材を制作する個人プロジェクトです。</p>
+          <p data-i18n="developerBody3">ICTを使うこと自体が目的ではありません。生徒が考える時間を増やし、先生方の授業の選択肢を広げたい。そんな思いで、無料の教材を少しずつ公開しています。</p>
+          <p class="creator-sign" data-i18n="developerSign">開発・運営　鈴木真人（数学教員）</p>
+          <div class="creator-links"><a href="./resources/teaching-guide/" data-i18n="developerGuide">授業での活用方法を見る</a><a href="#feedback" data-i18n="developerFeedback">教材のリクエスト・改善要望を送る</a></div>
+        </div>
         <div class="hero-actions">
           <a class="button button-dark" href="#apps"><span data-i18n="heroExplore">ゲームを見つける</span></a>
           <a class="button button-light" href="#how"><span data-i18n="teachers">安心して使うために</span></a>
