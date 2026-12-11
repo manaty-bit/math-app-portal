@@ -2467,6 +2467,71 @@
       "variants": [],
       "displayPriority": 12,
       "releaseTier": "development"
+    },
+    {
+      "id": "root-lab",
+      "title": "ROOT LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/square-root-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/square-root-lab",
+      "grades": [
+        "j3"
+      ],
+      "units": [
+        "j3-square-roots"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "description": {
+        "ja": "平方根の意味から根号の簡単化・大小比較・四則計算・有理化まで，段階的に学ぶ日本語β版。",
+        "en": "Learn square roots, simplification, comparison, arithmetic and rationalization. Japanese-language beta.",
+        "zh": "分步学习平方根、化简、大小比较、四则运算和分母有理化。日语测试版。"
+      },
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "平方根の定義，根号の性質，計算と有理化。",
+          "en": "Definitions and properties of square roots, arithmetic and rationalization.",
+          "zh": "平方根的定义、性质、运算及有理化。"
+        },
+        "game": {
+          "ja": "入力トレーニング，8分野の演習，公式・性質と証明，ランダム演習，段階式ヒント。",
+          "en": "Input training, eight practice topics, formulas and proofs, mixed practice and hints.",
+          "zh": "输入训练、八个练习主题、公式与证明、随机练习和提示。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "version": "0.9 β",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "summary": {
+            "ja": "入力欄と数式プレビューの横並び，大型テンキー，分数入力の改善。",
+            "en": "Side-by-side input and preview, larger keypad and fraction editor.",
+            "zh": "并列输入区和预览、放大数字键盘并改进分数输入。"
+          }
+        }
+      ],
+      "variants": [],
+      "keywords": {
+        "ja": "平方根 根号 ルート 有理化 ROOT LAB 中3",
+        "en": "square root radical rationalization ROOT LAB",
+        "zh": "平方根 根号 有理化 ROOT LAB"
+      },
+      "displayPriority": 35,
+      "releaseTier": "beta"
     }
   ]
 }

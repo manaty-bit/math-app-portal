@@ -4,6 +4,7 @@ const {chromium}=require('playwright');
 (async()=>{
  await require('./test-sequence-suite-browser.cjs')();
  await require('./test-construct-lab-browser.cjs')();
+ await require('./test-root-lab-browser.cjs')();
  const browser=await chromium.launch();
  try{
 
@@ -135,7 +136,7 @@ const {chromium}=require('playwright');
     assert.equal(await page.locator('.book-banner').getAttribute('href'),'https://www.amazon.co.jp/dp/4801110495');
     assert.equal(await page.locator('[data-i18n="bookAction"]').textContent(),{ja:'Amazonで見る ↗',en:'View on Amazon ↗',zh:'在 Amazon 查看 ↗'}[lang]);
     await fit();
-    for (const [tier,count] of [['recommended',7],['beta',7],['development',11]]) {
+    for (const [tier,count] of [['recommended',7],['beta',8],['development',11]]) {
       const section=page.locator('#'+tier+'Section');
       assert.equal(await section.locator('.app-card').count(),count);
       assert.equal(await section.locator('a.app-play').count(),tier==='development'?0:count);
