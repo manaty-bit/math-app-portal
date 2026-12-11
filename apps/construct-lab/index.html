@@ -176,7 +176,7 @@ if(two)plan.push(entry("p",pointShape(qp,"Q′"),"反転した直線との交点
 const route=two?[a,pp,q,b]:[a,pp,b],names=two?["A","P","Q","B"]:["A","P","B"];for(let i=1;i<route.length;i++)plan.push({kind:"l",shapes:[lineShape(route[i-1],route[i])],a:names[i-1],b:names[i]});
 plan.push({kind:"reason",shapes:[],text:"折れ線の長さは展開した直線の長さに等しい。これが最短経路。"});return plan}
 for(const l of L)if(l.reflection)l.demoPlan=reflectionPlan(l);
-function demoGhost(s){if(!s||s.kind==="start"||s.kind==="reason")return;const x=s.shapes[0];if(!x)return;if(x.k==="p"){circle(instrument,x.p,12,{stroke:"#d18d35","stroke-width":2.5,fill:"none","pointer-events":"none"});return}if(x.k==="l"){const u=unit(sub(x.b,x.a)),n=mul(perp(u),30),a=add(x.a,mul(u,-12)),b=add(x.b,mul(u,12));node(instrument,"polygon",{points:[a,b,add(b,n),add(a,n)].map(p=>p.x+","+p.y).join(" "),fill:"#81b9a7","fill-opacity":".14",stroke:"#669f8c","stroke-width":1.5,"pointer-events":"none"});return}if(x.k==="c"){const dirs=[0,Math.PI/2,Math.PI,Math.PI*1.5,Math.PI/4,Math.PI*3/4,Math.PI*5/4,Math.PI*7/4],a=s.pencil?ang(sub(s.pencil,x.c)):(dirs.find(a=>{let p=pol(x.c,x.r,a);return p.x>15&&p.x<W-15&&p.y>15&&p.y<H-15})||0),p=pol(x.c,x.r,a),u=unit(sub(p,x.c)),m=mid(x.c,p),k=add(m,mul(perp(u),-Math.min(100,Math.max(40,x.r*.65))));for(const q of [x.c,p])line(instrument,k,q,{stroke:"#71978b","stroke-width":7,"stroke-linecap":"round",opacity:.65,"pointer-events":"none"});circle(instrument,k,7,{fill:"#438d78","pointer-events":"none"});circle(instrument,x.c,6,{fill:"#256cb3","pointer-events":"none"});circle(instrument,p,6,{fill:"#d18d35","pointer-events":"none"})}}
+function demoGhost(s){if(!s||s.kind==="start"||s.kind==="reason")return;const x=s.shapes[0];if(!x)return;if(x.k==="p"){circle(instrument,x.p,12,{stroke:"#d18d35","stroke-width":2.5,fill:"none","pointer-events":"none"});return}if(x.k==="l"){const u=unit(sub(x.b,x.a)),n=mul(perp(u),30),a=add(x.a,mul(u,-12)),b=add(x.b,mul(u,12));node(instrument,"polygon",{points:[a,b,add(b,n),add(a,n)].map(p=>p.x+","+p.y).join(" "),fill:"#81b9a7","fill-opacity":".14",stroke:"#669f8c","stroke-width":1.5,"pointer-events":"none"});return}if(x.k==="c"){const dirs=[Math.PI,0,Math.PI/2,Math.PI*1.5,Math.PI/4,Math.PI*3/4,Math.PI*5/4,Math.PI*7/4],a=s.pencil?ang(sub(s.pencil,x.c)):(dirs.find(a=>{const p=pol(x.c,x.r,a);return p.x>15&&p.x<W-15&&p.y>15&&p.y<H-15})??Math.PI);renderCompass({c:x.c,r:x.r,a,locked:false},false)}}
 
 
 const originals=L.slice(),gradedIds=lessonOrder.filter(i=>originals[i].targets.length);
@@ -264,7 +264,7 @@ buildLessons();const l=L[index];$("title").textContent=tr(l.title);$("chapter").
 studyText();whyText();if(lastResult==="check")showTrace();if(demostep>=0)updateDemo();else render()}
 function changeLanguage(v){if(drag||dialDrag)return;language=v;try{localStorage.setItem("construct-lang",v)}catch(_){}applyLanguage()}
 $("langJa").onclick=()=>changeLanguage("ja");$("langEn").onclick=()=>changeLanguage("en");$("langZh").onclick=()=>changeLanguage("zh");
-let dockOpen=false,dockDismiss=false,dockMode="turn",dialDrag=null;let index=0,shapes=[],history=[],future=[],tool="select",comp={c:P(390,310),r:140,a:0,locked:false},ruler={a:P(300,350),b:P(700,350)},drag=null,preview=null,showGrid=true,showAux=true,lineInfinite=false,demostep=-1,reflection=false,reflectShown=false;
+let dockOpen=false,dockDismiss=false,dockMode="turn",dialDrag=null;let index=0,shapes=[],history=[],future=[],tool="select",comp={c:P(390,310),r:140,a:Math.PI,locked:false},ruler={a:P(300,350),b:P(700,350)},drag=null,preview=null,showGrid=true,showAux=true,lineInfinite=false,demostep=-1,reflection=false,reflectShown=false;
 const icons={select:'<path d="M4 3l14 10-7 1-3 7z"/>',point:'<circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',ruler:'<path d="M3 17L17 3l4 4L7 21zM10 10l3 3m1-7 3 3"/>',compass:'<circle cx="12" cy="5" r="2"/><path d="M11 7L5 21m8-14 6 14M7 15h10"/>',erase:'<path d="M3 14l10-10 7 7-9 9H9zM9 20h13"/>',undo:'<path d="M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6"/>',redo:'<path d="M15 5l6 6-6 6m6-6H10a6 6 0 0 0-6 6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',grid:'<path d="M3 3h18v18H3zM9 3v18m6-18v18M3 9h18M3 15h18"/>',trash:'<path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15"/>',export:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>'};
 icons.style='<path d="M4 20l4-1 11-11-3-3L5 16zM14 7l3 3M3 22h18"/>';icons.fill='<path d="M3 11l8-8 9 9-8 8zM3 11h17M6 3l5 5M21 15c0 2-2 3-2 5a2 2 0 0 0 4 0c0-2-2-3-2-5z"/>';const toolMeta={};function button(id,label,icon,fn){const b=document.createElement("button");b.id=id;toolMeta[id]={label,icon};b.innerHTML=(icon?'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg>':'')+tr(label);b.onclick=fn;const group=["select","point","ruler","compass","style","fill","erase"].includes(id)?"toolsMain":["lock","circleNow","dockToggle","lineKind","rulerDraw"].includes(id)?"toolsContext":["undo","redo","reset"].includes(id)?"toolsEdit":"toolsView";$(group).append(b);return b}
 button("select","選択","select",()=>setTool("select"));button("point","点・交点","point",()=>setTool("point"));button("ruler","定規","ruler",()=>setTool("ruler"));button("compass","コンパス","compass",()=>setTool("compass"));button("style","線の変更","style",()=>setTool("style"));button("fill","塗りつぶし","fill",()=>setTool("fill"));button("erase","消しゴム","erase",()=>setTool("erase"));button("lock","幅を固定","lock",()=>{comp.locked=!comp.locked;render()});button("circleNow","円を一周",null,()=>{if(tool==="compass"&&comp.r>2){commit(circ(comp.c,comp.r));render()}});button("dockToggle","補助操作",null,()=>{dockOpen=!dockOpen;dockDismiss=!dockOpen;render()});button("lineKind","線分 ↔ 直線",null,()=>{if(!drag){lineInfinite=!lineInfinite;render()}});button("rulerDraw","両端を結ぶ",null,()=>{if(tool==="ruler"&&demostep<0&&!drag){commit(ln({...ruler.a},{...ruler.b},lineInfinite));render()}});button("undo","戻す","undo",undo);button("redo","進む","redo",redo);button("aux","円弧表示","eye",()=>{showAux=!showAux;render()});button("gridToggle","方眼","grid",()=>{showGrid=!showGrid;render()});button("reset","描き直す","trash",()=>{if(shapes.length||demostep>=0){const helped=assisted;load(index,variantInfo);assisted=helped}});button("export","SVG保存","export",exportSVG);
@@ -287,23 +287,58 @@ function bounded(p){return P(clamp(p.x,0,W),clamp(p.y,0,H))}
 function needsDock(){const {p,back,needleGrip}=compassParts();return !inBoard(p)||!inBoard(back)||!inBoard(needleGrip)}
 function recoverAngle(){const corners=[P(35,35),P(W-35,35),P(35,H-35),P(W-35,H-35)];const far=corners.reduce((a,b)=>dist(comp.c,a)>dist(comp.c,b)?a:b);comp.a=ang(sub(far,comp.c))}
 function syncDock(){const active=tool==="compass"&&demostep<0&&whyLevel<0&&!reflection,clipped=active&&needsDock();if(!clipped)dockDismiss=false;$("dockToggle").hidden=!active;$("compDock").hidden=!active||(!dockOpen&&(!clipped||dockDismiss)&&!dialDrag);$("dockNotice").textContent=clipped?tr("先端が画面外でも操作できます。"):tr("ダイヤルをドラッグして回転。");$("dialHand").setAttribute("transform","rotate("+(comp.a*180/Math.PI)+" 80 52.5)");$("dockRadius").value=comp.r;$("dockRadius").disabled=comp.locked||!!dialDrag;$("dockTurn").classList.toggle("on",dockMode==="turn");$("dockDraw").classList.toggle("on",dockMode==="draw");$("dockToggle").classList.toggle("on",!$("compDock").hidden);$("dockTurn").disabled=$("dockDraw").disabled=$("dockRecover").disabled=!!dialDrag}
-function compassParts(){const c=comp.c,p=pol(c,comp.r,comp.a),u=unit(sub(p,c)),h=add(mid(c,p),mul(perp(u),-Math.min(145,Math.max(65,comp.r*.8)))),v=unit(sub(h,p)),back=add(p,mul(v,Math.min(76,dist(h,p)*.78))),needleGrip=comp.r<40?add(c,mul(u,-30)):c;return {c,p,u,h,v,back,needleGrip}}
-function renderCompass(){const {c,p,u,h,v,back,needleGrip}=compassParts(),n=perp(v);
-const passive={"pointer-events":"none"};
-for(const x of [c,p]){line(instrument,h,x,{stroke:"#526b69","stroke-width":13,"stroke-linecap":"round",...passive});line(instrument,h,x,{stroke:"#b8c8c5","stroke-width":6,"stroke-linecap":"round",...passive})}
-const knob=add(h,mul(unit(sub(h,mid(c,p))),18));line(instrument,h,knob,{stroke:"#526b69","stroke-width":12,"stroke-linecap":"round",...passive});
-circle(instrument,h,13,{fill:"#526b69",stroke:"#314c46","stroke-width":2,"data-h":"body",cursor:"move"});circle(instrument,h,5,{fill:"#cddbd6",...passive});
-const shoulder=add(p,mul(v,18)),w=mul(n,8),capStart=sub(back,mul(v,9)),capEnd=add(back,mul(v,8));
-const polygon=(pts,attrs)=>node(instrument,"polygon",{points:pts.map(q=>q.x+","+q.y).join(" "),...attrs,...passive});
-polygon([add(back,w),add(shoulder,w),p,sub(shoulder,w),sub(back,w)],{fill:"#e9b84d",stroke:"#a66d27","stroke-width":1.8});
-polygon([add(shoulder,w),p,sub(shoulder,w)],{fill:"#f4d9ac",stroke:"#a66d27","stroke-width":1});
-line(instrument,p,add(p,mul(v,5)),{stroke:"#35443e","stroke-width":3,"stroke-linecap":"round",...passive});
-polygon([add(capStart,w),add(capEnd,w),sub(capEnd,w),sub(capStart,w)],{fill:"#33896e",stroke:"#24634f","stroke-width":1.5});
-if(dist(c,needleGrip)>1){line(instrument,c,needleGrip,{stroke:"#256cb3","stroke-width":1.5,"stroke-dasharray":"3 3",...passive});circle(instrument,c,4,{fill:"#256cb3",...passive})}
-circle(instrument,needleGrip,15,{fill:"#e8f3ff","fill-opacity":.9,stroke:"#256cb3","stroke-width":2,"data-h":"needle",cursor:"grab"});circle(instrument,needleGrip,4,{fill:"#256cb3",...passive});
-circle(instrument,p,13,{fill:"#fff4dc","fill-opacity":.85,stroke:"#b46b25","stroke-width":2,"data-h":"pencil",cursor:"grab"});circle(instrument,p,3.5,{fill:"#b46b25",...passive});
-circle(instrument,back,17,{fill:"#e5f3ec","fill-opacity":.55,stroke:"#23785e","stroke-width":2.5,"data-h":"rotate",cursor:"crosshair"});circle(instrument,back,4.5,{fill:"#23785e",...passive});
-if(comp.locked)text(instrument,add(h,P(20,4)),tr("幅固定"),{"font-size":15});
+// Original vector instrument: separate pencil, adjustable clamp, hinge, and steel needle.
+// The actual needle and graphite tips are always c and pol(c,r,a).
+function compassParts(state=comp){
+ const c=state.c,p=pol(c,state.r,state.a),u=unit(sub(p,c)),v=perp(u),
+ h=add(mid(c,p),mul(v,clamp(140+state.r*.16,140,220))),
+ back=add(p,mul(v,112)),holder=add(p,mul(v,49)),
+ needleGrip=state.r<42?add(c,mul(u,-32)):c;
+ return {c,p,u,v,h,back,holder,needleGrip}
+}
+function renderCompass(state=comp,interactive=true){
+ const {c,p,u,v,h,back,holder,needleGrip}=compassParts(state);
+ const g=node(instrument,"g",interactive?{}:{opacity:.62,"pointer-events":"none"});
+ const outline="#355b58",metal="#a5c5c3",light="#d4e6e2",teal="#50877d",passive={"pointer-events":"none"};
+ const poly=(pts,attrs)=>node(g,"polygon",{points:pts.map(q=>q.x+","+q.y).join(" "),...attrs,...passive});
+ const rectAlong=(a,b,w,attrs)=>poly([add(a,mul(u,w)),add(b,mul(u,w)),sub(b,mul(u,w)),sub(a,mul(u,w))],attrs);
+ const stroke=(a,b,color,width)=>line(g,a,b,{stroke:color,"stroke-width":width,"stroke-linecap":"round",...passive});
+ const needleAxis=unit(sub(h,c)),needleN=perp(needleAxis),needleBase=add(c,mul(needleAxis,14)),needleJoin=add(c,mul(needleAxis,23));
+ // Steel leg, ending exactly at the compass center.
+ stroke(h,needleJoin,outline,16);stroke(h,needleJoin,metal,12);
+ stroke(add(h,mul(needleN,3)),add(needleJoin,mul(needleN,3)),light,3);
+ poly([add(needleJoin,mul(needleN,6)),sub(needleJoin,mul(needleN,6)),sub(needleBase,mul(needleN,3)),c,add(needleBase,mul(needleN,3))],{fill:"#7e9294",stroke:outline,"stroke-width":1.3,"stroke-linejoin":"round"});
+ // Angled second arm attaches to the clamp rather than to the pencil tip.
+ const armEnd=sub(holder,mul(u,12));
+ stroke(h,armEnd,outline,16);stroke(h,armEnd,metal,12);
+ // Independent pencil, parallel to the bisector, with its own graphite point.
+ const shoulder=add(p,mul(v,20)),woodEnd=add(p,mul(v,6)),barrelEnd=sub(back,mul(v,9));
+ rectAlong(shoulder,barrelEnd,8,{fill:"#eac15e",stroke:"#8e692e","stroke-width":1.5});
+ stroke(add(shoulder,mul(u,3)),add(barrelEnd,mul(u,3)),"#f8df9a",2);
+ poly([add(shoulder,mul(u,8)),sub(shoulder,mul(u,8)),sub(woodEnd,mul(u,3)),p,add(woodEnd,mul(u,3))],{fill:"#f0d8a9",stroke:"#8e692e","stroke-width":1.2});
+ poly([add(woodEnd,mul(u,3)),sub(woodEnd,mul(u,3)),p],{fill:"#37433f",stroke:"#37433f","stroke-width":.7});
+ rectAlong(barrelEnd,add(back,mul(v,7)),8,{fill:"#448a73",stroke:"#355b58","stroke-width":1.5});
+ // Separate rounded clamp and screw.
+ stroke(sub(holder,mul(u,15)),add(holder,mul(u,5)),outline,24);
+ stroke(sub(holder,mul(u,15)),add(holder,mul(u,5)),light,20);
+ circle(g,holder,7.5,{fill:teal,stroke:outline,"stroke-width":1.5,...passive});
+ stroke(sub(holder,mul(u,3.5)),add(holder,mul(u,3.5)),"#e5f0eb",1.6);
+ // Hinge and top grip, in an original rounded mechanical style.
+ const knob=add(h,mul(v,23));
+ stroke(h,knob,outline,13);stroke(h,knob,teal,9);
+ for(const offset of [12,17,22]){const z=add(h,mul(v,offset));stroke(sub(z,mul(u,3)),add(z,mul(u,3)),light,1.2)}
+ circle(g,h,14,{fill:teal,stroke:outline,"stroke-width":2,...passive});
+ circle(g,h,5.5,{fill:light,stroke:outline,"stroke-width":1.2,...passive});
+ if(!interactive)return;
+ // Hit targets stay independent of the artwork and preserve pointer-offset drag.
+ const hit=(q,kind,r,color,cursor)=>{circle(g,q,r,{fill:color,"fill-opacity":.10,stroke:color,"stroke-opacity":.85,"stroke-width":1.8,"data-h":kind,cursor});};
+ circle(g,h,14,{fill:"#fff","fill-opacity":.001,"data-h":"body",cursor:"move"});
+ circle(g,knob,12,{fill:"#fff","fill-opacity":.001,"data-h":"body",cursor:"move"});
+ if(dist(c,needleGrip)>1){line(g,c,needleGrip,{stroke:"#256cb3","stroke-width":1.5,"stroke-dasharray":"3 3",...passive});circle(g,c,3,{fill:"#256cb3",...passive})}
+ hit(needleGrip,"needle",14,"#256cb3","grab");
+ hit(p,"pencil",13,"#b46b25","grab");
+ hit(back,"rotate",17,"#23785e","crosshair");
+ if(state.locked)text(g,add(h,P(20,4)),tr("幅固定"),{"font-size":15});
 }
 function rulerHandle(p,kind,n){let q=add(p,mul(n,28));circle(instrument,q,18,{fill:"#fffdf7",stroke:"#276b59","stroke-width":2.5,"data-h":kind,cursor:"grab"});line(instrument,p,q,{stroke:"#276b59","stroke-width":2,"pointer-events":"none"});circle(instrument,p,5,{fill:"#276b59","pointer-events":"none"});circle(instrument,q,5,{fill:"#276b59","pointer-events":"none"});}
 function renderRuler(){const a=ruler.a,b=ruler.b,u=unit(sub(b,a)),n=perp(u),len=dist(a,b),m=mid(a,b),off=mul(n,56),a0=add(a,mul(u,-22)),b0=add(b,mul(u,22));
@@ -360,7 +395,7 @@ if(i===22){const ok=targets.filter(t=>ss.some(s=>matches(t,s)||s.inf&&matches({.
 if(i===6){return {ok:fixed(targets),total,detail:tr("4辺の長さは AC。A・B を中心に、C で合わせた開き幅の円をかこう。")}}
 return {ok:fixed(targets),total,detail:tr("問題文の条件と点への吸着、線分・直線の選択を確認しよう。")}}
 $("check").onclick=()=>{const l=L[index];if(!l.targets.length)return;const {ok,total,detail}=resultFor(index,shapes),pass=ok===total;lastResult="check";$("result").className=pass?"ok":"warn";$("result").textContent=pass?tr("クリア！ 問題の完成条件を満たしています。"):tr("完成条件 ")+ok+" / "+total+(language==="en"?". ":"。")+detail;showTrace();saveProgress(pass);if(pass){try{let done=JSON.parse(localStorage.getItem("construct-done")||"[]");if(!done.includes(index)){done.push(index);localStorage.setItem("construct-done",JSON.stringify(done))}}catch(_){}}};
-function load(i,v=null){whyLevel=-1;document.body.classList.remove("why-active");$("whyPanel").hidden=true;$("traceResult").hidden=true;candidateCache=null;if(variantInfo)L[index]=originals[index];variantInfo=v;if(v)L[i]=makeVariation(i,v.serial);hintLevel=0;assisted=false;roleAux=false;$("hintPanel").hidden=true;document.body.classList.remove("demo-active");lastResult=null;dockOpen=false;dockDismiss=false;dockMode="turn";dialDrag=null;index=i;shapes=[];history=[];future=[];drag=null;preview=null;demostep=-1;tool="select";comp={c:P(390,310),r:140,a:0,locked:false};ruler={a:P(300,350),b:P(700,350)};showAux=true;lineInfinite=false;let l=L[i];reflection=!!l.reflection;reflectShown=false;$("lesson").value=i;$("title").textContent=tr(l.title);$("chapter").textContent=tr(l.group);$("prompt").textContent=tr(l.prompt);$("extra").hidden=!l.extra||!!l.targets.length;$("extra").textContent=tr(l.extra||"");$("demo").hidden=true;$("result").textContent="";$("check").disabled=false;$("check").hidden=!l.targets.length;$("hint").hidden=!l.demoPlan.length;$("nextLesson").disabled=lessonOrder.indexOf(i)===lessonOrder.length-1;$("reflectionControls").hidden=!reflection;$("qLabel").hidden=l.reflection!==2;$("pSlide").value=500;$("qSlide").value=650;$("toolHelp").hidden=reflection;for(const id of ["select","point","ruler","compass","style","fill","erase","lock","circleNow","lineKind","rulerDraw","undo","redo","aux","reset"])$(id).hidden=reflection;studyRefresh();whyRefresh();render()}
+function load(i,v=null){whyLevel=-1;document.body.classList.remove("why-active");$("whyPanel").hidden=true;$("traceResult").hidden=true;candidateCache=null;if(variantInfo)L[index]=originals[index];variantInfo=v;if(v)L[i]=makeVariation(i,v.serial);hintLevel=0;assisted=false;roleAux=false;$("hintPanel").hidden=true;document.body.classList.remove("demo-active");lastResult=null;dockOpen=false;dockDismiss=false;dockMode="turn";dialDrag=null;index=i;shapes=[];history=[];future=[];drag=null;preview=null;demostep=-1;tool="select";comp={c:P(390,310),r:140,a:Math.PI,locked:false};ruler={a:P(300,350),b:P(700,350)};showAux=true;lineInfinite=false;let l=L[i];reflection=!!l.reflection;reflectShown=false;$("lesson").value=i;$("title").textContent=tr(l.title);$("chapter").textContent=tr(l.group);$("prompt").textContent=tr(l.prompt);$("extra").hidden=!l.extra||!!l.targets.length;$("extra").textContent=tr(l.extra||"");$("demo").hidden=true;$("result").textContent="";$("check").disabled=false;$("check").hidden=!l.targets.length;$("hint").hidden=!l.demoPlan.length;$("nextLesson").disabled=lessonOrder.indexOf(i)===lessonOrder.length-1;$("reflectionControls").hidden=!reflection;$("qLabel").hidden=l.reflection!==2;$("pSlide").value=500;$("qSlide").value=650;$("toolHelp").hidden=reflection;for(const id of ["select","point","ruler","compass","style","fill","erase","lock","circleNow","lineKind","rulerDraw","undo","redo","aux","reset"])$(id).hidden=reflection;studyRefresh();whyRefresh();render()}
 function buildLessons(){const sel=$("lesson");sel.replaceChildren();let group,last;lessonOrder.forEach((i,displayIndex)=>{const l=L[i];if(last!==l.group){group=document.createElement("optgroup");group.label=tr(l.group);last=l.group;sel.append(group)}let o=document.createElement("option");o.value=i;o.textContent=(i?String(displayIndex).padStart(2,"0")+"　":"")+tr(l.title);group.append(o)});sel.value=index}buildLessons();$("lesson").onchange=e=>switchTo(Number(e.target.value));$("nextLesson").onclick=()=>switchTo(lessonOrder[Math.min(lessonOrder.length-1,lessonOrder.indexOf(index)+1)]);
 function updateDemo(){const plan=activePlan(),s=plan[demostep];$("demoText").textContent=actionText(s);$("demoCount").textContent=demostep===0?tr("最初の図")+" · 0 / "+(plan.length-1):demostep+" / "+(plan.length-1)+(demostep===plan.length-1?" · "+tr("完成！"):"");$("demoProgress").style.width=(100*demostep/Math.max(1,plan.length-1))+"%";$("prevStep").disabled=demostep===0;$("nextStep").disabled=demostep===plan.length-1;$("extra").hidden=true;$("reflectionControls").hidden=true;$("toolHelp").hidden=true;render()}
 $("hint").onclick=()=>{if(!activePlan().length||drag||dialDrag)return;if(whyLevel>=0)closeWhy();markHelp();$("hintPanel").hidden=true;demostep=0;$("demo").hidden=false;$("check").disabled=true;document.body.classList.add("demo-active");updateDemo()};$("prevStep").onclick=()=>{if(demostep>0){demostep--;updateDemo()}};$("nextStep").onclick=()=>{if(demostep>=0&&demostep<activePlan().length-1){demostep++;updateDemo()}};$("restartDemo").onclick=()=>{if(demostep>=0){demostep=0;updateDemo()}};function endDemo(){demostep=-1;document.body.classList.remove("demo-active");$("demo").hidden=true;$("check").disabled=false;$("extra").hidden=!L[index].extra||!!L[index].targets.length;$("reflectionControls").hidden=!reflection;render()}$("exitDemo").onclick=endDemo;
