@@ -71,4 +71,12 @@ jobs:
           "$RUNNER_TEMP/manaty-qa/node_modules/.bin/playwright" install --with-deps chromium
       - name: ROOT LAB real browser tests
         if: ${{ hashFiles('apps/square-root-lab/index.html') != '' }}
-        run: NODE_PATH="$RUNNER_TEMP/manaty-qa/node_modules" node tools/manaty-engine/root-browser.cjs
+        run: ROOT_SCREENSHOTS="$RUNNER_TEMP/root-screenshots" NODE_PATH="$RUNNER_TEMP/manaty-qa/node_modules" node tools/manaty-engine/root-browser.cjs
+      - name: Preserve ROOT LAB visual QA evidence
+        if: ${{ always() && hashFiles('apps/square-root-lab/index.html') != '' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: root-lab-visual-qa
+          path: ${{ runner.temp }}/root-screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14
