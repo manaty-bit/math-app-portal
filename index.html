@@ -700,9 +700,66 @@
     #apps .app-content{gap:.26rem}
     @media(max-width:48rem){#apps .app-content .app-summary{font-size:.75rem;line-height:1.42}#apps .app-content h3{font-size:.91rem}}
     @media(orientation:landscape) and (max-height:500px){#apps .app-content .app-summary{font-size:.69rem;line-height:1.32;min-height:2.64em;max-height:2.64em}}
+
+    /* Clear release boundaries and compact supporting information. */
+    #apps .release-section{--tier-accent:#21695c;--tier-line:#cbded1;--tier-bg:#e9f2e8;border:1px solid var(--tier-line);border-radius:.85rem;background:var(--tier-bg);padding:.75rem;margin:1rem 0 1.2rem}
+    #apps .release-beta{--tier-accent:#805a20;--tier-line:#e2d2ad;--tier-bg:#faf0dc}
+    #apps .release-development{--tier-accent:#52615d;--tier-line:#d4dcd8;--tier-bg:#eef0ec}
+    #apps .release-section .list-heading{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem;border-left:4px solid var(--tier-accent);padding:.1rem .5rem;margin:0 0 .35rem}
+    #apps .release-section .list-heading h3{font-size:1.18rem;color:var(--tier-accent);font-weight:850}
+    #apps .release-section .count-pill{background:#fffefa;color:var(--tier-accent);border:1px solid var(--tier-line)}
+    #apps .release-section .release-description{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:.76rem;line-height:1.5;margin:.2rem 0 .7rem;color:#42554d}
+    #apps .release-section .release-explore{border-top:1px solid var(--tier-line);padding-top:.65rem;margin-top:.85rem}
+    #apps .release-section .release-explore h4{font-size:.91rem;color:var(--tier-accent);line-height:1.4;margin:0 0 .2rem}
+    #apps .release-section .exploration-description{font-size:.75rem;line-height:1.5;margin:0 0 .5rem}
+    #apps .release-recommended .app-art .status-chip.published{display:inline-block;background:#fffefa;color:#21695c}
+    #apps .release-section .feature-entry{color:#21695c;max-width:65%;font-size:.73rem}
+    .catalog-end{display:flex;align-items:center;gap:.75rem;color:#586963;font-size:.72rem;margin-block:1.2rem .7rem}
+    .catalog-end::before,.catalog-end::after{content:"";height:1px;flex:1;background:#d7ded4}
+    .connect-section{background:#fffefa;border:1px solid #d8dfd2;border-radius:.85rem;padding:.9rem 1rem;margin-block:.8rem 1.2rem}
+    .connect-section .section-heading h2{font-size:1.15rem;line-height:1.35;margin:.1rem 0 .3rem}
+    .connect-section .section-heading p{font-size:.83rem;line-height:1.55;color:#42554d;max-width:75ch}
+    .connect-section .section-kicker{font-size:.69rem;color:#21695c}
+    .connect-grid{gap:.6rem;margin-top:.65rem}
+    .connect-card{border-radius:.65rem;background:#faf9f3;min-width:0;padding:.75rem;align-items:flex-start}
+    .connect-card>div:last-child{min-width:0;flex:1}
+    .connect-card h3{font-size:1rem;line-height:1.3}
+    .connect-card p{font-size:.82rem;line-height:1.6;margin:.3rem 0;color:#42554d}
+    .connect-card a{display:inline-block;line-height:1.4;font-weight:750;margin-top:.25rem}
+    .teacher-section{margin-block:1.1rem;padding-block:1rem;background:#f2f3e9}
+    .privacy-layout{display:block}
+    .privacy-layout>h2{font-size:1.17rem;line-height:1.4;margin:0 0 .7rem;color:#21695c}
+    .privacy-cards,.privacy-analytics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+    .privacy-card{background:#fffefa;border:1px solid #d8e1d4;border-radius:.65rem;padding:.8rem .9rem;min-width:0}
+    .privacy-card h3{font-size:.94rem;line-height:1.4;font-weight:800;color:#21695c;margin:0 0 .4rem}
+    .privacy-layout p{font-size:.82rem;line-height:1.7;max-width:none;margin:0;color:#29433b;overflow-wrap:anywhere}
+    .privacy-access{margin-top:.7rem;background:#f7faf5}
+    .privacy-analytics>div{min-width:0}
+    .privacy-analytics>div+div{border-left:1px solid #d9e2d8;padding-left:.7rem}
+    .privacy-analytics h4{font-size:.79rem;line-height:1.4;color:#21695c;margin:0 0 .3rem}
+    .privacy-link{display:inline-block;color:#21695c;font-size:.76rem;font-weight:700;margin-top:.6rem;overflow-wrap:anywhere;text-underline-offset:.18em}
+    .feedback-section>div{min-width:0}
+    .feedback-section p{max-width:85ch}
+    .feedback-action{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+    @media(max-width:48rem){
+      #apps .release-section{padding:.5rem;margin:.75rem 0 .9rem;border-radius:.65rem}
+      #apps .release-section .list-heading h3{font-size:1.03rem}
+      #apps .release-section .release-description{font-size:.72rem;margin-bottom:.5rem}
+      #apps .release-section .feature-entry{font-size:.66rem;max-width:55%}
+      #apps .release-section .app-grid{gap:.4rem}
+      .privacy-cards,.privacy-analytics{grid-template-columns:1fr;gap:.5rem}
+      .privacy-card{padding:.7rem .8rem}
+      .privacy-analytics>div+div{border-left:0;border-top:1px solid #d9e2d8;padding:.55rem 0 0}
+      .connect-section{padding:.75rem}
+    }
+    @media(orientation:landscape) and (max-height:500px){
+      #apps .release-section{padding:.4rem;margin:.5rem 0 .65rem}
+      #apps .release-section .list-heading{margin-bottom:.2rem}
+      #apps .release-section .release-description{font-size:.68rem;margin:0 0 .35rem}
+    }
   </style>
   <script defer src="./assets/vendor/qrcode.js"></script>
-  <script defer src="./app.js?v=20261212-subtitles"></script>
+  <script defer src="./app.js?v=20261212-clarity"></script>
   <script defer src="./portal-analytics.js?v=20261212"></script>
 </head>
 <body>
@@ -786,9 +843,18 @@
       <button type="button" id="more" hidden data-i18n="more">さらに表示</button>
     </section>
 
+    <div class="container catalog-end"><span data-i18n="catalogEnd">教材一覧はここまで</span></div>
     <section class="news-section container" aria-labelledby="newsTitle">
       <h2 id="newsTitle" data-i18n="news">新しい教材</h2>
       <div id="newsList"></div>
+    </section>
+
+    <section class="connect-section container" id="connect">
+      <div class="section-heading narrow"><div><div class="section-kicker" data-i18n="videoGuide">動画・SNS</div><h2 data-i18n="connectTitle">教材の活用ヒントと最新情報</h2><p data-i18n="connectSubtitle">YouTubeでは教材の活用方法を、Xでは新しい教材や更新情報をお届けします。</p></div></div>
+      <div class="connect-grid">
+        <article class="connect-card youtube"><div class="connect-icon">▶</div><div><h3>YouTube</h3><p data-i18n="youtubeDesc">授業での活用方法や、理解を深める学習のポイントを動画で紹介していきます。</p><span class="soon-tag" id="youtubeTag" hidden data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="youtubeLink" href="https://www.youtube.com/channel/UCTXigk7oYFIVi2uEUPpn5LQ" target="_blank" rel="noopener noreferrer" data-i18n="visitChannel">チャンネルを見る ↗</a></div></article>
+        <article class="connect-card social"><div class="connect-icon">𝕏</div><div><h3>X / Twitter</h3><p class="social-handle">@manaty_sensei</p><p data-i18n="xDesc">新しい教材やアップデート、授業での活用アイデアを発信します。</p><span class="soon-tag" id="xTag" hidden data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="xLink" href="https://x.com/manaty_sensei" target="_blank" rel="noopener noreferrer" data-i18n="visitX">Xを見る ↗</a></div></article>
+      </div>
     </section>
 
     <section class="hero-wrap container" id="about" aria-labelledby="developerTitle">
@@ -821,10 +887,20 @@
     <section class="teacher-section" id="how" aria-labelledby="teacherTitle">
       <div class="container privacy-layout">
         <h2 id="teacherTitle" data-i18n="teachers">安心して使うために</h2>
-        <p data-i18n="teacherBody">学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。</p>
-        <p data-i18n="recentPrivacy">最近使った教材は、このブラウザに教材IDのみ最大5件保存します。履歴は外部へ送信せず、いつでも消去できます。</p>
-        <div class="privacy-access"><h3 data-i18n="accessTitle">アクセス状況の集計について</h3><p data-i18n="accessBody">教材の改善・開発のため、Google Search Consoleの検索統計とGoatCounterのポータル訪問数・教材起動クリック数の集計を利用します。GoatCounterはCookieによる追跡を行わず、重複訪問の判定にIPアドレスとブラウザー情報を一時的に処理します。氏名・学校名・解答内容・成績・閲覧履歴の保存内容はアクセス集計に送信しません。広告目的の追跡は行いません。詳細：https://www.goatcounter.com/help/privacy</p></div>
-        <p data-i18n="feedbackPrivacy">意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。</p>
+        <div class="privacy-cards">
+          <article class="privacy-card"><h3 data-i18n="privacyLearning">学習データ・認定証</h3><p data-i18n="teacherBody">学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。</p></article>
+          <article class="privacy-card"><h3 data-i18n="privacyRecent">最近使った教材</h3><p data-i18n="recentPrivacy">最近使った教材は、このブラウザに教材IDのみ最大5件保存します。履歴は外部へ送信せず、いつでも消去できます。</p></article>
+          <article class="privacy-card"><h3 data-i18n="privacyFeedback">ご意見フォーム</h3><p data-i18n="feedbackPrivacy">意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。</p></article>
+        </div>
+        <div class="privacy-access privacy-card">
+          <h3 data-i18n="accessTitle">アクセス状況の集計について</h3>
+          <div class="privacy-analytics">
+            <div><h4 data-i18n="privacyAnalyticsPurpose">集計する内容</h4><p data-i18n="privacyAnalyticsA">教材の改善・開発のため、Google Search Consoleの検索統計とGoatCounterのポータル訪問数・教材起動クリック数を集計します。</p></div>
+            <div><h4 data-i18n="privacyAnalyticsMethod">集計の仕組み</h4><p data-i18n="privacyAnalyticsB">GoatCounterはCookieによる追跡を行いません。重複訪問の判定にIPアドレスとブラウザー情報を一時的に処理します。</p></div>
+            <div><h4 data-i18n="privacyAnalyticsLimits">集計しない情報</h4><p data-i18n="privacyAnalyticsC">氏名・学校名・解答内容・成績・保存された閲覧履歴はアクセス集計に送信しません。広告目的の追跡は行いません。</p></div>
+          </div>
+          <a class="privacy-link" href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer"><span data-i18n="privacyAnalyticsLink">GoatCounterのプライバシー説明</span> ↗</a>
+        </div>
       </div>
     </section>
 
@@ -850,13 +926,7 @@
       <p class="book-feature"><a href="./resources/equation-series/" data-i18n="collectionBookLink">書籍と一緒に使える無料方程式教材</a> ↗</p>
     </section>
 
-    <section class="connect-section container" id="connect">
-      <div class="section-heading narrow"><div><div class="section-kicker" data-i18n="connectKicker">RESOURCES & UPDATES</div><h2 data-i18n="connectTitle">教材の活用ヒントと最新情報</h2><p data-i18n="connectSubtitle">YouTubeでは教材の活用方法を、Xでは新しい教材や更新情報をお届けします。</p></div></div>
-      <div class="connect-grid">
-        <article class="connect-card youtube"><div class="connect-icon">▶</div><div><h3>YouTube</h3><p data-i18n="youtubeDesc">授業での活用方法や、理解を深める学習のポイントを動画で紹介していきます。</p><span class="soon-tag" id="youtubeTag" hidden data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="youtubeLink" href="https://www.youtube.com/channel/UCTXigk7oYFIVi2uEUPpn5LQ" target="_blank" rel="noopener noreferrer" data-i18n="visitChannel">チャンネルを見る ↗</a></div></article>
-        <article class="connect-card social"><div class="connect-icon">𝕏</div><div><h3>X / Twitter</h3><p class="social-handle">@manaty_sensei</p><p data-i18n="xDesc">新しい教材やアップデート、授業での活用アイデアを発信します。</p><span class="soon-tag" id="xTag" hidden data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="xLink" href="https://x.com/manaty_sensei" target="_blank" rel="noopener noreferrer" data-i18n="visitX">Xを見る ↗</a></div></article>
-      </div>
-    </section>
+
     <section class="container seo-guide" aria-labelledby="seoGuideTitle"><h2 id="seoGuideTitle" data-i18n="seoGuideTitle">単元別の数学教材ガイド</h2><p data-i18n="seoGuideBody">学習内容・対象学年・授業での活用方法から教材を選べます。</p><a href="./resources/" data-i18n="seoGuideLink">無料の数学教材を単元から探す ↗</a></section>
   </main>
 
