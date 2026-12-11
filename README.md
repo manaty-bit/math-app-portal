@@ -1,7 +1,7 @@
 # MANATY LAB
 
-**Play. Learn. Discover.**
-遊びから生まれる、数学の「わかった！」
+**数学の学びに、新しい選択肢を。**
+New possibilities for learning math.
 
 [公開ポータル](https://manaty-bit.github.io/math-app-portal/)は GitHub Pages 上の静的サイトです。日本語・英語・簡体字中国語で利用でき、教材ごとの対応言語はカードと詳細に表示します。お気に入りはブラウザ内に保存します。
 
@@ -60,3 +60,7 @@ python3 -m http.server 8000
 ## 教材優先のポータル表示
 
 検索と学年タブを先頭に置き、おすすめ・β版・開発中を続けて表示。詳しい検索条件は全端末で折りたたみ式。説明文は詳細画面で確認する。スマホ横向き（画面高さ500px以下）は4列表示。ブランド紹介は教材一覧より後へ移動する。公式Xは https://x.com/manaty_sensei 。YouTubeは引き続き準備中。
+
+## 検索エンジン向け教材ガイド
+
+`node scripts/generate-seo.cjs` で `apps.json` から公開・β教材の静的HTML紹介ページと `sitemap.xml` を再生成します。`node scripts/generate-seo.cjs --check` で同期を確認します。公開区分や紹介文の変更時は再生成してコミットしてください。開発中の教材は対象外。サイトマップはポータルのURLプレフィックス内だけを掲載し、別リポジトリのアプリへは教材ガイドから直接リンクします。Google Search Console では URL プレフィックス `https://manaty-bit.github.io/math-app-portal/` を確認し、`sitemap.xml` を送信します。検索順位・登録を保証するものではありません。
