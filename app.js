@@ -38,7 +38,8 @@
     "bookKicker": "BOOK NEWS / 著書のご案内",
     "bookMeta": "鈴木真人 著 · くろしお出版 · 2026年12月25日発売予定",
     "bookAction": "Amazonで見る ↗",
-    "heroTitle": "数学に、<br><span class=\"highlight\">遊び心を。</span>",
+    "heroTitle": "数学の学びに、<span class=\"highlight\">新しい選択肢を。</span>",
+    "catalogTrust": "無料・登録不要・学習データの外部送信を行わない設計",
     "heroDesc": "現役数学教員がつくる、無料の学習教材。授業の導入から日々の復習まで、数学の「わかった！」を教室に。",
     "heroExplore": "教材を探す",
     "heroEyebrow": "PLAY. LEARN. DISCOVER."
@@ -48,7 +49,8 @@
     "bookKicker": "BOOK NEWS",
     "bookMeta": "Masato Suzuki · Kuroshio Publishers · Scheduled for December 25, 2026 · Japanese edition",
     "bookAction": "View on Amazon ↗",
-    "heroTitle": "A little more<br><span class=\"highlight\">play in math.</span>",
+    "heroTitle": "New possibilities for <span class=\"highlight\">learning math.</span>",
+    "catalogTrust": "Free · No account · Designed to keep learning data on-device",
     "heroDesc": "Free math resources created by a practicing teacher, for classroom introductions, daily practice and independent learning.",
     "heroExplore": "Explore resources",
     "heroEyebrow": "PLAY. LEARN. DISCOVER."
@@ -58,7 +60,8 @@
     "bookKicker": "BOOK NEWS / 图书介绍",
     "bookMeta": "铃木真人 著 · Kuroshio 出版社 · 预计2026年12月25日发售（日文版）",
     "bookAction": "在 Amazon 查看 ↗",
-    "heroTitle": "让数学多一点<br><span class=\"highlight\">游戏的乐趣。</span>",
+    "heroTitle": "为数学学习带来<span class=\"highlight\">更多新选择。</span>",
+    "catalogTrust": "免费 · 无需注册 · 学习数据按设计保留在本机",
     "heroDesc": "由一线数学教师制作的免费学习教材，适用于课堂导入、日常练习和自主学习。",
     "heroExplore": "探索教材",
     "heroEyebrow": "PLAY. LEARN. DISCOVER."

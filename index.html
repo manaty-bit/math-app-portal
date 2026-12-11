@@ -488,12 +488,22 @@
     #apps .catalog-slogan .highlight{color:#21695c}
     #apps .catalog-slogan br{display:none}
     #apps .catalog-slogan br::after{content:" "}
+    #apps .catalog-slogan{margin-bottom:.16rem}
+    #apps .catalog-trust{display:flex;align-items:baseline;gap:.25rem;width:fit-content;margin:0 0 .35rem;font-size:.72rem;line-height:1.35;font-weight:650;color:#385651;text-decoration:none}
+    #apps .catalog-trust:hover{text-decoration:underline}
+    #apps .catalog-trust>span:first-child{color:#21695c;font-weight:850;flex:none}
+    @media(max-width:48rem){#apps .catalog-slogan{font-size:clamp(1rem,4.6vw,1.4rem)}#apps .catalog-trust{font-size:.66rem}}
+    @media(orientation:landscape) and (max-height:500px){
+      #apps .catalog-trust{font-size:.64rem;margin-bottom:.16rem}
+      #apps #filters .search-box,#apps #filters .mobile-filter-toggle{min-height:2.15rem}
+      #apps .app-art{height:clamp(70px,10vw,95px);min-height:0;aspect-ratio:auto}
+    }
     @media(orientation:landscape) and (max-height:500px){
       #apps .catalog-slogan{font-size:1.02rem;line-height:1.2;margin:0 0 .2rem}
       #apps .app-art{height:clamp(75px,11.5vw,105px);min-height:0;aspect-ratio:auto}
     }
   </style>
-  <script defer src="./app.js?v=20261211-slogan"></script>
+  <script defer src="./app.js?v=20261211-new-brand"></script>
 </head>
 <body>
   <a class="skip-link" href="#apps" data-i18n="skip">アプリ一覧へスキップ</a>
@@ -519,7 +529,8 @@
 
   <main>
     <section class="catalog-section container" id="apps" aria-labelledby="apps-title" tabindex="-1">
-      <h1 id="hero-title" class="catalog-slogan" data-i18n-html="heroTitle">数学に、<span class="highlight">遊び心を。</span></h1>
+      <h1 id="hero-title" class="catalog-slogan" data-i18n-html="heroTitle">数学の学びに、<span class="highlight">新しい選択肢を。</span></h1>
+      <a class="catalog-trust" href="#how"><span aria-hidden="true">✓</span><span data-i18n="catalogTrust">無料・登録不要・学習データの外部送信を行わない設計</span></a>
       <h2 id="apps-title" class="sr-only" data-i18n="library">演習・学習教材</h2>
       <h2 id="filterTitle" class="sr-only" data-i18n="find">教材を探す</h2>
       <form id="filters" aria-labelledby="filterTitle">
