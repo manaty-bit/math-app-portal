@@ -522,8 +522,22 @@
     @media(max-width:48rem){.feedback-section{flex-direction:column;align-items:stretch;padding:.85rem}.feedback-quick{font-size:.66rem}}
     @media(orientation:landscape) and (max-height:500px){.catalog-utility{margin-bottom:.15rem}.feedback-quick{font-size:.64rem}}
     .seo-guide{margin-block:1rem 1.5rem;padding:1rem 1.2rem;border:1px solid #d0dfd3;border-radius:.8rem;background:#fffefa}.seo-guide h2{font-size:1.1rem;margin:0 0 .4rem}.seo-guide p{font-size:.85rem;margin:0 0 .4rem}.seo-guide a{font-size:.86rem;font-weight:700;color:#21695c}
+    .recent-section{display:flex;align-items:center;gap:.45rem .75rem;margin:.4rem 0 .55rem;min-width:0}
+    .recent-section[hidden],#recentStatus[hidden]{display:none}
+    .recent-head{display:flex;align-items:center;gap:.45rem;flex-shrink:0}
+    .recent-head h3{font-size:.88rem;line-height:1.3;margin:0;white-space:nowrap}
+    .recent-clear{border:0;background:transparent;text-decoration:underline;text-underline-offset:2px;color:#49655b;font-size:.67rem;padding:.35rem;cursor:pointer}
+    .recent-list{display:flex;gap:.35rem;overflow-x:auto;min-width:0;flex:1;scrollbar-width:thin;padding:.15rem 0}
+    .recent-item{display:flex;align-items:center;gap:.3rem;flex-shrink:0;white-space:nowrap;border:1px solid #c8ddd0;background:#edf4eb;border-radius:.45rem;padding:.33rem .55rem;color:#174e44;font-size:.76rem;font-weight:750;text-decoration:none;line-height:1.3;min-height:2rem}
+    .recent-item small{font-size:.62rem;font-weight:500}
+    .recent-item:focus-visible,.recent-clear:focus-visible{outline:2px solid #21695c;outline-offset:2px}
+    #recentStatus{font-size:.7rem;margin:0;color:#8e362d}
+    .privacy-access{flex:1 1 100%;min-width:0}
+    .privacy-access h3{font-size:.87rem;color:#176b60;margin:.2rem 0 .3rem}
+    @media(max-width:48rem){.recent-section{flex-wrap:wrap;gap:.2rem}.recent-head{width:100%;justify-content:space-between}.recent-list{flex:1 1 100%}.recent-head h3{font-size:.8rem}}
+    @media(orientation:landscape) and (max-height:500px){.recent-section{flex-wrap:nowrap;gap:.4rem;margin:.2rem 0}.recent-head{width:auto}.recent-list{flex:1}.recent-item{min-height:1.75rem}}
   </style>
-  <script defer src="./app.js?v=20261211-seo"></script>
+  <script defer src="./app.js?v=20261212-recent"></script>
 </head>
 <body>
   <a class="skip-link" href="#apps" data-i18n="skip">アプリ一覧へスキップ</a>
@@ -578,6 +592,10 @@
       <p id="appCount" class="sr-only" aria-live="polite"></p>
       <p id="catalogStatus" role="status"></p>
       <button type="button" id="retry" class="button button-dark" hidden data-i18n="retry">再試行</button>
+      <section id="recentSection" class="recent-section" aria-labelledby="recentTitle" hidden>
+        <div class="recent-head"><h3 id="recentTitle" data-i18n="recentTitle">最近使った教材</h3><button type="button" id="recentClear" class="recent-clear" data-i18n="recentClear">履歴を消去</button></div>
+        <div id="recentList" class="recent-list"></div><p id="recentStatus" role="status" hidden></p>
+      </section>
       <section id="recommendedSection" class="release-section release-recommended" aria-labelledby="recommendedTitle" hidden>
         <div class="section-heading list-heading"><h3 id="recommendedTitle" data-i18n="tierRecommended">おすすめ</h3><p class="count-pill" id="recommendedCount"></p></div>
         <p class="release-description" data-i18n="tierRecommendedDesc"></p>
@@ -628,6 +646,8 @@
       <div class="container privacy-layout">
         <h2 id="teacherTitle" data-i18n="teachers">安心して使うために</h2>
         <p data-i18n="teacherBody">学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。</p>
+        <p data-i18n="recentPrivacy">最近使った教材は、このブラウザに教材IDのみ最大5件保存します。履歴は外部へ送信せず、いつでも消去できます。</p>
+        <div class="privacy-access"><h3 data-i18n="accessTitle">アクセス状況の集計について</h3><p data-i18n="accessBody">教材の改善・開発を目的に、Google Search Consoleで検索結果の表示回数やクリック数などの集計を確認できるようにしています。サイト閲覧数や教材の起動回数を計測する仕組みを導入する場合は、利用サービスと取り扱う情報を明示します。氏名・学校名・解答内容・成績はアクセス集計の対象とせず、広告目的の追跡は行わない方針です。</p></div>
         <p data-i18n="feedbackPrivacy">意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。</p>
       </div>
     </section>
