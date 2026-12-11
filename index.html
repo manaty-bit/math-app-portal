@@ -506,8 +506,21 @@
     .brand-tagline{white-space:normal;line-height:1.15;max-width:clamp(6.6rem,11vw,9.5rem)}
     @media(max-width:41rem){.site-header .brand-tagline{max-width:6.2rem}}
     @media(max-width:23rem){.site-header .brand-tagline{max-width:5.1rem}}
+    .catalog-utility{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem .5rem;flex-wrap:wrap;margin:0 0 .25rem}
+    #apps .catalog-utility .catalog-trust{margin:0}
+    .feedback-quick{color:#21695c;font-size:.72rem;font-weight:750;white-space:nowrap;text-underline-offset:.15em}
+    .feedback-section{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 1.25rem;margin-block:1.2rem;border:1px solid #d0e0d3;border-radius:1rem;background:#e6f1e5}
+    .feedback-section h2{font-size:1.3rem;margin:.15rem 0 .3rem}
+    .feedback-section p{font-size:.87rem}
+    .feedback-section .feedback-note{font-size:.73rem;color:var(--muted);margin-top:.35rem}
+    .feedback-action{flex-shrink:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+    .feedback-action small{font-size:.7rem}
+    .detail-feedback{margin-top:.65rem;font-size:.83rem}
+    .detail-feedback a{color:#21695c;font-weight:750}
+    @media(max-width:48rem){.feedback-section{flex-direction:column;align-items:stretch;padding:.85rem}.feedback-quick{font-size:.66rem}}
+    @media(orientation:landscape) and (max-height:500px){.catalog-utility{margin-bottom:.15rem}.feedback-quick{font-size:.64rem}}
   </style>
-  <script defer src="./app.js?v=20261211-brand-copy"></script>
+  <script defer src="./app.js?v=20261211-feedback"></script>
 </head>
 <body>
   <a class="skip-link" href="#apps" data-i18n="skip">アプリ一覧へスキップ</a>
@@ -534,7 +547,7 @@
   <main>
     <section class="catalog-section container" id="apps" aria-labelledby="apps-title" tabindex="-1">
       <h1 id="hero-title" class="catalog-slogan" data-i18n-html="heroTitle">数学の学びに、<span class="highlight">新しい選択肢を。</span></h1>
-      <a class="catalog-trust" href="#how"><span aria-hidden="true">✓</span><span data-i18n="catalogTrust">無料・登録不要・学習データの外部送信を行わない設計</span></a>
+      <div class="catalog-utility"><a class="catalog-trust" href="#how"><span aria-hidden="true">✓</span><span data-i18n="catalogTrust">無料・登録不要・学習データの外部送信を行わない設計</span></a><a class="feedback-quick" href="https://tally.so/r/BEGdr4" target="_blank" rel="noopener noreferrer"><span data-i18n="feedbackLink">ご意見・要望</span> ↗</a></div>
       <h2 id="apps-title" class="sr-only" data-i18n="library">演習・学習教材</h2>
       <h2 id="filterTitle" class="sr-only" data-i18n="find">教材を探す</h2>
       <form id="filters" aria-labelledby="filterTitle">
@@ -606,10 +619,13 @@
       </div>
     </section>
 
+    <section class="feedback-section container" id="feedback" aria-labelledby="feedbackTitle"><div><span class="section-kicker">YOUR VOICE</span><h2 id="feedbackTitle" data-i18n="feedbackTitle">一緒に、数学の学びをよりよく。</h2><p data-i18n="feedbackBody">新しい教材のリクエスト、改善要望、不具合報告をお寄せください。</p><p class="feedback-note" data-i18n="feedbackPrivacy">意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。</p></div><a class="button button-dark feedback-action" href="https://tally.so/r/BEGdr4" target="_blank" rel="noopener noreferrer"><span data-i18n="feedbackAction">教材リクエスト・改善要望フォーム</span> ↗ <small data-i18n="feedbackJapanese">日本語フォーム</small></a></section>
+
     <section class="teacher-section" id="how" aria-labelledby="teacherTitle">
       <div class="container privacy-layout">
         <h2 id="teacherTitle" data-i18n="teachers">安心して使うために</h2>
         <p data-i18n="teacherBody">学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。</p>
+        <p data-i18n="feedbackPrivacy">意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。</p>
       </div>
     </section>
 
