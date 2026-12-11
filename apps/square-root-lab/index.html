@@ -79,7 +79,8 @@ body.fun{--accent:#6850ca;background:#e9e7f8}body.fun .root-hero{background:radi
 .stage-card[data-stage=random]{--stage:#a04776;--stage-bg:#faeaf3}@media(max-width:750px){.stage-card[data-stage=random]{grid-column:1/-1}}
 
 /* v0.9: stable answer composer, adjacent live preview, large keys. */
-:root{--root-math:"Latin Modern Math","Computer Modern","Cambria Math","STIX Two Math",serif;--key-height:clamp(44px,6.9vh,66px)}
+@font-face{font-family:"ML Latin Modern Math";src:url("../proportion-quest/fonts/latinmodern-math.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+:root{--root-math:"ML Latin Modern Math","Latin Modern Math","Computer Modern","Cambria Math","STIX Two Math",serif;--key-height:clamp(44px,6.9vh,66px)}
 #quiz .exercise-body{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);align-items:stretch;gap:10px}
 #quiz .problem-panel{padding:14px;justify-content:center;gap:3px}
 #question{font-size:clamp(34px,4.7vw,64px);padding:12px 0}
@@ -101,7 +102,7 @@ body.fun{--accent:#6850ca;background:#e9e7f8}body.fun .root-hero{background:radi
 #answer .denominator input{width:46%}
 #answer #sumRows{gap:5px}#sumRows>.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:end;gap:5px}#sumRows label{font-size:10px;white-space:nowrap}#sumFields .actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}#sumFields .actions button{font-size:11px;padding:4px;min-height:36px}
 #answer .keypad{margin:0;gap:5px}#answer .keypad button{min-height:var(--key-height);font-size:clamp(22px,2.4vw,29px);padding:4px 2px;line-height:1.15}#answer .keypad .key-op{font-size:18px}#answer .keypad .key-edit,#answer .keypad .key-next{font-size:15px}#answer .keypad button[data-key="−"]{font:400 clamp(29px,3vw,37px)/1 var(--root-math)}
-#answer .rl-math-render,#question .rl-math-render{font-family:var(--root-math)}
+.rl-math-render,#answer .rl-math-render,#question .rl-math-render{font-family:var(--root-math)}
 .rl-mo{padding-inline:.10em}.rl-frac>.rl-mrow{display:flex;justify-content:center;align-items:baseline}.rl-frac{min-width:1.0em}
 #answer .feedback-panel{margin:0}#answer>.actions{gap:5px;grid-template-columns:1.45fr 1fr 1fr}#answer>.actions button{min-height:44px}
 #answer #skip{grid-column:1/-1;min-height:32px}
