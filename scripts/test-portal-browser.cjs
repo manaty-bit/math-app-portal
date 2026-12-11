@@ -12,6 +12,49 @@ for(const [url,expected] of [['https://manaty-bit.github.io/balance-rescue/',0x0
 assert.throws(()=>localQR.matrix('x'.repeat(107)));
 console.log('LOCAL QR PASS: all launchable catalog URLs and two independent reference matrices');
 (async()=>{
+ // Run portal sharing before app-specific suites, so unrelated regressions do not hide the result.
+ {
+  const browser=await chromium.launch();
+  try{
+   for(const width of [390,844,820,1366]){
+    const page=await browser.newPage({viewport:{width,height:width===844?390:width===390?844:900},acceptDownloads:true});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.goto('http://127.0.0.1:8767/');
+    await page.locator('#appGrid .app-card').first().waitFor();
+    for(const lang of ['ja','en','zh']){
+     await page.locator('[data-lang="'+lang+'"]').click();
+    await page.locator('#appGrid [data-detail]').first().click();
+    const panel=page.locator('.detail-share');
+    assert.ok(await panel.isVisible(),'share panel');
+    const direct=await panel.locator('input').inputValue();
+    assert.equal(direct,await page.locator('#detailBody a.app-play').getAttribute('href'));
+    await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.__copied=v;}}});});
+    await panel.locator('[data-share-action="copy"]').click();
+    assert.equal(await page.evaluate(()=>window.__copied),direct);
+    await panel.locator('[data-share-action="qr"]').click();
+    assert.ok(await panel.locator('.detail-qr').isVisible());
+    const png=await panel.locator('.detail-qr img').getAttribute('src');
+    assert.ok(png.startsWith('data:image/png;base64,'));
+    assert.equal(await panel.locator('.detail-qr a').getAttribute('href'),png);
+    assert.ok((await panel.locator('.detail-qr a').getAttribute('download')).endsWith('-qr.png'));
+    const [download]=await Promise.all([page.waitForEvent('download'),panel.locator('.detail-qr a').click()]);
+    assert.ok(download.suggestedFilename().endsWith('-qr.png'));
+    assert.equal(await download.failure(),null);
+    await panel.locator('[data-share-action="qr"]').click();
+    assert.ok(!(await panel.locator('.detail-qr').isVisible()));
+    await page.locator('#details form button').click();
+
+     await page.locator('[data-detail="proof-rush"]').click();
+     assert.equal(await page.locator('.detail-share').count(),0);
+     await page.locator('#details form button').click();
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'share layout overflow');
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PORTAL SHARE PASS',width,'ja/en/zh, direct URL, QR PNG download, development hidden');
+    await page.close();
+   }
+  }finally{await browser.close();}
+ }
  await require('./test-sequence-suite-browser.cjs')();
  await require('./test-construct-lab-browser.cjs')();
  const browser=await chromium.launch();
@@ -155,23 +198,6 @@ console.log('LOCAL QR PASS: all launchable catalog URLs and two independent refe
     assert.equal(await page.locator('[data-i18n="connectTitle"]').textContent(),{"ja":"教材の活用ヒントと最新情報","en":"Teaching ideas and latest updates","zh":"教材使用建议与最新动态"}[lang]);
     assert.equal(await page.locator('[data-i18n="footerMessage"]').textContent(),{"ja":"数学の学びに、新しい選択肢を。","en":"New possibilities for learning math.","zh":"为数学学习带来更多新选择。"}[lang]);
     await fit();
-    await page.locator('#appGrid [data-detail]').first().click();
-    const panel=page.locator('.detail-share');
-    assert.ok(await panel.isVisible(),'share panel');
-    const direct=await panel.locator('input').inputValue();
-    assert.equal(direct,await page.locator('#detailBody a.app-play').getAttribute('href'));
-    await page.evaluate(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async v=>{window.__copied=v;}}});});
-    await panel.locator('[data-share-action="copy"]').click();
-    assert.equal(await page.evaluate(()=>window.__copied),direct);
-    await panel.locator('[data-share-action="qr"]').click();
-    assert.ok(await panel.locator('.detail-qr').isVisible());
-    const png=await panel.locator('.detail-qr img').getAttribute('src');
-    assert.ok(png.startsWith('data:image/png;base64,'));
-    assert.equal(await panel.locator('.detail-qr a').getAttribute('href'),png);
-    assert.ok((await panel.locator('.detail-qr a').getAttribute('download')).endsWith('-qr.png'));
-    await panel.locator('[data-share-action="qr"]').click();
-    assert.ok(!(await panel.locator('.detail-qr').isVisible()));
-    await page.locator('#details form button').click();
     for (const [tier,count] of [['recommended',8],['beta',6],['development',11]]) {
       const section=page.locator('#'+tier+'Section');
       assert.equal(await section.locator('.app-card').count(),count);
