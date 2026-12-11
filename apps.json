@@ -1472,8 +1472,16 @@
       },
       "publishedAt": "2026-11-24",
       "updatedAt": "2026-12-12",
-      "version": "5.1",
+      "version": "5.2 β",
       "history": [
+        {
+          "date": "2026-12-12",
+          "summary": {
+            "ja": "操作ガイド・吹き出しを追加し、数直線の表示を再調整。UI検証のためβ版へ移行。",
+            "en": "Added guided callouts, compact number line, and moved to beta for UI review.",
+            "zh": "增加操作提示气泡并调整数轴布局，为界面验证移至测试版。"
+          }
+        },
         {
           "date": "2026-12-12",
           "summary": {
@@ -1504,7 +1512,7 @@
       ],
       "variants": [],
       "displayPriority": 76,
-      "releaseTier": "recommended",
+      "releaseTier": "beta",
       "keywords": {
         "ja": "ナンバーウォーク 数直線ウォーク 数直線ダッシュ 正負の数 加法 減法 数直線",
         "en": "NUMBER WALK NUMBER LINE WALK number line dash signed numbers",
