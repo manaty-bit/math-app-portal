@@ -536,8 +536,12 @@
     .privacy-access h3{font-size:.87rem;color:#176b60;margin:.2rem 0 .3rem}
     @media(max-width:48rem){.recent-section{flex-wrap:wrap;gap:.2rem}.recent-head{width:100%;justify-content:space-between}.recent-list{flex:1 1 100%}.recent-head h3{font-size:.8rem}}
     @media(orientation:landscape) and (max-height:500px){.recent-section{flex-wrap:nowrap;gap:.4rem;margin:.2rem 0}.recent-head{width:auto}.recent-list{flex:1}.recent-item{min-height:1.75rem}}
+    .feature-entry{margin-left:auto;font-size:.72rem;font-weight:700;color:#21695c;text-underline-offset:.16em;line-height:1.4;max-width:65%;text-align:right}
+    .teacher-guide-entry{margin-block:1rem;padding:.85rem 1.1rem;border:1px solid #d0dfd3;border-radius:.75rem;background:#fffefa}
+    .teacher-guide-entry h2{font-size:1rem;margin:0 0 .3rem;color:#176b60}.teacher-guide-entry p{font-size:.85rem;margin:0 0 .4rem}.teacher-guide-entry a,.book-feature a{font-size:.85rem;font-weight:700;color:#21695c}.book-feature{margin:.5rem 0}
+    @media(max-width:480px){.feature-entry{font-size:.65rem;max-width:55%}}
   </style>
-  <script defer src="./app.js?v=20261212-recent"></script>
+  <script defer src="./app.js?v=20261212-teaching"></script>
 </head>
 <body>
   <a class="skip-link" href="#apps" data-i18n="skip">アプリ一覧へスキップ</a>
@@ -597,7 +601,7 @@
         <div id="recentList" class="recent-list"></div><p id="recentStatus" role="status" hidden></p>
       </section>
       <section id="recommendedSection" class="release-section release-recommended" aria-labelledby="recommendedTitle" hidden>
-        <div class="section-heading list-heading"><h3 id="recommendedTitle" data-i18n="tierRecommended">おすすめ</h3><p class="count-pill" id="recommendedCount"></p></div>
+        <div class="section-heading list-heading"><h3 id="recommendedTitle" data-i18n="tierRecommended">おすすめ</h3><p class="count-pill" id="recommendedCount"></p><a class="feature-entry" href="./resources/equation-series/" data-i18n="collectionEntry">特集｜中学3年間の方程式</a></div>
         <p class="release-description" data-i18n="tierRecommendedDesc"></p>
         <div class="app-grid" id="appGrid"></div>
         <div id="recommendedExplore" class="release-explore" hidden><h4 data-i18n="exploreTitle">数学を楽しむ・探究する</h4><p class="exploration-description" data-i18n="exploreDescription"></p><div class="app-grid" id="recommendedExploreGrid"></div></div>
@@ -642,6 +646,7 @@
 
     <section class="feedback-section container" id="feedback" aria-labelledby="feedbackTitle"><div><span class="section-kicker">YOUR VOICE</span><h2 id="feedbackTitle" data-i18n="feedbackTitle">一緒に、数学の学びをよりよく。</h2><p data-i18n="feedbackBody">新しい教材のリクエスト、改善要望、不具合報告をお寄せください。</p><p class="feedback-note" data-i18n="feedbackPrivacy">意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。</p></div><a class="button button-dark feedback-action" href="https://tally.so/r/BEGdr4" target="_blank" rel="noopener noreferrer"><span data-i18n="feedbackAction">教材リクエスト・改善要望フォーム</span> ↗ <small data-i18n="feedbackJapanese">日本語フォーム</small></a></section>
 
+    <section class="container teacher-guide-entry" aria-labelledby="teacherGuideEntry"><h2 id="teacherGuideEntry" data-i18n="teacherGuideEntry">授業活用ガイド</h2><p data-i18n="guideIntro">ペア学習・クラスでコンボ・認定証を使った宿題など、明日の授業に。</p><a href="./resources/teaching-guide/" data-i18n="teacherGuideEntry">授業活用ガイド</a> ↗</section>
     <section class="teacher-section" id="how" aria-labelledby="teacherTitle">
       <div class="container privacy-layout">
         <h2 id="teacherTitle" data-i18n="teachers">安心して使うために</h2>
@@ -662,6 +667,7 @@
         <img id="bookBannerImage" src="./book-banner.png.png" alt="鈴木真人著『1冊でわかる 中学3年間の方程式』2026年12月25日発売予定" hidden>
         <div class="book-copy"><div><span class="section-kicker" data-i18n="bookKicker">BOOK NEWS / 著書のご案内</span><h2 id="bookTitle">1冊でわかる 中学3年間の方程式</h2><p data-i18n="bookMeta">鈴木真人 著 · くろしお出版 · 2026年12月25日発売予定</p></div><span class="book-cta" data-i18n="bookAction">Amazonで見る ↗</span></div>
       </a>
+      <p class="book-feature"><a href="./resources/equation-series/" data-i18n="collectionBookLink">書籍と一緒に使える無料方程式教材</a> ↗</p>
     </section>
 
     <section class="connect-section container" id="connect">
