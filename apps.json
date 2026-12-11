@@ -1421,7 +1421,7 @@
     },
     {
       "id": "number-line-dash",
-      "title": "NUMBER LINE WALK",
+      "title": "NUMBER WALK",
       "status": "available",
       "url": "https://manaty-bit.github.io/number-line-dash/",
       "sourceUrl": "https://github.com/manaty-bit/number-line-dash",
@@ -1472,8 +1472,17 @@
       },
       "publishedAt": "2026-11-24",
       "updatedAt": "2026-12-12",
-      "version": "5.0",
+      "version": "5.1",
       "history": [
+        {
+          "date": "2026-12-12",
+          "summary": {
+            "ja": "NUMBER WALKに改名し、スマホで数直線・目盛り・点を拡大。1問の途中では原点を固定。",
+            "en": "Renamed NUMBER WALK and enlarged the mobile axis, labels and marker while keeping zero stationary per question.",
+            "zh": "更名为 NUMBER WALK，放大手机端数轴、刻度与点，每题内保持原点固定。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/number-line-dash/commit/cf829632a8fc28b07f8fad3cc352c5313be2953d"
+        },
         {
           "date": "2026-12-12",
           "summary": {
@@ -1497,8 +1506,8 @@
       "displayPriority": 76,
       "releaseTier": "recommended",
       "keywords": {
-        "ja": "数直線ウォーク 数直線ダッシュ 正負の数 加法 減法 数直線",
-        "en": "NUMBER LINE WALK number line dash signed numbers",
+        "ja": "ナンバーウォーク 数直線ウォーク 数直線ダッシュ 正負の数 加法 減法 数直線",
+        "en": "NUMBER WALK NUMBER LINE WALK number line dash signed numbers",
         "zh": "数轴 正负数 加减法"
       }
     },
