@@ -564,6 +564,88 @@
     #shareStatus{margin:0;min-height:1.4em;font-size:.82rem;color:#21695c}
     @media(max-width:48rem){#apps .app-actions .share-icon{flex-basis:1.8rem;min-width:1.8rem;min-height:2.2rem}.header-tools .share-icon{min-width:1.95rem;min-height:2.1rem}.header-tools .share-icon svg{width:16px;height:16px}}
     @media(max-width:23rem){.site-header .brand-word img{width:4.5rem}.header-tools{gap:.18rem}}
+
+    /* Portal UI polish: preserve catalog order, artwork and behavior. */
+    .site-header .header-inner{min-height:3.65rem;gap:.8rem}
+    .site-header .header-tools{gap:.45rem;flex-shrink:0}
+    .site-header .wordmark{min-width:0;flex-shrink:1}
+    .site-header .desktop-nav{margin-left:auto;gap:1rem}
+    .site-header .share-icon{min-height:2.5rem;min-width:2.5rem}
+    #apps .catalog-slogan{margin:0 0 .4rem;line-height:1.35}
+    #apps .catalog-utility{align-items:center;margin-bottom:.7rem;gap:.35rem .7rem}
+    #apps .catalog-trust{font-size:.76rem;line-height:1.45}
+    .feedback-quick{font-size:.76rem;min-height:1.9rem;display:inline-flex;align-items:center;gap:.2rem}
+    #apps #filters .search-box,#apps #filters .mobile-filter-toggle{min-height:2.8rem;border-radius:.65rem}
+    #apps #filters .search-box{background:#fffefa;border-color:#c7d7ce}
+    #apps #filters .search-box input{font-size:1rem}
+    #apps .grade-shortcuts{margin:.5rem 0 .6rem;gap:.35rem}
+    #apps .grade-shortcuts button,#apps .kids-tab{min-height:2.6rem}
+    #apps .release-section{margin-top:.85rem;margin-bottom:1rem}
+    #apps .release-section .list-heading{align-items:center;gap:.4rem .55rem;margin:0 0 .55rem}
+    #apps .release-section .list-heading h3{font-size:1.12rem;line-height:1.35;letter-spacing:0}
+    #apps .feature-entry{line-height:1.4;padding:.22rem 0;max-width:60%}
+    #apps .app-card{display:flex;flex-direction:column;border-color:#d6dfd4}
+    #apps .app-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3rem;padding:.6rem}
+    #apps .app-content h3{font-size:1rem;line-height:1.25;min-height:2.5em;display:flex;align-items:flex-start;overflow-wrap:anywhere}
+    #apps .app-meta{color:#4b625b;font-size:.73rem!important;line-height:1.4}
+    #apps .app-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.3rem;align-items:stretch;margin-top:auto;padding-top:.15rem}
+    #apps .app-actions:not(:has(.app-play)){grid-template-columns:1fr}
+    #apps .app-actions:has(.app-play):not(:has(.share-icon)){grid-template-columns:minmax(0,1fr) auto}
+    #apps .app-actions .app-play,#apps .app-actions .quiet,#apps .app-actions .share-icon{min-height:2.65rem;border-radius:.5rem;line-height:1.2}
+    #apps .app-actions .app-play{font-weight:800;padding:.35rem .3rem}
+    #apps .app-actions .quiet{padding:.35rem .45rem;background:#fffefa;color:#29463d;border-color:#d1ded4}
+    #apps .app-actions .share-icon{min-width:2.65rem;width:2.65rem;color:#21695c}
+    #apps .app-art .favorite{min-width:2.65rem;min-height:2.65rem}
+    #apps .release-beta .app-card{border-color:#e5d7b7}
+    #apps .release-development .app-card{border-color:#dce0dc}
+    #shareDialog .detail-top{position:sticky;top:0;z-index:1;background:#fffefa}
+    #shareDialog .share-body{gap:.6rem}
+    #shareDialog .share-actions>*{min-height:2.75rem}
+    #shareDialog .share-actions .app-play{border:1px solid #21695c}
+    #shareDialog #shareQR img{width:min(100%,18rem)}
+    #shareDialog #shareStatus:empty{min-height:0}
+    #shareDialog #shareURL{font-size:1rem}
+    .creator-message p,.feedback-section p,.privacy-layout p{line-height:1.75}
+    @media(max-width:48rem){
+      .site-header .header-inner{gap:.3rem;min-height:3.5rem}
+      .site-header .header-tools{gap:.2rem}
+      .site-header .share-icon{min-width:2.5rem;min-height:2.5rem}
+      .site-header .languages button{min-height:2.5rem}
+      .site-header .brand-tagline{display:none}
+      #apps .catalog-utility{margin-bottom:.5rem}
+      #apps .catalog-trust{font-size:.7rem}
+      #apps .grade-shortcuts{gap:.22rem;margin:.45rem 0}
+      #apps .grade-shortcuts button,#apps .kids-tab{min-height:2.65rem}
+      #apps .app-content{padding:.42rem;gap:.25rem}
+      #apps .app-content h3{font-size:.92rem;min-height:2.5em}
+      #apps .app-meta{font-size:.68rem!important}
+      #apps .app-actions{gap:.2rem;grid-template-columns:minmax(0,1fr) auto auto}
+      #apps .app-actions .app-play,#apps .app-actions .quiet,#apps .app-actions .share-icon{min-height:2.75rem;font-size:.75rem}
+      #apps .app-actions .quiet{padding:.25rem .25rem}
+      #apps .app-actions .share-icon{min-width:2.45rem;width:2.45rem}
+      #apps .app-art .favorite{min-width:2.75rem;min-height:2.75rem}
+    }
+    @media(max-width:23rem){
+      #apps .app-actions{grid-template-columns:minmax(0,1fr) auto}
+      #apps .app-actions .app-play{grid-column:1/-1}
+      #apps .app-actions .share-icon{justify-self:end}
+      .site-header .brand-symbol{width:1.6rem}
+      .site-header .brand-word img{width:4.6rem}
+    }
+    @media(orientation:landscape) and (max-height:500px){
+      .site-header .header-inner{min-height:2.85rem}
+      #apps .catalog-utility{margin-bottom:.25rem}
+      #apps #filters .search-box,#apps #filters .mobile-filter-toggle{min-height:2.3rem}
+      #apps .grade-shortcuts button,#apps .kids-tab{min-height:2.2rem}
+      #apps .app-content h3{min-height:1.25em;font-size:.85rem}
+      #apps .app-actions .app-play,#apps .app-actions .quiet,#apps .app-actions .share-icon{min-height:2.3rem}
+      #shareDialog{width:min(42rem,calc(100% - 1rem))}
+      #shareDialog .share-body{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:.4rem .8rem;padding:.5rem .9rem}
+      #shareName{grid-column:2;grid-row:1}
+      #shareQR{grid-column:1;grid-row:1/span 5}
+      #shareDialog #shareQR img{width:min(100%,calc(100dvh - 6rem))}
+      #shareURL,.share-actions,#shareStatus,#shareDialog .share-body>small{grid-column:2}
+    }
   </style>
   <script defer src="./assets/vendor/qrcode.js"></script>
   <script defer src="./app.js?v=20261212-share"></script>
