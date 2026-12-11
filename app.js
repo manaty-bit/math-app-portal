@@ -134,8 +134,9 @@
   const recentKey = 'manaty-lab-recent';
   const recentLimit = 5;
   const filterIds = ['grade','unit','purpose','sort','searchInput','onlyFavorites','onlyPublished','resetFilters'];
+  const shareMessages = {"ja":{"shareTitle":"共有する","sharePortal":"ポータルを共有","shareApp":"{name}を共有","shareUrl":"共有URL","shareCopy":"URLをコピー","shareSave":"QR画像を保存","shareHint":"QRコードを読み取ると直接開けます。","shareCopied":"URLをコピーしました。","shareManual":"URLを選択しました。手動でコピーしてください。","shareQRFailed":"QRコードを生成できませんでした。URLはコピーできます。","shareQRAlt":"共有用QRコード"},"en":{"shareTitle":"Share","sharePortal":"Share portal","shareApp":"Share {name}","shareUrl":"Share URL","shareCopy":"Copy URL","shareSave":"Save QR image","shareHint":"Scan the QR code to open the resource directly.","shareCopied":"URL copied.","shareManual":"URL selected. Please copy it manually.","shareQRFailed":"Could not create a QR code. You can still copy the URL.","shareQRAlt":"QR code for sharing"},"zh":{"shareTitle":"分享","sharePortal":"分享门户","shareApp":"分享 {name}","shareUrl":"分享链接","shareCopy":"复制链接","shareSave":"保存二维码","shareHint":"扫描二维码即可直接打开。","shareCopied":"链接已复制。","shareManual":"已选中链接，请手动复制。","shareQRFailed":"无法生成二维码，仍可复制链接。","shareQRAlt":"分享二维码"}};
   function text(key, values = {}) {
-    return (messages[state.lang][key] ?? phrases[state.lang][key] ?? key)
+    return (shareMessages[state.lang][key] ?? messages[state.lang][key] ?? phrases[state.lang][key] ?? key)
       .replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
   }
   function esc(value) {
@@ -155,6 +156,53 @@
   function appLink(url, label, className = '', accessibleLabel = '', launchId = '') {
     const href = safeUrl(url);
     return href ? `<a class="${className}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"${accessibleLabel ? ` aria-label="${esc(accessibleLabel)}"` : ''}${launchId ? ` data-launch-id="${esc(launchId)}"` : ''}>${esc(label)}</a>` : '';
+  }
+  function shareButton(app) {
+    return `<button type="button" class="share-icon" data-share-app="${esc(app.id)}" aria-label="${esc(text('shareApp',{name:app.title}))}" title="${esc(text('shareApp',{name:app.title}))}"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg></button>`;
+  }
+  const portalShareURL = 'https://manaty-bit.github.io/math-app-portal/';
+  function openShare(url, name) {
+    const href=safeUrl(url);
+    if(!href)return;
+    $('shareName').textContent=name;
+    $('shareURL').value=href;
+    $('shareQR').replaceChildren();
+    $('shareStatus').textContent='';
+    const save=$('shareSave');
+    save.removeAttribute('href');
+    save.hidden=true;
+    try {
+      const matrix=window.QRCode.getMatrix(href);
+      const size=matrix.length, scale=Math.max(6,Math.floor(720/(size+8)));
+      const canvas=document.createElement('canvas');
+      canvas.width=canvas.height=(size+8)*scale;
+      const ctx=canvas.getContext('2d');
+      if(!ctx)throw Error('Canvas unavailable');
+      ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#000000';
+      matrix.forEach((row,y)=>row.forEach((dark,x)=>{if(dark)ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);}));
+      const png=canvas.toDataURL('image/png');
+      const img=document.createElement('img');
+      img.src=png;img.alt=text('shareQRAlt');img.width=canvas.width;img.height=canvas.height;
+      $('shareQR').appendChild(img);
+      save.href=png;
+      save.download=(name.toLowerCase().replace(/[^a-z0-9_-]+/g,'-').replace(/^-+|-+$/g,'')||'manaty-lab')+'-qr.png';
+      save.hidden=false;
+    } catch { $('shareStatus').textContent=text('shareQRFailed'); }
+    if(!$('shareDialog').open)$('shareDialog').showModal();
+  }
+  async function copyShareURL() {
+    const field=$('shareURL');
+    try {
+      if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(field.value);
+      $('shareStatus').textContent=text('shareCopied');
+    } catch {
+      field.focus();field.select();field.setSelectionRange(0,field.value.length);
+      let copied=false;
+      try {copied=document.execCommand('copy');} catch {}
+      $('shareStatus').textContent=text(copied?'shareCopied':'shareManual');
+    }
   }
   function languageList(app) {
     return app.languages.map(code => text(languageLabels[code])).join(' / ') || text('unknown');
@@ -278,6 +326,7 @@
         <div class="app-actions">
           ${available ? appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'),app.id) : ''}
           <button type="button" class="quiet" data-detail="${esc(app.id)}">${esc(text('details'))}</button>
+          ${available ? shareButton(app) : ''}
         </div>
       </div>
     </article>`;
@@ -376,7 +425,7 @@
     const variants = (available ? app.variants : []).map(variant => `<li>${appLink(variant.url,local(variant.label),'','',app.id)}</li>`).join('');
     $('detailBody').innerHTML = `<p class="detail-tier">${esc(text(tierKeys[releaseTier(app)]))} · ${esc(text(tierKeys[releaseTier(app)]+'Desc'))}</p><p class="detail-description">${esc(local(app.description))}</p><dl class="detail-grid">${details.map(row).join('')}</dl>
       ${variants ? `<h3>${esc(text('variants'))}</h3><ul>${variants}</ul>` : ''}
-      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'),app.id)} ${appLink(app.sourceUrl,text('source'))}</div><p class="detail-feedback"><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}</p>` : ''}`;
+      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'),app.id)} ${appLink(app.sourceUrl,text('source'))} ${shareButton(app)}</div><p class="detail-feedback"><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}</p>` : ''}`;
   }
   async function loadCatalog() {
     state.status = 'loading';
@@ -447,6 +496,14 @@
     button.firstElementChild.textContent = favorite ? '★' : '☆';
   }
   function installEvents() {
+    $('shareCopy').addEventListener('click',copyShareURL);
+    document.addEventListener('click',event=>{
+      const button=event.target.closest('[data-share-portal],[data-share-app]');
+      if(!button)return;
+      if(button.hasAttribute('data-share-portal'))return openShare(portalShareURL,'MANATY LAB');
+      const app=state.apps.find(item=>item.id===button.dataset.shareApp);
+      if(app&&canLaunch(app))openShare(app.url,app.title);
+    });
     $('recentClear').addEventListener('click',clearRecent);
     const rememberLaunch=event=>{
       if(event.defaultPrevented||event.type==='auxclick'&&event.button!==1||event.type==='click'&&event.button!==0)return;
