@@ -124,7 +124,7 @@
   };
   const grades = ['e12','j1','j2','j3','high'];
   const feedbackUrl = 'https://tally.so/r/BEGdr4';
-  const socialUrls = {youtube:null,x:'https://x.com/manaty_sensei'};
+  const socialUrls = {youtube:'https://www.youtube.com/channel/UCTXigk7oYFIVi2uEUPpn5LQ',x:'https://x.com/manaty_sensei'};
   const languageLabels = {ja:'langJa',en:'langEn',zh:'langZh'};
   const pageSize = 12;
   const state = {
