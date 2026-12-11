@@ -344,13 +344,13 @@ function renderCompass(state=comp,interactive=true){
 // Unmarked straightedge: alignment, translation and pencil controls have separate hit areas.
 function rulerParts(state=ruler,t=rulerPenT){
  const a=state.a,b=state.b,u=unit(sub(b,a)),n=perp(u),len=dist(a,b),m=mid(a,b);
- const spread=Math.max(0,(66-len)/2),ha=add(add(a,mul(n,30)),mul(u,-spread)),hb=add(add(b,mul(n,30)),mul(u,spread));
- const tip=add(a,mul(u,clamp(t,0,1)*len)),back=add(tip,mul(n,-82)),grip=add(m,mul(n,63));
+ const inset=Math.min(18,(len-66)/2),ha=add(add(a,mul(n,34)),mul(u,inset)),hb=add(add(b,mul(n,34)),mul(u,-inset));
+ const tip=add(a,mul(u,clamp(t,0,1)*len)),back=add(tip,mul(n,-82)),grip=add(m,mul(n,71));
  return {a,b,u,n,len,m,ha,hb,tip,back,grip};
 }
 function rulerHit(g,q,kind,r,color,label,cursor="grab"){
  const e=circle(g,q,r,{fill:"#fffefa","fill-opacity":.90,stroke:color,"stroke-width":2.2,"data-h":kind,cursor,"aria-label":tr(label)});
- node(e,"title",{},tr(label));circle(g,q,4,{fill:color,"pointer-events":"none"});
+ node(e,"title",{},tr(label));if(kind!=="ra")circle(g,q,4,{fill:color,"pointer-events":"none"});
 }
 function renderRuler(state=ruler,interactive=true,t=rulerPenT){
  const {a,b,u,n,len,ha,hb,tip,back,grip}=rulerParts(state,t);
@@ -378,6 +378,13 @@ function renderRuler(state=ruler,interactive=true,t=rulerPenT){
  for(const [p,q,id,label] of [[a,ha,"ra","定規の始点"],[b,hb,"rb","定規の終点"]]){
   line(g,p,q,{stroke:"#256cb3","stroke-width":1.6,"stroke-dasharray":"3 3",...passive});
   rulerHit(g,q,id,18,"#256cb3",label);
+  if(id==="ra"){
+   const tail=at(q,-9,0),head=at(q,9,0);
+   line(g,tail,head,{stroke:"#256cb3","stroke-width":2.6,"stroke-linecap":"round",...passive});
+   for(const s of [-1,1])line(g,at(head,-7,s*6),head,{stroke:"#256cb3","stroke-width":2.6,"stroke-linecap":"round",...passive});
+   const d=unit(sub(q,p)),z=perp(d),ap=add(p,mul(d,5));
+   poly([ap,add(add(ap,mul(d,8)),mul(z,4)),add(add(ap,mul(d,8)),mul(z,-4))],{fill:"#256cb3",...passive});
+  }
  }
  rulerHit(g,grip,"rbody",14,"#607e77","定規を移動","move");
  for(const axis of [P(1,0),P(0,1)])line(g,add(grip,mul(axis,-7)),add(grip,mul(axis,7)),{stroke:"#607e77","stroke-width":1.8,"stroke-linecap":"round",...passive});
