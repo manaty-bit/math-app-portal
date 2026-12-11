@@ -2112,9 +2112,9 @@
       "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
       "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "description": {
-        "ja": "定規とコンパスで学ぶ60課題と自由作図。段階式ヒント、WHY解説、作図跡の確認、学習マップと類題で自力解決を支援。",
-        "en": "60 geometry tasks and free drawing with compass and straightedge. Staged hints, WHY explanations, construction evidence checks, learning map and variations support independent learning.",
-        "zh": "使用圆规与直尺学习60项任务及自由作图。分级提示、WHY原理、作图痕迹检查、学习地图及变式支持自主学习。"
+        "ja": "定規とコンパスで学ぶ71課題と自由作図。基本作図、点の作図、内分・外分、等積変形まで、実際に道具を動かして学べます。",
+        "en": "71 geometry tasks plus free drawing. Explore basic constructions, locus points, internal and external division, and equal-area transformations using interactive compass and straightedge.",
+        "zh": "71项几何作图任务及自由作图。操作圆规与直尺，学习基本作图、求点、内分外分与等积变形。"
       },
       "grades": [
         "j1",
@@ -2147,21 +2147,21 @@
       },
       "details": {
         "learning": {
-          "ja": "基本図形、垂直二等分線・角の二等分線・垂線・平行線、12種類の角度、条件を満たす点と円、三角形の心、図形の移動、最短経路、面積の二等分・等積変形、発展作図。",
-          "en": "Basic figures, bisectors, perpendiculars and parallels, 12 angles, locus points and circles, triangle centers, transformations, shortest paths, equal-area constructions and advanced topics.",
-          "zh": "基本图形、垂直平分线、角平分线、垂线与平行线、12种角度、满足条件的点与圆、三角形的心、图形变换、最短路径、面积二等分与等积变形及拓展作图。"
+          "ja": "基本図形、垂直二等分線・角の二等分線・垂線・平行線、角度、条件を満たす点、内分・外分、円、三角形の心、図形の移動、最短経路、面積の二等分・等積変形。",
+          "en": "Basic figures, bisectors, perpendiculars and parallels, angles, locus points, internal/external division, circles, triangle centers, transformations, shortest paths and equal-area constructions.",
+          "zh": "基本图形、垂直平分线、角平分线、垂线与平行线、角度、求点、内分外分、圆、三角形的心、图形变换、最短路径及等积变形。"
         },
         "game": {
-          "ja": "判定のある55問と学習・探究課題5問、自由作図。3段階のヒント、一手ずつの解答、18課題のWHY解説、35題型の図形配置を変えた類題、補助線・完成線の区別、入試向け作図跡チェック（参考判定）。学習記録は端末内に保存。",
-          "en": "55 graded tasks, five exploration tasks and free drawing. Three-stage hints, step-by-step solutions, WHY for 18 tasks, geometric variations for 35 task types, auxiliary/final line roles and advisory construction-mark checks. Progress stays on the device.",
-          "zh": "55项可判定任务、5项探索任务及自由作图。三级提示、逐步解答、18项WHY原理、35类题型的图形变式、辅助线与完成线及作图痕迹参考检查。学习记录仅保存在本机。"
+          "ja": "判定のある66問と学習・探究課題5問、自由作図。定規とコンパスの操作、補助線・完成線、実線・破線、点の配置、段階式ヒント、一手ずつの解答、WHY解説、類題、問題検索。学習記録は端末内に保存。",
+          "en": "66 graded tasks, 5 exploration tasks and free drawing. Interactive tools, auxiliary/final and solid/dashed lines, point placement, staged hints, step-by-step solutions, WHY explanations, variations and problem search. Progress stays on the device.",
+          "zh": "66项可判定任务、5项探究任务及自由作图。交互式工具、辅助线与完成线、实线与虚线、标点、分级提示、逐步解答、WHY原理、变式和题目搜索。学习记录仅保存在本机。"
         },
         "certificate": false,
         "nameInput": false,
         "stage": {
-          "ja": "60課題＋自由作図",
-          "en": "60 tasks + free drawing",
-          "zh": "60项任务＋自由作图"
+          "ja": "71課題＋自由作図",
+          "en": "71 tasks + free drawing",
+          "zh": "71项任务＋自由作图"
         },
         "classroom": {
           "ja": "授業画面で作図領域を拡大し、解答の手順を一手ずつ提示できる。",
@@ -2170,7 +2170,7 @@
         }
       },
       "publishedAt": "2026-12-03",
-      "updatedAt": "2026-12-05",
+      "updatedAt": "2026-12-11",
       "version": "2.0.0 preview",
       "history": [
         {
@@ -2188,16 +2188,24 @@
             "en": "Added staged hints, learning map and review, WHY explanations, variations, line roles and advisory construction-mark checks.",
             "zh": "新增分级提示、学习地图与复习、WHY原理、变式、线条类型与作图痕迹参考检查。"
           }
+        },
+        {
+          "date": "2026-12-11",
+          "summary": {
+            "ja": "定規・コンパスの操作性を改善。点の作図、内分・外分、等積変形、問題検索を追加し、おすすめに掲載。",
+            "en": "Improved compass and straightedge controls, added point and ratio constructions, equal-area tasks and problem search; promoted to Recommended.",
+            "zh": "改善圆规与直尺操作，新增求点、内分外分、等积变形及题目搜索，并列入推荐。"
+          }
         }
       ],
       "variants": [],
       "keywords": {
-        "ja": "作図 コンパス 定規 垂直二等分線 角の二等分線 接線 外接円 内接円 等積変形 対称移動",
-        "en": "construction compass straightedge perpendicular bisector angle bisector tangent circumcircle incircle reflection area",
-        "zh": "作图 圆规 直尺 垂直平分线 角平分线 切线 外接圆 内切圆 对称 等积变形"
+        "ja": "作図 コンパス 定規 垂直二等分線 角の二等分線 接線 外接円 内接円 等積変形 対称移動 内分 外分 点の作図 平行線",
+        "en": "construction compass straightedge perpendicular bisector angle bisector tangent circumcircle incircle reflection area internal division external division parallel",
+        "zh": "作图 圆规 直尺 垂直平分线 角平分线 切线 外接圆 内切圆 对称 等积变形 内分 外分 求点 平行线"
       },
-      "displayPriority": 40,
-      "releaseTier": "beta"
+      "displayPriority": 90,
+      "releaseTier": "recommended"
     },
     {
       "id": "sequence-lab",
