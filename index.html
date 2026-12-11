@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fcf6e9">
-  <meta name="description" content="MANATY LAB — 遊びから生まれる、数学の「わかった！」。小学校の算数から中学・高校数学まで楽しく学べる無料の学習ゲームを公開しています。">
+  <meta name="description" content="MANATY LAB — 数学の学びに、新しい選択肢を。小学校の算数から中学・高校数学まで、授業と自学自習に活用できる無料の数学教材を公開しています。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MANATY LAB | Play. Learn. Discover.">
-  <meta property="og:description" content="遊びから生まれる、数学の「わかった！」無料で遊べる数学の学習アプリ。">
+  <meta property="og:title" content="MANATY LAB | New possibilities for learning math.">
+  <meta property="og:description" content="数学の学びに、新しい選択肢を。授業と自学自習のための無料数学教材。">
   <meta property="og:locale" content="ja_JP">
-  <title>MANATY LAB — Play. Learn. Discover.</title>
+  <title>MANATY LAB — New possibilities for learning math.</title>
   <link rel="icon" type="image/svg+xml" href="./assets/brand/v0.9/manaty-icon-micro.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/brand/v0.9/manaty-home-180.png">
   <meta name="apple-mobile-web-app-title" content="MANATY LAB">
@@ -502,15 +502,19 @@
       #apps .catalog-slogan{font-size:1.02rem;line-height:1.2;margin:0 0 .2rem}
       #apps .app-art{height:clamp(75px,11.5vw,105px);min-height:0;aspect-ratio:auto}
     }
+    /* Keep the longer English brand line inside the logo column. */
+    .brand-tagline{white-space:normal;line-height:1.15;max-width:clamp(6.6rem,11vw,9.5rem)}
+    @media(max-width:41rem){.site-header .brand-tagline{max-width:6.2rem}}
+    @media(max-width:23rem){.site-header .brand-tagline{max-width:5.1rem}}
   </style>
-  <script defer src="./app.js?v=20261211-new-brand"></script>
+  <script defer src="./app.js?v=20261211-brand-copy"></script>
 </head>
 <body>
   <a class="skip-link" href="#apps" data-i18n="skip">アプリ一覧へスキップ</a>
   <header class="site-header" id="top">
     <div class="header-inner container">
       <a class="wordmark" href="#top" data-label="home">
-        <img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">Play. Learn. Discover.</span></span>
+        <img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">New possibilities for learning math.</span></span>
       </a>
       <nav class="desktop-nav" data-label="navigation">
         <a href="#apps" data-i18n="navApps">アプリを探す</a>
@@ -587,8 +591,8 @@
 
     <section class="hero-wrap container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">FREE MATH PLAYGROUND</span></span>
-        <p class="hero-english">Play. <strong>Learn.</strong> Discover.</p>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">MATH LEARNING RESOURCES</span></span>
+        <p class="hero-english">New possibilities for learning math.</p>
         <p class="hero-description" data-i18n="heroDesc">現役数学教員がつくる、無料の学習教材。授業の導入から日々の復習まで、数学の「わかった！」を教室に。</p>
         <div class="hero-actions">
           <a class="button button-dark" href="#apps"><span data-i18n="heroExplore">ゲームを見つける</span></a>
@@ -622,14 +626,14 @@
     </section>
 
     <section class="connect-section container" id="connect">
-      <div class="section-heading narrow"><div><div class="section-kicker" data-i18n="connectKicker">STAY CURIOUS</div><h2 data-i18n="connectTitle">遊び方も、新作も。</h2><p data-i18n="connectSubtitle">YouTubeで使い方を、Xで新しいアプリのお知らせを発信していく予定です。</p></div></div>
+      <div class="section-heading narrow"><div><div class="section-kicker" data-i18n="connectKicker">RESOURCES & UPDATES</div><h2 data-i18n="connectTitle">教材の活用ヒントと最新情報</h2><p data-i18n="connectSubtitle">YouTubeでは教材の活用方法を、Xでは新しい教材や更新情報をお届けします。</p></div></div>
       <div class="connect-grid">
-        <article class="connect-card youtube"><div class="connect-icon">▶</div><div><h3>YouTube</h3><p data-i18n="youtubeDesc">ゲームの使い方や、数学の「なるほど！」を動画で紹介していきます。</p><span class="soon-tag" id="youtubeTag" data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="youtubeLink" hidden target="_blank" rel="noopener noreferrer" data-i18n="visitChannel">チャンネルを見る ↗</a></div></article>
-        <article class="connect-card social"><div class="connect-icon">𝕏</div><div><h3>X / Twitter</h3><p class="social-handle">@manaty_sensei</p><p data-i18n="xDesc">新作アプリや、制作の裏側を気軽にお知らせしていきます。</p><span class="soon-tag" id="xTag" hidden data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="xLink" href="https://x.com/manaty_sensei" target="_blank" rel="noopener noreferrer" data-i18n="visitX">Xを見る ↗</a></div></article>
+        <article class="connect-card youtube"><div class="connect-icon">▶</div><div><h3>YouTube</h3><p data-i18n="youtubeDesc">授業での活用方法や、理解を深める学習のポイントを動画で紹介していきます。</p><span class="soon-tag" id="youtubeTag" data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="youtubeLink" hidden target="_blank" rel="noopener noreferrer" data-i18n="visitChannel">チャンネルを見る ↗</a></div></article>
+        <article class="connect-card social"><div class="connect-icon">𝕏</div><div><h3>X / Twitter</h3><p class="social-handle">@manaty_sensei</p><p data-i18n="xDesc">新しい教材やアップデート、授業での活用アイデアを発信します。</p><span class="soon-tag" id="xTag" hidden data-i18n="comingSoonSocial">準備中</span><a class="connect-link" id="xLink" href="https://x.com/manaty_sensei" target="_blank" rel="noopener noreferrer" data-i18n="visitX">Xを見る ↗</a></div></article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="#top"><img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">Play. Learn. Discover.</span></span></a></div><div><p data-i18n="footerMessage">遊びから生まれる、数学の「わかった！」</p><small data-i18n="footerNote">個人運営の学習アプリサイトです。学校の公式サイトではありません。</small></div><div><a href="./terms.html" data-i18n="termsLink">利用条件・著作権</a><br><small>© 2026 MANATY LAB. All rights reserved.</small></div><a href="#top" class="to-top" data-i18n="backToTop">ページの先頭へ</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="#top"><img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">New possibilities for learning math.</span></span></a></div><div><p data-i18n="footerMessage">数学の学びに、新しい選択肢を。</p><small data-i18n="footerNote">個人運営の数学学習教材サイトです。学校の公式サイトではありません。</small></div><div><a href="./terms.html" data-i18n="termsLink">利用条件・著作権</a><br><small>© 2026 MANATY LAB. All rights reserved.</small></div><a href="#top" class="to-top" data-i18n="backToTop">ページの先頭へ</a></div></footer>
 </body>
 </html>

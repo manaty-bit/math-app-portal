@@ -9,7 +9,7 @@
       searchLabel:'アプリを検索',searchPlaceholder:'単元・アプリ名で検索',filterAll:'すべて',shortJ1:'中1',shortJ2:'中2',shortJ3:'中3',shortHigh:'高校',kidsGateDesc:'小学生の算数のあそびば',kidsGateOpen:'算数であそぶ',gradeE12:'算数（小1・2）',gradeJ1:'中学1年',gradeJ2:'中学2年',gradeJ3:'中学3年',gradeHigh:'高校数学',
       source:'コード',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'数学に、<span>遊び心を。</span>',aboutBody:'MANATY LABは、数学をもっと身近に感じるための個人制作の学習アプリプロジェクトです。現役の数学教員の視点をもとに、「おもしろい」と「なるほど」を両立するゲームを少しずつ公開しています。',aboutLink:'ゲームを探してみる',
-      connectKicker:'STAY CURIOUS',connectTitle:'遊び方も、新作も。',connectSubtitle:'YouTubeで使い方を、Xで新しいアプリのお知らせを発信していく予定です。',youtubeDesc:'ゲームの使い方や、数学の「なるほど！」を動画で紹介していきます。',xDesc:'新作アプリや、制作の裏側を気軽にお知らせしていきます。',comingSoonSocial:'準備中',visitChannel:'チャンネルを見る ↗',visitX:'Xを見る ↗',footerMessage:'遊びから生まれる、数学の「わかった！」',footerNote:'個人運営の学習アプリサイトです。学校の公式サイトではありません。',termsLink:"利用条件・著作権",backToTop:'ページの先頭へ ↑'
+      connectKicker:"RESOURCES & UPDATES",connectTitle:"教材の活用ヒントと最新情報",connectSubtitle:"YouTubeでは教材の活用方法を、Xでは新しい教材や更新情報をお届けします。",youtubeDesc:"授業での活用方法や、理解を深める学習のポイントを動画で紹介していきます。",xDesc:"新しい教材やアップデート、授業での活用アイデアを発信します。",comingSoonSocial:'準備中',visitChannel:'チャンネルを見る ↗',visitX:'Xを見る ↗',footerMessage:"数学の学びに、新しい選択肢を。",footerNote:"個人運営の数学学習教材サイトです。学校の公式サイトではありません。",termsLink:"利用条件・著作権",backToTop:'ページの先頭へ ↑'
     },
     en: {
       navApps:'Explore games',navAbout:'About MANATY LAB',headerPlay:'Start playing',
@@ -18,7 +18,7 @@
       searchLabel:'Search games',searchPlaceholder:'Search by game or topic',filterAll:'All',shortJ1:'G7',shortJ2:'G8',shortJ3:'G9',shortHigh:'High',kidsGateDesc:'Math playground for elementary school',kidsGateOpen:'Play arithmetic',gradeE12:'Arithmetic (grades 1–2)',gradeJ1:'Grade 7',gradeJ2:'Grade 8',gradeJ3:'Grade 9',gradeHigh:'High school',
       source:'Code',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'A little more <span>play in math.</span>',aboutBody:'MANATY LAB is an independent collection of educational math apps. Built from the perspective of an active math teacher, each game aims to bring together fun and genuine understanding.',aboutLink:'Discover the games',
-      connectKicker:'STAY CURIOUS',connectTitle:'New games. New ideas.',connectSubtitle:'We plan to share game tutorials on YouTube and new releases on X.',youtubeDesc:'Watch how to play and discover the math behind the games.',xDesc:'Follow upcoming games and behind-the-scenes updates.',comingSoonSocial:'Coming soon',visitChannel:'Visit channel ↗',visitX:'Visit X ↗',footerMessage:'Play your way to an “Aha!” moment.',footerNote:'An independent learning site, not an official school website.',termsLink:"Terms of use & copyright",backToTop:'Back to top ↑'
+      connectKicker:"RESOURCES & UPDATES",connectTitle:"Teaching ideas and latest updates",connectSubtitle:"YouTube will feature ways to use our resources, while X shares new resources and updates.",youtubeDesc:"Discover classroom ideas and tips for deeper mathematical understanding in our upcoming videos.",xDesc:"Follow new learning resources, updates and ideas for classroom use.",comingSoonSocial:'Coming soon',visitChannel:'Visit channel ↗',visitX:'Visit X ↗',footerMessage:"New possibilities for learning math.",footerNote:"An independent mathematics learning site, not an official school website.",termsLink:"Terms of use & copyright",backToTop:'Back to top ↑'
     },
     zh: {
       navApps:'探索游戏',navAbout:'关于 MANATY LAB',headerPlay:'开始体验',
@@ -27,7 +27,7 @@
       searchLabel:'搜索游戏',searchPlaceholder:'按游戏或数学主题搜索',filterAll:'全部',shortJ1:'初一',shortJ2:'初二',shortJ3:'初三',shortHigh:'高中',kidsGateDesc:'小学生的算术乐园',kidsGateOpen:'玩算术游戏',gradeE12:'小学算术（1–2年级）',gradeJ1:'初一',gradeJ2:'初二',gradeJ3:'初三',gradeHigh:'高中数学',
       source:'代码',
       aboutKicker:'ABOUT MANATY LAB',aboutTitle:'让数学多一点<span>游戏的乐趣。</span>',aboutBody:'MANATY LAB 是独立制作的数学学习应用项目。我们以一线数学教师的教学经验为基础，陆续推出既有趣又能帮助理解数学概念的小游戏。',aboutLink:'探索游戏',
-      connectKicker:'STAY CURIOUS',connectTitle:'新玩法，新作品。',connectSubtitle:'我们计划通过 YouTube 介绍玩法，并在 X 发布新应用动态。',youtubeDesc:'通过视频学习游戏玩法和背后的数学原理。',xDesc:'了解最新作品与制作过程。',comingSoonSocial:'筹备中',visitChannel:'访问频道 ↗',visitX:'访问 X ↗',footerMessage:'在游戏中发现数学的“原来如此！”',footerNote:'本网站为独立运营的学习平台，并非学校官方网站。',termsLink:"使用条款与著作权",backToTop:'返回顶部 ↑'
+      connectKicker:"RESOURCES & UPDATES",connectTitle:"教材使用建议与最新动态",connectSubtitle:"YouTube 将介绍教材的使用方法，X 将发布新教材及更新动态。",youtubeDesc:"通过视频介绍课堂使用方法和加深数学理解的学习要点。",xDesc:"关注新教材、功能更新和课堂应用思路。",comingSoonSocial:'筹备中',visitChannel:'访问频道 ↗',visitX:'访问 X ↗',footerMessage:"为数学学习带来更多新选择。",footerNote:"本网站为独立运营的数学学习平台，并非学校官方网站。",termsLink:"使用条款与著作权",backToTop:'返回顶部 ↑'
     }
   };
 
@@ -42,7 +42,7 @@
     "catalogTrust": "無料・登録不要・学習データの外部送信を行わない設計",
     "heroDesc": "現役数学教員がつくる、無料の学習教材。授業の導入から日々の復習まで、数学の「わかった！」を教室に。",
     "heroExplore": "教材を探す",
-    "heroEyebrow": "PLAY. LEARN. DISCOVER."
+    "heroEyebrow": "MATH LEARNING RESOURCES"
   },
   "en": {
     "bookNav": "Books",
@@ -53,7 +53,7 @@
     "catalogTrust": "Free · No account · Designed to keep learning data on-device",
     "heroDesc": "Free math resources created by a practicing teacher, for classroom introductions, daily practice and independent learning.",
     "heroExplore": "Explore resources",
-    "heroEyebrow": "PLAY. LEARN. DISCOVER."
+    "heroEyebrow": "MATH LEARNING RESOURCES"
   },
   "zh": {
     "bookNav": "图书介绍",
@@ -64,7 +64,7 @@
     "catalogTrust": "免费 · 无需注册 · 学习数据按设计保留在本机",
     "heroDesc": "由一线数学教师制作的免费学习教材，适用于课堂导入、日常练习和自主学习。",
     "heroExplore": "探索教材",
-    "heroEyebrow": "PLAY. LEARN. DISCOVER."
+    "heroEyebrow": "MATH LEARNING RESOURCES"
   }
 };
   for (const lang of Object.keys(editorialCopy)) Object.assign(phrases[lang], editorialCopy[lang]);
