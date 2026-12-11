@@ -483,8 +483,17 @@
       #apps .app-content h3{font-size:.87rem}
       #apps .app-meta{font-size:.65rem!important}
     }
+    /* Brand slogan: one compact line above the search, not a full hero. */
+    #apps .catalog-slogan{font-size:clamp(1.15rem,2.3vw,1.65rem);font-weight:850;line-height:1.25;letter-spacing:-.035em;margin:0 0 .35rem;color:var(--ink)}
+    #apps .catalog-slogan .highlight{color:#21695c}
+    #apps .catalog-slogan br{display:none}
+    #apps .catalog-slogan br::after{content:" "}
+    @media(orientation:landscape) and (max-height:500px){
+      #apps .catalog-slogan{font-size:1.02rem;line-height:1.2;margin:0 0 .2rem}
+      #apps .app-art{height:clamp(75px,11.5vw,105px);min-height:0;aspect-ratio:auto}
+    }
   </style>
-  <script defer src="./app.js?v=20261211-amazon-book"></script>
+  <script defer src="./app.js?v=20261211-slogan"></script>
 </head>
 <body>
   <a class="skip-link" href="#apps" data-i18n="skip">アプリ一覧へスキップ</a>
@@ -510,7 +519,8 @@
 
   <main>
     <section class="catalog-section container" id="apps" aria-labelledby="apps-title" tabindex="-1">
-      <h1 id="apps-title" class="sr-only" data-i18n="library">演習・学習教材</h1>
+      <h1 id="hero-title" class="catalog-slogan" data-i18n-html="heroTitle">数学に、<span class="highlight">遊び心を。</span></h1>
+      <h2 id="apps-title" class="sr-only" data-i18n="library">演習・学習教材</h2>
       <h2 id="filterTitle" class="sr-only" data-i18n="find">教材を探す</h2>
       <form id="filters" aria-labelledby="filterTitle">
         <div class="filter-grid" id="advancedFilterGrid">
@@ -567,7 +577,6 @@
     <section class="hero-wrap container" aria-labelledby="hero-title">
       <div class="hero-copy">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="heroEyebrow">FREE MATH PLAYGROUND</span></span>
-        <h2 id="hero-title" data-i18n-html="heroTitle">数学に、<br><span class="highlight">遊び心を。</span></h2>
         <p class="hero-english">Play. <strong>Learn.</strong> Discover.</p>
         <p class="hero-description" data-i18n="heroDesc">現役数学教員がつくる、無料の学習教材。授業の導入から日々の復習まで、数学の「わかった！」を教室に。</p>
         <div class="hero-actions">
