@@ -646,9 +646,56 @@
       #shareDialog #shareQR img{width:min(100%,calc(100dvh - 6rem))}
       #shareURL,.share-actions,#shareStatus,#shareDialog .share-body>small{grid-column:2}
     }
+
+    /* Site-wide beta identity and readable resource detail panel. */
+    .site-header .wordmark .portal-beta{display:inline-flex;align-items:center;font-size:.62rem;line-height:1.2;font-weight:800;letter-spacing:.01em;color:#705322;background:#f6e9c7;border:1px solid #e4d2a5;border-radius:.35rem;padding:.16rem .35rem;white-space:nowrap;flex-shrink:0}
+    .portal-ongoing{font-size:.72rem;color:#4b625b;margin:0 0 .35rem;line-height:1.4}
+    .portal-ongoing a{color:#21695c;font-weight:700;text-decoration:underline;text-underline-offset:.15em}
+    #details{width:min(49rem,calc(100% - 1.5rem));max-height:calc(100% - 1.5rem);background:#fffefa;overflow:auto;overscroll-behavior:contain}
+    #details .detail-top{background:#fffefa;padding:.85rem 1.3rem;gap:1rem}
+    #detailTitle{font-size:clamp(1.15rem,3.1vw,1.85rem);line-height:1.2;font-weight:850;letter-spacing:-.025em;min-width:0;overflow-wrap:anywhere}
+    #details .detail-top form{flex-shrink:0;margin:0}
+    #detailBody{padding:0;color:#203b45}
+    .detail-intro{padding:1.05rem 1.3rem 1.2rem;background:#f4f7f0;border-bottom:1px solid #dce6db}
+    .detail-status{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+    .detail-state{font-size:.73rem;font-weight:750;line-height:1.4;padding:.2rem .55rem;border-radius:.35rem;background:#e6ece7;color:#385651}
+    .detail-state-recommended{background:#dceee3;color:#1d5d4e}
+    .detail-state-beta{background:#faedcf;color:#745016}
+    .detail-state-development{background:#e9eceb;color:#46545a}
+    .detail-version{font-size:.74rem;color:#53665e}
+    .detail-intro .detail-description{font-size:1.02rem;line-height:1.65;font-weight:650;margin:.65rem 0 .4rem;color:#203b45}
+    .detail-status-note{font-size:.78rem;line-height:1.55;color:#52645d}
+    .detail-primary-actions,.detail-sticky-actions{display:flex;gap:.5rem;align-items:stretch}
+    .detail-primary-actions{margin-top:.9rem}
+    .detail-primary-actions .app-play,.detail-sticky-actions .app-play{flex:1;min-height:2.8rem;border-radius:.55rem;font-weight:800}
+    .detail-share-action{flex:0 1 auto;min-height:2.8rem;border-radius:.55rem;white-space:normal;color:#21695c;background:#fffefa;border-color:#c8d9cf}
+    .detail-content{padding:.2rem 1.3rem 1rem}
+    .detail-section{padding:1rem 0;border-bottom:1px solid #e0e6de}
+    .detail-section h3{font-size:.99rem;font-weight:800;line-height:1.45;margin:0 0 .35rem;color:#21695c}
+    .detail-section p{font-size:.92rem;line-height:1.8;color:#29433b;margin:0;white-space:pre-line}
+    .detail-classroom{background:#f0f5ec;margin:.8rem 0 0;padding:.8rem .9rem;border:1px solid #dbe6d8;border-radius:.65rem}
+    .detail-info dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem;margin:0}
+    .detail-info dl>div{display:flex;gap:.65rem;justify-content:space-between;align-items:baseline;padding:.45rem 0;border-bottom:1px solid #e9ede7}
+    .detail-info dt{font-size:.75rem;color:#53665e;flex-shrink:0}
+    .detail-info dd{font-size:.8rem;color:#203b45;font-weight:650;margin:0;text-align:right;overflow-wrap:anywhere}
+    .detail-support{font-size:.78rem;line-height:1.65;color:#52645d;padding:.8rem 0 0}
+    .detail-support a{color:#21695c;font-weight:700;text-underline-offset:.15em}
+    .detail-sticky-actions{position:sticky;bottom:0;z-index:1;background:#fffefa;border-top:1px solid #dce6db;padding:.6rem 1.3rem max(.65rem,env(safe-area-inset-bottom))}
+    @media(max-width:48rem){
+      .site-header .wordmark .portal-beta{font-size:.53rem;padding:.12rem .22rem}
+      .site-header .wordmark{gap:.15rem}
+      #details{width:calc(100% - .8rem);max-height:calc(100% - .8rem);border-radius:.8rem}
+      #details .detail-top,.detail-intro,.detail-content,.detail-sticky-actions{padding-inline:.9rem}
+      .detail-intro{padding-block:.8rem}
+      .detail-info dl{grid-template-columns:1fr}
+      .detail-section{padding-block:.8rem}
+      .detail-classroom{padding:.75rem}
+    }
+    @media(max-width:27rem){.site-header .wordmark .portal-beta{display:none}.portal-ongoing::before{content:"β · ";font-weight:800;color:#745016}}
+    @media(orientation:landscape) and (max-height:500px){#details .detail-top{padding-block:.4rem}.detail-sticky-actions{padding-block:.35rem}.detail-sticky-actions .app-play,.detail-sticky-actions .detail-share-action{min-height:2.25rem}}
   </style>
   <script defer src="./assets/vendor/qrcode.js"></script>
-  <script defer src="./app.js?v=20261212-share"></script>
+  <script defer src="./app.js?v=20261212-detail"></script>
   <script defer src="./portal-analytics.js?v=20261212"></script>
 </head>
 <body>
@@ -656,7 +703,7 @@
   <header class="site-header" id="top">
     <div class="header-inner container">
       <a class="wordmark" href="#top" data-label="home">
-        <img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">New possibilities for learning math.</span></span>
+        <img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">New possibilities for learning math.</span></span><span class="portal-beta" data-i18n="portalBeta">β版</span>
       </a>
       <nav class="desktop-nav" data-label="navigation">
         <a href="#apps" data-i18n="navApps">アプリを探す</a>
@@ -677,6 +724,7 @@
   <main>
     <section class="catalog-section container" id="apps" aria-labelledby="apps-title" tabindex="-1">
       <h1 id="hero-title" class="catalog-slogan" data-i18n-html="heroTitle">数学の学びに、<span class="highlight">新しい選択肢を。</span></h1>
+      <p class="portal-ongoing"><span data-i18n="portalOngoing">日々、教材の改善・開発を続けています。</span></p>
       <div class="catalog-utility"><a class="catalog-trust" href="#how"><span aria-hidden="true">✓</span><span data-i18n="catalogTrust">無料・登録不要・学習データの外部送信を行わない設計</span></a><a class="feedback-quick" href="https://tally.so/r/BEGdr4" target="_blank" rel="noopener noreferrer"><span data-i18n="feedbackLink">ご意見・要望</span> ↗</a></div>
       <h2 id="apps-title" class="sr-only" data-i18n="library">演習・学習教材</h2>
       <h2 id="filterTitle" class="sr-only" data-i18n="find">教材を探す</h2>
@@ -805,6 +853,6 @@
     <section class="container seo-guide" aria-labelledby="seoGuideTitle"><h2 id="seoGuideTitle" data-i18n="seoGuideTitle">単元別の数学教材ガイド</h2><p data-i18n="seoGuideBody">学習内容・対象学年・授業での活用方法から教材を選べます。</p><a href="./resources/" data-i18n="seoGuideLink">無料の数学教材を単元から探す ↗</a></section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="#top"><img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">New possibilities for learning math.</span></span></a></div><div><p data-i18n="footerMessage">数学の学びに、新しい選択肢を。</p><small data-i18n="footerNote">個人運営の数学学習教材サイトです。学校の公式サイトではありません。</small></div><div><a href="./terms.html" data-i18n="termsLink">利用条件・著作権</a><br><small>© 2026 MANATY LAB. All rights reserved.</small></div><a href="#top" class="to-top" data-i18n="backToTop">ページの先頭へ</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><div><a class="footer-brand" href="#top"><img class="brand-symbol" src="./assets/brand/v0.9/manaty-symbol.svg" alt="" width="52" height="32" decoding="async"><span class="brand-word"><img src="./assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="150" height="25"><span class="brand-tagline">New possibilities for learning math.</span></span></a></div><div><p data-i18n="footerMessage">数学の学びに、新しい選択肢を。</p><p class="portal-ongoing" data-i18n="portalBetaNote">MANATY LABは継続改善中のプロジェクトです。公開済みの教材も、内容や使い方が更新されることがあります。</p><small data-i18n="footerNote">個人運営の数学学習教材サイトです。学校の公式サイトではありません。</small></div><div><a href="./terms.html" data-i18n="termsLink">利用条件・著作権</a><br><small>© 2026 MANATY LAB. All rights reserved.</small></div><a href="#top" class="to-top" data-i18n="backToTop">ページの先頭へ</a></div></footer>
 </body>
 </html>

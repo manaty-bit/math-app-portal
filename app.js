@@ -135,8 +135,9 @@
   const recentLimit = 5;
   const filterIds = ['grade','unit','purpose','sort','searchInput','onlyFavorites','onlyPublished','resetFilters'];
   const shareMessages = {"ja":{"shareTitle":"共有する","sharePortal":"ポータルを共有","shareApp":"{name}を共有","shareUrl":"共有URL","shareCopy":"URLをコピー","shareSave":"QR画像を保存","shareHint":"QRコードを読み取ると直接開けます。","shareCopied":"URLをコピーしました。","shareManual":"URLを選択しました。手動でコピーしてください。","shareQRFailed":"QRコードを生成できませんでした。URLはコピーできます。","shareQRAlt":"共有用QRコード"},"en":{"shareTitle":"Share","sharePortal":"Share portal","shareApp":"Share {name}","shareUrl":"Share URL","shareCopy":"Copy URL","shareSave":"Save QR image","shareHint":"Scan the QR code to open the resource directly.","shareCopied":"URL copied.","shareManual":"URL selected. Please copy it manually.","shareQRFailed":"Could not create a QR code. You can still copy the URL.","shareQRAlt":"QR code for sharing"},"zh":{"shareTitle":"分享","sharePortal":"分享门户","shareApp":"分享 {name}","shareUrl":"分享链接","shareCopy":"复制链接","shareSave":"保存二维码","shareHint":"扫描二维码即可直接打开。","shareCopied":"链接已复制。","shareManual":"已选中链接，请手动复制。","shareQRFailed":"无法生成二维码，仍可复制链接。","shareQRAlt":"分享二维码"}};
+  const detailMessages = {"ja":{"portalBeta":"β版","portalOngoing":"日々、教材の改善・開発を続けています。","portalBetaNote":"MANATY LABは継続改善中のプロジェクトです。公開済みの教材も、内容や使い方が更新されることがあります。","detailLearning":"学べること","detailGame":"教材の内容・使い方","detailClassroom":"授業での活用例","detailStage":"学習ステージ・構成","detailInfo":"教材情報","detailRecommended":"おすすめ · 公開中","detailBeta":"β版 · 試用公開中","detailDev":"開発中 · 公開前","detailRecommendedNote":"比較的作り込みが進んだ教材です。公開後も改善・検証を続けています。","detailBetaNote":"試用公開中です。今後、内容・操作方法が変わることがあります。","detailDevNote":"現在、開発・検証中です。まだ教材を開くことはできません。","detailShare":"共有・QRコード","detailVersion":"バージョン","detailGrades":"対象学年","detailUnits":"単元","detailFeedbackNote":"気づいたことがあれば、改善要望をお寄せください。"},"en":{"portalBeta":"BETA","portalOngoing":"New resources and improvements, ongoing.","portalBetaNote":"MANATY LAB is continually evolving. Published resources may also be updated.","detailLearning":"What you can learn","detailGame":"Activities & how to use","detailClassroom":"Classroom ideas","detailStage":"Learning stages & structure","detailInfo":"Resource information","detailRecommended":"Recommended · Published","detailBeta":"Beta · Available to try","detailDev":"In development · Not yet available","detailRecommendedNote":"A more developed resource. Improvement and testing continue after release.","detailBetaNote":"Available for trial use. Content and controls may change.","detailDevNote":"Currently in development and testing; not available to launch yet.","detailShare":"Share / QR code","detailVersion":"Version","detailGrades":"Grade level","detailUnits":"Topics","detailFeedbackNote":"Share your suggestions to help improve this resource."},"zh":{"portalBeta":"β 测试版","portalOngoing":"持续开发与改进教材。","portalBetaNote":"MANATY LAB 正在持续改进。已发布的教材也可能更新。","detailLearning":"学习目标","detailGame":"教材内容与使用方法","detailClassroom":"课堂应用示例","detailStage":"学习关卡与结构","detailInfo":"教材信息","detailRecommended":"推荐 · 已发布","detailBeta":"β 测试版 · 可试用","detailDev":"开发中 · 尚未发布","detailRecommendedNote":"开发较成熟的教材。发布后仍持续改进和验证。","detailBetaNote":"开放试用，内容和操作方式可能更新。","detailDevNote":"正在开发和验证，暂不可启动。","detailShare":"分享 / 二维码","detailVersion":"版本","detailGrades":"适用年级","detailUnits":"单元","detailFeedbackNote":"欢迎提出建议，帮助我们改进教材。"}};
   function text(key, values = {}) {
-    return (shareMessages[state.lang][key] ?? messages[state.lang][key] ?? phrases[state.lang][key] ?? key)
+    return (detailMessages[state.lang][key] ?? shareMessages[state.lang][key] ?? messages[state.lang][key] ?? phrases[state.lang][key] ?? key)
       .replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '');
   }
   function esc(value) {
@@ -413,19 +414,42 @@
     ).join('') : `<p>${esc(text(state.status === 'loading' ? 'loading' : state.status === 'error' ? 'fetchError' : 'noNews'))}</p>`;
   }
   function renderDetail(app) {
-    $('detailTitle').textContent = app.title;
-    const details = ['learning','game','stage','languages','devices','duration','classroom','certificate','nameInput'];
-    const values = {...app.details,languages:languageList(app),version:app.version};
-    const row = key => {
-      const value = values[key];
-      const label = typeof value === 'boolean' ? text(value ? 'yes' : 'no') : (typeof value === 'string' ? value : local(value));
-      return `<div><dt>${esc(text(key))}</dt><dd>${esc(label || text('unknown'))}</dd></div>`;
+    $('detailTitle').textContent=app.title;
+    const tier=releaseTier(app), available=canLaunch(app);
+    const statusKey={recommended:'detailRecommended',beta:'detailBeta',development:'detailDev'}[tier] || 'detailDev';
+    const values={...app.details,languages:languageList(app),version:app.version,
+      detailGrades:app.grades.map(gradeLabel).join(' / '),
+      detailUnits:app.units.map(id=>local(state.units.get(id)?.label)).filter(Boolean).join(' / ')};
+    const known=key=>{
+      const value=values[key];
+      const label=typeof value==='boolean'?text(value?'yes':'no'):(typeof value==='string'?value:local(value));
+      const result=String(label||'').trim();
+      return result && !/^(?:未確認|不明|unknown|not verified|not confirmed|未确认|未知|未核实|未確認です|—|-)$/i.test(result) && result!==text('unknown') ? result : '';
     };
-    const available = canLaunch(app);
-    const variants = (available ? app.variants : []).map(variant => `<li>${appLink(variant.url,local(variant.label),'','',app.id)}</li>`).join('');
-    $('detailBody').innerHTML = `<p class="detail-tier">${esc(text(tierKeys[releaseTier(app)]))} · ${esc(text(tierKeys[releaseTier(app)]+'Desc'))}</p><p class="detail-description">${esc(local(app.description))}</p><dl class="detail-grid">${details.map(row).join('')}</dl>
-      ${variants ? `<h3>${esc(text('variants'))}</h3><ul>${variants}</ul>` : ''}
-      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'),app.id)} ${appLink(app.sourceUrl,text('source'))} ${shareButton(app)}</div><p class="detail-feedback"><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}</p>` : ''}`;
+    const section=(key,title,cls='')=>known(key)?`<section class="detail-section ${cls}"><h3>${esc(text(title))}</h3><p>${esc(known(key))}</p></section>`:'';
+    const specs=[['detailGrades','detailGrades'],['detailUnits','detailUnits'],['languages','languages'],['version','detailVersion'],['devices','devices'],['duration','duration'],['certificate','certificate'],['nameInput','nameInput']];
+    const metadata=specs.filter(([key])=>known(key)).map(([key,label])=>`<div><dt>${esc(text(label))}</dt><dd>${esc(known(key))}</dd></div>`).join('');
+    const variants=(available?(app.variants||[]):[]).map(variant=>`<li>${appLink(variant.url,local(variant.label),'','',app.id)}</li>`).join('');
+    const description=local(app.description);
+    const share=available?`<button type="button" class="quiet detail-share-action" data-share-app="${esc(app.id)}">${esc(text('detailShare'))}</button>`:'';
+    $('detailBody').innerHTML=`
+      <div class="detail-intro">
+        <div class="detail-status"><span class="detail-state detail-state-${esc(tier)}">${esc(text(statusKey))}</span><span class="detail-version">${known('version')?'v '+esc(known('version')):''}</span></div>
+        <p class="detail-description">${esc(description)}</p>
+        <p class="detail-status-note">${esc(text(statusKey+'Note'))}</p>
+        ${available?`<div class="detail-primary-actions">${appLink(app.url,launchLabel(app),'app-play',text('openApp'),app.id)}${share}</div>`:''}
+      </div>
+      <div class="detail-content">
+        ${section('learning','detailLearning','detail-learning')}
+        ${section('game','detailGame')}
+        ${section('classroom','detailClassroom','detail-classroom')}
+        ${section('stage','detailStage')}
+        ${variants?`<section class="detail-section"><h3>${esc(text('variants'))}</h3><ul>${variants}</ul></section>`:''}
+        ${metadata?`<section class="detail-section detail-info"><h3>${esc(text('detailInfo'))}</h3><dl>${metadata}</dl></section>`:''}
+        <div class="detail-support"><p>${esc(text('detailFeedbackNote'))}</p><div><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}${available&&safeUrl(app.sourceUrl)?' · '+appLink(app.sourceUrl,text('source')):''}</div></div>
+      </div>
+      ${available?`<div class="detail-sticky-actions">${appLink(app.url,launchLabel(app),'app-play',text('openApp'),app.id)}${share}</div>`:''}`;
+    $('details').scrollTop=0;
   }
   async function loadCatalog() {
     state.status = 'loading';
