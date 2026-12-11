@@ -309,6 +309,134 @@
   }
   function canLaunch(app) { return releaseTier(app) !== 'development' && Boolean(safeUrl(app.url)); }
   function launchLabel(app) { return text(releaseTier(app) === 'beta' ? 'betaLaunch' : 'launch'); }
+  const cardSubtitles = {
+  "math-history": {
+    "ja": "数学史を物語で学ぶ",
+    "en": "Explore the history of mathematics",
+    "zh": "通过故事学习数学史"
+  },
+  "math-discovery": {
+    "ja": "図と操作で公式の理由を探究",
+    "en": "Discover why formulas work",
+    "zh": "通过图形与互动探究公式原理"
+  },
+  "vector-lab": {
+    "ja": "平面・空間ベクトルを操作して学ぶ",
+    "en": "Explore plane and 3D vectors",
+    "zh": "互动学习平面与空间向量"
+  },
+  "calc-studio": {
+    "ja": "微分・積分を図と演習で学ぶ",
+    "en": "Explore derivatives and integrals",
+    "zh": "通过图形与练习学习微积分"
+  },
+  "stat-lab": {
+    "ja": "確率分布・推定・検定を学ぶ",
+    "en": "Learn distributions and statistical inference",
+    "zh": "学习概率分布、估计与检验"
+  },
+  "quad-lab": {
+    "ja": "2次方程式の解き方を練習",
+    "en": "Practise solving quadratic equations",
+    "zh": "练习解一元二次方程"
+  },
+  "angle-lab": {
+    "ja": "補助線を使って角度を求める",
+    "en": "Solve angle problems using auxiliary lines",
+    "zh": "利用辅助线求角度"
+  },
+  "proportion-quest": {
+    "ja": "比例・反比例を表・式・グラフで学ぶ",
+    "en": "Connect graphs and formulas of proportion",
+    "zh": "通过表格、公式与图像学习正反比例"
+  },
+  "tashihiki-dash": {
+    "ja": "たし算・ひき算を楽しく練習",
+    "en": "Practise addition and subtraction",
+    "zh": "趣味练习加减法"
+  },
+  "proof-rush": {
+    "ja": "三角形の合同の証明に挑戦",
+    "en": "Challenge yourself with congruence proofs",
+    "zh": "挑战三角形全等证明"
+  },
+  "detective": {
+    "ja": "図形の証明の手がかりを探す",
+    "en": "Find clues for geometry proofs",
+    "zh": "寻找几何证明的线索"
+  },
+  "proof-builder": {
+    "ja": "整数の性質の証明を組み立てる",
+    "en": "Build proofs of integer properties",
+    "zh": "构建整数性质的证明"
+  },
+  "trig-bloom": {
+    "ja": "三角比・三角関数の特別角を練習",
+    "en": "Practise special-angle trig values",
+    "zh": "练习特殊角的三角函数值"
+  },
+  "log-lab": {
+    "ja": "指数・対数の性質と計算を学ぶ",
+    "en": "Learn exponent and logarithm rules",
+    "zh": "学习指数与对数的性质及运算"
+  },
+  "number-line-dash": {
+    "ja": "数直線で正負の数の加減を学ぶ",
+    "en": "Add and subtract signed numbers",
+    "zh": "利用数轴学习正负数加减法"
+  },
+  "balance-rescue": {
+    "ja": "てんびんで1次方程式を学ぶ",
+    "en": "Solve linear equations with a balance",
+    "zh": "利用天平学习一元一次方程"
+  },
+  "line-pilot": {
+    "ja": "傾き・切片から1次関数を学ぶ",
+    "en": "Explore linear functions and graphs",
+    "zh": "通过斜率与截距学习一次函数"
+  },
+  "twin-cipher": {
+    "ja": "連立方程式の解き方を練習",
+    "en": "Practise solving systems of equations",
+    "zh": "练习解方程组"
+  },
+  "proof-steps": {
+    "ja": "合同の証明を一歩ずつ組み立てる",
+    "en": "Build congruence proofs step by step",
+    "zh": "逐步构建三角形全等证明"
+  },
+  "function-combo": {
+    "ja": "三角・指数・対数関数の総合演習",
+    "en": "Practise trig, exponential and log functions",
+    "zh": "三角、指数与对数函数综合练习"
+  },
+  "construct-lab": {
+    "ja": "定規とコンパスで作図を学ぶ",
+    "en": "Practise compass and straightedge constructions",
+    "zh": "利用圆规与直尺练习几何作图"
+  },
+  "sequence-lab": {
+    "ja": "数列と数列の和を学ぶ",
+    "en": "Explore sequences and series",
+    "zh": "学习数列与求和"
+  },
+  "recursion-lab": {
+    "ja": "さまざまな漸化式の解き方を学ぶ",
+    "en": "Learn to solve recurrence relations",
+    "zh": "学习各种递推关系的解法"
+  },
+  "probability-flow": {
+    "ja": "確率漸化式・状態遷移を学ぶ",
+    "en": "Explore probability recurrences",
+    "zh": "学习概率递推与状态转移"
+  },
+  "induction-lab": {
+    "ja": "数学的帰納法による証明を練習",
+    "en": "Practise proofs by mathematical induction",
+    "zh": "练习数学归纳法证明"
+  }
+};
+  function cardSubtitle(app) { return local(cardSubtitles[app.id]) || local(app.description); }
   function card(app) {
     const available = canLaunch(app);
     const favorite = state.favorites.has(app.id);
@@ -321,7 +449,7 @@
       <div class="app-content">
         <div class="app-meta">${esc(app.grades.map(gradeLabel).join(' / '))} · ${esc(app.units.map(id => local(state.units.get(id).label)).join(' / '))}</div>
         <h3>${esc(app.title)}</h3>
-        <p class="app-summary">${esc(local(app.description))}</p>
+        <p class="app-summary">${esc(cardSubtitle(app))}</p>
         <ul class="tags">${app.purposes.map(id => `<li>${esc(local(state.purposes.get(id).label))}</li>`).join('')}</ul>
         <p class="game-language">${esc(text('languages'))} · ${esc(languageList(app))}</p>
         <div class="app-actions">

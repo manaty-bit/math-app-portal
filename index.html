@@ -693,9 +693,16 @@
     }
     @media(max-width:27rem){.site-header .wordmark .portal-beta{display:none}.portal-ongoing::before{content:"β · ";font-weight:800;color:#745016}}
     @media(orientation:landscape) and (max-height:500px){#details .detail-top{padding-block:.4rem}.detail-sticky-actions{padding-block:.35rem}.detail-sticky-actions .app-play,.detail-sticky-actions .detail-share-action{min-height:2.25rem}}
+
+    /* Localized learning-purpose subtitles: short, readable and consistently aligned. */
+    #apps .app-content .app-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.42;font-size:.78rem;font-weight:550;color:#385651;min-height:2.84em;max-height:2.84em;margin:0 0 .12rem;overflow-wrap:anywhere}
+    #apps .app-content h3{min-height:0;display:block;line-height:1.24}
+    #apps .app-content{gap:.26rem}
+    @media(max-width:48rem){#apps .app-content .app-summary{font-size:.75rem;line-height:1.42}#apps .app-content h3{font-size:.91rem}}
+    @media(orientation:landscape) and (max-height:500px){#apps .app-content .app-summary{font-size:.69rem;line-height:1.32;min-height:2.64em;max-height:2.64em}}
   </style>
   <script defer src="./assets/vendor/qrcode.js"></script>
-  <script defer src="./app.js?v=20261212-detail"></script>
+  <script defer src="./app.js?v=20261212-subtitles"></script>
   <script defer src="./portal-analytics.js?v=20261212"></script>
 </head>
 <body>
