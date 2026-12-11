@@ -95,7 +95,7 @@
       favorites:'お気に入り', onlyPublished:'公開済みのみ', clear:'条件をクリア', count:'検索結果 {matches}件 / 公開教材 全{total}本',
       retry:'再試行', more:'さらに表示', loading:'教材一覧を読み込み中です。', fetchError:'教材一覧を読み込めませんでした。接続を確認して再試行してください。', noMatches:'条件に合う教材がありません。検索条件を変更してください。',
       tierRecommended:'おすすめ', tierBeta:'β版', tierDevelopment:'開発中', tierRecommendedDesc:'比較的作り込みが進んだ教材です。', tierBetaDesc:'試用版です。改善・検証を続けています。', tierDevelopmentDesc:'開発・品質検証中のため、現在は起動できません。', betaLaunch:'β版を試す', tierCount:'{matches}件', available:'公開済み', coming:'開発中', details:'詳細を見る', close:'閉じる', addFavorite:'{name}をお気に入りに追加', removeFavorite:'{name}をお気に入りから削除', storageError:'このブラウザではお気に入りを保存できません。', launch:'教材を開く', openApp:'教材を開く（新しいタブ）',
-      feedbackLink:"ご意見・要望", feedbackTitle:"一緒に、数学の学びをよりよく。", feedbackBody:"新しい教材のリクエスト、改善要望、不具合報告をお寄せください。", feedbackAction:"教材リクエスト・改善要望フォーム", feedbackPrivacy:"意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。", feedbackDetail:"この教材について意見を送る", feedbackJapanese:"日本語フォーム", teachers:"安心して使うために", teacherBody:"学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。",
+      feedbackLink:"ご意見・要望", feedbackTitle:"一緒に、数学の学びをよりよく。", feedbackBody:"新しい教材のリクエスト、改善要望、不具合報告をお寄せください。", feedbackAction:"教材リクエスト・改善要望フォーム", feedbackPrivacy:"意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。", feedbackDetail:"この教材について意見を送る", feedbackJapanese:"日本語フォーム", shareTitle:"教材を共有", shareCopy:"URLをコピー", shareQR:"QRコード", shareUrl:"教材の直接URL", shareCopied:"URLをコピーしました", shareManual:"URLを選択しました。手動でコピーしてください。", shareSave:"QRコードをPNGで保存", shareQRAlt:"教材の直接URLのQRコード", shareError:"このURLのQRコードは生成できません。URLをコピーしてください。", teachers:"安心して使うために", teacherBody:"学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。",
       learning:'学べること', game:'ゲーム内容', stage:'推奨する学習段階', languages:'教材の対応言語', devices:'対応端末', duration:'所要時間の目安', classroom:'授業での活用例', certificate:'賞状・認定証', nameInput:'名前入力', version:'バージョン', history:'更新履歴', variants:'バリエーション',
       unknown:'未確認', yes:'あり', no:'なし', langJa:'日本語', langEn:'英語', langZh:'中国語（簡体字）', reference:'出典'
     },
@@ -106,7 +106,7 @@
       favorites:'Favorites', onlyPublished:'Published only', clear:'Clear filters', count:'{matches} results / {total} published games',
       retry:'Try again', more:'Show more', loading:'Loading the game library…', fetchError:'The game library could not load. Check your connection and try again.', noMatches:'No games match these filters. Try changing your selection.',
       tierRecommended:'Recommended', tierBeta:'Beta', tierDevelopment:'In development', tierRecommendedDesc:'Our more developed learning resources.', tierBetaDesc:'Trial versions undergoing improvement and testing.', tierDevelopmentDesc:'These resources are not currently available to launch.', betaLaunch:'Try beta', tierCount:'{matches} resources', available:'Published', coming:'In development', details:'View details', close:'Close', addFavorite:'Add {name} to favorites', removeFavorite:'Remove {name} from favorites', storageError:'This browser cannot save favorites.', launch:'Open game', openApp:'Open game (new tab)',
-      feedbackLink:"Feedback", feedbackTitle:"Help us improve math learning.", feedbackBody:"Request new resources, suggest improvements, or report issues.", feedbackAction:"Send a request or feedback", feedbackPrivacy:"Feedback is submitted through the external service Tally and used to improve and develop resources. Please do not enter names, school names, email addresses or other identifying information.", feedbackDetail:"Give feedback on this resource", feedbackJapanese:"Japanese form", teachers:"Privacy & certificates", teacherBody:"MANATY LAB is designed not to collect learning activity or entered names on its own servers or use them for AI or machine-learning training. In apps that support certificates, create and save a certificate in your browser to submit as an assignment.",
+      feedbackLink:"Feedback", feedbackTitle:"Help us improve math learning.", feedbackBody:"Request new resources, suggest improvements, or report issues.", feedbackAction:"Send a request or feedback", feedbackPrivacy:"Feedback is submitted through the external service Tally and used to improve and develop resources. Please do not enter names, school names, email addresses or other identifying information.", feedbackDetail:"Give feedback on this resource", feedbackJapanese:"Japanese form", shareTitle:"Share resource", shareCopy:"Copy URL", shareQR:"QR code", shareUrl:"Direct resource URL", shareCopied:"URL copied", shareManual:"URL selected. Please copy it manually.", shareSave:"Save QR code as PNG", shareQRAlt:"QR code for the direct resource URL", shareError:"Could not generate a QR code for this URL. Please copy the URL.", teachers:"Privacy & certificates", teacherBody:"MANATY LAB is designed not to collect learning activity or entered names on its own servers or use them for AI or machine-learning training. In apps that support certificates, create and save a certificate in your browser to submit as an assignment.",
       learning:'What you’ll learn', game:'How it works', stage:'Recommended learning stage', languages:'Game languages', devices:'Supported devices', duration:'Approximate time', classroom:'Classroom idea', certificate:'Awards and certificates', nameInput:'Name entry', version:'Version', history:'Update history', variants:'Variants',
       unknown:'Unverified', yes:'Yes', no:'No', langJa:'Japanese', langEn:'English', langZh:'Simplified Chinese', reference:'Source'
     },
@@ -117,7 +117,7 @@
       favorites:'收藏', onlyPublished:'仅显示已发布', clear:'清除筛选', count:'找到 {matches} 项 / 已发布 {total} 项',
       retry:'重试', more:'显示更多', loading:'正在加载教材列表…', fetchError:'无法加载教材列表。请检查网络连接后重试。', noMatches:'没有符合条件的教材，请调整筛选条件。',
       tierRecommended:'推荐', tierBeta:'β 测试版', tierDevelopment:'开发中', tierRecommendedDesc:'开发较成熟的学习教材。', tierBetaDesc:'正在改进与验证的试用版本。', tierDevelopmentDesc:'正在开发与验证，暂不可启动。', betaLaunch:'试用 β 版', tierCount:'{matches} 项', available:'已发布', coming:'开发中', details:'查看详情', close:'关闭', addFavorite:'收藏{name}', removeFavorite:'取消收藏{name}', storageError:'此浏览器无法保存收藏。', launch:'打开教材', openApp:'打开教材（新标签页）',
-      feedbackLink:"意见反馈", feedbackTitle:"一起改善数学学习。", feedbackBody:"欢迎提出新教材需求、改进建议或报告问题。", feedbackAction:"教材需求与改进建议表单", feedbackPrivacy:"意见通过外部服务 Tally 提交，用于教材的改进与开发。请勿填写姓名、学校名称、电子邮件地址或其他可识别个人身份的信息。", feedbackDetail:"反馈此教材的意见", feedbackJapanese:"日语表单", teachers:"隐私与证书", teacherBody:"MANATY LAB 的设计不在自有服务器收集学习活动或输入的姓名，也不将其用于 AI 或机器学习训练。支持证书的教材可在浏览器内生成并保存证书，作为作业提交。",
+      feedbackLink:"意见反馈", feedbackTitle:"一起改善数学学习。", feedbackBody:"欢迎提出新教材需求、改进建议或报告问题。", feedbackAction:"教材需求与改进建议表单", feedbackPrivacy:"意见通过外部服务 Tally 提交，用于教材的改进与开发。请勿填写姓名、学校名称、电子邮件地址或其他可识别个人身份的信息。", feedbackDetail:"反馈此教材的意见", feedbackJapanese:"日语表单", shareTitle:"分享教材", shareCopy:"复制链接", shareQR:"二维码", shareUrl:"教材直接链接", shareCopied:"链接已复制", shareManual:"已选中链接，请手动复制。", shareSave:"保存 PNG 二维码", shareQRAlt:"教材直接链接的二维码", shareError:"无法生成此链接的二维码，请复制链接。", teachers:"隐私与证书", teacherBody:"MANATY LAB 的设计不在自有服务器收集学习活动或输入的姓名，也不将其用于 AI 或机器学习训练。支持证书的教材可在浏览器内生成并保存证书，作为作业提交。",
       learning:'学习内容', game:'玩法', stage:'推荐学习阶段', languages:'教材支持的语言', devices:'支持设备', duration:'预计用时', classroom:'课堂活动建议', certificate:'奖状与证书', nameInput:'姓名输入', version:'版本', history:'更新记录', variants:'版本变体',
       unknown:'尚未确认', yes:'有', no:'无', langJa:'日语', langEn:'英语', langZh:'简体中文', reference:'来源'
     }
@@ -331,6 +331,41 @@
       `<button type="button" class="news-card" data-detail="${esc(app.id)}"><span><time datetime="${esc(date)}">${esc(dateLabel(date))}</time> · <span class="news-label">${esc(text(label))}</span></span><strong>${esc(app.title)}</strong></button>`
     ).join('') : `<p>${esc(text(state.status === 'loading' ? 'loading' : state.status === 'error' ? 'fetchError' : 'noNews'))}</p>`;
   }
+  function sharePanel(app) {
+    if (!canLaunch(app)) return '';
+    const url = safeUrl(app.url);
+    return `<section class="detail-share" aria-labelledby="shareHeading" data-share-id="${esc(app.id)}"><h3 id="shareHeading">${esc(text('shareTitle'))}</h3><input class="detail-share-url" aria-label="${esc(text('shareUrl'))}" value="${esc(url)}" readonly spellcheck="false"><div class="detail-share-actions"><button type="button" class="quiet" data-share-action="copy">${esc(text('shareCopy'))}</button><button type="button" class="quiet" data-share-action="qr" aria-expanded="false" aria-controls="detailQR">${esc(text('shareQR'))}</button></div><p class="detail-share-status" role="status" aria-live="polite"></p><div class="detail-qr" id="detailQR" hidden><img alt="${esc(text('shareQRAlt'))}"><a download>${esc(text('shareSave'))}</a></div></section>`;
+  }
+  async function handleShare(event) {
+    const button = event.target.closest('[data-share-action]');
+    if (!button) return;
+    const panel = button.closest('.detail-share');
+    const app = state.apps.find(a=>a.id===panel?.dataset.shareId);
+    if (!app || !canLaunch(app)) return;
+    const url = safeUrl(app.url), field=panel.querySelector('.detail-share-url'), status=panel.querySelector('.detail-share-status');
+    if (button.dataset.shareAction==='copy') {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(url); status.textContent=text('shareCopied'); return;
+      } catch {}
+      field.focus();field.select();field.setSelectionRange(0,field.value.length);
+      let copied=false;try{copied=document.execCommand('copy');}catch{}
+      status.textContent=text(copied?'shareCopied':'shareManual');
+    } else if (button.dataset.shareAction==='qr') {
+      const qr=panel.querySelector('.detail-qr');
+      if(!qr.hidden){qr.hidden=true;button.setAttribute('aria-expanded','false');return;}
+      try {
+        const m=globalThis.ManatyQR.matrix(url), scale=12, size=(m.length+8)*scale;
+        const canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+        const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas unavailable');
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.fillStyle='#000';
+        m.forEach((row,y)=>row.forEach((black,x)=>{if(black)ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);}));
+        const png=canvas.toDataURL('image/png');qr.querySelector('img').src=png;
+        const link=qr.querySelector('a');link.href=png;link.download=app.id.replace(/[^a-z0-9_-]/gi,'-')+'-qr.png';
+        qr.hidden=false;button.setAttribute('aria-expanded','true');status.textContent='';
+      } catch {status.textContent=text('shareError');}
+    }
+  }
   function renderDetail(app) {
     $('detailTitle').textContent = app.title;
     const details = ['learning','game','stage','languages','devices','duration','classroom','certificate','nameInput'];
@@ -344,7 +379,7 @@
     const variants = (available ? app.variants : []).map(variant => `<li>${appLink(variant.url,local(variant.label))}</li>`).join('');
     $('detailBody').innerHTML = `<p class="detail-tier">${esc(text(tierKeys[releaseTier(app)]))} · ${esc(text(tierKeys[releaseTier(app)]+'Desc'))}</p><p class="detail-description">${esc(local(app.description))}</p><dl class="detail-grid">${details.map(row).join('')}</dl>
       ${variants ? `<h3>${esc(text('variants'))}</h3><ul>${variants}</ul>` : ''}
-      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'))} ${appLink(app.sourceUrl,text('source'))}</div><p class="detail-feedback"><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}</p>` : ''}`;
+      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'))} ${appLink(app.sourceUrl,text('source'))}</div><p class="detail-feedback"><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}</p>` : ''}${sharePanel(app)}`;
   }
   async function loadCatalog() {
     state.status = 'loading';
@@ -415,6 +450,7 @@
     button.firstElementChild.textContent = favorite ? '★' : '☆';
   }
   function installEvents() {
+    $('detailBody').addEventListener('click',handleShare);
     const banner = $('bookBannerImage');
     if (banner) {
       const reveal = () => { banner.hidden = !banner.naturalWidth; };
