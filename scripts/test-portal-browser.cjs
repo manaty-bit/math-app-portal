@@ -125,6 +125,8 @@ const {chromium}=require('playwright');
     await page.goto(url);
     await page.locator('[data-lang="'+lang+'"]').click();
     await page.locator('#appGrid .app-card').first().waitFor();
+    assert.equal(await page.locator('.book-banner').getAttribute('href'),'https://www.amazon.co.jp/dp/4801110495');
+    assert.equal(await page.locator('[data-i18n="bookAction"]').textContent(),{ja:'Amazonで見る ↗',en:'View on Amazon ↗',zh:'在 Amazon 查看 ↗'}[lang]);
     await fit();
     for (const [tier,count] of [['recommended',7],['beta',7],['development',11]]) {
       const section=page.locator('#'+tier+'Section');
