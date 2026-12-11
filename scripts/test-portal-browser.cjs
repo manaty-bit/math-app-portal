@@ -139,6 +139,8 @@ const {chromium}=require('playwright');
     assert.equal(await page.locator('[data-i18n="bookAction"]').textContent(),{ja:'Amazonで見る ↗',en:'View on Amazon ↗',zh:'在 Amazon 查看 ↗'}[lang]);
     assert.equal(await page.locator('#hero-title').textContent(),{"ja":"数学の学びに、新しい選択肢を。","en":"New possibilities for learning math.","zh":"为数学学习带来更多新选择。"}[lang]);
     assert.equal(await page.locator('[data-i18n="catalogTrust"]').textContent(),{"ja":"無料・登録不要・学習データの外部送信を行わない設計","en":"Free · No account · Designed to keep learning data on-device","zh":"免费 · 无需注册 · 学习数据按设计保留在本机"}[lang]);
+    assert.equal(await page.locator('[data-i18n="connectTitle"]').textContent(),{"ja":"教材の活用ヒントと最新情報","en":"Teaching ideas and latest updates","zh":"教材使用建议与最新动态"}[lang]);
+    assert.equal(await page.locator('[data-i18n="footerMessage"]').textContent(),{"ja":"数学の学びに、新しい選択肢を。","en":"New possibilities for learning math.","zh":"为数学学习带来更多新选择。"}[lang]);
     await fit();
     for (const [tier,count] of [['recommended',7],['beta',7],['development',11]]) {
       const section=page.locator('#'+tier+'Section');
