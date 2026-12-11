@@ -385,9 +385,9 @@
     "zh": "学习指数与对数的性质及运算"
   },
   "number-line-dash": {
-    "ja": "数直線で正負の数の加減を学ぶ",
-    "en": "Add and subtract signed numbers",
-    "zh": "利用数轴学习正负数加减法"
+    "ja": "点を置いて動かし、正負の数の加減を学ぶ",
+    "en": "Place and move a dot to learn signed arithmetic",
+    "zh": "在数轴上放置并移动点，学习正负数加减法"
   },
   "balance-rescue": {
     "ja": "てんびんで1次方程式を学ぶ",
