@@ -1,6 +1,16 @@
 require('./test-sequence-suite.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+const localQR=require('../assets/manaty-qr.js');
+const catalog=require('../apps.json');
+for(const app of catalog.apps.filter(a=>a.releaseTier!=='development')){
+ const m=localQR.matrix(new URL(app.url).href);assert.equal(m.length,37);assert.ok(m.every(row=>row.length===37));
+}
+for(const [url,expected] of [['https://manaty-bit.github.io/balance-rescue/',0x0d549d1f],['https://manaty-bit.github.io/math-app-portal/apps/construct-lab/',0x5ab1a09b]]){
+ let h=2166136261;for(const row of localQR.matrix(url))for(const b of row)h=Math.imul(h^Number(b),16777619)>>>0;assert.equal(h,expected,'reference QR matrix');
+}
+assert.throws(()=>localQR.matrix('x'.repeat(107)));
+console.log('LOCAL QR PASS: all launchable catalog URLs and two independent reference matrices');
 (async()=>{
  await require('./test-sequence-suite-browser.cjs')();
  await require('./test-construct-lab-browser.cjs')();
