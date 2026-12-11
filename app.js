@@ -95,7 +95,7 @@
       favorites:'お気に入り', onlyPublished:'公開済みのみ', clear:'条件をクリア', count:'検索結果 {matches}件 / 公開教材 全{total}本',
       retry:'再試行', more:'さらに表示', loading:'教材一覧を読み込み中です。', fetchError:'教材一覧を読み込めませんでした。接続を確認して再試行してください。', noMatches:'条件に合う教材がありません。検索条件を変更してください。',
       tierRecommended:'おすすめ', tierBeta:'β版', tierDevelopment:'開発中', tierRecommendedDesc:'比較的作り込みが進んだ教材です。', tierBetaDesc:'試用版です。改善・検証を続けています。', tierDevelopmentDesc:'開発・品質検証中のため、現在は起動できません。', betaLaunch:'β版を試す', tierCount:'{matches}件', available:'公開済み', coming:'開発中', details:'詳細を見る', close:'閉じる', addFavorite:'{name}をお気に入りに追加', removeFavorite:'{name}をお気に入りから削除', storageError:'このブラウザではお気に入りを保存できません。', launch:'教材を開く', openApp:'教材を開く（新しいタブ）',
-      feedbackLink:"ご意見・要望", feedbackTitle:"一緒に、数学の学びをよりよく。", feedbackBody:"新しい教材のリクエスト、改善要望、不具合報告をお寄せください。", feedbackAction:"教材リクエスト・改善要望フォーム", feedbackPrivacy:"意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。", feedbackDetail:"この教材について意見を送る", feedbackJapanese:"日本語フォーム", seoGuideTitle:"単元別の数学教材ガイド", seoGuideBody:"学習内容・対象学年・授業での活用方法から教材を選べます。", seoGuideLink:"無料の数学教材を単元から探す ↗",teachers:"安心して使うために", teacherBody:"学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。",
+      feedbackLink:"ご意見・要望", feedbackTitle:"一緒に、数学の学びをよりよく。", feedbackBody:"新しい教材のリクエスト、改善要望、不具合報告をお寄せください。", feedbackAction:"教材リクエスト・改善要望フォーム", feedbackPrivacy:"意見フォームは外部サービスTallyで受け付けます。回答は教材の改善・開発に利用します。氏名・学校名・メールアドレスなど、個人を特定できる情報は入力しないでください。", feedbackDetail:"この教材について意見を送る", feedbackJapanese:"日本語フォーム", seoGuideTitle:"単元別の数学教材ガイド", seoGuideBody:"学習内容・対象学年・授業での活用方法から教材を選べます。", seoGuideLink:"無料の数学教材を単元から探す ↗",recentTitle:"最近使った教材", recentClear:"履歴を消去", recentBeta:"β版", recentClearError:"履歴を削除できませんでした。ブラウザのサイトデータ設定をご確認ください。", recentPrivacy:"最近使った教材は、このブラウザに教材IDのみ最大5件保存します。履歴は外部へ送信せず、いつでも消去できます。", accessTitle:"アクセス状況の集計について", accessBody:"教材の改善・開発を目的に、Google Search Consoleで検索結果の表示回数やクリック数などの集計を確認できるようにしています。サイト閲覧数や教材の起動回数を計測する仕組みを導入する場合は、利用サービスと取り扱う情報を明示します。氏名・学校名・解答内容・成績はアクセス集計の対象とせず、広告目的の追跡は行わない方針です。",teachers:"安心して使うために", teacherBody:"学習内容や入力した名前をMANATY LABのサーバーに収集したり、AI・機械学習の学習データに利用したりしない設計です。認定証対応の教材では、ブラウザで認定証を作成・保存し、課題として提出できます。",
       learning:'学べること', game:'ゲーム内容', stage:'推奨する学習段階', languages:'教材の対応言語', devices:'対応端末', duration:'所要時間の目安', classroom:'授業での活用例', certificate:'賞状・認定証', nameInput:'名前入力', version:'バージョン', history:'更新履歴', variants:'バリエーション',
       unknown:'未確認', yes:'あり', no:'なし', langJa:'日本語', langEn:'英語', langZh:'中国語（簡体字）', reference:'出典'
     },
@@ -106,7 +106,7 @@
       favorites:'Favorites', onlyPublished:'Published only', clear:'Clear filters', count:'{matches} results / {total} published games',
       retry:'Try again', more:'Show more', loading:'Loading the game library…', fetchError:'The game library could not load. Check your connection and try again.', noMatches:'No games match these filters. Try changing your selection.',
       tierRecommended:'Recommended', tierBeta:'Beta', tierDevelopment:'In development', tierRecommendedDesc:'Our more developed learning resources.', tierBetaDesc:'Trial versions undergoing improvement and testing.', tierDevelopmentDesc:'These resources are not currently available to launch.', betaLaunch:'Try beta', tierCount:'{matches} resources', available:'Published', coming:'In development', details:'View details', close:'Close', addFavorite:'Add {name} to favorites', removeFavorite:'Remove {name} from favorites', storageError:'This browser cannot save favorites.', launch:'Open game', openApp:'Open game (new tab)',
-      feedbackLink:"Feedback", feedbackTitle:"Help us improve math learning.", feedbackBody:"Request new resources, suggest improvements, or report issues.", feedbackAction:"Send a request or feedback", feedbackPrivacy:"Feedback is submitted through the external service Tally and used to improve and develop resources. Please do not enter names, school names, email addresses or other identifying information.", feedbackDetail:"Give feedback on this resource", feedbackJapanese:"Japanese form", seoGuideTitle:"Math resource guide by topic", seoGuideBody:"Explore learning objectives, grade levels and classroom ideas.", seoGuideLink:"Browse free math resources (Japanese guide) ↗",teachers:"Privacy & certificates", teacherBody:"MANATY LAB is designed not to collect learning activity or entered names on its own servers or use them for AI or machine-learning training. In apps that support certificates, create and save a certificate in your browser to submit as an assignment.",
+      feedbackLink:"Feedback", feedbackTitle:"Help us improve math learning.", feedbackBody:"Request new resources, suggest improvements, or report issues.", feedbackAction:"Send a request or feedback", feedbackPrivacy:"Feedback is submitted through the external service Tally and used to improve and develop resources. Please do not enter names, school names, email addresses or other identifying information.", feedbackDetail:"Give feedback on this resource", feedbackJapanese:"Japanese form", seoGuideTitle:"Math resource guide by topic", seoGuideBody:"Explore learning objectives, grade levels and classroom ideas.", seoGuideLink:"Browse free math resources (Japanese guide) ↗",recentTitle:"Recently used resources", recentClear:"Clear history", recentBeta:"Beta", recentClearError:"Could not clear history. Please check your browser site data settings.", recentPrivacy:"Up to five recently opened resource IDs are stored in this browser only. This history is not sent externally and can be cleared at any time.", accessTitle:"About aggregate usage statistics", accessBody:"Google Search Console enables us to review aggregate search impressions and clicks to improve and develop resources. If we introduce page-view or resource-launch measurement, we will disclose the service and the information it handles. Our policy excludes names, school names, answers and grades from usage statistics and does not use advertising tracking.",teachers:"Privacy & certificates", teacherBody:"MANATY LAB is designed not to collect learning activity or entered names on its own servers or use them for AI or machine-learning training. In apps that support certificates, create and save a certificate in your browser to submit as an assignment.",
       learning:'What you’ll learn', game:'How it works', stage:'Recommended learning stage', languages:'Game languages', devices:'Supported devices', duration:'Approximate time', classroom:'Classroom idea', certificate:'Awards and certificates', nameInput:'Name entry', version:'Version', history:'Update history', variants:'Variants',
       unknown:'Unverified', yes:'Yes', no:'No', langJa:'Japanese', langEn:'English', langZh:'Simplified Chinese', reference:'Source'
     },
@@ -117,7 +117,7 @@
       favorites:'收藏', onlyPublished:'仅显示已发布', clear:'清除筛选', count:'找到 {matches} 项 / 已发布 {total} 项',
       retry:'重试', more:'显示更多', loading:'正在加载教材列表…', fetchError:'无法加载教材列表。请检查网络连接后重试。', noMatches:'没有符合条件的教材，请调整筛选条件。',
       tierRecommended:'推荐', tierBeta:'β 测试版', tierDevelopment:'开发中', tierRecommendedDesc:'开发较成熟的学习教材。', tierBetaDesc:'正在改进与验证的试用版本。', tierDevelopmentDesc:'正在开发与验证，暂不可启动。', betaLaunch:'试用 β 版', tierCount:'{matches} 项', available:'已发布', coming:'开发中', details:'查看详情', close:'关闭', addFavorite:'收藏{name}', removeFavorite:'取消收藏{name}', storageError:'此浏览器无法保存收藏。', launch:'打开教材', openApp:'打开教材（新标签页）',
-      feedbackLink:"意见反馈", feedbackTitle:"一起改善数学学习。", feedbackBody:"欢迎提出新教材需求、改进建议或报告问题。", feedbackAction:"教材需求与改进建议表单", feedbackPrivacy:"意见通过外部服务 Tally 提交，用于教材的改进与开发。请勿填写姓名、学校名称、电子邮件地址或其他可识别个人身份的信息。", feedbackDetail:"反馈此教材的意见", feedbackJapanese:"日语表单", seoGuideTitle:"按单元查找数学教材", seoGuideBody:"按学习内容、适用年级和课堂使用方法选择教材。", seoGuideLink:"浏览免费数学教材（日语指南）↗",teachers:"隐私与证书", teacherBody:"MANATY LAB 的设计不在自有服务器收集学习活动或输入的姓名，也不将其用于 AI 或机器学习训练。支持证书的教材可在浏览器内生成并保存证书，作为作业提交。",
+      feedbackLink:"意见反馈", feedbackTitle:"一起改善数学学习。", feedbackBody:"欢迎提出新教材需求、改进建议或报告问题。", feedbackAction:"教材需求与改进建议表单", feedbackPrivacy:"意见通过外部服务 Tally 提交，用于教材的改进与开发。请勿填写姓名、学校名称、电子邮件地址或其他可识别个人身份的信息。", feedbackDetail:"反馈此教材的意见", feedbackJapanese:"日语表单", seoGuideTitle:"按单元查找数学教材", seoGuideBody:"按学习内容、适用年级和课堂使用方法选择教材。", seoGuideLink:"浏览免费数学教材（日语指南）↗",recentTitle:"最近使用的教材", recentClear:"清除历史记录", recentBeta:"测试版", recentClearError:"无法清除历史记录，请检查浏览器的网站数据设置。", recentPrivacy:"仅在当前浏览器保存最近打开的最多5个教材ID，不向外部发送该历史记录，可随时清除。", accessTitle:"关于访问量统计", accessBody:"为改进和开发教材，我们通过 Google Search Console 查看搜索结果的展示次数和点击次数等汇总统计。如引入网页访问量或教材打开次数统计，将说明所用服务及处理的信息。我们的方针是不将姓名、学校名称、答题内容或成绩纳入访问统计，也不进行广告追踪。",teachers:"隐私与证书", teacherBody:"MANATY LAB 的设计不在自有服务器收集学习活动或输入的姓名，也不将其用于 AI 或机器学习训练。支持证书的教材可在浏览器内生成并保存证书，作为作业提交。",
       learning:'学习内容', game:'玩法', stage:'推荐学习阶段', languages:'教材支持的语言', devices:'支持设备', duration:'预计用时', classroom:'课堂活动建议', certificate:'奖状与证书', nameInput:'姓名输入', version:'版本', history:'更新记录', variants:'版本变体',
       unknown:'尚未确认', yes:'有', no:'无', langJa:'日语', langEn:'英语', langZh:'简体中文', reference:'来源'
     }
@@ -129,8 +129,10 @@
   const pageSize = 12;
   const state = {
     lang:'ja', status:'loading', apps:[], units:new Map(), purposes:new Map(),
-    favorites:new Set(), visible:pageSize
+    favorites:new Set(), recent:[], visible:pageSize
   };
+  const recentKey = 'manaty-lab-recent';
+  const recentLimit = 5;
   const filterIds = ['grade','unit','purpose','sort','searchInput','onlyFavorites','onlyPublished','resetFilters'];
   function text(key, values = {}) {
     return (messages[state.lang][key] ?? phrases[state.lang][key] ?? key)
@@ -150,9 +152,9 @@
   function dateLabel(value) {
     return new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'medium', timeZone:'UTC'}).format(new Date(value + 'T00:00:00Z'));
   }
-  function appLink(url, label, className = '', accessibleLabel = '') {
+  function appLink(url, label, className = '', accessibleLabel = '', launchId = '') {
     const href = safeUrl(url);
-    return href ? `<a class="${className}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"${accessibleLabel ? ` aria-label="${esc(accessibleLabel)}"` : ''}>${esc(label)}</a>` : '';
+    return href ? `<a class="${className}" href="${esc(href)}" target="_blank" rel="noopener noreferrer"${accessibleLabel ? ` aria-label="${esc(accessibleLabel)}"` : ''}${launchId ? ` data-launch-id="${esc(launchId)}"` : ''}>${esc(label)}</a>` : '';
   }
   function languageList(app) {
     return app.languages.map(code => text(languageLabels[code])).join(' / ') || text('unknown');
@@ -274,7 +276,7 @@
         <ul class="tags">${app.purposes.map(id => `<li>${esc(local(state.purposes.get(id).label))}</li>`).join('')}</ul>
         <p class="game-language">${esc(text('languages'))} · ${esc(languageList(app))}</p>
         <div class="app-actions">
-          ${available ? appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp')) : ''}
+          ${available ? appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'),app.id) : ''}
           <button type="button" class="quiet" data-detail="${esc(app.id)}">${esc(text('details'))}</button>
         </div>
       </div>
@@ -298,7 +300,37 @@
       (dateKey ? (b[dateKey] ?? '').localeCompare(a[dateKey] ?? '') : catalogPriority(b)-catalogPriority(a)));
   }
   const explorationIds = new Set(['math-history','math-discovery']);
+  function readRecent() {
+    try {
+      const stored=JSON.parse(localStorage.getItem(recentKey));
+      return Array.isArray(stored) ? [...new Set(stored.filter(id=>typeof id==='string'&&/^[a-z0-9-]+$/.test(id)))].slice(0,recentLimit) : [];
+    } catch {return [];}
+  }
+  function saveRecent(ids) {
+    try {if(ids.length)localStorage.setItem(recentKey,JSON.stringify(ids));else localStorage.removeItem(recentKey);return true;} catch {return false;}
+  }
+  function renderRecent() {
+    const section=$('recentSection'), list=$('recentList');
+    if(state.status!=='ready'){section.hidden=true;list.innerHTML='';return;}
+    const apps=state.recent.map(id=>state.apps.find(a=>a.id===id)).filter(a=>a&&canLaunch(a));
+    const filtered=Boolean($('searchInput').value.trim()||$('grade').value||$('unit').value||$('purpose').value||$('onlyFavorites').checked);
+    section.hidden=!apps.length||filtered;
+    list.innerHTML=apps.map(a=>`<a class="recent-item" data-launch-id="${esc(a.id)}" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener noreferrer">${esc(a.title)}${releaseTier(a)==='beta'?' <small>'+esc(text('recentBeta'))+'</small>':''}</a>`).join('');
+  }
+  function recordLaunch(id) {
+    const app=state.apps.find(a=>a.id===id);
+    if(!app||!canLaunch(app))return;
+    const next=[id,...readRecent().filter(v=>v!==id)].slice(0,recentLimit);
+    if(saveRecent(next)){state.recent=next;setTimeout(renderRecent,0);}
+  }
+  function clearRecent() {
+    if(!saveRecent([])){
+      $('recentStatus').textContent=text('recentClearError');$('recentStatus').hidden=false;return;
+    }
+    state.recent=[];$('recentStatus').hidden=true;renderRecent();$('searchInput').focus();
+  }
   function renderCatalog() {
+    renderRecent();
     const ready = state.status === 'ready';
     const matches = ready ? matchApps() : [];
     const status = ready ? (matches.length ? '' : text('noMatches')) : text(state.status === 'error' ? 'fetchError' : 'loading');
@@ -341,10 +373,10 @@
       return `<div><dt>${esc(text(key))}</dt><dd>${esc(label || text('unknown'))}</dd></div>`;
     };
     const available = canLaunch(app);
-    const variants = (available ? app.variants : []).map(variant => `<li>${appLink(variant.url,local(variant.label))}</li>`).join('');
+    const variants = (available ? app.variants : []).map(variant => `<li>${appLink(variant.url,local(variant.label),'','',app.id)}</li>`).join('');
     $('detailBody').innerHTML = `<p class="detail-tier">${esc(text(tierKeys[releaseTier(app)]))} · ${esc(text(tierKeys[releaseTier(app)]+'Desc'))}</p><p class="detail-description">${esc(local(app.description))}</p><dl class="detail-grid">${details.map(row).join('')}</dl>
       ${variants ? `<h3>${esc(text('variants'))}</h3><ul>${variants}</ul>` : ''}
-      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'))} ${appLink(app.sourceUrl,text('source'))}</div><p class="detail-feedback"><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}</p>` : ''}`;
+      ${available ? `<div class="detail-actions">${appLink(app.url,launchLabel(app),'app-play',releaseTier(app) === 'beta' ? launchLabel(app) : text('openApp'),app.id)} ${appLink(app.sourceUrl,text('source'))}</div><p class="detail-feedback"><a href="${feedbackUrl}" target="_blank" rel="noopener noreferrer">${esc(text('feedbackDetail'))} ↗</a> · ${esc(text('feedbackJapanese'))}</p>` : ''}`;
   }
   async function loadCatalog() {
     state.status = 'loading';
@@ -415,6 +447,16 @@
     button.firstElementChild.textContent = favorite ? '★' : '☆';
   }
   function installEvents() {
+    $('recentClear').addEventListener('click',clearRecent);
+    const rememberLaunch=event=>{
+      if(event.defaultPrevented||event.type==='auxclick'&&event.button!==1||event.type==='click'&&event.button!==0)return;
+      const link=event.target.closest('a[data-launch-id]');
+      if(link)recordLaunch(link.dataset.launchId);
+    };
+    document.addEventListener('click',rememberLaunch);
+    document.addEventListener('auxclick',rememberLaunch);
+    window.addEventListener('storage',event=>{if(event.key===recentKey||event.key===null){state.recent=readRecent();renderRecent();}});
+
     const banner = $('bookBannerImage');
     if (banner) {
       const reveal = () => { banner.hidden = !banner.naturalWidth; };
@@ -467,6 +509,7 @@
     const saved = JSON.parse(localStorage.getItem('manaty-lab-favorites'));
     if (Array.isArray(saved)) state.favorites = new Set(saved.filter(id => typeof id === 'string'));
   } catch {}
+  state.recent=readRecent();
   installEvents();
   renderTranslations();
   loadCatalog();

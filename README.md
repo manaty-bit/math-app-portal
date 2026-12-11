@@ -64,3 +64,7 @@ python3 -m http.server 8000
 ## 検索エンジン向け教材ガイド
 
 `node scripts/generate-seo.cjs` で `apps.json` から公開・β教材の静的HTML紹介ページと `sitemap.xml` を再生成します。`node scripts/generate-seo.cjs --check` で同期を確認します。公開区分や紹介文の変更時は再生成してコミットしてください。開発中の教材は対象外。サイトマップはポータルのURLプレフィックス内だけを掲載し、別リポジトリのアプリへは教材ガイドから直接リンクします。Google Search Console では URL プレフィックス `https://manaty-bit.github.io/math-app-portal/` を確認し、`sitemap.xml` を送信します。検索順位・登録を保証するものではありません。
+
+## 最近使った教材・アクセス集計の案内
+
+ポータルの起動リンクを押した教材IDのみ最大5件を `localStorage`（`manaty-lab-recent`）に保存。初回や履歴がない場合、検索・学年・単元・目的・お気に入り絞り込み時は非表示。β版を明示し、開発中・削除済み教材は履歴から起動できない。履歴消去は端末内で行い、外部へ送信しない。教材の直接URLや静的教材ガイドからのアクセスはこの履歴の対象外。アクセス数の計測は本変更では追加せず、Google Search Consoleと今後の計測方針を安全性の案内に明記。
