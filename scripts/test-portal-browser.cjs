@@ -91,6 +91,39 @@ const {chromium}=require('playwright');
    finally{await page.close()}
   }
 
+  for (const [width,height,minimum] of [[390,844,4],[844,390,4],[820,900,6],[1366,768,7]]) {
+   const page=await browser.newPage({viewport:{width,height}});
+   const errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto('http://127.0.0.1:8767/');
+   await page.locator('#appGrid .app-card').first().waitFor();
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'app-first horizontal overflow '+width);
+   const slogan=page.locator('#hero-title');
+   assert.equal(await slogan.count(),1);
+   assert.ok(await slogan.isVisible());
+   assert.equal((await slogan.textContent()).replace(/\s/g,''),'数学に、遊び心を。');
+   const [titleBox,searchBox]=await Promise.all([slogan.boundingBox(),page.locator('#searchInput').boundingBox()]);
+   assert.ok(titleBox.y+titleBox.height<=searchBox.y+1,'slogan above search');
+   assert.ok(titleBox.height<=40,'compact slogan height');
+   const visible=await page.locator('#appGrid .app-card').evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}).length);
+   assert.ok(visible>=minimum,'first screen '+width+'x'+height+' fully visible '+visible+' expected '+minimum);
+   assert.equal(await page.locator('#xLink').getAttribute('href'),'https://x.com/manaty_sensei');
+   assert.equal(await page.locator('#xLink').isVisible(),true);
+   assert.equal(await page.locator('#youtubeLink').isVisible(),false);
+   assert.equal(await page.locator('#advancedFilterGrid').isVisible(),false);
+   await page.locator('#toggleFilters').click();
+   assert.equal(await page.locator('#advancedFilterGrid').isVisible(),true);
+   await page.locator('#toggleFilters').click();
+   assert.equal(await page.locator('#advancedFilterGrid').isVisible(),false);
+   await page.locator('[data-quick-grade="j1"]').click();
+   assert.equal(await page.locator('#grade').inputValue(),'j1');
+   await page.locator('[data-quick-grade=""]').click();
+   assert.equal(await page.locator('#grade').inputValue(),'');
+   assert.equal(await page.locator('#appGrid .app-card').count(),7);
+   assert.equal(await page.locator('.kids-tab').getAttribute('href'),'./kids/');
+   assert.deepEqual(errors,[]);
+   console.log('APP FIRST PASS',width,height,visible);
+   await page.close();
+  }
   for(const width of [390,820,1366]){
    for(const [lang,label] of [['ja','利用条件・著作権'],['en','Terms of use & copyright'],['zh','使用条款与著作权']]){
     const page=await browser.newPage({viewport:{width,height:width===390?844:900}});
@@ -100,6 +133,8 @@ const {chromium}=require('playwright');
     await page.goto(url);
     await page.locator('[data-lang="'+lang+'"]').click();
     await page.locator('#appGrid .app-card').first().waitFor();
+    assert.equal(await page.locator('.book-banner').getAttribute('href'),'https://www.amazon.co.jp/dp/4801110495');
+    assert.equal(await page.locator('[data-i18n="bookAction"]').textContent(),{ja:'Amazonで見る ↗',en:'View on Amazon ↗',zh:'在 Amazon 查看 ↗'}[lang]);
     await fit();
     for (const [tier,count] of [['recommended',7],['beta',8],['development',11]]) {
       const section=page.locator('#'+tier+'Section');
