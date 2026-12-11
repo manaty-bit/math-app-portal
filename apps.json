@@ -1421,14 +1421,14 @@
     },
     {
       "id": "number-line-dash",
-      "title": "数直線ダッシュ",
+      "title": "数直線ウォーク",
       "status": "available",
       "url": "https://manaty-bit.github.io/number-line-dash/",
       "sourceUrl": "https://github.com/manaty-bit/number-line-dash",
       "description": {
-        "ja": "数直線を動かし、正の数・負の数の加法と減法を移動の向きと大きさから理解しよう。",
-        "en": "Move along the number line to make sense of the direction and distance in signed addition and subtraction.",
-        "zh": "在数轴上移动，理解正数与负数加减法的方向和距离。"
+        "ja": "出発点を自分で置き、点を動かして正負の数の加法・減法を学ぶ。",
+        "en": "Place your own starting point and drag the dot to learn signed addition and subtraction.",
+        "zh": "自行选择出发点，拖动点学习正负数加减法。"
       },
       "grades": [
         "j1"
@@ -1463,22 +1463,26 @@
           "zh": "比较 2＋(−3) 和 2−(−3) 在数轴上的移动，解释减法为什么反向，再在纸上写出算式。"
         },
         "game": {
-          "ja": "チュートリアル、4つの学習ステージ、60秒チャレンジ。",
-          "en": "Tutorial, four learning stages and a 60-second challenge.",
-          "zh": "入门教程、四个学习关卡和60秒挑战。"
-        },
-        "devices": {
-          "ja": "PC・スマートフォン（Chromiumで検証）",
-          "en": "Desktop and phone-sized screens (tested in Chromium)",
-          "zh": "电脑与手机尺寸（已用Chromium测试）"
+          "ja": "チュートリアル、4つの学習ステージ、60秒チャレンジ。通常演習は出発点の選択から始め、原点を固定した数直線上で点を動かす。",
+          "en": "Tutorial, four stages and a 60-second challenge. In regular practice, choose the starting point and move the dot on a stationary number line.",
+          "zh": "入门教程、四个学习关卡和60秒挑战。常规练习先选择出发点，再在固定数轴上移动点。"
         },
         "certificate": true,
         "nameInput": true
       },
       "publishedAt": "2026-11-24",
-      "updatedAt": "2026-11-24",
-      "version": "4.1.0",
+      "updatedAt": "2026-12-12",
+      "version": "5.0",
       "history": [
+        {
+          "date": "2026-12-12",
+          "summary": {
+            "ja": "数直線ウォークに改名。出発点の選択、固定数直線、ドラッグ操作を導入。",
+            "en": "Renamed Number Line Walk; added start placement and dragging on a fixed number line.",
+            "zh": "更名为 Number Line Walk，增加出发点选择及固定数轴上的拖动操作。"
+          },
+          "sourceUrl": "https://github.com/manaty-bit/number-line-dash/commit/de5ed7d238bebed3cb5680487df538c64edc0b8b"
+        },
         {
           "date": "2026-11-24",
           "summary": {
@@ -1491,7 +1495,12 @@
       ],
       "variants": [],
       "displayPriority": 76,
-      "releaseTier": "recommended"
+      "releaseTier": "recommended",
+      "keywords": {
+        "ja": "数直線ウォーク 数直線ダッシュ 正負の数 加法 減法 数直線",
+        "en": "NUMBER LINE WALK number line dash signed numbers",
+        "zh": "数轴 正负数 加减法"
+      }
     },
     {
       "id": "balance-rescue",
