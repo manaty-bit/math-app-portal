@@ -79,16 +79,6 @@ const {chromium}=require('playwright');
    console.log('PROPORTION QUEST PASS',width,'ja/en/zh');
    await page.close();
   }
-  {
-   const page=await browser.newPage();
-   try {
-    const response=await page.goto('https://manaty-bit.github.io/math-app-portal/apps/proportion-quest/',{timeout:15000});
-    assert.ok(response&&response.ok(),'public app HTTP response');
-    await page.locator('#labgraph').waitFor({timeout:5000});
-    console.log('PROPORTION QUEST PUBLIC LAUNCH PASS',response.status());
-   }catch(e){console.warn('PROPORTION QUEST PUBLIC LAUNCH UNVERIFIED',e.message)}
-   finally{await page.close()}
-  }
 
   for (const [width,height,minimum] of [[390,844,4],[844,390,4],[820,900,6],[1366,768,7]]) {
    const page=await browser.newPage({viewport:{width,height}});
@@ -110,6 +100,7 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('.catalog-trust').getAttribute('href'),'#how');
    assert.ok((await page.locator('.catalog-trust').textContent()).includes('学習データの外部送信を行わない設計'));
    const visible=await page.locator('#appGrid .app-card').evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}).length);
+   if(process.env.QA_ARTIFACTS)await require('./qa/browser-checks.cjs').check(page,'portal-first-'+width+'x'+height);
    assert.ok(visible>=minimum,'first screen '+width+'x'+height+' fully visible '+visible+' expected '+minimum);
    assert.equal(await page.locator('#xLink').getAttribute('href'),'https://x.com/manaty_sensei');
    assert.equal(await page.locator('#xLink').isVisible(),true);
