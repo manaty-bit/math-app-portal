@@ -1,0 +1,12 @@
+{
+  "id": "twin-cipher",
+  "version": "2.0.1 RC",
+  "repository": "manaty-bit/twin-cipher",
+  "sourceCommit": "69ae06762e5765018b9ebb09dce18d11af78cf69",
+  "sourcePath": "index.html",
+  "publicUrl": "https://manaty-bit.github.io/twin-cipher/",
+  "htmlSha256": "e7acd36374bfbe0947a2bcb4c89270b9f9d7d53da176215d75cfe587fa09c800",
+  "marker": "VERSION 2.0.1 RC",
+  "verifiedOn": "2026-12-12",
+  "languageScope": "ja only in catalog until whole-path en/zh verification"
+}
