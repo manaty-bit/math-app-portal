@@ -10,3 +10,8 @@ Phase 4-Bは phase4/certificate-pilot のDraftでレビューする。mainへの
 - 工程5。FUNCTION COMBOだけに統合。最初の10問で判定、誤答後も解答を開く前に再挑戦可能。保存記録から名前を変えて発行できる。従来の問題・解説・範囲・復習・テーマを保持。日本語の教材で、共通レンダラーは日英中ラベルを提供。
 - 公開版ブラウザ検証は主要4画面、QR・コピー、検索・絞り込み、3言語すべて通過（公開HTTPSから取得した配信資産をChromiumで再生）。
 - 工程6。認定条件境界、銀から金、重複、再読込、破損データ、時計を単体テスト。FUNCTION COMBOの3画面では課題に回答し、PNG保存・氏名差し替え・再読込と氏名帯以外の全画素一致を検査。既存の統合ランナーに2検査を追加した。結果JSONの個別ステータスを確認する。
+
+検証の再開先は `node tools/manaty-engine/test-achievement.cjs` と `QA_ARTIFACTS=... node scripts/test-foundation.cjs`。HTTP 8767で候補版を開始してから実行する。FUNCTION COMBO単独では `node scripts/test-function-combo-browser.cjs`。追加ログは scripts/test-foundation.cjs の結果に含む。
+
+- 公開mainの [GitHub Actions](https://github.com/manaty-bit/math-app-portal/actions/runs/49125011776) は候補と公開ジョブとも成功。公開15リンクのHTTP確認と別に、未掲載・開発中の起動ボタンが出ないこともブラウザで確認した。
+- 新機能のローカル単独検証で390・820・1366幅の発行・PNG保存に合格。再発行について時計を4分進め再読み込みし、別名で発行したPNGの氏名帯以外の全画素と保存記録が一致。長い名前は2行に対応し、外部HTTP通信なし。公開前の実機iPhone・Androidの保存は未検証。
