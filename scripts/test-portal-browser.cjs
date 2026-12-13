@@ -4,6 +4,7 @@ const {chromium}=require('playwright');
 (async()=>{
  await require('./test-sequence-suite-browser.cjs')();
  await require('./test-construct-lab-browser.cjs')();
+ await require('./test-construct-workspace.cjs')();
  const browser=await chromium.launch();
  try{
 
