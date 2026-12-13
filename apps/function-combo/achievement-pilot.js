@@ -38,6 +38,8 @@ const functionComboPilot = (() => {
     award=null;
     timer=createVisibleTimer(()=>performance.now(),ms=>session.addVisibleTime(ms),false);
     node('achievementNotice').hidden=true;
+    node('issueAchievement').hidden=true;
+    node('issueAchievement').onclick=null;
   }
   function syncClock() { timer?.setRunning(active && !paused && !document.hidden); }
   document.addEventListener('visibilitychange',syncClock);
@@ -60,14 +62,16 @@ const functionComboPilot = (() => {
     },policy,scores).then(record=>{
       if (record && sessionId===thisSession) {
         const notice=node('achievementNotice');
-        notice.textContent=record.tier==='GOLD'?'★ 金認定の条件を達成しました（試験導入）':'◆ 銀認定の条件を達成しました（試験導入）';
+        node('achievementMessage').textContent=record.tier==='GOLD'?'★ 金認定の条件を達成しました（試験導入）':'◆ 銀認定の条件を達成しました（試験導入）';
+        node('issueAchievement').hidden=false;
+        node('issueAchievement').onclick=()=>openCertificate(record);
         notice.hidden=false;
       }
       return record;
     }).catch(()=>{
       if (sessionId===thisSession) {
         const notice=node('achievementNotice');
-        notice.textContent='ブラウザに認定記録を保存できませんでした。';
+        node('achievementMessage').textContent='ブラウザに認定記録を保存できませんでした。';
         notice.hidden=false;
       }
       return null;
@@ -105,11 +109,12 @@ const functionComboPilot = (() => {
     node('certificateStatus').textContent='';
     node('certificateSummary').textContent=(record.tier==='GOLD'?'金認定':'銀認定')+' ／ '+scopeLabel(record)+' ／ '+formatJst(record.achievedAt)+' ／ '+duration(record.elapsedMs);
     dialog.showModal();
+    pause(true);
     input.focus();
     input.oninput=()=>{
       clearPreview();button.disabled=false;node('certificateStatus').textContent='';
     };
-    dialog.onclose=()=>{clearPreview();input.value='';button.disabled=false;button.onclick=null;};
+    dialog.onclose=()=>{clearPreview();input.value='';button.disabled=false;button.onclick=null;pause(!node('overlay').hidden);};
     button.onclick=async ()=>{
       if(button.disabled)return;
       clearPreview();

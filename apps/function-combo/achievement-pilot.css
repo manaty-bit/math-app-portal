@@ -1,3 +1,4 @@
+.achievement-notice button { margin-inline-start:.5rem; }
 .achievement-notice { color:#285e50; background:#e5f2e8; border-radius:.7rem; padding:.5rem .75rem; }
 .result-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.65rem; }
 .result-grid div { background:#eef3eb; border-radius:.7rem; padding:.55rem .7rem; }

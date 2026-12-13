@@ -26,6 +26,9 @@ async function exercise(page, grade) {
   }
   await page.locator('#achievementNotice').waitFor();
   assert.match(await page.locator('#achievementNotice').textContent(),grade==='GOLD'?/金認定/:/銀認定/);
+  await page.locator('#issueAchievement').click();
+  assert.equal(await page.locator('#certificateDialog').isVisible(),true);
+  await page.locator('#certificateDialog form button').click();
   await page.locator('#finishPractice').click();
   const value=stat=>page.locator('[data-stat="'+stat+'"]').textContent();
   assert.equal(await value('problems'),'10');
