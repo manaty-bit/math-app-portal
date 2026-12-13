@@ -82,7 +82,18 @@
     context.fillStyle=soft;context.fillRect(429,194,342,54);
     border(429,194,342,54,accent,1);
     line((gold?'★  ':'◆  ')+copy[record.tier]+' / '+record.tier,600,229,25,{color:tone,weight:800,width:318});
-    line(name+(copy.honor?' '+copy.honor:''),600,330,59,{min:20,width:1000,weight:800});
+    const recipient=name+(copy.honor?' '+copy.honor:'');
+    context.font='800 27px '+sans;
+    if(context.measureText(recipient).width<=1000){
+      line(recipient,600,330,59,{min:27,width:1000,weight:800});
+    } else {
+      const glyphs=typeof Intl.Segmenter==='function'
+        ? Array.from(new Intl.Segmenter(settings.lang,{granularity:'grapheme'}).segment(recipient),part=>part.segment)
+        : Array.from(recipient);
+      const split=Math.ceil(glyphs.length/2);
+      line(glyphs.slice(0,split).join(''),600,294,36,{width:1000,weight:800});
+      line(glyphs.slice(split).join(''),600,333,36,{width:1000,weight:800});
+    }
     context.fillStyle=accent;context.fillRect(137,349,926,2);
     line(settings.appTitle,600,401,35,{weight:800});
     line(settings.scope(record),600,438,23);

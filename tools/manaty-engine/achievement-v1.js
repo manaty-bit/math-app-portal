@@ -141,6 +141,7 @@
       const task = (async () => {
         const saved = (await list()).find(r=>r.appId===stamp.appId && r.challengeId===stamp.challengeId &&
           r.sessionId===stamp.sessionId && r.tier===tier);
+        if (currentGeneration !== generation.value) return null;
         if (saved) return saved;
         const code=(await digest(stamp,crypto)).slice(0,24).toUpperCase();
         if (currentGeneration !== generation.value) return null;
