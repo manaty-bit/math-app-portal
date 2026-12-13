@@ -1,0 +1,90 @@
+/* Keep more of the viewport for the drawing while retaining the desktop controls. */
+@media (min-width: 761px) {
+  body[data-header="a"] header.app-header { min-height: 62px; padding-block: 4px; }
+  body[data-header="a"] header.app-header .official-symbol { width: 55px; }
+  main { padding: 6px 8px; gap: 6px; }
+  #tools { padding: 4px; gap: 4px 8px; }
+  #tools .stylebar { flex: 1 1 auto; }
+}
+
+#workspaceOptions[hidden] { display: none; }
+#workspaceOptions {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f1f4eb;
+  padding: .3rem .4rem;
+}
+#workspaceOptions summary { cursor: pointer; min-height: 40px; align-content: center; font-size: .8rem; font-weight: 750; }
+#workspaceOptions .toolgroup { border: 0; padding: .25rem 0; }
+#workspaceOptions .stylebar { position: static; max-width: 100%; box-shadow: none; margin: .3rem 0 0; }
+#workspaceOptions .toolgroup button { min-height: 44px; padding: 4px 6px; font-size: 12px; }
+#workspaceOptions .toolgroup svg { width: 18px; height: 18px; fill: none; stroke: currentColor; }
+#workspaceOptions[open] > div { margin-top: .25rem; }
+
+@media (max-width: 760px), (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
+  body[data-header="a"] header.app-header .app-title small { display: none; }
+  header.app-header .app-title { flex: 0 1 auto; }
+  #tools {
+    min-width: 0;
+    gap: 4px;
+    padding: 3px;
+  }
+  #tools .toolgroup {
+    flex-wrap: nowrap;
+    flex: none;
+    padding-right: 5px;
+  }
+  #tools button { min-height: 44px; padding: 4px 7px; }
+  #tools .line-role { flex: none; flex-wrap: nowrap; }
+  #tools .line-role button { min-height: 44px; }
+  .panel { min-width: 0; }
+  .panel > #title { order: -4; }
+  .panel > #prompt { order: -3; }
+  .panel > #lessonActions, .panel > #demo { order: -2; }
+  .panel > #result, .panel > #hintPanel, .panel > #whyPanel { order: -1; }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  main { grid-template-rows: auto minmax(280px, 51dvh) auto auto; }
+  body:not(.focus) #tools { display: grid; grid-template-columns: minmax(0,1fr); }
+  body:not(.focus) #tools .toolgroup, body:not(.focus) #tools > .line-role {
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: thin;
+  }
+  body.focus #tools { flex-wrap: nowrap; overflow-x: auto; }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
+  body { height: 100dvh; min-height: 0; overflow: hidden; }
+  body[data-header="a"] header.app-header, body.focus header.app-header {
+    min-height: 44px; gap: 5px 8px; padding: 2px 6px;
+  }
+  body[data-header="a"] header.app-header .official-symbol { width: 39px; }
+  body[data-header="a"] header.app-header .official-wordmark { width: 77px; }
+  header.app-header .app-title h1, body.focus header.app-header .app-title h1 { font-size: 17px; }
+  header.app-header .official-brand { border: 0; padding-right: 0; }
+  header.app-header .sp { display: block; }
+  header.app-header > button { min-height: 44px; padding: 3px 6px; }
+  header.app-header .language button { min-height: 38px; padding: 3px 7px; }
+  main, body.demo-active.focus main, body.why-active.focus main {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) clamp(160px,25vw,232px);
+    grid-template-rows: auto minmax(0,1fr) auto;
+    min-height: 0;
+    padding: 4px;
+    gap: 4px;
+  }
+  body.focus:not(.demo-active):not(.why-active) main { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; }
+  #tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  #tools .stylebar { flex: none; }
+  .panel { padding: 7px; gap: 6px; overscroll-behavior: contain; }
+  .panel > * { flex-shrink: 0; }
+  .panel h2 { font-size: 16px; }
+  .panel .instruction { font-size: 14px; }
+  .panel .actions button { min-height: 44px; padding: 4px 6px; }
+  footer { min-height: 0; font-size: 11px; }
+  footer .pill { padding-block: 1px; }
+  #shortcuts { display: none; }
+  .comp-dock { max-height: 100%; overflow: auto; }
+}
