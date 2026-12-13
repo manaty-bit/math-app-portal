@@ -54,14 +54,18 @@
     const tone=gold?'#80571b':'#415969';
     const accent=gold?'#ba8a3d':'#7d939f';
     const soft=gold?'#f7edda':'#e9f0f3';
-    function line(text,x,y,size,{color='#183641',weight=600,align='center',width=1010,min=15,mono=false}={}) {
+    function line(text,x,y,size,{color='#183641',weight=600,align='center',width=1010,min=15,mono=false,inkBand=null}={}) {
       const style=mono?'ui-monospace, monospace':sans;
       context.font=weight+' '+size+'px '+style;
-      while(context.measureText(text).width>width && size>min) {
+      let ink=context.measureText(text);
+      const fits=()=>ink.width<=width && (!inkBand||ink.actualBoundingBoxAscent+ink.actualBoundingBoxDescent<=inkBand[1]-inkBand[0]);
+      while(!fits() && size>min) {
         size--;
         context.font=weight+' '+size+'px '+style;
+        ink=context.measureText(text);
       }
-      if(context.measureText(text).width>width)throw new Error('認定書に収まらない項目があります。');
+      if(!fits())throw new Error('認定書に収まらない項目があります。');
+      if(inkBand)y=Math.max(inkBand[0]+ink.actualBoundingBoxAscent,Math.min(y,inkBand[1]-ink.actualBoundingBoxDescent));
       context.fillStyle=color;
       context.textAlign=align;
       context.fillText(text,x,y);
@@ -85,14 +89,14 @@
     const recipient=name+(copy.honor?' '+copy.honor:'');
     context.font='800 27px '+sans;
     if(context.measureText(recipient).width<=1000){
-      line(recipient,600,330,59,{min:27,width:1000,weight:800});
+      line(recipient,600,330,59,{min:20,width:1000,weight:800,inkBand:[261,336]});
     } else {
       const glyphs=typeof Intl.Segmenter==='function'
         ? Array.from(new Intl.Segmenter(settings.lang,{granularity:'grapheme'}).segment(recipient),part=>part.segment)
         : Array.from(recipient);
       const split=Math.ceil(glyphs.length/2);
-      line(glyphs.slice(0,split).join(''),600,294,36,{width:1000,weight:800});
-      line(glyphs.slice(split).join(''),600,333,36,{width:1000,weight:800});
+      line(glyphs.slice(0,split).join(''),600,294,36,{width:1000,weight:800,inkBand:[261,298]});
+      line(glyphs.slice(split).join(''),600,333,36,{width:1000,weight:800,inkBand:[300,336]});
     }
     context.fillStyle=accent;context.fillRect(137,349,926,2);
     line(settings.appTitle,600,401,35,{weight:800});

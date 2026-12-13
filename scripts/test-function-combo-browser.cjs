@@ -106,7 +106,7 @@ async function png(page,name,file){
         await page.locator('#terms').click();
         await page.locator('#savedCertificates button').first().click();
         const second=await png(page,'Suzuki 花子 & Lee', 'gold-reissue-390.png');
-        assert.equal(second,first,'every PNG pixel outside the recipient band must match');
+        assert.ok(second===first,'every PNG pixel outside the recipient band must match');
         assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),saved);
         await png(page,'長いお名前'.repeat(11)+'試験<>&', 'gold-long-name-390.png');
         await page.locator('#certificateDialog form button').click();
