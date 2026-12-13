@@ -12,6 +12,17 @@ module.exports=async function(){
    const select=async i=>page.locator('#lesson').selectOption(String(i));
    const click=async id=>page.locator('#'+id).click();
    await page.locator('#board').waitFor();await fit();
+   // FIG-LABEL-03A regression: the angle vertex O belongs on the exterior bisector.
+   await select(10);
+   await page.evaluate(()=>document.fonts.ready);
+   const labelCheck=await page.evaluate(()=>{
+    const nodes=[...document.querySelectorAll('#drawing text[data-label-kind="point"]')];
+    return nodes.map(e=>{const b=e.getBBox(),p=P(+e.dataset.pointX,+e.dataset.pointY),c=P(b.x+b.width/2,b.y+b.height/2);return {name:e.textContent,pass:e.dataset.labelClearance,dx:c.x-p.x,dy:c.y-p.y,style:getComputedStyle(e).fontStyle,gap:labelPointGap(b,p),height:b.height}});
+   });
+   const o=labelCheck.find(q=>q.name==='O');
+   assert.ok(o&&o.dx<0&&Math.abs(o.dy)<.15,'angle vertex O must be on exterior bisector '+JSON.stringify(labelCheck));
+   assert.ok(labelCheck.length>=3&&labelCheck.every(q=>q.pass==='pass'&&q.style==='normal'&&q.gap>=.5*q.height),'measured initial angle labels '+JSON.stringify(labelCheck));
+   await select(0);
    for(const img of await page.locator('.official-brand img').all())assert.ok(await img.evaluate(e=>e.complete&&e.naturalWidth>0),'official brand');
    for(const lang of ['Ja','En','Zh']){
     await click('lang'+lang);await select(9);await fit();
@@ -20,7 +31,7 @@ module.exports=async function(){
     assert.equal(await page.evaluate(()=>shapes.length),0);
     await click('hintClose');await click('hint');assert.equal(await page.evaluate(()=>demostep),0);await click('nextStep');await click('prevStep');await click('exitDemo');
     await click('whyOpen');await click('whyNext');await click('whyNext');assert.ok(await page.locator('#whyNext').isDisabled());await click('whyClose');
-    await click('mapOpen');assert.equal(await page.locator('.map-task').count(),61);await fit();await click('mapClose');
+    await click('mapOpen');assert.equal(await page.locator('.map-task').count(),72);await fit();await click('mapClose');
     await select(45);await click('variantBtn');assert.ok(await page.evaluate(()=>variantInfo!==null));await click('originalBtn');assert.equal(await page.evaluate(()=>variantInfo),null);
     await page.locator('#judgeMode').selectOption('exam');
     await page.evaluate(()=>{shapes=L[index].demoPlan.flatMap(s=>s.shapes);candidateCache=null;render()});
