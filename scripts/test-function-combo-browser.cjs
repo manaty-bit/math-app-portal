@@ -2,7 +2,8 @@
 const {chromium}=require('playwright');
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
 const target=process.env.QA_ARTIFACTS;
-const url='http://127.0.0.1:8767/apps/function-combo/';
+const origin=process.env.QA_PORTAL_ORIGIN || 'http://127.0.0.1:8767';
+const url=origin+'/apps/function-combo/';
 const key='manaty-function-combo-achievements-v1';
 
 async function exercise(page, grade) {
@@ -36,7 +37,7 @@ async function exercise(page, grade) {
 
 async function png(page,name,file){
   await page.locator('#certificateName').fill(name);
-  await page.locator('#certificateRender').click();
+  await page.locator('#certificateRender').evaluate(button=>{button.click();button.click();});
   await page.locator('#certificateSave').waitFor();
   const preview=page.locator('#certificatePreview');
   assert.deepEqual(await preview.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight]}),[2400,1600]);
@@ -67,6 +68,20 @@ async function png(page,name,file){
       await page.locator('#answers .answer').first().waitFor();
       assert.equal(await fit(),true);
       const grade=size.width===820?'SILVER':'GOLD';
+      if(size.width===1366){
+        await page.locator('#practice').click();
+        await page.locator('#applyScope').click();
+        assert.ok(await page.locator('#practice').evaluate(el=>el.classList.contains('active')));
+      }
+      const reference=await page.evaluate(()=>{
+        return ['0°','180°','360°','−180°'].map(degrees=>{
+          const item=banks[mode][25].find(row=>row.f===degrees && row.prompt.includes('弧度法'));
+          return item && new DOMParser().parseFromString(item.ans,'text/html').body.textContent.trim();
+        });
+      });
+      assert.deepEqual(reference,['0','π','2π','−π']);
+      const latex=await page.evaluate(()=>getComputedStyle(document.querySelector('#formula .math')).fontFamily);
+      assert.match(latex,/LC TeX Main|Computer Modern|Latin Modern/);
       await page.locator('#style').click();assert.equal(await page.locator('#style').textContent(),'FUN');
       await page.locator('#style').click();
       await exercise(page,grade);
@@ -103,7 +118,8 @@ async function png(page,name,file){
       }
       const storage=await page.evaluate(()=>JSON.stringify(localStorage));
       for(const secret of ['田中 太郎','Suzuki','長いお名前'])assert.ok(!storage.includes(secret));
-      assert.ok(requests.every(r=>r.startsWith('http://127.0.0.1:8767/')));
+      const network=requests.filter(r=>/^https?:/i.test(r));
+      assert.deepEqual(network.filter(r=>new URL(r).origin!==origin),[],'no external HTTP requests');
       assert.ok(requests.every(r=>!r.includes(record.number)&&!r.includes(record.code)));
       assert.deepEqual(errors,[]);
       await page.close();
