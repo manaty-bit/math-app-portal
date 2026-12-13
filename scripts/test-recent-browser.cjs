@@ -46,7 +46,11 @@ const KEY='manaty-lab-recent',url='http://127.0.0.1:8767/';
  assert.equal(await page.locator('#recentTitle').textContent(),title);
  assert.equal(await items.first().locator('small').textContent(),beta);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page width');
- assert.ok((await page.locator('[data-i18n="accessBody"]').textContent()).includes('Google Search Console'));
+ const purposes=await page.locator('[data-i18n="privacyAnalyticsA"]').textContent();
+ assert.ok(purposes.includes('Google Search Console')&&purposes.includes('GoatCounter'));
+ assert.ok((await page.locator('[data-i18n="privacyAnalyticsB"]').textContent()).includes('IP'));
+ assert.ok((await page.locator('[data-i18n="privacyAnalyticsC"]').textContent()).trim().length>20);
+ assert.equal(await page.locator('.privacy-link').getAttribute('href'),'https://www.goatcounter.com/help/privacy');
  }
  await page.locator('#recentClear').click();
  assert.equal(await stored(),null);assert.equal(await recent.isVisible(),false);

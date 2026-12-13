@@ -1,0 +1,272 @@
+[
+  {
+    "id": "math-history",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/math-history/",
+    "releaseTier": "beta",
+    "displayPriority": 80,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "math-discovery",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/math-discovery/",
+    "releaseTier": "development",
+    "displayPriority": 40,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "vector-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/vector-lab/",
+    "releaseTier": "development",
+    "displayPriority": 28,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "calc-studio",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/calc-studio/",
+    "releaseTier": "development",
+    "displayPriority": 36,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "stat-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/previews/stat-lab-v2/",
+    "releaseTier": "development",
+    "displayPriority": 32,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "quad-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
+    "releaseTier": "recommended",
+    "displayPriority": 84,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "angle-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/angle-lab/",
+    "releaseTier": "beta",
+    "displayPriority": 68,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "proportion-quest",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/proportion-quest/",
+    "releaseTier": "recommended",
+    "displayPriority": 72,
+    "languages": [
+      "ja",
+      "en",
+      "zh"
+    ]
+  },
+  {
+    "id": "tashihiki-dash",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/tashihiki-dash/",
+    "releaseTier": "beta",
+    "displayPriority": 52,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "proof-rush",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/test1/mole-mvp/",
+    "releaseTier": "development",
+    "displayPriority": 48,
+    "languages": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "id": "detective",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/test1/shomei-tanteidan/",
+    "releaseTier": "development",
+    "displayPriority": 44,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "proof-builder",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/shoumei-builder/",
+    "releaseTier": "development",
+    "displayPriority": 64,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "trig-bloom",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/trig-bloom/",
+    "releaseTier": "beta",
+    "displayPriority": 56,
+    "languages": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "id": "log-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/test1/log-lab/",
+    "releaseTier": "recommended",
+    "displayPriority": 88,
+    "languages": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "id": "number-line-dash",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/number-line-dash/",
+    "releaseTier": "beta",
+    "displayPriority": 76,
+    "languages": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "id": "balance-rescue",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/balance-rescue/",
+    "releaseTier": "recommended",
+    "displayPriority": 96,
+    "languages": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "id": "line-pilot",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/line-pilot/",
+    "releaseTier": "beta",
+    "displayPriority": 60,
+    "languages": [
+      "ja",
+      "en"
+    ]
+  },
+  {
+    "id": "twin-cipher",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/twin-cipher/",
+    "releaseTier": "recommended",
+    "displayPriority": 100,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "proof-steps",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/proof-steps/",
+    "releaseTier": "beta",
+    "displayPriority": 80,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "function-combo",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/function-combo/",
+    "releaseTier": "recommended",
+    "displayPriority": 92,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "construct-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
+    "releaseTier": "recommended",
+    "displayPriority": 90,
+    "languages": [
+      "ja",
+      "en",
+      "zh"
+    ]
+  },
+  {
+    "id": "sequence-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/sequence-lab/",
+    "releaseTier": "development",
+    "displayPriority": 24,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "recursion-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/recursion-lab/",
+    "releaseTier": "development",
+    "displayPriority": 20,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "probability-flow",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/probability-flow/",
+    "releaseTier": "development",
+    "displayPriority": 16,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "induction-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/induction-lab/",
+    "releaseTier": "development",
+    "displayPriority": 12,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "root-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/square-root-lab/",
+    "releaseTier": "beta",
+    "displayPriority": 35,
+    "languages": [
+      "ja"
+    ]
+  }
+]

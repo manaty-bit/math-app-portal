@@ -79,16 +79,6 @@ const {chromium}=require('playwright');
    console.log('PROPORTION QUEST PASS',width,'ja/en/zh');
    await page.close();
   }
-  {
-   const page=await browser.newPage();
-   try {
-    const response=await page.goto('https://manaty-bit.github.io/math-app-portal/apps/proportion-quest/',{timeout:15000});
-    assert.ok(response&&response.ok(),'public app HTTP response');
-    await page.locator('#labgraph').waitFor({timeout:5000});
-    console.log('PROPORTION QUEST PUBLIC LAUNCH PASS',response.status());
-   }catch(e){console.warn('PROPORTION QUEST PUBLIC LAUNCH UNVERIFIED',e.message)}
-   finally{await page.close()}
-  }
 
   for (const [width,height,minimum] of [[390,844,4],[844,390,4],[820,900,6],[1366,768,7]]) {
    const page=await browser.newPage({viewport:{width,height}});
@@ -110,15 +100,29 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('.catalog-trust').getAttribute('href'),'#how');
    assert.ok((await page.locator('.catalog-trust').textContent()).includes('学習データの外部送信を行わない設計'));
    const visible=await page.locator('#appGrid .app-card').evaluateAll(nodes=>nodes.filter(n=>{const r=n.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight+1}).length);
+   if(process.env.QA_ARTIFACTS)await require('./qa/browser-checks.cjs').check(page,'portal-first-'+width+'x'+height);
    assert.ok(visible>=minimum,'first screen '+width+'x'+height+' fully visible '+visible+' expected '+minimum);
    assert.equal(await page.locator('#xLink').getAttribute('href'),'https://x.com/manaty_sensei');
    assert.equal(await page.locator('#xLink').isVisible(),true);
-   assert.equal(await page.locator('#youtubeLink').isVisible(),false);
+   assert.equal(await page.locator('#youtubeLink').isVisible(),true);
+   assert.equal(await page.locator('#youtubeLink').getAttribute('href'),'https://www.youtube.com/channel/UCTXigk7oYFIVi2uEUPpn5LQ');
    assert.equal(await page.locator('#advancedFilterGrid').isVisible(),false);
    await page.locator('#toggleFilters').click();
    assert.equal(await page.locator('#advancedFilterGrid').isVisible(),true);
    await page.locator('#toggleFilters').click();
    assert.equal(await page.locator('#advancedFilterGrid').isVisible(),false);
+   const firstCard=page.locator('#appGrid .app-card').first();
+   const launch=await firstCard.locator('.app-play').getAttribute('href');
+   await page.context().grantPermissions(['clipboard-read','clipboard-write']);
+   await firstCard.locator('[data-share-app]').click();
+   assert.ok(await page.locator('#shareDialog').isVisible());
+   assert.equal(await page.locator('#shareURL').inputValue(),new URL(launch,page.url()).href);
+   assert.ok(await page.locator('#shareQR img').evaluate(img=>img.decode().then(()=>img.naturalWidth>0)));
+   assert.match(await page.locator('#shareSave').getAttribute('href'),/^data:image\/png;base64,/);
+   await page.locator('#shareCopy').click();
+   assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),new URL(launch,page.url()).href);
+   await page.keyboard.press('Escape');
+   assert.equal(await page.locator('#shareDialog').isVisible(),false);
    await page.locator('[data-quick-grade="j1"]').click();
    assert.equal(await page.locator('#grade').inputValue(),'j1');
    await page.locator('[data-quick-grade=""]').click();
@@ -145,12 +149,22 @@ const {chromium}=require('playwright');
     assert.equal(await page.locator('[data-i18n="connectTitle"]').textContent(),{"ja":"教材の活用ヒントと最新情報","en":"Teaching ideas and latest updates","zh":"教材使用建议与最新动态"}[lang]);
     assert.equal(await page.locator('[data-i18n="footerMessage"]').textContent(),{"ja":"数学の学びに、新しい選択肢を。","en":"New possibilities for learning math.","zh":"为数学学习带来更多新选择。"}[lang]);
     await fit();
-    for (const [tier,count] of [['recommended',7],['beta',7],['development',11]]) {
+    // The audited catalog includes ROOT LAB and NUMBER WALK in beta (#108, #112).
+    const baseline=require('./qa/catalog-release-baseline.json');
+    for (const tier of ['recommended','beta','development']) {
+      const expected=baseline.filter(app=>app.releaseTier===tier);
       const section=page.locator('#'+tier+'Section');
-      assert.equal(await section.locator('.app-card').count(),count);
-      assert.equal(await section.locator('a.app-play').count(),tier==='development'?0:count);
+      const ids=await section.locator('.app-card').evaluateAll(cards=>cards.map(card=>card.dataset.app).sort());
+      assert.deepEqual(ids,expected.map(app=>app.id).sort(),tier+' listing');
+      const links=await section.locator('a.app-play').evaluateAll(anchors=>anchors.map(a=>a.getAttribute('href')).sort());
+      assert.deepEqual(links,tier==='development'?[]:expected.map(app=>app.url).sort(),tier+' launch URLs');
       assert.ok(await section.isVisible());
      }
+     assert.equal(await page.locator('#developmentContent').isVisible(),false);
+     await page.locator('#developmentToggle').click();
+     assert.equal(await page.locator('#developmentContent').isVisible(),true);
+     await page.locator('#developmentToggle').click();
+     assert.equal(await page.locator('#developmentContent').isVisible(),false);
      await page.locator('#onlyPublished').evaluate(e=>{e.checked=true;e.dispatchEvent(new Event('input',{bubbles:true}))});
      assert.ok(!(await page.locator('#developmentSection').isVisible()));
      await page.locator('#onlyPublished').evaluate(e=>{e.checked=false;e.dispatchEvent(new Event('input',{bubbles:true}))});
@@ -165,7 +179,8 @@ const {chromium}=require('playwright');
      assert.equal(await page.locator('#developmentGrid a.app-play').count(),0);
     await page.locator('[data-detail="proof-rush"]').click();
     assert.ok(await page.locator('#details').isVisible());
-     assert.equal(await page.locator('#detailBody a').count(),0);
+     assert.deepEqual(await page.locator('#detailBody a').evaluateAll(links=>links.map(a=>a.href)),['https://tally.so/r/BEGdr4']);
+     assert.equal(await page.locator('#detailBody [data-share-app]').count(),0);
     await page.keyboard.press('Escape');
     await page.locator('[data-favorite="proof-rush"]').click();
     assert.equal(await page.locator('[data-favorite="proof-rush"]').getAttribute('aria-pressed'),'true');

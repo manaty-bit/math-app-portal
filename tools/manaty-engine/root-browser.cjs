@@ -6,6 +6,9 @@ const fs=require("node:fs");
 const path=require("node:path");
 const {pathToFileURL}=require("node:url");
 const screenshotDir=process.env.ROOT_SCREENSHOTS;
+const qaSeed=Number(process.env.QA_SEED||20261212);
+if(!Number.isSafeInteger(qaSeed))throw new Error("QA_SEED must be an integer");
+console.log(JSON.stringify({qaSeed}));
 if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
 const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
 (async()=>{
@@ -14,6 +17,7 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  try{
  for(const [width,height] of [[1366,768],[1920,1080],[1024,768],[768,1024],[390,844],[320,568],[844,390]]){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
+ await page.addInitScript(s=>{Date.now=()=>s;let r=s;Math.random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296}},qaSeed);
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  const external=[];await page.route(/^https?:\/\//,route=>{external.push(route.request().url());return route.abort();});
  await page.goto(pathToFileURL(app).href);await page.locator("#stageHome").waitFor({state:"visible"});

@@ -765,6 +765,7 @@
     #apps .app-content .game-language.language-mismatch{color:#805a20;font-weight:700}
     @media(max-width:48rem){#apps .development-toggle{margin-left:0;min-height:2.5rem}#apps .app-content .game-language{font-size:.66rem!important}}
   </style>
+  <link rel="stylesheet" href="./portal-layout.css">
   <script defer src="./assets/vendor/qrcode.js"></script>
   <script defer src="./app.js?v=20261212-walk"></script>
   <script defer src="./portal-analytics.js?v=20261212"></script>
@@ -795,10 +796,10 @@
   <main>
     <section class="catalog-section container" id="apps" aria-labelledby="apps-title" tabindex="-1">
       <h1 id="hero-title" class="catalog-slogan" data-i18n-html="heroTitle">数学の学びに、<span class="highlight">新しい選択肢を。</span></h1>
-      <p class="portal-ongoing"><span data-i18n="portalOngoing">日々、教材の改善・開発を続けています。</span></p>
       <div class="catalog-utility"><a class="catalog-trust" href="#how"><span aria-hidden="true">✓</span><span data-i18n="catalogTrust">無料・登録不要・学習データの外部送信を行わない設計</span></a><a class="feedback-quick" href="https://tally.so/r/BEGdr4" target="_blank" rel="noopener noreferrer"><span data-i18n="feedbackLink">ご意見・要望</span> ↗</a></div>
       <h2 id="apps-title" class="sr-only" data-i18n="library">演習・学習教材</h2>
       <h2 id="filterTitle" class="sr-only" data-i18n="find">教材を探す</h2>
+      <div class="catalog-controls">
       <form id="filters" aria-labelledby="filterTitle">
         <div class="filter-grid" id="advancedFilterGrid">
           <label><span data-i18n="byGrade">学年から探す</span><select id="grade"></select></label>
@@ -820,6 +821,7 @@
         <button type="button" data-quick-grade="j3" data-i18n="shortJ3">中3</button>
         <button type="button" data-quick-grade="high" data-i18n="shortHigh">高校</button>
         <a class="kids-tab" href="./kids/" aria-label="MANATY LAB KIDS">KIDS</a>
+      </div>
       </div>
       <p id="appCount" class="sr-only" aria-live="polite"></p>
       <p id="catalogStatus" role="status"></p>
@@ -850,6 +852,7 @@
       <button type="button" id="more" hidden data-i18n="more">さらに表示</button>
     </section>
 
+    <div class="container"><p class="portal-ongoing"><span data-i18n="portalOngoing">日々、教材の改善・開発を続けています。</span></p></div>
     <div class="container catalog-end"><span data-i18n="catalogEnd">教材一覧はここまで</span></div>
     <section class="news-section container" aria-labelledby="newsTitle">
       <h2 id="newsTitle" data-i18n="news">新しい教材</h2>

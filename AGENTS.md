@@ -6,3 +6,11 @@
 - For portal thumbnails also read `docs/thumbnail-spec.md`. Follow the existing release process in README.
 
 - FIG-LABEL v1.1 also requires geometric placement of vertex/point names, intersections, axes/ticks/coordinates, curve and function labels, arcs/regions/3D, mathematical marks/dimensions, and chart labels/legends.
+
+## Phase 4 共通仕様と再発防止
+
+- [共通仕様](docs/standards.md)と[演習結果](docs/exercise-results.md)を読み、承認済み規則・実装案・個別仕様を区別する。
+- [再発防止](docs/known-mistakes.md)から関連IDをPRに記載する。新たな失敗は原因・期待する設計・修正・検証・対象・再発防止を追記する。
+- [QAチェックリスト](docs/qa/checklist.md)に従い、初期画面と主要操作後の検証を区別する。検査を通すために期待条件を緩めない。
+- 仕様変更は[決定記録](docs/decision-log.md)へ。README、FIG-LABEL、サムネイル規定、quality-gateを正本として重複を避ける。
+- 今回のPhase 4では掲載区分・順位を維持し、専用ブランチとDraft PRを使用。mainへのマージと本番公開は教員承認後。全テストの失敗・未確認を報告する。4-Bは4-A完了報告後の教員判断を待つ。

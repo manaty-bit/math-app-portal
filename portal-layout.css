@@ -1,0 +1,74 @@
+/* Keep the first catalog view compact without reducing the control text. */
+#apps .catalog-slogan { margin-bottom: .2rem; }
+#apps .catalog-utility { margin-bottom: .3rem; }
+#apps .release-section { margin-top: .4rem; padding: .5rem; }
+#apps .release-section .list-heading { margin-bottom: .15rem; }
+#apps .release-section .release-description { margin: .15rem 0 .35rem; }
+
+@media (min-width: 49rem) {
+  #apps .catalog-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .65rem;
+  }
+  #apps .grade-shortcuts { margin: 0; }
+  #apps .app-art { height: 105px; aspect-ratio: auto; }
+}
+
+@media (max-width: 48rem), (orientation: landscape) and (max-height: 500px) {
+  #apps .app-card { position: relative; }
+  #apps .app-actions { grid-template-columns: minmax(0, 1fr) auto; }
+  #apps .app-actions .app-play { grid-column: auto; }
+  #apps .app-actions .share-icon {
+    position: absolute;
+    left: .25rem;
+    top: .25rem;
+    width: 2.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  #apps .release-recommended .app-art .status-chip.published { display: none; }
+  #apps .app-art .status-chip:not(.published) { top: 3.25rem; }
+  #apps .app-content { gap: .18rem; }
+  #apps .release-section .release-description { margin-bottom: .18rem; }
+}
+
+@media (max-width: 23rem) {
+  #apps .app-actions:has(.app-play) { grid-template-columns: 1fr; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 49rem) {
+  #apps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  #apps > * { grid-column: 1 / -1; }
+  #apps .catalog-slogan { grid-area: 1 / 1; }
+  #apps .catalog-utility {
+    grid-area: 1 / 2;
+    justify-content: flex-end;
+    gap: .1rem .4rem;
+  }
+  #apps .catalog-trust, #apps .feedback-quick { font-size: .64rem; }
+  #apps .feedback-quick { min-height: 0; }
+  #apps .grade-shortcuts button, #apps .kids-tab { padding-inline: .55rem; }
+  #apps .app-art { height: 75px; }
+  #apps .app-content { padding: .3rem; gap: .13rem; }
+  #apps .release-section { padding: .3rem; margin-top: .25rem; }
+  #apps .release-section .list-heading { padding-block: 0; }
+  #apps .release-recommended { display: flex; flex-direction: column; }
+  #apps .release-recommended[hidden] { display: none; }
+  #apps .release-recommended .release-description { order: 1; margin: .35rem 0 0; }
+}
+
+@media (min-width: 49rem) and (min-height: 501px) {
+  #apps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  #apps > * { grid-column: 1 / -1; }
+  #apps .catalog-slogan { grid-area: 1 / 1; }
+  #apps .catalog-utility { grid-area: 1 / 2; justify-content: flex-end; }
+  #apps .app-art { height: 112px; }
+}
+
+#apps .app-content .app-summary { min-height: 0; }

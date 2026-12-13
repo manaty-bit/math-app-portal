@@ -8,6 +8,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,4 +28,23 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8767/ >/dev/null && break; sleep 1; done
-          node scripts/test-portal-browser.cjs
+          QA_ARTIFACTS="$RUNNER_TEMP/phase4-qa" node scripts/test-foundation.cjs
+
+      - name: Preserve QA evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase4-quality-evidence
+          path: ${{ runner.temp }}/phase4-qa
+          if-no-files-found: error
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Verify deployed pages independently of candidate tests
+        run: node scripts/test-public-browser.cjs

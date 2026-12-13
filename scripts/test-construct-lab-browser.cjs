@@ -31,7 +31,13 @@ module.exports=async function(){
     assert.equal(await page.evaluate(()=>shapes.length),0);
     await click('hintClose');await click('hint');assert.equal(await page.evaluate(()=>demostep),0);await click('nextStep');await click('prevStep');await click('exitDemo');
     await click('whyOpen');await click('whyNext');await click('whyNext');assert.ok(await page.locator('#whyNext').isDisabled());await click('whyClose');
-    await click('mapOpen');assert.equal(await page.locator('.map-task').count(),72);await fit();await click('mapClose');
+    await click('mapOpen');
+    const expected=require('./qa/construct-lessons.json');
+    assert.deepEqual(await page.evaluate(()=>lessonOrder.map(i=>({id:i,title:originals[i].title,group:originals[i].group,graded:gradedIds.includes(i)}))),expected,'reviewed curriculum and stable record IDs');
+    assert.equal(new Set(expected.map(x=>x.id)).size,expected.length);
+    assert.equal(await page.locator('.map-task').count(),expected.length);
+    assert.deepEqual(await page.locator('.map-task span:first-child').allTextContents(),await page.evaluate(()=>lessonOrder.map(i=>tr(originals[i].title))),'translated map lists each reviewed lesson once');
+    await fit();await click('mapClose');
     await select(45);await click('variantBtn');assert.ok(await page.evaluate(()=>variantInfo!==null));await click('originalBtn');assert.equal(await page.evaluate(()=>variantInfo),null);
     await page.locator('#judgeMode').selectOption('exam');
     await page.evaluate(()=>{shapes=L[index].demoPlan.flatMap(s=>s.shapes);candidateCache=null;render()});

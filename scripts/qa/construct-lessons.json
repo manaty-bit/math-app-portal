@@ -1,0 +1,434 @@
+[
+  {
+    "id": 0,
+    "title": "自由作図",
+    "group": "FREE DRAW",
+    "graded": false
+  },
+  {
+    "id": 1,
+    "title": "はじめての線分",
+    "group": "01 道具",
+    "graded": true
+  },
+  {
+    "id": 2,
+    "title": "はじめての円",
+    "group": "01 道具",
+    "graded": true
+  },
+  {
+    "id": 3,
+    "title": "雪だるま",
+    "group": "01 道具",
+    "graded": true
+  },
+  {
+    "id": 4,
+    "title": "円の花",
+    "group": "01 道具",
+    "graded": true
+  },
+  {
+    "id": 5,
+    "title": "正三角形",
+    "group": "02 図形",
+    "graded": true
+  },
+  {
+    "id": 6,
+    "title": "ひし形",
+    "group": "02 図形",
+    "graded": true
+  },
+  {
+    "id": 7,
+    "title": "たこ形",
+    "group": "02 図形",
+    "graded": true
+  },
+  {
+    "id": 8,
+    "title": "正六角形",
+    "group": "02 図形",
+    "graded": true
+  },
+  {
+    "id": 39,
+    "title": "二等辺三角形",
+    "group": "02 図形",
+    "graded": true
+  },
+  {
+    "id": 40,
+    "title": "3辺から三角形",
+    "group": "02 図形",
+    "graded": true
+  },
+  {
+    "id": 41,
+    "title": "正方形",
+    "group": "02 図形",
+    "graded": true
+  },
+  {
+    "id": 9,
+    "title": "垂直二等分線",
+    "group": "03 基本作図",
+    "graded": true
+  },
+  {
+    "id": 10,
+    "title": "角の二等分線",
+    "group": "03 基本作図",
+    "graded": true
+  },
+  {
+    "id": 11,
+    "title": "直線上の点を通る垂線",
+    "group": "03 基本作図",
+    "graded": true
+  },
+  {
+    "id": 12,
+    "title": "直線外の点を通る垂線",
+    "group": "03 基本作図",
+    "graded": true
+  },
+  {
+    "id": 36,
+    "title": "中点の作図",
+    "group": "03 基本作図",
+    "graded": true
+  },
+  {
+    "id": 37,
+    "title": "斜めの垂直二等分線",
+    "group": "03 基本作図",
+    "graded": true
+  },
+  {
+    "id": 38,
+    "title": "平行線",
+    "group": "03 基本作図",
+    "graded": true
+  },
+  {
+    "id": 13,
+    "title": "60° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 14,
+    "title": "30° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 26,
+    "title": "90° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 27,
+    "title": "45° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 28,
+    "title": "15° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 29,
+    "title": "75° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 30,
+    "title": "120° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 31,
+    "title": "105° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 32,
+    "title": "135° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 33,
+    "title": "150° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 34,
+    "title": "22.5° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 35,
+    "title": "67.5° を作図",
+    "group": "04 角度",
+    "graded": true
+  },
+  {
+    "id": 42,
+    "title": "直線上の等距離点",
+    "group": "04A 条件を満たす点",
+    "graded": true
+  },
+  {
+    "id": 43,
+    "title": "円周上の等距離点",
+    "group": "04A 条件を満たす点",
+    "graded": true
+  },
+  {
+    "id": 44,
+    "title": "距離が指定された2点",
+    "group": "04A 条件を満たす点",
+    "graded": true
+  },
+  {
+    "id": 45,
+    "title": "2辺から等距離",
+    "group": "04A 条件を満たす点",
+    "graded": true
+  },
+  {
+    "id": 46,
+    "title": "円周上の指定距離",
+    "group": "04A 条件を満たす点",
+    "graded": true
+  },
+  {
+    "id": 66,
+    "title": "3点から等距離の点",
+    "group": "04A 条件を満たす点",
+    "graded": true
+  },
+  {
+    "id": 67,
+    "title": "直線上の指定距離の点",
+    "group": "04A 条件を満たす点",
+    "graded": true
+  },
+  {
+    "id": 47,
+    "title": "円の中心",
+    "group": "04B 円の作図",
+    "graded": true
+  },
+  {
+    "id": 48,
+    "title": "直径が指定された円",
+    "group": "04B 円の作図",
+    "graded": true
+  },
+  {
+    "id": 49,
+    "title": "指定点で接する円",
+    "group": "04B 円の作図",
+    "graded": true
+  },
+  {
+    "id": 50,
+    "title": "角の2辺に接する円",
+    "group": "04B 円の作図",
+    "graded": true
+  },
+  {
+    "id": 51,
+    "title": "半径と2点が指定された円",
+    "group": "04B 円の作図",
+    "graded": true
+  },
+  {
+    "id": 61,
+    "title": "1：2 に内分",
+    "group": "04C 線分の内分・外分",
+    "graded": true
+  },
+  {
+    "id": 62,
+    "title": "2：3 に内分",
+    "group": "04C 線分の内分・外分",
+    "graded": true
+  },
+  {
+    "id": 63,
+    "title": "3：2 に内分",
+    "group": "04C 線分の内分・外分",
+    "graded": true
+  },
+  {
+    "id": 64,
+    "title": "2：3 に外分",
+    "group": "04C 線分の内分・外分",
+    "graded": true
+  },
+  {
+    "id": 65,
+    "title": "3：2 に外分",
+    "group": "04C 線分の内分・外分",
+    "graded": true
+  },
+  {
+    "id": 15,
+    "title": "外心・外接円",
+    "group": "05 三角形の心",
+    "graded": true
+  },
+  {
+    "id": 16,
+    "title": "内心・内接円",
+    "group": "05 三角形の心",
+    "graded": true
+  },
+  {
+    "id": 17,
+    "title": "重心",
+    "group": "05 三角形の心",
+    "graded": true
+  },
+  {
+    "id": 59,
+    "title": "直角三角形の外接円",
+    "group": "05 三角形の心",
+    "graded": true
+  },
+  {
+    "id": 60,
+    "title": "鈍角三角形の外接円",
+    "group": "05 三角形の心",
+    "graded": true
+  },
+  {
+    "id": 52,
+    "title": "対称移動した点",
+    "group": "05A 図形の移動",
+    "graded": true
+  },
+  {
+    "id": 53,
+    "title": "対称軸",
+    "group": "05A 図形の移動",
+    "graded": true
+  },
+  {
+    "id": 54,
+    "title": "回転の中心",
+    "group": "05A 図形の移動",
+    "graded": true
+  },
+  {
+    "id": 55,
+    "title": "平行移動した点",
+    "group": "05A 図形の移動",
+    "graded": true
+  },
+  {
+    "id": 18,
+    "title": "1回折り",
+    "group": "06 最短経路",
+    "graded": false
+  },
+  {
+    "id": 19,
+    "title": "2回折り",
+    "group": "06 最短経路",
+    "graded": false
+  },
+  {
+    "id": 68,
+    "title": "等積変形の準備：平行線",
+    "group": "06A 面積の作図",
+    "graded": true
+  },
+  {
+    "id": 69,
+    "title": "三角形の等積変形",
+    "group": "06A 面積の作図",
+    "graded": true
+  },
+  {
+    "id": 58,
+    "title": "四角形の等積変形",
+    "group": "06A 面積の作図",
+    "graded": true
+  },
+  {
+    "id": 70,
+    "title": "五角形から四角形へ",
+    "group": "06A 面積の作図",
+    "graded": true
+  },
+  {
+    "id": 71,
+    "title": "五角形から三角形へ",
+    "group": "06A 面積の作図",
+    "graded": true
+  },
+  {
+    "id": 56,
+    "title": "三角形の面積二等分",
+    "group": "06A 面積の作図",
+    "graded": true
+  },
+  {
+    "id": 57,
+    "title": "平行四辺形の面積二等分",
+    "group": "06A 面積の作図",
+    "graded": true
+  },
+  {
+    "id": 20,
+    "title": "√2 の作図",
+    "group": "07 高校チャレンジ",
+    "graded": true
+  },
+  {
+    "id": 21,
+    "title": "√3 の作図",
+    "group": "07 高校チャレンジ",
+    "graded": true
+  },
+  {
+    "id": 22,
+    "title": "円外の点から接線",
+    "group": "07 高校チャレンジ",
+    "graded": true
+  },
+  {
+    "id": 23,
+    "title": "角の三等分問題",
+    "group": "08 作図不可能問題",
+    "graded": false
+  },
+  {
+    "id": 24,
+    "title": "立方体倍積問題",
+    "group": "08 作図不可能問題",
+    "graded": false
+  },
+  {
+    "id": 25,
+    "title": "円積問題",
+    "group": "08 作図不可能問題",
+    "graded": false
+  }
+]
