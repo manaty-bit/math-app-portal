@@ -23,12 +23,33 @@ if(kind==="add"||kind==="subtract"){x=level===1?r:a*a*r;y=level===1?r:b*b*r;k=le
 if(kind==="rationalize"){x=level===1?sf[rand(sf.length)]:a*a*r;k=level===1?between(1,3):between(1,9);l=level===3?between(2,4):1;q.left={n:1,k};q.right=term(x,l);q.answer=normalize(k,x,l*x);}
 return q;
 }
-function parseInput(a,b,d="1"){a=String(a??"").trim();b=String(b??"").trim();d=String(d??"").trim();if(!a&&!b)return null;if(a==="-"&&b)a="-1";else if(!a)a="1";if(!b)b="1";if(!/^-?\d{1,6}$/.test(a)||!/^\d{1,6}$/.test(b)||!/^\d{1,6}$/.test(d)||Number(b)<1||Number(d)<1)return null;return [Number(a),Number(b),Number(d)];}
+function parseInput(a,b,d="1"){a=String(a??"").trim();b=String(b??"").trim();d=String(d??"").trim();if(!a&&!b)return null;if(a==="-"&&b)a="-1";else if(!a)a="1";if(!b)b="1";if(!/^-?\d{1,6}$/.test(a)||!/^\d{1,6}$/.test(b)||!/^\d{1,6}$/.test(d)||Number(d)<1)return null;return [Number(a),Number(b),Number(d)];}
 function checkExercise(q,a,b,d){if(q.kind==="compare")return a===q.answer;const v=parseInput(a,b,d);return !!v&&v.every((n,i)=>n===q.answer[i]);}
 function sumTerms(terms){const m=new Map();for(const t of terms){const [a,r]=normalize(t.k,t.n);m.set(r,(m.get(r)||0)+a);}return [...m].filter(x=>x[1]!==0).sort((a,b)=>a[0]-b[0]).map(([r,a])=>[a,r]);}
 function generateSum(level,seed){if(![1,2,3].includes(level))throw new RangeError("level");let s=seed>>>0;function rand(n){s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)%n;}const pool=[2,3,5,6,7,10,11,13];const r=pool[rand(level===1?4:8)],v=pool.filter(x=>x!==r),u=v[rand(v.length)];const terms=Array.from({length:level===3?4:level===2?3:2},(_,i)=>{const a=level===1?1:1+rand(4),k=(1+rand(5))*(i&&rand(2)?-1:1);return {k,n:a*a*(i%2?u:r)};});return {kind:"sum",level,terms,answer:sumTerms(terms)};}
 function checkSum(q,rows){if(!Array.isArray(rows)||rows.length<1||rows.length>4)return false;const seen=new Set(),out=[];for(const pair of rows){if(!Array.isArray(pair)||pair.length!==2)return false;const parsed=parseInput(pair[0],pair[1]);if(!parsed)return false;const [k,r]=parsed;if(r<1||simplify(r)[0]!==1||seen.has(r))return false;if(k===0){if(rows.length!==1||r!==1)return false;continue;}seen.add(r);out.push([k,r]);}out.sort((a,b)=>a[1]-b[1]);return JSON.stringify(out)===JSON.stringify(q.answer);}
-return {gcd,simplify,normalize,generate,check,kinds,generateExercise,checkExercise,generateSum,checkSum,parseInput};
+// Keep scoring for a requested form separate from mathematical equivalence.
+function assessExercise(q,a,b,d){
+  if(q.kind==="compare")return checkExercise(q,a)?"correct":"wrong";
+  const input=parseInput(a,b,d);
+  if(!input)return "invalid";
+  if(input.every((value,i)=>value===q.answer[i]))return "correct";
+  if(q.kind==="input")return "wrong";
+  return normalize(...input).every((value,i)=>value===q.answer[i])?"equivalent":"wrong";
+}
+function assessSum(q,rows){
+  if(!Array.isArray(rows)||rows.length<1||rows.length>4)return "invalid";
+  const terms=[];
+  for(const row of rows){
+    if(!Array.isArray(row)||row.length!==2)return "invalid";
+    const input=parseInput(...row);
+    if(!input)return "invalid";
+    terms.push({k:input[0],n:input[1]});
+  }
+  if(checkSum(q,rows))return "correct";
+  return JSON.stringify(sumTerms(terms))===JSON.stringify(q.answer)?"equivalent":"wrong";
+}
+return {gcd,simplify,normalize,generate,check,kinds,generateExercise,checkExercise,generateSum,checkSum,parseInput,assessExercise,assessSum};
 };
 const api=makeCore();if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.RootLab=api;
 })(globalThis);

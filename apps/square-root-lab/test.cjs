@@ -21,6 +21,36 @@ assert(!check(12,"","3"),"blank");assert(!check(12,"1","12"),"unsimplified");
 
 let sumCases=0;
 for(let level=1;level<=3;level++)for(let seed=0;seed<1000;seed++){const q=api.generateSum(level,seed);const value=q.terms.reduce((s,t)=>s+t.k*Math.sqrt(t.n),0),answer=q.answer.reduce((s,[a,r])=>s+a*Math.sqrt(r),0);assert(Math.abs(value-answer)<1e-9,"sum value");const rows=q.answer.length?q.answer.map(x=>x.map(String)):[["0","1"]];assert(api.checkSum(q,rows)&&api.checkSum(q,[...rows].reverse()),"sum correct");const wrong=rows.map(x=>[...x]);wrong[0][0]=String(Number(wrong[0][0])+1);assert(!api.checkSum(q,wrong),"sum wrong");sumCases++;}
-return {sumCases,legacyExhaustive:401,legacySeeded:1000,newSeeded:cases,unique:seen,edge:10};
+const casesByForm=[
+  [{kind:"simplify",answer:[2,3,1]},["2","3","1"],"correct"],
+  [{kind:"simplify",answer:[2,3,1]},["","12","1"],"equivalent"],
+  [{kind:"simplify",answer:[2,3,1]},["-2","3","1"],"wrong"],
+  [{kind:"simplify",answer:[0,1,1]},["","0","1"],"equivalent"],
+  [{kind:"simplify",answer:[0,1,1]},["0","","1"],"correct"],
+  [{kind:"simplify",answer:[1,1,1]},["","1","1"],"correct"],
+  [{kind:"multiply",answer:[1,1,1]},["2","","2"],"equivalent"],
+  [{kind:"divide",answer:[-1,3,2]},["-","3","2"],"correct"],
+  [{kind:"divide",answer:[-1,3,2]},["-2","3","4"],"equivalent"],
+  [{kind:"divide",answer:[-1,3,2]},["-","3","0"],"invalid"],
+  [{kind:"rationalize",answer:[1,3,3]},["1","3","3"],"correct"],
+  [{kind:"rationalize",answer:[1,3,3]},["2","3","6"],"equivalent"],
+  [{kind:"rationalize",answer:[1,3,3]},["1","3",""],"invalid"],
+  [{kind:"simplify",answer:[1,2,1]},["1","-2","1"],"invalid"],
+  [{kind:"simplify",answer:[1,2,1]},["±1","2","1"],"invalid"],
+  [{kind:"input",answer:[2,3,1]},["","12","1"],"wrong"],
+];
+for(const [q,input,expected] of casesByForm)eq(api.assessExercise(q,...input),expected,"exact value and requested form");
+const sumByForm=[
+  [{answer:[[4,2],[1,3]]},[["","3"],["4","2"]],"correct"],
+  [{answer:[[4,2],[1,3]]},[["2","8"],["","3"]],"equivalent"],
+  [{answer:[[4,2],[1,3]]},[["2","2"],["2","2"],["","3"]],"equivalent"],
+  [{answer:[[4,2],[1,3]]},[["2","2"],["2","3"]],"wrong"],
+  [{answer:[]},[["","0"]],"equivalent"],
+  [{answer:[]},[["1","2"],["-","2"]],"equivalent"],
+  [{answer:[]},[["0",""]],"correct"],
+  [{answer:[]},[["-",""]],"invalid"],
+];
+for(const [q,rows,expected] of sumByForm)eq(api.assessSum(q,rows),expected,"sum value and requested form");
+return {formCases:casesByForm.length+sumByForm.length,sumCases,legacyExhaustive:401,legacySeeded:1000,newSeeded:cases,unique:seen,edge:10};
 };
 console.log(JSON.stringify(runTests(require("./core.js"),(x,m)=>assert.ok(x,m)),null,2));
