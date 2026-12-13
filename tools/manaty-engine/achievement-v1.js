@@ -7,7 +7,7 @@
   const bounds = {
     minProblems:['problems',true], minSelfRate:['selfRate',true], minFinalRate:['rate',true],
     minCombo:['bestCombo',true], maxHints:['hintsUsed',false], maxWrongAttempts:['wrongAttempts',false],
-    maxReveals:['answersViewed',false], maxSkips:['skipped',false], maxTimeMs:['elapsedMs',false]
+    maxSupportViews:['supportViews',false], maxReveals:['answersViewed',false], maxSkips:['skipped',false], maxTimeMs:['elapsedMs',false]
   };
 
   function assert(condition, message) { if (!condition) throw new TypeError(message); }
@@ -80,6 +80,13 @@
     return new Date(epoch + 9 * 3600000).toISOString().replace('T',' ').replace('Z',' JST');
   }
 
+  function validatePresentedStages(presented, selected) {
+    assert(Array.isArray(presented) && presented.length > 0 && presented.length <= 64 &&
+      presented.every(id=>typeof id==='string' && selected.includes(id)) &&
+      new Set(presented).size===presented.length, 'Invalid presented stages');
+    return [...presented];
+  }
+
   function payload(record) {
     assert(record?.schemaVersion === 1 && record.tier && ['GOLD','SILVER'].includes(record.tier), 'Invalid record format');
     assert(UUID.test(record.id) && UUID.test(record.sessionId), 'Invalid record identity');
@@ -98,6 +105,10 @@
       assert(count(record.scores?.[key]), 'Invalid scores');
       scores[key] = record.scores[key];
     }
+    if (record.scores.supportViews !== undefined) {
+      assert(count(record.scores.supportViews), 'Invalid study support count');
+      scores.supportViews = record.scores.supportViews;
+    }
     const total = scores.selfCorrect + scores.hintCorrect + scores.retryCorrect;
     assert(scores.problems > 0 && total + scores.answersViewed + scores.skipped <= scores.problems &&
       Math.max(scores.incorrect,scores.hintsUsed,scores.bestCombo) <= scores.problems &&
@@ -109,7 +120,8 @@
       'Scores do not meet the stored condition');
     const {schemaVersion,id,sessionId,appId,appVersion,mode,challengeId,ruleVersion,tier,achievedAt,elapsedMs,stages,clearedStages}=record;
     return {schemaVersion,id,sessionId,appId,appVersion,mode,challengeId,ruleVersion,tier,achievedAt,elapsedMs,
-      stages:[...stages],clearedStages:[...clearedStages],rule,scores,number:id.toUpperCase()};
+      stages:[...stages],clearedStages:[...clearedStages],rule,scores,number:id.toUpperCase(),
+      ...(record.presentedStages === undefined ? {} : {presentedStages: validatePresentedStages(record.presentedStages, stages)})};
   }
 
   function createRecordStore({storage, key, crypto = globalThis.crypto, now = Date.now, limit = 20}) {
