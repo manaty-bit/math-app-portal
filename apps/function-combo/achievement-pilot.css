@@ -19,3 +19,9 @@
 .certificate-dialog [hidden] { display:none !important; }
 .certificate-dialog a:not([hidden]) { display:inline-block; padding:.6rem 1rem; border-radius:.5rem; background:#183d43; color:white; }
 .achievement-result-actions { display:flex; gap:.5rem; flex-wrap:wrap; }
+
+.achievement-rules { margin:.55rem 0; padding:.45rem .7rem; background:#eff5f1; border-radius:.65rem; }
+.achievement-rules summary,.certificate-dialog summary { cursor:pointer; }
+.achievement-rules p,.certificate-dialog details p { margin:.45rem 0; }
+.certificate-dialog input { font-size:max(16px,1em); }
+.certificate-dialog { max-height:calc(100dvh - 1rem); overscroll-behavior:contain; }

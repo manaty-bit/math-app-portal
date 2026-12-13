@@ -52,7 +52,7 @@
     context.scale(2,2);
     const gold=record.tier==='GOLD';
     const tone=gold?'#80571b':'#415969';
-    const accent=gold?'#ba8a3d':'#7d939f';
+    const accent=gold?'#a67625':'#71808f';
     const soft=gold?'#f7edda':'#e9f0f3';
     function line(text,x,y,size,{color='#183641',weight=600,align='center',width=1010,min=15,mono=false,inkBand=null}={}) {
       const style=mono?'ui-monospace, monospace':sans;
@@ -76,14 +76,41 @@
       context.strokeRect(x,y,w,h);
     }
 
+    function metal(x,y,w,h) {
+      const gradient=context.createLinearGradient(x,y,x+w,y+h);
+      const colors=gold
+        ? ['#98651b','#e6bc62','#fff0be','#af7924','#ecce85']
+        : ['#75828e','#cdd6de','#f8fbff','#929faa','#e3ebf0'];
+      colors.forEach((color,index)=>gradient.addColorStop(index/(colors.length-1),color));
+      context.fillStyle=gradient;
+    }
+    function stageColumn({label,entries},x,w) {
+      line(label,x,472,16,{align:'left',weight:800,color:tone,width:w});
+      for(let size=15;size>=9;size--){
+        context.font='600 '+size+'px '+sans;
+        const rows=[];
+        let row='';
+        for(const entry of entries){
+          const next=row?row+' ／ '+entry:entry;
+          if(row && context.measureText(next).width>w){rows.push(row);row=entry;}
+          else row=next;
+        }
+        if(row)rows.push(row);
+        if(rows.length*(size+3)>116 || rows.some(text=>context.measureText(text).width>w))continue;
+        rows.forEach((text,index)=>line(text,x,494+index*(size+3),size,{align:'left',width:w,min:size}));
+        return;
+      }
+      throw new Error('認定範囲を画像内に収められませんでした。');
+    }
+
     context.fillStyle='#fdfbf4';context.fillRect(0,0,1200,800);
     border(20,20,1160,760,'#193d43',2);
     border(29,29,1142,742,accent,1);
-    context.fillStyle='#193d43';context.fillRect(47,48,1106,7);
+    metal(47,48,1106,7);context.fillRect(47,48,1106,7);
     context.drawImage(symbol,437,66,84,50);
     context.drawImage(wordmark,532,81,220,32);
     line(copy.title,600,176,49,{weight:800});
-    context.fillStyle=soft;context.fillRect(429,194,342,54);
+    metal(429,194,342,54);context.fillRect(429,194,342,54);
     border(429,194,342,54,accent,1);
     line((gold?'★  ':'◆  ')+copy[record.tier]+' / '+record.tier,600,229,25,{color:tone,weight:800,width:318});
     const recipient=name+(copy.honor?' '+copy.honor:'');
@@ -99,23 +126,30 @@
       line(glyphs.slice(split).join(''),600,333,36,{width:1000,weight:800,inkBand:[300,336]});
     }
     context.fillStyle=accent;context.fillRect(137,349,926,2);
-    line(settings.appTitle,600,401,35,{weight:800});
-    line(settings.scope(record),600,438,23);
-    line(settings.condition(record),600,479,22);
-    line(settings.results(record),600,518,21);
+    const columns=settings.scopeDetails?.(record);
+    line(settings.appTitle,600,columns?386:401,35,{weight:800});
+    line(settings.scope(record),600,columns?412:438,columns?18:23);
+    line(settings.condition(record),600,columns?435:479,columns?17:22);
+    line(settings.results(record),600,columns?455:518,columns?17:21);
+    if(columns){
+      stageColumn(columns[0],82,635);
+      stageColumn(columns[1],745,370);
+      line('認定は選択した範囲から出題された最初の10問が対象。全ステージの習得を示すものではありません。',600,609,13);
+    }
 
-    context.fillStyle=soft;context.fillRect(72,550,1056,175);
-    border(72,550,1056,175,accent,1);
-    context.fillStyle=accent;context.fillRect(598,569,1,136);
+    const top=columns?623:550;
+    context.fillStyle=soft;context.fillRect(72,top,1056,columns?125:175);
+    border(72,top,1056,columns?125:175,accent,1);
+    metal(598,top+11,1,columns?101:140);context.fillRect(598,top+11,1,columns?101:140);
     const detail=(label,value,x,y,size=22,mono=false)=>{
-      line(label,x,y,17,{color:tone,align:'left',width:480,weight:800});
-      line(value,x,y+35,size,{align:'left',width:475,mono});
+      line(label,x,y,16,{color:tone,align:'left',width:480,weight:800});
+      line(value,x,y+(columns?24:35),size,{align:'left',width:475,mono});
     };
-    detail(copy.achieved,formatJst(record.achievedAt),96,580,24,true);
-    detail(copy.time,time.minutes+copy.minutes+time.seconds+copy.seconds,621,580,25,true);
-    detail(copy.number,record.number,96,654,21,true);
-    detail(copy.code,record.code,621,654,23,true);
-    line(copy.note,600,751,16,{width:1030});
+    detail(copy.achieved,formatJst(record.achievedAt),96,top+(columns?22:30),24,true);
+    detail(copy.time,time.minutes+copy.minutes+time.seconds+copy.seconds,621,top+(columns?22:30),25,true);
+    detail(copy.number,record.number,96,top+(columns?80:104),21,true);
+    detail(copy.code,record.code,621,top+(columns?80:104),23,true);
+    line(copy.note,600,columns?763:751,14,{width:1030});
     return canvas;
   }
 
