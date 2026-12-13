@@ -50,6 +50,34 @@ module.exports=async function(){
     await click('rulerDraw');await click('check');assert.ok(await page.evaluate(()=>resultFor(index,shapes).ok===1));
    }
    if(width===390){
+    await select(0);await fit();
+    assert.equal(await page.locator('#mobileTask #lesson').count(),1);
+    assert.equal(await page.locator('#mobileTask #prompt').count(),1);
+    assert.ok(await page.locator('#mobileMore').isVisible());
+    assert.ok(!(await page.locator('#export').isVisible()));
+    await click('mobileMore');assert.ok(await page.locator('#export').isVisible());await fit();await click('mobileMore');
+    const ratio=await page.locator('#board').evaluate(e=>e.clientWidth/e.clientHeight);
+    assert.ok(Math.abs(ratio-5/3)<.05,'no letterbox '+ratio);
+    await click('mobileZoomIn');assert.equal(await page.locator('#mobileZoomReadout').textContent(),'1.5×');
+    await click('mobilePan');
+    await page.locator('#board').scrollIntoViewIfNeeded();
+    const board=await page.locator('#board').boundingBox();
+    const cdp=await page.context().newCDPSession(page);
+    const touch=async (type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+    const before=await page.evaluate(()=>mobileView.x);
+    await touch('touchStart',board.x+board.width/2,board.y+board.height/2);
+    await touch('touchMove',board.x+board.width/2+35,board.y+board.height/2);
+    await touch('touchEnd',0,0);
+    assert.ok(await page.evaluate(x=>mobileView.x<x&&shapes.length===0,before),'pan changes viewport only');
+    await click('mobileZoomOut');assert.equal(await page.locator('#mobileZoomReadout').textContent(),'1×');
+    await click('ruler');await page.locator('#board').scrollIntoViewIfNeeded();
+    const grab=await page.evaluate(()=>{const q=rulerParts().ha,v=svg.createSVGPoint();v.x=q.x;v.y=q.y+40;const s=v.matrixTransform(svg.getScreenCTM());return {x:s.x,y:s.y,a:{...ruler.a},b:{...ruler.b}}});
+    await touch('touchStart',grab.x,grab.y);
+    assert.equal(await page.evaluate(()=>drag?.h),'ra','touch outside the visible handle still grabs nearest endpoint');
+    await touch('touchMove',grab.x-30,grab.y-12);
+    await touch('touchEnd',0,0);
+    assert.ok(await page.evaluate(g=>dist(ruler.a,g.a)>10&&dist(ruler.b,g.b)<.01&&shapes.length===0,grab),'only intended endpoint moved');
+    await cdp.detach();await fit();
     await select(0);await click('point');await page.locator('#board').scrollIntoViewIfNeeded();
     const p=await page.evaluate(()=>{const v=svg.createSVGPoint();v.x=300;v.y=250;const q=v.matrixTransform(svg.getScreenCTM());return {x:q.x,y:q.y}});
     await page.touchscreen.tap(p.x,p.y);assert.equal(await page.evaluate(()=>shapes.filter(s=>s.k==='p').length),1);
