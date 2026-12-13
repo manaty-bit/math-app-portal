@@ -60,5 +60,7 @@
 ## Phase 4-D公開とPhase 4-E再開
 
 - NUMBER WALK #6 は main `9b7290f`、Pages 49180717049 成功。公開HTML・演習CSS・書体CSSを候補と照合。公開資産でChromiumの縦横・タブレット・学校用PCを含む8画面を検証し、段階学習、ドラッグと取消、日英・SIMPLE/FUN、既存賞状PNG・履歴と60秒チャレンジを確認。端末実機と読み上げは未確認。
-- ポータル #120 は最新 main `fecda20` の作図「一手戻る」を取り込んだ `e9d20c6` をCI 49180697409の3ジョブで確認し、`c9808c8` にマージ。公開ポータルでNUMBER WALKのβ欄・起動URL・全教材の掲載優先度を候補と照合。文書のPages配信は 49181041218 で別途確認する。
+- ポータル #120 は最新 main `fecda20` の作図「一手戻る」を取り込んだ `e9d20c6` をCI 49180697409の3ジョブで確認し、`c9808c8` にマージ。公開ポータルでNUMBER WALKのβ欄・起動URL・全教材の掲載優先度を候補と照合。文書のPages配信 49181041218 は成功し，公開文書のバイト一致とβ欄の起動リンクを確認。
 - ROOT LABの専用ブランチは `phase4/root-lab-quality`。数学的な値と最簡形を区別する判定APIを追加。既存の正解条件を保持し、平方根0・負号・分母0・約分・複数項の順序／未整理を検証。次は演習UIへの接続と、320px実表示での回帰確認。
+- 6桁×4項で320px viewportの改修前文書幅397pxを再現。同じ操作で改修後320px。最簡形の区別，根号／分数入力の選択と未入力ガイド，項単位の折り返しを実装。既存の15導入・全50学習ステップ，8分野・ランダム，通常／サクサク，SIMPLE/FUNを引き継ぐ。
+- 検証コマンドは `node apps/square-root-lab/test.cjs` と `ROOT_SCREENSHOTS=/tmp/root-qa node tools/manaty-engine/root-browser.cjs`。共通チェックは `node scripts/test-foundation.cjs`（HTTP 8767）。実機，読み上げ，学校端末のフォント差，認定条件承認・実装は別途。
