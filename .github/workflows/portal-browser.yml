@@ -48,3 +48,24 @@ jobs:
       - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
       - name: Verify deployed pages independently of candidate tests
         run: node scripts/test-public-browser.cjs
+  certificate-webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps webkit
+      - name: Verify certificate creation, download and reissue in WebKit
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/webkit-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8767/ >/dev/null && break; sleep 1; done
+          QA_BROWSER=webkit QA_ARTIFACTS="$RUNNER_TEMP/webkit-qa" node scripts/test-function-combo-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certificate-webkit-evidence
+          path: ${{ runner.temp }}/webkit-qa
