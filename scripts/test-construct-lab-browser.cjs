@@ -23,6 +23,28 @@ module.exports=async function(){
    assert.ok(o&&o.dx<0&&Math.abs(o.dy)<.15,'angle vertex O must be on exterior bisector '+JSON.stringify(labelCheck));
    assert.ok(labelCheck.length>=3&&labelCheck.every(q=>q.pass==='pass'&&q.style==='normal'&&q.gap>=.5*q.height),'measured initial angle labels '+JSON.stringify(labelCheck));
    await select(0);
+   await click('compass');
+   if(width===390){
+    const quick=page.locator('#quickUndo');
+    assert.ok(await quick.isVisible());
+    assert.ok(await quick.isDisabled(),'empty history');
+    assert.deepEqual(await page.locator('#toolsContext').evaluate(e=>[...e.querySelectorAll('button')].filter(b=>!b.hidden&&getComputedStyle(b).display!=='none').map(b=>b.id)),['lock','circleNow','dockToggle','quickUndo']);
+    const dock=await page.locator('#dockToggle').boundingBox(),undoBox=await quick.boundingBox();
+    assert.ok(Math.abs(dock.y-undoBox.y)<2&&undoBox.x>dock.x,'quick undo beside auxiliary operation');
+    await click('circleNow');await click('circleNow');
+    assert.ok(await quick.isEnabled());
+    await click('quickUndo');assert.equal(await page.evaluate(()=>shapes.length),1);
+    await click('quickUndo');assert.equal(await page.evaluate(()=>shapes.length),0);
+    assert.ok(await quick.isDisabled());
+    await click('ruler');assert.ok(await quick.isVisible());
+    await click('rulerDraw');await click('quickUndo');assert.equal(await page.evaluate(()=>shapes.length),0);
+    await click('point');assert.ok(!(await quick.isVisible()));
+    await fit();
+   }else{
+    assert.ok(!(await page.locator('#quickUndo').isVisible()),'desktop quick undo is hidden');
+    assert.ok(await page.locator('#undo').isVisible(),'desktop original undo remains available');
+   }
+   await select(0);
    for(const img of await page.locator('.official-brand img').all())assert.ok(await img.evaluate(e=>e.complete&&e.naturalWidth>0),'official brand');
    for(const lang of ['Ja','En','Zh']){
     await click('lang'+lang);await select(9);await fit();
