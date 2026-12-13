@@ -12,6 +12,14 @@ module.exports=async function(){
    const select=async i=>page.locator('#lesson').selectOption(String(i));
    const click=async id=>page.locator('#'+id).click();
    await page.locator('#board').waitFor();await fit();
+   if(width>=820){
+    for(const id of ['mobileTask','mobileMore','mobileZoom'])assert.ok(!(await page.locator('#'+id).isVisible()),id+' must not appear in desktop layout');
+    for(const id of ['style','fill','reset','export','focus','full'])assert.ok(await page.locator('#'+id).isVisible(),id+' remains visible in desktop layout');
+    assert.equal(await page.locator('.panel #lesson').count(),1);
+    assert.equal(await page.locator('.panel #prompt').count(),1);
+    assert.equal(await page.locator('#board').getAttribute('viewBox'),'0 0 1000 600');
+    assert.ok(await page.evaluate(()=>{const r=svg.getBoundingClientRect();return Math.abs(tolerance()-Math.min(38,13/Math.max(.01,Math.min(r.width/W,r.height/H))))<1e-8}),'desktop snap tolerance unchanged');
+   }
    // FIG-LABEL-03A regression: the angle vertex O belongs on the exterior bisector.
    await select(10);
    await page.evaluate(()=>document.fonts.ready);
