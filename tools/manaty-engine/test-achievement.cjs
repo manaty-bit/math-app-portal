@@ -31,6 +31,12 @@ assert.equal(selectTier(policy,scores([...repeat(9),'hint'])),'SILVER');
 assert.equal(selectTier(policy,scores([...repeat(9),'retry'])),'SILVER');
 for(const state of ['skip','reveal'])assert.equal(selectTier(policy,scores([...repeat(9),state])),null);
 assert.equal(selectTier({...policy,enabled:false},gold),null);
+const official={enabled:true,version:'function-first-ten-1',SILVER:{minProblems:10,minFinalRate:1,maxSkips:0,maxReveals:0},
+  GOLD:{minProblems:10,minSelfRate:1,maxHints:0,maxWrongAttempts:0,maxSupportViews:0,maxSkips:0,maxReveals:0}};
+assert.equal(selectTier(official,{...silver,supportViews:0}),null);
+assert.equal(selectTier(official,{...gold,supportViews:0}),'GOLD');
+assert.equal(selectTier(official,{...gold,supportViews:1}),'SILVER');
+assert.equal(selectTier(official,{...scores([...repeat(8),'hint','retry']),supportViews:0}),'SILVER');
 const staged={enabled:true,SILVER:{minProblems:10,requiredStages:['a','b'],maxTimeMs:69000,minCombo:10}};
 assert.equal(selectTier(staged,gold,['a']),null);
 assert.equal(selectTier(staged,gold,['a','b']),'SILVER');
@@ -63,6 +69,10 @@ assert.deepEqual(formatTime(68342),{minutes:'01',seconds:'08.342'});
   for(const bad of [null,{}, {...first,name:'別名'}, {...first,elapsedMs:68343}, {...first,scores:{...first.scores,rate:1}}, {...first,code:'BAD'}]){
     assert.equal(await secondStore.verify(bad),null);
   }
+  const final=await store.capture({...context,sessionId:crypto.randomUUID(),presentedStages:['stage-1']},official,{...gold,supportViews:0});
+  assert.deepEqual((await secondStore.verify(final)).presentedStages,['stage-1']);
+  assert.equal(await secondStore.verify({...final,presentedStages:['stage-2']}),null);
+  assert.deepEqual(await secondStore.verify(first),first,'existing pilot records remain valid');
   const clearing=store.capture({...context,sessionId:crypto.randomUUID()},policy,gold);
   store.clear();
   assert.equal(await clearing,null);
