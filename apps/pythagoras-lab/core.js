@@ -194,16 +194,16 @@ const stages=[
     "ja": "トレミーの定理",
     "en": "Ptolemy’s theorem",
     "level": "H",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "H03",
     "ja": "ベクトルの内積",
     "en": "Dot product",
     "level": "H",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "U01",
