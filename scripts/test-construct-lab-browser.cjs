@@ -24,7 +24,7 @@ module.exports=async function(){
    assert.ok(labelCheck.length>=3&&labelCheck.every(q=>q.pass==='pass'&&q.style==='normal'&&q.gap>=.5*q.height),'measured initial angle labels '+JSON.stringify(labelCheck));
    await select(0);
    await click('compass');
-   {
+   if(width===390){
     const quick=page.locator('#quickUndo');
     assert.ok(await quick.isVisible(),'contextual undo visible at '+width);
     assert.ok(await quick.isDisabled(),'empty history');
@@ -39,7 +39,21 @@ module.exports=async function(){
     await click('ruler');assert.ok(await quick.isVisible());
     await click('rulerDraw');await click('quickUndo');assert.equal(await page.evaluate(()=>shapes.length),0);
     await click('point');assert.ok(!(await quick.isVisible()));
-    if(width>=820)assert.ok(await page.locator('#undo').isVisible(),'original desktop undo remains available');
+    await fit();
+    await click('compass');await click('focus');
+    assert.ok(!(await quick.isVisible()),'quick undo hidden in focus layout');
+    assert.ok(await page.locator('#undo').isVisible(),'focus layout exposes original undo');
+    await click('focus');assert.ok(await quick.isVisible());
+   }else{
+    const quick=page.locator('#quickUndo'),undo=page.locator('#undo'),redo=page.locator('#redo');
+    assert.ok(!(await quick.isVisible()),'duplicate undo hidden on desktop '+width);
+    assert.ok(await undo.isVisible()&&await redo.isVisible(),'original desktop controls remain visible');
+    await click('circleNow');await click('circleNow');
+    await click('undo');assert.equal(await page.evaluate(()=>shapes.length),1);
+    await click('redo');assert.equal(await page.evaluate(()=>shapes.length),2);
+    await click('undo');await click('undo');assert.equal(await page.evaluate(()=>shapes.length),0);
+    await click('ruler');assert.ok(!(await quick.isVisible()));
+    await click('rulerDraw');await click('undo');assert.equal(await page.evaluate(()=>shapes.length),0);
     await fit();
    }
    await select(0);
