@@ -99,3 +99,4 @@ QUAD LABはポータルの `phase5/quad-practice`。演習と学習、旧キー�
 - 2026-12-14 JST。台帳 PR #128（52c0be9）、TWIN CIPHER #9（a2dccec）、BALANCE LAB #13（ee43e33）を公開。Pages 49236668892・49236618603・49236612601 は成功。台帳差分は別の非掲載公開と競合しないことを確認。
 - 2教材の配信HTML・Practice V1とBALANCEのランダム資産を照合。配信資産をChromiumで実行し、コンボ・結果・既存の賞状／競技／履歴の回帰を確認。限定した適用範囲でAへ。実機は未検証。
 - CALC STUDIOを先に検証し、TRIG BLOOMを別リポジトリ・別Draftで管理する。
+- CALC STUDIO候補は `phase5/calc-practice`。Practice V1は単元別のみ。COMBOの既存ランク、初回履歴と弱点集計は従来の意味を維持。第3段階は解答・解説、増減表は全欄を有効に提出して1問。Chromium 4画面で `node scripts/test-calc-practice.cjs` の生成576件と固定ランク・集計テストが通過。現行の数値入力は整数・分数で、式の自由入力は今回追加しない。

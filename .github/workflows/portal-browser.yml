@@ -22,6 +22,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
+      - name: Verify CALC STUDIO practice and legacy rank
+        run: node scripts/test-calc-practice.cjs
       - name: Check portal and terms at desktop and phone widths
         run: |
           python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/portal-server.log 2>&1 &
