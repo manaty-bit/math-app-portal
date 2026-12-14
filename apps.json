@@ -832,7 +832,7 @@
         "en": "quadratic equations factoring roots quadratic formula",
         "zh": "一元二次方程 因式分解 平方根 求根公式"
       },
-      "displayPriority": 84,
+      "displayPriority": 94,
       "releaseTier": "recommended"
     },
     {
@@ -1608,7 +1608,7 @@
         }
       ],
       "variants": [],
-      "displayPriority": 96,
+      "displayPriority": 98,
       "releaseTier": "recommended"
     },
     {
@@ -1886,7 +1886,7 @@
         "en": "twin cipher elimination substitution simultaneous linear equations ratio proportion",
         "zh": "消元法 代入法 三元一次 连等式 比例"
       },
-      "displayPriority": 100,
+      "displayPriority": 96,
       "releaseTier": "recommended"
     },
     {
@@ -2230,7 +2230,7 @@
         "en": "construction compass straightedge perpendicular bisector angle bisector tangent circumcircle incircle reflection area internal division external division parallel",
         "zh": "作图 圆规 直尺 垂直平分线 角平分线 切线 外接圆 内切圆 对称 等积变形 内分 外分 求点 平行线"
       },
-      "displayPriority": 90,
+      "displayPriority": 100,
       "releaseTier": "recommended"
     },
     {

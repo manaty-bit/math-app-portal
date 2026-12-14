@@ -54,7 +54,7 @@
     "status": "available",
     "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
     "releaseTier": "recommended",
-    "displayPriority": 84,
+    "displayPriority": 94,
     "languages": [
       "ja"
     ]
@@ -160,7 +160,7 @@
     "status": "available",
     "url": "https://manaty-bit.github.io/balance-rescue/",
     "releaseTier": "recommended",
-    "displayPriority": 96,
+    "displayPriority": 98,
     "languages": [
       "ja",
       "en"
@@ -182,7 +182,7 @@
     "status": "available",
     "url": "https://manaty-bit.github.io/twin-cipher/",
     "releaseTier": "recommended",
-    "displayPriority": 100,
+    "displayPriority": 96,
     "languages": [
       "ja"
     ]
@@ -212,7 +212,7 @@
     "status": "available",
     "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
     "releaseTier": "recommended",
-    "displayPriority": 90,
+    "displayPriority": 100,
     "languages": [
       "ja",
       "en",
