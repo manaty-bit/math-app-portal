@@ -186,8 +186,8 @@ const stages=[
     "ja": "余弦定理",
     "en": "Law of cosines",
     "level": "H",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "H02",
