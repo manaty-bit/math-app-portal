@@ -28,10 +28,10 @@ for(const [name,engine] of engines){
  const measure=async context=>{
   const m=await page.evaluate(()=>{
    const d=document.querySelector('#diagram'),b=d.getBoundingClientRect();
-   return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,diagramWidth:Math.round(b.width),diagramHeight:Math.round(b.height),labelFailures:d.dataset.labelFailures||'',formulaOverflow:[...document.querySelectorAll('#reason .math-block')].filter(el=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('math')].some(m=>{const b=m.getBoundingClientRect(),r=el.getBoundingClientRect();return b.width>r.width+1||b.left<r.left-1||b.right>r.right+1})).map(el=>el.dataset.tex||el.textContent),overflowElements:[...document.querySelectorAll('main *,header *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(el).position!=='absolute'&&!el.closest('svg')}).slice(0,12).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)})),fonts:document.fonts.check('16px "Latin Modern Math"'),loadedFonts:[...document.fonts].map(f=>({family:f.family,status:f.status})),lang:document.documentElement.lang};
+   return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,diagramWidth:Math.round(b.width),diagramHeight:Math.round(b.height),labelFailures:d.dataset.labelFailures||'',formulaOverflow:[...document.querySelectorAll('#reason .math-block')].filter(el=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('math')].some(m=>{const b=m.getBoundingClientRect(),r=el.getBoundingClientRect();return b.width>r.width+1||b.left<r.left-1||b.right>r.right+1})).map(el=>el.dataset.tex||el.textContent),intrinsicOverflow:[...document.querySelectorAll('main,header,main *,header *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1&&!el.closest('svg')).slice(0,20).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',w:el.clientWidth,scroll:el.scrollWidth})),overflowElements:[...document.querySelectorAll('main *,header *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(el).position!=='absolute'&&!el.closest('svg')}).slice(0,12).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)})),fonts:document.fonts.check('16px "Latin Modern Math"'),loadedFonts:[...document.fonts].map(f=>({family:f.family,status:f.status})),lang:document.documentElement.lang};
   });
   report.push({name,width,height,context,...m});
-  if(m.documentWidth>m.viewport+1)fail(context,'document horizontal overflow '+JSON.stringify(m.overflowElements));if(!m.loadedFonts.some(f=>f.family.replaceAll('"','')==='Latin Modern Math'&&f.status==='loaded'))fail(context,'local math font not loaded');
+  if(m.documentWidth>m.viewport+1)fail(context,'document horizontal overflow '+m.documentWidth+'/'+m.viewport+' '+JSON.stringify(m.overflowElements)+' intrinsic '+JSON.stringify(m.intrinsicOverflow));if(!m.loadedFonts.some(f=>f.family.replaceAll('"','')==='Latin Modern Math'&&f.status==='loaded'))fail(context,'local math font not loaded');
   if(!(m.diagramWidth>0&&m.diagramHeight>0))fail(context,'missing diagram');
   if(m.labelFailures)fail(context,'label placement: '+m.labelFailures);
   if(m.formulaOverflow.length)fail(context,'math overflow: '+m.formulaOverflow.join(' / '));
@@ -54,6 +54,17 @@ for(const [name,engine] of engines){
      await page.locator('#motionNext').click();await measure(prefix+' '+(await page.locator('#stepStatus').innerText()));
    }
    assert.ok(visits<20,'progress ended');
+   if(id==='U01'||id==='U02'||id==='U03'){
+     const range=id==='U01'?page.locator('.u01-n input'):id==='U02'?page.locator('.u02-controls input').nth(1):page.locator('.u03-range input');
+     if(id==='U03'){for(let j=0;j<3;j++)await page.locator('#motionPrev').click()}
+     assert.equal(await range.isVisible(),true);
+     const before=await range.evaluate(el=>({value:el.value,min:el.min,max:el.max}));
+     const chosen=before.value!==before.min?before.min:before.max;
+     await range.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))},chosen);
+     await page.locator('#theme').click();assert.equal(await range.inputValue(),chosen,'exploration persists on theme switch');
+     await page.locator('#locale').selectOption(locale==='ja'?'en':'ja');assert.equal(await range.inputValue(),chosen,'exploration persists on locale switch');
+     await page.locator('#locale').selectOption(locale);await measure(prefix+' exploration state');
+   }
    await page.screenshot({path:join(out,prefix+'-end.png'),fullPage:true});
    await page.locator('#motionPrev').click();await page.locator('#motionReset').click();// HTMLProgressElement.value is the canonical state.
    assert.equal(await page.locator('#motionProgress').evaluate(e=>e.value),0);
