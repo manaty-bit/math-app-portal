@@ -29,3 +29,6 @@ button,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid var
 
 /* J03 Euclid */
 .j03-diagram{display:block;width:100%;height:auto;max-height:clamp(240px,60dvh,630px);min-width:0}.j03-math-label{font-family:'Latin Modern Math','Cambria Math',serif}.j03-options{grid-template-columns:1fr}.j03-options button{text-align:left;padding:8px 10px}
+
+/* J04 similar figures */
+.j04-diagram{display:block;width:100%;height:auto;max-height:clamp(220px,58dvh,620px);min-width:0}.j04-math-label{font-family:'Latin Modern Math','Cambria Math',serif}#shapeControls{display:flex;gap:8px;flex-wrap:wrap}#shapeControls label{flex:1 1 130px}#shapeControls select{flex:1;min-width:0}.lessonControls>label:has(#casePicker[hidden]){display:none}

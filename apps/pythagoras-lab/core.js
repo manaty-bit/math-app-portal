@@ -178,8 +178,8 @@ const stages=[
     "ja": "相似図形への一般化",
     "en": "Similar figures",
     "level": "J",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "H01",
