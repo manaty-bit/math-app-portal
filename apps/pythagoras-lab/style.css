@@ -26,3 +26,6 @@ button,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid var
 
 /* J02 area-algebra */
 .j02-diagram{display:block;width:100%;height:auto;max-height:clamp(220px,56dvh,620px);min-width:0}.j02-math-label{font-family:'Latin Modern Math','Cambria Math',serif}.j02-predictions{grid-template-columns:1fr}.j02-predictions button{text-align:left;padding:8px 10px}
+
+/* J03 Euclid */
+.j03-diagram{display:block;width:100%;height:auto;max-height:clamp(240px,60dvh,630px);min-width:0}.j03-math-label{font-family:'Latin Modern Math','Cambria Math',serif}.j03-options{grid-template-columns:1fr}.j03-options button{text-align:left;padding:8px 10px}

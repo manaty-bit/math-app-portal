@@ -170,8 +170,8 @@ const stages=[
     "ja": "ユークリッドの証明",
     "en": "Euclid’s proof",
     "level": "J",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict"]
   },
   {
     "id": "J04",
