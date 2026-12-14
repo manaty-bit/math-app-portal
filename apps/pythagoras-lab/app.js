@@ -3,9 +3,36 @@ const {levels,stages,initial,reduce}=globalThis.PythagorasCore;
 const descriptions=[["正方形の面積を数えて、3つの面積の関係を予想する。","Count the squares and predict the area relationship."],["合同な三角形の並べ替えから、残りの面積を比べる。","Compare the remaining areas after moving four congruent triangles."],["正方形の部品を移動・回転して、面積を比べる。","Move and rotate pieces to compare areas."],["台形の面積を2通りの方法で考える。","Find a trapezoid’s area in two ways."],["垂線を1本引いて、3つの相似な三角形を探す。","Draw an altitude and discover three similar triangles."],["図形の面積と文字式を対応させる。","Connect the areas to algebraic terms."],["合同と等積関係から正方形と長方形を対応させる。","Use congruence and equal-area relations."],["正方形以外の相似図形でも面積の関係が成立する理由を考える。","Explore the area relation for similar figures."],["角度を変えて、余弦定理から三平方の定理を見直す。","Change the angle and revisit the theorem via the law of cosines."],["円に内接する四角形から長方形の場合を考える。","Explore the rectangle as a special cyclic quadrilateral."],["直交するベクトルの内積と交差項を考える。","Explore orthogonality and the cross term."],["平面から空間へ、さらに高次元へ広げる。","Extend from the plane to space and higher dimensions."],["直交射影と最小二乗法の関係を探究する。","Explore projection and least squares."],["直交する関数の平方の積分を考える。","Explore squared integrals of orthogonal functions."],["明示的な推論規則で証明探索を体験する。生成AIではない。","Explore explicit inference rules; this is not generative AI."],["循環論法や根拠の不足を見抜く。","Detect circular reasoning and missing justifications."]];
 const words={ja:{subtitle:"三平方の定理の世界",dev:"開発中・画面プレビュー",tagline:"ひとつの定理、無数の見方。",stageLabel:"証明を選ぶ",localeLabel:"言語",diagramStatus:"図形・アニメーション準備中",stepStatus:"ステージ準備中",explainTitle:"ここで何を学ぶ？",note:"この画面は開発用です。証明・判定・アニメーションは後続工程で実装します。",footer:"MANATY LAB ・ 学習結果の外部送信なし（画面プレビュー）",flip:"左右入替",present:"発表表示",exit:"発表表示を終了",prev:"← 前の教材",next:"次の教材 →",levels:"学習段階",diagram:"図形表示領域",bottom:"教材移動",portal:"MANATY LAB ポータル"},en:{subtitle:"The world of the Pythagorean theorem",dev:"In development · UI preview",tagline:"One theorem, many perspectives.",stageLabel:"Choose a proof",localeLabel:"Language",diagramStatus:"Diagrams and animations in preparation",stepStatus:"Stage in preparation",explainTitle:"What will we learn?",note:"Development preview. Proofs, checking and animations are not implemented yet.",footer:"MANATY LAB · No learning results are transmitted (UI preview)",flip:"Swap sides",present:"Presentation",exit:"Exit presentation",prev:"← Previous topic",next:"Next topic →",levels:"Learning levels",diagram:"Diagram area",bottom:"Topic navigation",portal:"MANATY LAB portal"}};
 let state=initial();const $=id=>document.getElementById(id);
-function dispatch(action){const old=state;state=reduce(state,action);if(state!==old)render();}
+function dispatch(action){const old=state;state=reduce(state,action);if(old.stageId!==state.stageId||action.type==='home'){motionOn=false;disposeMotion();}if(state!==old)render();}
 function button(id,label,active,action){const b=document.createElement('button');b.type='button';b.dataset.id=id;b.textContent=label;b.setAttribute('aria-current',String(active));b.addEventListener('click',()=>dispatch(action));return b;}
-function rootPreview(host,lang){globalThis.PythagorasDiagram.render(host,lang);}
+const animation=globalThis.PythagorasAnimation,preview=globalThis.PythagorasMotionPreview;
+let motionOn=false,player=null,motionView=null,lastAnnouncement='',speed=1;
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function disposeMotion(){if(player){speed=player.getState().speed;player.dispose();player=null;}motionView=null;lastAnnouncement='';}
+function motionWords(){return state.locale==='ja'?{toggle:'動きの確認',geometry:'図形の確認に戻る',reset:'最初へ',prev:'前の手順',next:'次の手順',play:'再生',pause:'一時停止',resume:'再開',speed:'速度',progress:'再生位置',title:'アニメーションの確認用'}:{toggle:'Motion preview',geometry:'Back to geometry preview',reset:'Reset',prev:'Previous step',next:'Next step',play:'Play',pause:'Pause',resume:'Resume',speed:'Speed',progress:'Playback position',title:'Animation engine preview'};}
+function paintMotion(s,f){if(!motionView||!motionOn||state.stageId!=='E01')return;motionView.update(f);const w=motionWords(),last=preview.durations.length;
+ $('motionProgress').value=s.cursor;$('motionProgress').setAttribute('aria-label',w.progress);
+ $('motionPrev').disabled=s.cursor<=0&&s.status==='idle';$('motionNext').disabled=s.cursor>=last&&s.status==='idle';
+ $('motionPlay').disabled=s.cursor>=last&&s.status==='idle';$('motionPlay').textContent=s.status==='playing'?w.pause:s.status==='paused'?w.resume:w.play;
+ $('motionSpeed').value=String(s.speed);
+ const step=preview.steps[state.locale][f.step],announcement=(f.step+1)+' / '+(last+1)+'　'+step;
+ if(lastAnnouncement!==announcement){$('motionStep').textContent=announcement;lastAnnouncement=announcement;}
+}
+function rootPreview(host,lang){
+ const w=motionWords();$('lessonControls').hidden=false;$('motionToggle').textContent=motionOn?w.geometry:w.toggle;$('motionToggle').setAttribute('aria-pressed',String(motionOn));$('motionControls').hidden=!motionOn;
+ for(const [id,key] of [['motionReset','reset'],['motionPrev','prev'],['motionNext','next'],['speedLabel','speed']])$(id).textContent=w[key];
+ if(!motionOn){globalThis.PythagorasDiagram.render(host,lang);return;}
+ motionView=preview.mount(host,lang);lastAnnouncement='';
+ if(!player)player=animation.createPlayer(preview.durations,{speed,reduced:reducedMotion.matches,request:cb=>requestAnimationFrame(cb),cancel:id=>cancelAnimationFrame(id),onChange:paintMotion});
+ player.render();$('stepStatus').textContent=w.title;
+}
+$('motionToggle').addEventListener('click',()=>{motionOn=!motionOn;if(!motionOn)disposeMotion();render();});
+for(const [id,type]of [['motionReset','reset'],['motionPrev','prev'],['motionNext','next']])$(id).addEventListener('click',()=>player?.dispatch({type}));
+$('motionPlay').addEventListener('click',()=>{if(player)player.dispatch({type:player.getState().status==='playing'?'pause':'play'})});
+$('motionSpeed').addEventListener('change',e=>player?.dispatch({type:'speed',value:Number(e.target.value)}));
+reducedMotion.addEventListener('change',e=>player?.dispatch({type:'reduced',value:e.matches}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)player?.dispatch({type:'pause'})});
+
 function render(){
 const stage=stages.find(x=>x.id===state.stageId),idx=stages.indexOf(stage),level=levels.find(x=>x.id===stage.level),t=words[state.locale],lang=state.locale,focus=document.activeElement?.dataset?.id;
 document.documentElement.lang=lang;document.body.classList.toggle('fun',state.theme==='fun');document.body.classList.toggle('presentation',state.presentation);document.querySelector('.layout').classList.toggle('flipped',state.flipped);
@@ -17,9 +44,9 @@ const subset=stages.filter(x=>x.level===level.id);
 $('stageList').replaceChildren(...subset.map(x=>button(x.id,x.id+'  '+x[lang],x.id===stage.id,{type:'stage',id:x.id})));
 $('stagePicker').replaceChildren(...subset.map(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.id+'  '+x[lang];return o}));$('stagePicker').value=stage.id;
 $('stageId').textContent=level[lang]+' / '+stage.id;$('stageTitle').textContent=stage[lang];$('description').textContent=descriptions[idx][lang==='ja'?0:1];$('position').textContent=(idx+1)+' / '+stages.length;$('prev').disabled=idx===0;$('next').disabled=idx===stages.length-1;
-const host=$('diagram');host.querySelectorAll('.geometry-preview,.geometry-warning').forEach(n=>n.remove());$('diagramPlaceholder').hidden=stage.id==='E01';delete host.dataset.labelFailures;
+const host=$('diagram');host.querySelectorAll('.geometry-preview,.geometry-warning,.motion-preview').forEach(n=>n.remove());$('diagramPlaceholder').hidden=stage.id==='E01';delete host.dataset.labelFailures;
 $('reason').replaceChildren();
-if(stage.id==='E01'){rootPreview(host,lang);$('stepStatus').textContent=lang==='ja'?'図形エンジンの確認用':'Geometry engine preview';}
+$('lessonControls').hidden=stage.id!=='E01';if(stage.id==='E01'){$('stepStatus').textContent=lang==='ja'?'図形エンジンの確認用':'Geometry engine preview';rootPreview(host,lang);}
 if(focus){const target=[...document.querySelectorAll('button[data-id]')].find(b=>b.dataset.id===focus);if(target)target.focus({preventScroll:true});}
 }
 $('home').addEventListener('click',()=>dispatch({type:'home'}));$('theme').addEventListener('click',()=>dispatch({type:'theme'}));$('locale').addEventListener('change',e=>dispatch({type:'locale',value:e.target.value}));$('stagePicker').addEventListener('change',e=>dispatch({type:'stage',id:e.target.value}));$('flip').addEventListener('click',()=>dispatch({type:'flip'}));$('present').addEventListener('click',()=>dispatch({type:'presentation'}));$('prev').addEventListener('click',()=>dispatch({type:'adjacent',delta:-1}));$('next').addEventListener('click',()=>dispatch({type:'adjacent',delta:1}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.presentation)dispatch({type:'presentation'})});render();
