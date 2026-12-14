@@ -6,7 +6,7 @@ let state=initial();const $=id=>document.getElementById(id);
 let puzzleState=globalThis.PythagorasE03.initial(),puzzleView=null;
 function dispatch(action){const old=state;state=reduce(state,action);if(old.stageId!==state.stageId||action.type==='home'){disposeMotion();puzzleView?.dispose();puzzleView=null;puzzleState=globalThis.PythagorasE03.initial();[lesson,view]=registry[state.stageId]||[null,null];caseIndex=lesson?.defaultIndex??0;guess=null;}if(state!==old)render();}
 function button(id,label,active,action){const b=document.createElement('button');b.type='button';b.dataset.id=id;b.textContent=label;b.setAttribute('aria-current',String(active));b.addEventListener('click',()=>dispatch(action));return b;}
-const animation=globalThis.PythagorasAnimation,registry={E01:[globalThis.PythagorasE01,globalThis.PythagorasE01View],E02:[globalThis.PythagorasE02,globalThis.PythagorasE02View],E04:[globalThis.PythagorasE04,globalThis.PythagorasE04View],J01:[globalThis.PythagorasJ01,globalThis.PythagorasJ01View]};
+const animation=globalThis.PythagorasAnimation,registry={E01:[globalThis.PythagorasE01,globalThis.PythagorasE01View],E02:[globalThis.PythagorasE02,globalThis.PythagorasE02View],E04:[globalThis.PythagorasE04,globalThis.PythagorasE04View],J01:[globalThis.PythagorasJ01,globalThis.PythagorasJ01View],J02:[globalThis.PythagorasJ02,globalThis.PythagorasJ02View]};
 let [lesson,view]=registry.E01;
 let player=null,lessonView=null,lastAnnouncement='',lastExplain='',speed=1,caseIndex=0,guess=null;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,7 +25,7 @@ function paintMotion(s,f){if(!lessonView||!lesson)return;lessonView.update(f);co
  }
 }
 function rootPreview(host,lang){const w=motionWords(),copy=view.copy[lang];$('lessonControls').hidden=false;$('motionControls').hidden=false;$('caseLabel').textContent=copy.cases;
- const adjustable=state.stageId==='E02';$('casePicker').hidden=adjustable;$('sideControls').hidden=!adjustable;
+ const adjustable=['E02','J02'].includes(state.stageId);$('casePicker').hidden=adjustable;$('sideControls').hidden=!adjustable;
  if(adjustable){const [a,b]=lesson.cases[caseIndex];$('sideA').value=a;$('sideB').value=b;$('valueA').textContent=a;$('valueB').textContent=b;}
  else{$('casePicker').replaceChildren(...lesson.cases.map(([a,b],i)=>{const o=document.createElement('option');o.value=i;o.textContent=lang==='ja'?'例 '+(i+1)+'（'+a+'、'+b+'）':'Example '+(i+1)+' ('+a+', '+b+')';return o}));$('casePicker').value=String(caseIndex);}
  for(const [id,key] of [['motionReset','reset'],['motionPrev','prev'],['motionNext','next'],['speedLabel','speed']])$(id).textContent=w[key];
@@ -33,7 +33,7 @@ function rootPreview(host,lang){const w=motionWords(),copy=view.copy[lang];$('le
  if(!player)player=animation.createPlayer(lesson.durations,{speed,reduced:reducedMotion.matches,request:cb=>requestAnimationFrame(cb),cancel:id=>cancelAnimationFrame(id),onChange:paintMotion});player.render();
 }
 $('casePicker').addEventListener('change',e=>{const n=Number(e.target.value);if(lesson?.cases[n]){disposeMotion();caseIndex=n;guess=null;render();}});
-for(const id of ['sideA','sideB'])$(id).addEventListener('input',()=>{if(state.stageId!=='E02')return;const a=Number($('sideA').value),b=Number($('sideB').value),next=lesson.indexFor(a,b);if(next===caseIndex)return;disposeMotion();caseIndex=next;guess=null;render();});
+for(const id of ['sideA','sideB'])$(id).addEventListener('input',()=>{if(!['E02','J02'].includes(state.stageId))return;const a=Number($('sideA').value),b=Number($('sideB').value),next=lesson.indexFor(a,b);if(next===caseIndex)return;disposeMotion();caseIndex=next;guess=null;render();});
 $('motionReset').addEventListener('click',()=>{guess=null;player?.dispatch({type:'reset'})});
 $('motionPrev').addEventListener('click',()=>player?.dispatch({type:'prev'}));
 $('motionNext').addEventListener('click',()=>{if(player&&lesson.allowed(player.getState().cursor,guess,'next'))player.dispatch({type:'next'})});
@@ -53,7 +53,7 @@ const subset=stages.filter(x=>x.level===level.id);
 $('stageList').replaceChildren(...subset.map(x=>button(x.id,x.id+'  '+x[lang],x.id===stage.id,{type:'stage',id:x.id})));
 $('stagePicker').replaceChildren(...subset.map(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.id+'  '+x[lang];return o}));$('stagePicker').value=stage.id;
 $('stageId').textContent=level[lang]+' / '+stage.id;$('stageTitle').textContent=stage[lang];$('description').textContent=descriptions[idx][lang==='ja'?0:1];$('position').textContent=(idx+1)+' / '+stages.length;$('prev').disabled=idx===0;$('next').disabled=idx===stages.length-1;
-const host=$('diagram');puzzleView?.dispose();puzzleView=null;host.querySelectorAll('.geometry-preview,.geometry-warning,.motion-preview,.e01-diagram,.e02-diagram,.e03-work,.e04-diagram,.j01-diagram').forEach(n=>n.remove());$('diagramPlaceholder').hidden=!!registry[stage.id]||stage.id==='E03';delete host.dataset.labelFailures;
+const host=$('diagram');puzzleView?.dispose();puzzleView=null;host.querySelectorAll('.geometry-preview,.geometry-warning,.motion-preview,.e01-diagram,.e02-diagram,.e03-work,.e04-diagram,.j01-diagram,.j02-diagram').forEach(n=>n.remove());$('diagramPlaceholder').hidden=!!registry[stage.id]||stage.id==='E03';delete host.dataset.labelFailures;
 $('reason').replaceChildren();
 $('lessonControls').hidden=!registry[stage.id];if(registry[stage.id]){rootPreview(host,lang);}else if(stage.id==='E03'){puzzleView=globalThis.PythagorasE03View.mount(host,$('reason'),lang,puzzleState,s=>{puzzleState=s},{title:$('explainTitle'),description:$('description'),step:$('stepStatus'),note:$('note')});}
 if(focus){const target=[...document.querySelectorAll('button[data-id]')].find(b=>b.dataset.id===focus);if(target)target.focus({preventScroll:true});}

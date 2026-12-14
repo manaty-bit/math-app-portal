@@ -162,8 +162,8 @@ const stages=[
     "ja": "文字式による証明",
     "en": "Algebraic proof",
     "level": "J",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "J03",
