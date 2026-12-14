@@ -146,8 +146,8 @@ const stages=[
     "ja": "ガーフィールドの証明",
     "en": "Garfield’s proof",
     "level": "E",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict"]
   },
   {
     "id": "J01",

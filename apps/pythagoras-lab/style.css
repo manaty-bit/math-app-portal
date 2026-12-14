@@ -17,3 +17,6 @@ button,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid var
 
 /* E03: Perigal dissection */
 .e03-work{width:100%;min-width:0;display:grid;gap:5px;padding:5px}.e03-bar,.e03-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.e03-bar label{font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.e03-bar select,.e03-bar button,.e03-buttons button{min-height:44px;font-size:12px;padding:4px 7px}.e03-svg{width:100%;height:auto;max-height:410px;touch-action:none;user-select:none;display:block}.e03-buttons button{flex:1 1 auto}.e03-selects{display:grid;gap:4px}.e03-status{font-size:12px;color:var(--muted);min-height:20px}.diagram:has(.e03-work){align-content:start}@media(max-width:600px) and (orientation:portrait){.e03-svg{max-height:370px}.e03-bar{gap:3px}.e03-buttons button{padding:3px 5px;font-size:11px}}@media(max-height:500px) and (orientation:landscape){.e03-svg{max-height:220px}}
+
+/* E04 Garfield */
+.e04-diagram{display:block;width:100%;height:auto;max-height:clamp(210px,54dvh,570px);min-width:0}.e04-math-label{font-family:'Latin Modern Math','Cambria Math',serif}#reason details{border:1px solid var(--line);padding:8px;border-radius:10px;min-width:0}#reason summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:8px 0}
