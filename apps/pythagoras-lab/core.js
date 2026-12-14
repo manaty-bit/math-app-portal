@@ -218,8 +218,8 @@ const stages=[
     "ja": "内積空間・直交射影",
     "en": "Inner products and projection",
     "level": "U",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "U03",
