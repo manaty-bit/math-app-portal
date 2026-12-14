@@ -113,11 +113,17 @@ body.fun #inputPreview{background:#ede8ff;border-color:#d9c9ff}body.fun #answer 
 @media(max-width:345px){.answer-composer{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px}#answer .fields input{font-size:20px}#answer .numerator label{font-size:10px}#previewMath{font-size:25px}}
 @media(orientation:landscape) and (max-height:500px) and (min-width:600px){#quiz .exercise-body{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"problem answer";gap:6px}#quiz .problem-panel{padding:8px}#question{font-size:40px}#answer{gap:4px;padding:5px}.answer-composer,#answer #inputPreview{min-height:116px}#answer .fields input{height:34px;min-height:34px;font-size:22px}#answer .keypad button{min-height:44px;font-size:22px}}
 
-.rl-math-render{flex:none;width:max-content;max-width:none}
+.rl-math-render{width:max-content;max-width:100%;flex-wrap:wrap;gap:.25em 0}
+.rl-math-part{display:inline-flex;align-items:baseline;min-width:max-content}
+.rl-root{padding-right:.11em;padding-top:.19em}
+#answer input.active-slot{outline:2px solid currentColor;outline-offset:-3px}
 #answerComposer[data-kind=sum] #inputPreview{min-height:100%;align-self:stretch}
 @media(max-width:750px){#answerComposer[data-kind=sum]{grid-template-columns:minmax(0,1fr)}#answerComposer[data-kind=sum]>#sumFields{grid-column:1;grid-row:1}#answerComposer[data-kind=sum]>#inputPreview{grid-column:1;grid-row:2;min-height:62px}#answerComposer[data-kind=sum] #previewMath{min-height:32px;font-size:26px}}
 #answer .fields input{font-variant-numeric:lining-nums tabular-nums}
-#answer #inputPreview #previewMath{overflow:visible}
+@media(max-width:380px){
+  #answer .fields input{font-size:23px}
+  #answer .keypad [data-key="分数"]{font-size:14px;white-space:nowrap}
+}
 
 /* Keep primary actions above variable-height explanations, so correct answers do not move the next button. */
 #answer>.actions{margin:0}#answer>.feedback-panel:has(#feedback:empty):has(#worked[hidden]){display:none}#answer>.feedback-panel #worked{margin-top:4px}
@@ -131,7 +137,7 @@ body.fun #inputPreview{background:#ede8ff;border-color:#d9c9ff}body.fun #answer 
 <div id="sumFields" hidden><div class="fields" id="sumRows"></div><div class="actions"><button type="button" id="addTerm">項を追加</button><button type="button" id="removeTerm">最後の項を削除</button></div></div><div id="inputPreview" class="input-preview" hidden><small>入力した数</small><div class="math" id="previewMath"></div></div></div><div id="keypad" class="keypad" aria-label="数値入力パッド"></div><div id="compare" class="compare" hidden><button type="button" data-sign="&lt;">&lt;</button><button type="button" data-sign="=">=</button><button type="button" data-sign="&gt;">&gt;</button></div>
 <div class="actions"><button id="submit" class="primary">答え合わせ</button><button type="button" id="hint">ヒント</button><button type="button" id="next" disabled>次の問題</button><button id="skip" type="button">解説を見る</button></div><div class="feedback-panel"><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div id="worked" class="math answer-line" hidden></div></div></form></div></section>
 <section id="results" hidden><h2>学習結果</h2><p id="summary"></p><div id="breakdown" class="result-list"></div><div class="actions"><button id="resume" class="primary">演習に戻る</button><button id="reset">記録をリセット</button></div></section>
-<footer>開発中の試作版・個人情報の入力や送信はありません。学習記録はこの画面を閉じると消えます。</footer></main><script src="core.js?v=7"></script><script>
+<footer>開発中の試作版・個人情報の入力や送信はありません。学習記録はこの画面を閉じると消えます。</footer></main><script src="core.js?v=8"></script><script>
 "use strict";
 const $=id=>document.getElementById(id), R=RootLab;
 const names={input:"入力トレーニング",simplify:"根号の簡単化",compare:"大小比較",multiply:"乗法",divide:"除法",add:"加法",subtract:"減法",rationalize:"分母の有理化",sum:"異なる根号の加減法",random:"ランダム"};
@@ -158,9 +164,9 @@ const introLessons=[
 ["はじめての平方根",'<mtable><mtr><mtd>'+mul(1,1,1)+'</mtd></mtr><mtr><mtd>'+mul(2,2,4)+'</mtd></mtr></mtable>',"正の方の答えは1と2の間にありそうだね。","どのくらいの大きさだろう？"],
 ["はじめての平方根",'<mtable><mtr><mtd><msup>'+dec("1.7")+mn(2)+'</msup>'+mo("=")+dec("2.89")+'</mtd></mtr><mtr><mtd><msup>'+dec("1.8")+mn(2)+'</msup>'+mo("=")+dec("3.24")+'</mtd></mtr></mtable>',"もう少し細かく調べてみよう。","小数で探してみよう！"],
 ["はじめての平方根",dec("1.732050807568877")+mo("…"),"この数は無限に続く小数で，有限小数でも循環小数でも表せません。もっと簡単に，しかも正確に表したい！","どんどん3に近づけると…"],
-["はじめての平方根",rt(3),"2乗して3になる正の数を表すために，√という記号を使おう！ 円周率をπと書くのと同じように，正確に表せるね。","なければ，つくろう！"],
+["はじめての平方根",rt(3),"2乗して3になる正の数を，√3と書こう。小数で近似した数と違い，√3はその数を正確に表すよ。","なければ，つくろう！"],
 ["はじめての平方根",mo("−")+rt(3),"これも2乗すると3になるね。","では，負の方は？"],
-["はじめての平方根",mo("□"),"新しい記号を使って，2つの数を正確に表すことができたね！","2乗して3になる数は？",rt(3)+mo("，")+mo("−")+rt(3)],
+["はじめての平方根",mo("□"),"3の平方根は，正の√3と負の−√3の2つ。√3と書いたときは正の方だけを表すよ。","2乗して3になる数は？",rt(3)+mo("，")+mo("−")+rt(3)],
 ["はじめての平方根",mo("±")+rt(3),"2つの数をプラスマイナスルート3とまとめて表せるよ。","この2つをまとめて書こう！"],
 ["はじめての平方根",rt(3)+mo("，")+mo("−")+rt(3),"2乗するとある数になる数を，その数の平方根というよ。","平方根という名前を覚えよう！"]
 ];
@@ -217,18 +223,35 @@ function setFraction(on,move=false){fractionMode=Boolean(on);$("answerComposer")
 function selectSlot(id){const el=$(id);if(!el||el.disabled||!availableSlots().includes(id))return;markSlot(id);el.focus();}
 function addSumRow(){if(sumCount>=4)return;const j=sumCount++;const div=document.createElement("div");div.className="fields";for(const [suffix,label] of [["a","根号の外"],["b","根号の中"]]){const l=document.createElement("label");l.textContent=(j+1)+"項目 "+label;const el=document.createElement("input");el.id="sum"+j+suffix;el.inputMode="none";el.placeholder=" ";el.maxLength=7;el.autocomplete="off";el.addEventListener("focus",()=>markSlot(el.id));if(suffix==="b"){const shell=document.createElement("span");shell.className="radical-input";shell.innerHTML=`<svg class="radical-stroke" viewBox="0 0 120 50" preserveAspectRatio="none" aria-hidden="true"><path d="M2 27 H8 L15 47 L27 2 H119" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;shell.append(el);l.append(shell);}else l.append(el);div.append(l);} $("sumRows").append(div);}
 $("addTerm").onclick=()=>{if(!done)addSumRow();};$("removeTerm").onclick=()=>{if(!done&&sumCount>1){$("sumRows").lastElementChild.remove();sumCount--;markSlot("sum0a");}};
-function newQuestion(){let k=$("kind").value;const level=Number($("level").value);const s=seed++>>>0;if(k==="random"){if(!mixQueue.length){mixQueue=allKinds.slice();for(let j=mixQueue.length-1;j>0;j--){const p=Math.floor(Math.random()*(j+1));[mixQueue[j],mixQueue[p]]=[mixQueue[p],mixQueue[j]];}}k=mixQueue.shift();}else mixQueue=[];if(k==="input")q={kind:k,answer:inputBank[inputIndex++%inputBank.length]};else{const key=k+":"+level,seen=recentQuestions.get(key)||[];let id;for(let attempt=0;attempt<60;attempt++){const nextSeed=attempt===0?s:seed++>>>0;q=k==="sum"?R.generateSum(level,nextSeed):R.generateExercise(k,level,nextSeed);id=JSON.stringify([q.left,q.right,q.terms]);if(!seen.includes(id))break;}seen.push(id);if(seen.length>18)seen.shift();recentQuestions.set(key,seen);}done=false;hints=0;focus="a";denFresh=true;$("quizTitle").textContent=names[k];$("question").innerHTML=math(question(q));const isCompare=k==="compare";$("answerComposer").hidden=isCompare;$("answerComposer").dataset.kind=k;$("fields").hidden=$("keypad").hidden=$("submit").hidden=isCompare;$("compare").hidden=!isCompare;$("sumFields").hidden=k!=="sum";if(k==="sum"){$("fields").hidden=true;$("sumRows").replaceChildren();sumCount=0;addSumRow();focus="sum0a";$("addTerm").disabled=$("removeTerm").disabled=false;}$("instruction").textContent=isCompare?"□に入る記号を選ぼう。":"最も簡単な形にしよう。根号の外が1なら空欄でOK。整数は根号の中を空欄に。分数は「分数」を押そう。";if(k==="input")$("instruction").textContent="表示された数をそのまま入力しよう。整数は根号の中を空欄に，√の外が1なら空欄に。分数は「分数」を押そう。";if(k==="sum")$("instruction").textContent="根号を簡単にし，同じ根号の項をまとめよう。√の外が1なら空欄，整数は根号の中を空欄に。必要な項を追加しよう。";$("a").value="";$("b").value="";setFraction(false);for(const id of ["a","b","d","submit","hint","skip"])$(id).disabled=false;for(const b of $("compare").querySelectorAll("button"))b.disabled=false;$("next").disabled=true;setFeedback("");$("worked").hidden=true;markSlot(focus);$("keypad").querySelectorAll("button").forEach(b=>b.disabled=(k==="sum"&&b.dataset.key==="分数"));stats();}
+function newQuestion(){let k=$("kind").value;const level=Number($("level").value);const s=seed++>>>0;if(k==="random"){if(!mixQueue.length){mixQueue=allKinds.slice();for(let j=mixQueue.length-1;j>0;j--){const p=Math.floor(Math.random()*(j+1));[mixQueue[j],mixQueue[p]]=[mixQueue[p],mixQueue[j]];}}k=mixQueue.shift();}else mixQueue=[];if(k==="input")q={kind:k,answer:inputBank[inputIndex++%inputBank.length]};else{const key=k+":"+level,seen=recentQuestions.get(key)||[];let id;for(let attempt=0;attempt<60;attempt++){const nextSeed=attempt===0?s:seed++>>>0;q=k==="sum"?R.generateSum(level,nextSeed):R.generateExercise(k,level,nextSeed);id=JSON.stringify([q.left,q.right,q.terms]);if(!seen.includes(id))break;}seen.push(id);if(seen.length>18)seen.shift();recentQuestions.set(key,seen);}done=false;hints=0;focus="a";denFresh=true;delete $("b").dataset.requested;$("quizTitle").textContent=names[k];$("question").innerHTML=math(question(q));const isCompare=k==="compare";$("answerComposer").hidden=isCompare;$("answerComposer").dataset.kind=k;$("fields").hidden=$("keypad").hidden=$("submit").hidden=isCompare;$("compare").hidden=!isCompare;$("sumFields").hidden=k!=="sum";if(k==="sum"){$("fields").hidden=true;$("sumRows").replaceChildren();sumCount=0;addSumRow();focus="sum0a";$("addTerm").disabled=$("removeTerm").disabled=false;}$("instruction").textContent=isCompare?"□に入る記号を選ぼう。":"最も簡単な形にしよう。根号の外が1なら空欄でOK。整数は根号の中を空欄に。分数は「分数」を押そう。";if(k==="input")$("instruction").textContent="表示された数をそのまま入力しよう。整数は根号の中を空欄に，√の外が1なら空欄に。分数は「分数」を押そう。";if(k==="sum")$("instruction").textContent="根号を簡単にし，同じ根号の項をまとめよう。√の外が1なら空欄，整数は根号の中を空欄に。必要な項を追加しよう。";$("a").value="";$("b").value="";setFraction(false);for(const id of ["a","b","d","submit","hint","skip"])$(id).disabled=false;for(const b of $("compare").querySelectorAll("button"))b.disabled=false;$("next").disabled=true;setFeedback("");$("worked").hidden=true;markSlot(focus);$("keypad").querySelectorAll("button").forEach(b=>b.disabled=(k==="sum"&&b.dataset.key==="分数"));stats();}
 function finish(){done=true;$("addTerm").disabled=$("removeTerm").disabled=true;for(const el of $("sumRows").querySelectorAll("input"))el.disabled=true;for(const id of ["a","b","d","submit","hint","skip"])$(id).disabled=true;for(const b of $("compare").querySelectorAll("button"))b.disabled=true;$("keypad").querySelectorAll("button").forEach(b=>b.disabled=true);$("next").disabled=false;$("worked").innerHTML=math(q.kind==="compare"?term(q.left)+canonical(q.answer)+term(q.right,true):q.kind==="input"?canonical(q.answer):question(q)+mo("=")+canonical(q.answer));$("worked").hidden=$("style").value==="quick";}
 function submit(sign){if(done||!q)return;if(q.kind==="compare"&&!(["<","=",">"].includes(sign)))return;const values=[$("a").value.trim().replace(/−/g,"-"),$("b").value.trim().replace(/−/g,"-"),fractionMode?$("d").value.trim().replace(/−/g,"-"):"1"];if(q.kind!=="compare"&&q.kind!=="sum"&&!R.parseInput(...values)){setFeedback("入力を確認しよう。根号の外と中の両方を空欄にはできません。分母は正の整数です。","hint");return;}
-const rows=q.kind==="sum"?Array.from({length:sumCount},(_,j)=>[$("sum"+j+"a").value.trim().replace(/−/g,"-"),$("sum"+j+"b").value.trim().replace(/−/g,"-")]):null;if(rows&&rows.some(([a,b])=>!R.parseInput(a,b))){setFeedback("各項の係数と根号の中を確認してください。","hint");return;}const ok=q.kind==="sum"?R.checkSum(q,rows):q.kind==="compare"?R.checkExercise(q,sign):R.checkExercise(q,...values);record(ok);if(ok){setFeedback("正解！","correct");finish();if($("style").value==="quick"){newQuestion();setFeedback("正解！ 次の問題","correct");if(q.kind==="compare")$("compare").querySelectorAll("button")[0].focus();else $(q.kind==="sum"?"sum0a":"a").focus();}else $("next").focus();}else{setFeedback("もう一度。ヒントで考え方を確認しよう。","retry");}}
+const rows=q.kind==="sum"?Array.from({length:sumCount},(_,j)=>[$("sum"+j+"a").value.trim().replace(/−/g,"-"),$("sum"+j+"b").value.trim().replace(/−/g,"-")]):null;if(rows&&rows.some(([a,b])=>!R.parseInput(a,b))){setFeedback("各項の係数と根号の中を確認してください。","hint");return;}const missingRadicand=availableSlots().some(id=>$(id).dataset.requested&&!$(id).value.trim());
+if(missingRadicand){setFeedback("根号の中に数を入れよう。根号を使わないときは，その枠で「クリア」を押そう。","hint");return;}
+const assessment=q.kind==="sum"?R.assessSum(q,rows):q.kind==="compare"?R.assessExercise(q,sign):R.assessExercise(q,...values);
+const ok=assessment==="correct";record(ok);if(ok){setFeedback("正解！","correct");finish();if($("style").value==="quick"){newQuestion();setFeedback("正解！ 次の問題","correct");if(q.kind==="compare")$("compare").querySelectorAll("button")[0].focus();else $(q.kind==="sum"?"sum0a":"a").focus();}else $("next").focus();}else{
+ const formGuidance={
+   sum:"根号を簡単にして，同じ根号の項をまとめよう。",
+   simplify:"根号の中に平方数の因数が残っていないか確認しよう。",
+   rationalize:"分子の根号を簡単にして，分子と分母を約分しよう。"
+ };
+ const message=assessment==="equivalent"
+   ?"同じ値です。"+(formGuidance[q.kind]||"根号の簡単化と約分を確認して，最も簡単な形で入力しよう。")
+   :"もう一度。ヒントで考え方を確認しよう。";
+ setFeedback(message,"retry");
+}}
 function hint(){if(done)return;hints++;$("feedback").dataset.state="hint";const first={sum:"それぞれの根号を簡単にして，同じ根号の係数だけをまとめよう。",simplify:"根号の中を平方数×整数に分けよう。",compare:"符号を先に比べ，同符号なら絶対値の2乗を比べよう。負の数どうしは大小が逆。",multiply:"係数どうし，根号の中どうしをかけよう。",divide:"係数を分数にして，根号の中の割り算を考えよう。分母に根号が残るなら有理化。",add:"根号をそれぞれ簡単にして，同じ根号の係数を足そう。",subtract:"根号をそれぞれ簡単にして，同じ根号の係数を引こう。",rationalize:"分子・分母に同じ根号をかけて，分母を整数にしよう。"};if(q.kind==="input"){const [a,b,d]=q.answer;setFeedback("根号の外："+(a===1&&b!==1?"空欄":a===-1&&b!==1?"−":a)+" ／ 根号の中："+(b===1?"空欄":b)+" ／ "+(d===1?"分数なし":"分母："+d),"hint");return;}if(hints===1){setFeedback(first[q.kind],"hint");$("worked").hidden=true;return;}const norm=t=>canonical(R.normalize(t.k,t.n));let s;if(q.kind==="sum"){s=sumMath(q.terms.map(t=>R.normalize(t.k,t.n).slice(0,2)));$("feedback").textContent="各項を簡単にした形。同じ根号の項をまとめよう。";}else if(q.kind==="compare"){const x=q.left,y=q.right;s=mn(x.k*x.k*x.n)+mo("，")+mn(y.k*y.k*y.n);$("feedback").textContent="左と右の絶対値の2乗は次の通り。符号にも注意。";}else if(q.kind==="simplify"){const [a,r]=R.simplify(q.left.n);s=mn(q.left.n)+mo("=")+mn(a*a)+mo("×")+mn(r);$("feedback").textContent="根号の中を次のように分解できる。";}else if(q.kind==="rationalize"){s=fraction(row(term(q.left)+mo("×")+rt(q.right.n)),row(mn(q.right.k)+mo("×")+mn(q.right.n)));$("feedback").textContent="分子・分母に分母の根号をかける。最後に簡単化・約分しよう。";}else{s=norm(q.left)+mo({multiply:"×",divide:"÷",add:"+",subtract:"−"}[q.kind])+row(mo("(")+norm(q.right)+mo(")"));$("feedback").textContent="まず，それぞれの根号を簡単にした形。";}$("worked").innerHTML=math(s);$("worked").hidden=false;}
 for(const k of ["input",...allKinds,"random"]){const o=document.createElement("option");o.value=k;o.textContent=names[k];$("kind").append(o);}for(const id of ["a","b","d"]){$(id).addEventListener("focus",()=>markSlot(id));$(id).addEventListener("input",()=>{if(id==="d")denFresh=false;});}
-for(const key of ["7","8","9","−","4","5","6","削除","1","2","3","次の枠","0","クリア","√","分数"]){const b=document.createElement("button");b.type="button";b.textContent=key;b.dataset.key=key;if(key==="分数"){b.setAttribute("aria-controls","denominator");b.setAttribute("aria-expanded","false");}b.className=key==="次の枠"?"key-next":["削除","クリア"].includes(key)?"key-edit":["−","√","分数"].includes(key)?"key-op":"";b.addEventListener("click",()=>{if(done)return;const slots=availableSlots();if(!slots.includes(focus))markSlot(slots[0]);if(key==="次の枠"){selectSlot(slots[(slots.indexOf(focus)+1)%slots.length]);return;}if(key==="√"){selectSlot(q.kind==="sum"?focus.replace(/a$/,"b"):"b");return;}if(key==="分数"){if(q.kind!=="sum")setFraction(!fractionMode,true);return;}const f=$(focus);if(key==="クリア"){f.value="";if(focus==="d")denFresh=false;}else if(key==="削除"){f.value=f.value.slice(0,-1);if(focus==="d")denFresh=false;}else if(key==="−"){if(focus==="a"||/^sum\d+a$/.test(focus))f.value=f.value.startsWith("−")||f.value.startsWith("-")?f.value.slice(1):"−"+f.value;}else if(f.value.length<f.maxLength){f.value=(denFresh&&focus==="d"?key:f.value+key);if(focus==="d")denFresh=false;}f.focus();updatePreview();scheduleFit();});$("keypad").append(b);}
+for(const key of ["7","8","9","−","4","5","6","削除","1","2","3","次の枠","0","クリア","√","分数"]){const b=document.createElement("button");b.type="button";b.textContent=key;b.dataset.key=key;if(key==="分数"){b.setAttribute("aria-controls","denominator");b.setAttribute("aria-expanded","false");}b.className=key==="次の枠"?"key-next":["削除","クリア"].includes(key)?"key-edit":["−","√","分数"].includes(key)?"key-op":"";b.addEventListener("click",()=>{if(done)return;const slots=availableSlots();if(!slots.includes(focus))markSlot(slots[0]);if(key==="次の枠"){selectSlot(slots[(slots.indexOf(focus)+1)%slots.length]);return;}if(key==="√"){
+ const id=q.kind==="sum"?focus.replace(/a$/,"b"):"b";
+ $(id).dataset.requested="true";
+ selectSlot(id);updatePreview();scheduleFit();return;
+}if(key==="分数"){if(q.kind!=="sum")setFraction(!fractionMode,true);return;}const f=$(focus);if(key==="クリア"){f.value="";delete f.dataset.requested;if(focus==="d")denFresh=false;}else if(key==="削除"){f.value=f.value.slice(0,-1);if(focus==="d")denFresh=false;}else if(key==="−"){if(focus==="a"||/^sum\d+a$/.test(focus))f.value=f.value.startsWith("−")||f.value.startsWith("-")?f.value.slice(1):"−"+f.value;}else if(f.value.length<f.maxLength){f.value=(denFresh&&focus==="d"?key:f.value+key);if(focus==="d")denFresh=false;}f.focus();updatePreview();scheduleFit();});$("keypad").append(b);}
 $("compare").addEventListener("click",e=>{const b=e.target.closest("button[data-sign]");if(b)submit(b.dataset.sign);});$("answer").addEventListener("submit",e=>{e.preventDefault();if(q&&q.kind!=="compare")submit();});$("hint").onclick=hint;$("next").onclick=newQuestion;$("skip").onclick=()=>{if(done)return;record(false);setFeedback("解説： "+names[q.kind]+"の手順を確認しよう。","hint");finish();$("worked").hidden=false;};for(const id of ["kind","level","style"])$(id).onchange=newQuestion;$("learn").onclick=()=>mode("lesson");$("practice").onclick=$("resume").onclick=()=>mode("quiz");$("end").onclick=()=>mode("results");$("home").onclick=()=>mode("stageHome");$("startLearn").onclick=()=>mode("lesson");$("startInput").onclick=$("homeInput").onclick=()=>{inputIndex=0;startStage("input","normal");};function startStage(k,style){$("kind").value=k;$("style").value=style;newQuestion();mode("quiz");}$("startQuick").onclick=()=>startStage("random","quick");$("stageHome").addEventListener("click",e=>{const b=e.target.closest("button[data-stage]");if(b)startStage(b.dataset.stage,"normal");});$("prev").onclick=()=>{if(i>0)i--;lesson();};$("step").onclick=()=>{if($("step").disabled)return;if(i<lessons.length-1){i++;lesson();}else mode("quiz");};$("reset").onclick=()=>{if(!confirm("この画面の学習記録をリセットしますか？"))return;attempts=correct=combo=maxCombo=0;history={};newQuestion();showResults();};$("theme").onclick=()=>{const on=document.body.classList.toggle("fun");$("theme").textContent=on?"FUN":"SIMPLE";$("theme").setAttribute("aria-pressed",String(on));};
 const rules=[
 ["平方根・根号",rt(0)+mo("=")+mn(0),"a > 0 の平方根は正と負の2つ。√a は正の方だけを表す。0の平方根は0だけ。負の数の平方根は実数の範囲にはない。","定義：2乗して a になる数を a の平方根という。a > 0 なら正の数 √a と負の数 −√a はどちらも2乗すると a になる。"],
 ["平方根の2乗",'<msup><mrow><mo>(</mo><msqrt><mi>a</mi></msqrt><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>a</mi>',"a ≧ 0。√a を2乗すると a に戻る。","√a は2乗すると a になる非負の数として定義されている。したがってこの等式は定義から直接成り立つ。"],
-["2乗の平方根",'<msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt>'+mo("=")+mo("|")+mo("a")+mo("|"),"a は任意の実数。a が負のときも答えは非負。","a ≧ 0 なら a 自身が非負で2乗すると a²。a < 0 なら −a が非負で2乗すると a²。どちらの場合も √(a²)=|a|。"],
+["2乗の平方根",'<msqrt><msup><mi>a</mi><mn>2</mn></msup></msqrt>'+mo("=")+mo("|")+"<mi>a</mi>"+mo("|"),"a は任意の実数。a が負のときも答えは非負。","a ≧ 0 なら a 自身が非負で2乗すると a²。a < 0 なら −a が非負で2乗すると a²。どちらの場合も √(a²)=|a|。"],
 ["乗法の性質",'<msqrt><mi>a</mi></msqrt>'+mo("×")+'<msqrt><mi>b</mi></msqrt>'+mo("=")+'<msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt>',"a ≧ 0，b ≧ 0。根号の中どうしをかけられる。","√a と √b はどちらも非負なので，積も非負。積を2乗すると (√a)²(√b)²=ab。ab の非負の平方根は1つに定まるので，√a√b=√(ab)。"],
 ["除法の性質",fraction('<msqrt><mi>a</mi></msqrt>','<msqrt><mi>b</mi></msqrt>')+mo("=")+'<msqrt>'+fraction('<mi>a</mi>','<mi>b</mi>')+'</msqrt>',"a ≧ 0，b > 0。分母は0にできない。","左辺は非負であり，2乗すると a/b になる。非負の平方根は1つなので，左辺は √(a/b) に等しい。"],
 ["根号の簡単化",rt(72)+mo("=")+radical(6,2),"平方数の因数を根号の外に出す。","72=36×2。乗法の性質より √72=√36×√2=6√2。一般に k ≧ 0，a ≧ 0 なら √(k²a)=k√a。"],
@@ -239,9 +262,54 @@ const rules=[
 
 function showRules(on){$("rulesPanel").hidden=!on;$("lessonContent").hidden=on;$("showRules").textContent=on?"学習に戻る":"公式・性質一覧";if(on&&!$("rulesPanel").children.length){for(const [title,formula,desc,proof] of rules){const article=document.createElement("article"),h=document.createElement("h3"),m=document.createElement("div"),p=document.createElement("p"),d=document.createElement("details"),s=document.createElement("summary"),t=document.createElement("p");h.textContent=title;m.className="math";m.innerHTML=math(formula);p.textContent=desc;s.textContent="理由・証明";t.textContent=proof;d.append(s,t);article.append(h,m,p,d);$("rulesPanel").append(article);}}}
 $("showRules").onclick=()=>showRules($("rulesPanel").hidden);
-function updatePreview(){const box=$("inputPreview"),target=$("previewMath");if(!q||q.kind==="compare"){if(!box.hidden)box.hidden=true;return;}if(box.hidden)box.hidden=false;if(q.kind==="sum"){const rows=Array.from({length:sumCount},(_,j)=>[$("sum"+j+"a").value.trim().replace(/−/g,"-"),$("sum"+j+"b").value.trim().replace(/−/g,"-")]);const signature="sum|"+JSON.stringify(rows);if(target.dataset.signature===signature)return;target.dataset.signature=signature;let expr="";for(const [a,b] of rows){if(!a&&!b)continue;const n=a.replace("-",""),negative=a.startsWith("-");if(!/^\d*$/.test(n)||!/^\d*$/.test(b)){target.textContent="入力中";return;}expr+=(negative?mo("−"):expr?mo("+"):"")+(b?(n&&n!=="1"?mn(Number(n)):"")+rt(Number(b)):n?mn(Number(n)):mo("□"));}if(expr)target.innerHTML=math(expr);else target.textContent="未入力";return;}const a=$("a").value.trim().replace(/−/g,"-"),b=$("b").value.trim().replace(/−/g,"-"),d=fractionMode?$("d").value.trim().replace(/−/g,"-"):"1";const signature=[a,b,d,fractionMode].join("|");if(target.dataset.signature===signature)return;target.dataset.signature=signature;if(!a&&!b){target.textContent="未入力";return;}const sign=a.startsWith("-")?mo("−"):"",n=a.replace("-",""),num=sign+(b?(n&&n!=="1"?mn(Number(n)):"")+rt(Number(b)):(n?mn(Number(n)):mo("□")));if(!/^\d*$/.test(n)||!/^\d*$/.test(b)||!/^\d*$/.test(d)){target.textContent="入力中";return;}target.innerHTML=math(fractionMode&&Number(d)!==1?fraction(num,d?mn(Number(d)):mo("□")):num);}
+function previewValues(aId,bId){
+ const read=id=>$(id).value.trim().replace(/−/g,"-");
+ return [read(aId),read(bId),Boolean($(bId).dataset.requested)];
+}
+function previewTerm(a,b,requested){
+ const negative=a.startsWith("-");
+ const coefficient=a.replace(/^-/,"");
+ if(!/^\d*$/.test(coefficient)||!/^\d*$/.test(b))return null;
+ const base=b!==""?rt(Number(b)):requested?"<msqrt>"+mo("□")+"</msqrt>":"";
+ const value=base?(coefficient&&Number(coefficient)!==1?mn(Number(coefficient)):"")+base:coefficient?mn(Number(coefficient)):mo("□");
+ return {negative,value};
+}
+function updatePreview(){
+ const box=$("inputPreview"),target=$("previewMath");
+ if(!q||q.kind==="compare"){box.hidden=true;return;}
+ box.hidden=false;
+ const isSum=q.kind==="sum";
+ const rows=isSum?Array.from({length:sumCount},(_,j)=>previewValues("sum"+j+"a","sum"+j+"b")):[previewValues("a","b")];
+ const d=fractionMode?$("d").value.trim():"1";
+ const signature=JSON.stringify([isSum,rows,d,fractionMode]);
+ if(target.dataset.signature===signature)return;
+ target.dataset.signature=signature;
+ let expression="";
+ for(const [a,b,requested] of rows){
+  if(!a&&!b&&!requested)continue;
+  const term=previewTerm(a,b,requested);
+  if(!term){target.textContent="入力中";return;}
+  expression+=(term.negative?mo("−"):expression?mo("+"):"")+term.value;
+ }
+ if(!/^\d*$/.test(d)){target.textContent="入力中";return;}
+ if(fractionMode&&Number(d)!==1)expression=fraction(expression||mo("□"),d?mn(Number(d)):mo("□"));
+ if(expression)target.innerHTML=math(expression);
+ else target.textContent="未入力";
+}
 $("answer").addEventListener("input",updatePreview);$("answer").addEventListener("click",()=>queueMicrotask(updatePreview));$("answer").addEventListener("focusin",updatePreview);
-function renderRadicals(){for(const mathNode of document.querySelectorAll("math")){if(mathNode.closest(".rl-math-render"))continue;const render=document.createElement("span");render.className="rl-math-render";render.setAttribute("role","math");render.setAttribute("aria-label",mathNode.textContent);function walk(n){const tag=n.localName,el=document.createElement("span");el.className="rl-"+tag;if(["mn","mo","mi","mtext"].includes(tag)){el.textContent=n.textContent;return el;}if(tag==="msqrt"){el.className="rl-root";const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(svg.namespaceURI,"path");svg.setAttribute("aria-hidden","true");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);el.append(svg);const inner=document.createElement("span");inner.className="rl-mrow";for(const child of n.children)inner.append(walk(child));el.append(inner);return el;}if(tag==="mfrac"){el.className="rl-frac";for(const child of n.children){const wrapper=document.createElement("span");wrapper.className="rl-mrow";wrapper.append(walk(child));el.append(wrapper);}return el;}else if(tag==="msup")el.className="rl-sup";else if(tag==="mtable")el.className="rl-table";else if(tag==="mtr")el.className="rl-tr";else el.className="rl-mrow";for(const child of n.children)el.append(walk(child));return el;}for(const child of mathNode.children)render.append(walk(child));mathNode.replaceWith(render);}}
+function renderRadicals(){for(const mathNode of document.querySelectorAll("math")){if(mathNode.closest(".rl-math-render"))continue;const render=document.createElement("span");render.className="rl-math-render";render.setAttribute("role","math");render.setAttribute("aria-label",mathNode.textContent);function walk(n){const tag=n.localName,el=document.createElement("span");el.className="rl-"+tag;if(["mn","mo","mi","mtext"].includes(tag)){el.textContent=n.textContent;return el;}if(tag==="msqrt"){el.className="rl-root";const svg=document.createElementNS("http://www.w3.org/2000/svg","svg"),p=document.createElementNS(svg.namespaceURI,"path");svg.setAttribute("aria-hidden","true");p.setAttribute("fill","none");p.setAttribute("stroke","currentColor");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);el.append(svg);const inner=document.createElement("span");inner.className="rl-mrow";for(const child of n.children)inner.append(walk(child));el.append(inner);return el;}if(tag==="mfrac"){el.className="rl-frac";for(const child of n.children){const wrapper=document.createElement("span");wrapper.className="rl-mrow";wrapper.append(walk(child));el.append(wrapper);}return el;}else if(tag==="msup")el.className="rl-sup";else if(tag==="mtable")el.className="rl-table";else if(tag==="mtr")el.className="rl-tr";else el.className="rl-mrow";for(const child of n.children)el.append(walk(child));return el;}const rootRow=mathNode.firstElementChild;
+const nodes=rootRow?.localName==="mrow"?rootRow.children:mathNode.children;
+let part;
+const continuation=new Set(["+","−","=","×","÷","≠","<",">","≦","≧"]);
+for(const child of nodes){
+ if(!part||(part.lastElementChild?.className!=="rl-mo"&&child.localName==="mo"&&continuation.has(child.textContent))){
+  part=document.createElement("span");
+  part.className="rl-math-part";
+  render.append(part);
+ }
+ part.append(walk(child));
+}
+mathNode.replaceWith(render);}}
 function drawRadicals(){for(const root of document.querySelectorAll(".rl-root,.radical-input")){const svg=root.querySelector(":scope > svg"),p=svg?.querySelector("path"),w=root.clientWidth,h=root.clientHeight;if(!p||w<2||h<2)continue;const fs=parseFloat(getComputedStyle(root).fontSize),pad=parseFloat(getComputedStyle(root).paddingLeft),isInput=root.classList.contains("radical-input"),hook=isInput?pad:Math.min(pad,w*.7),sw=isInput?2.4:Math.max(1.15,fs*.057),top=sw*.65,bottom=h-sw*.8;svg.setAttribute("viewBox","0 0 "+w+" "+h);svg.setAttribute("preserveAspectRatio","none");p.setAttribute("stroke-width",sw);p.setAttribute("d","M "+sw*.65+" "+h*.55+" L "+hook*.22+" "+h*.51+" L "+hook*.52+" "+bottom+" L "+hook+" "+top+" H "+(w-sw*.65));}}
 
 lesson();mode("stageHome");
@@ -251,17 +319,13 @@ function fitMath(){
  for(const box of document.querySelectorAll('.math,.stage-example')){
   if(!box.getClientRects().length)continue;
   const m=box.querySelector('.rl-math-render,math');if(!m)continue;
-  m.style.fontSize='';
-  for(let i=0;i<6;i++){
-   const r=box.getBoundingClientRect(),left=r.left+box.clientLeft,right=left+box.clientWidth;
-   if(right-left<=4)break;
-   const rects=[m,...m.querySelectorAll('span')].filter(e=>e.getClientRects().length).map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0);
-   const lo=Math.min(...rects.map(x=>x.left)),hi=Math.max(...rects.map(x=>x.right));
-   if(lo>=left+1&&hi<=right-1)break;
-   const size=parseFloat(getComputedStyle(m).fontSize),span=Math.max(hi-lo,2*Math.max((left+right)/2-lo,hi-(left+right)/2));
-   const next=Math.max(16,size*Math.min(.95,(right-left-6)/span));
-   if(next>=size)break;
-   m.style.fontSize=next+'px';
+  m.style.fontSize="";
+  const style=getComputedStyle(box);
+  const available=box.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+  const widest=Math.max(0,...Array.from(m.children,part=>part.getBoundingClientRect().width));
+  if(available>4&&widest>available-2){
+   const size=parseFloat(getComputedStyle(m).fontSize);
+   m.style.fontSize=Math.max(16,size*(available-2)/widest)+"px";
   }
  }
  drawRadicals();

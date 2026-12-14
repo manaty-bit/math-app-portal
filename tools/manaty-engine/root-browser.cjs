@@ -5,6 +5,7 @@ const {chromium}=require("playwright");
 const fs=require("node:fs");
 const path=require("node:path");
 const {pathToFileURL}=require("node:url");
+const {assertMathLayout}=require("./math-layout.cjs");
 const screenshotDir=process.env.ROOT_SCREENSHOTS;
 const qaSeed=Number(process.env.QA_SEED||20261212);
 if(!Number.isSafeInteger(qaSeed))throw new Error("QA_SEED must be an integer");
@@ -13,7 +14,7 @@ if(screenshotDir)fs.mkdirSync(screenshotDir,{recursive:true});
 const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
 (async()=>{
  if(!fs.existsSync(app)){console.log("ROOT LAB NOT PRESENT — browser gate not applicable to this branch");return;}
- const browser=await chromium.launch({headless:true});let flows=0,regressions=0,lessonFlows=0,randomFlows=0;
+ const browser=await chromium.launch({headless:true});let flows=0,regressions=0,lessonFlows=0,randomFlows=0,notationFlows=0;
  try{
  for(const [width,height] of [[1366,768],[1920,1080],[1024,768],[768,1024],[390,844],[320,568],[844,390]]){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
@@ -42,7 +43,13 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  async function capture(name){if(screenshotDir){await page.evaluate(()=>document.fonts.ready);await page.screenshot({path:path.join(screenshotDir,`${width}x${height}-${name}.png`),fullPage:true});}}
  await page.locator("#home").click();await layout();await capture("home");await page.locator("#startLearn").click();
  const lessonTotal=await page.evaluate(()=>lessons.length);assert.equal(lessonTotal,50);assert.equal(await page.evaluate(()=>introLessons.length),15);
- for(let j=0;j<lessonTotal;j++){assert.equal(await page.locator("#lessonCount").innerText(),(j+1)+" / "+lessonTotal);assert.equal(await page.locator('#example :is(math,.rl-math-render[role="math"])').count(),1);if([2,3,4,5,12].includes(j)){assert.equal(await page.locator("#lessonAnswer").isVisible(),false);assert.equal(await page.locator("#explanation").isVisible(),false);assert.equal(await page.locator("#step").isEnabled(),false);await page.locator("#lessonReveal").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),true);assert.equal(await page.locator('#lessonAnswer :is(math,.rl-math-render[role="math"])').count(),1);assert.equal(await page.locator("#explanation").isVisible(),true);assert.equal(await page.locator("#step").isEnabled(),true);if(j===5)assert.equal(await page.locator('#lessonAnswer :is(math,.rl-math-render[role="math"])').textContent(),"0");await layout();}await layout();if([0,5,12,49].includes(j))await capture("lesson-"+j);lessonFlows++;if(j<lessonTotal-1)await page.locator("#step").click();}
+ for(let j=0;j<lessonTotal;j++){assert.equal(await page.locator("#lessonCount").innerText(),(j+1)+" / "+lessonTotal);assert.equal(await page.locator('#example :is(math,.rl-math-render[role="math"])').count(),1);if([2,3,4,5,12].includes(j)){assert.equal(await page.locator("#lessonAnswer").isVisible(),false);assert.equal(await page.locator("#explanation").isVisible(),false);assert.equal(await page.locator("#step").isEnabled(),false);await page.locator("#lessonReveal").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),true);assert.equal(await page.locator('#lessonAnswer :is(math,.rl-math-render[role="math"])').count(),1);assert.equal(await page.locator("#explanation").isVisible(),true);assert.equal(await page.locator("#step").isEnabled(),true);const answers={2:"3，−3",3:"2，−2",4:"1，−1",5:"0",12:"3，−3"};
+ assert.equal(await page.locator('#lessonAnswer :is(math,.rl-math-render[role="math"])').textContent(),answers[j]);
+ if(j===12){
+  await layout();
+  assert.equal(await page.locator("#lessonAnswer .rl-root").count(),2);
+  assert.match(await page.locator("#explanation").innerText(),/√3と書いたときは正の方だけ/);
+ }await layout();}await layout();if([0,5,12,49].includes(j))await capture("lesson-"+j);lessonFlows++;if(j<lessonTotal-1)await page.locator("#step").click();}
  await page.locator("#lessonJump").selectOption("0");assert.equal(await page.locator("#lessonCount").innerText(),"1 / "+lessonTotal);assert.match(await page.locator("#lessonPrompt").innerText(),/かけ算/);await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),false);await page.locator("#lessonReveal").click();await page.locator("#prev").click();await page.locator("#step").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),false);await page.locator("#lessonJump").selectOption({label:await page.locator("#lessonJump option").last().textContent()});while(await page.evaluate(()=>i<lessons.length-1))await page.locator("#step").click();await page.locator("#prev").click();assert.equal(await page.locator("#lessonCount").innerText(),(lessonTotal-1)+" / "+lessonTotal);await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#quiz").isVisible(),true);
  for(const kind of ["simplify","compare","multiply","divide","add","subtract","rationalize","sum"]){
  for(const level of ["1","2","3"]){
@@ -140,9 +147,86 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  const seen=new Set();for(let j=0;j<8;j++){seen.add(await page.evaluate(()=>q.kind));await layout();await page.locator("#skip").click();await page.locator("#next").click();randomFlows++;}
  assert.equal(seen.size,8);
  await layout();regressions++;
- await page.locator("#theme").click();await layout();assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ await page.locator("#theme").click();await layout();
+ await page.locator("#kind").selectOption("sum");
+ for(let j=0;j<4;j++){
+  if(j)await page.locator("#addTerm").click();
+  await page.locator("#sum"+j+"a").fill(["123456","-123456","345678","-345678"][j]);
+  await page.locator("#sum"+j+"b").fill(["789012","987654","456789","567891"][j]);
+ }
+ await layout();
+ await assertMathLayout(page,"#previewMath",".rl-math-render");
+ assert.equal(await page.locator("#previewMath .rl-root").count(),4);
+ assert.ok(await page.locator("#previewMath .rl-math-render").evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=(innerWidth===320?22:16)));
+ await capture("long-sum");notationFlows++;
+
+ await page.locator("#kind").selectOption("simplify");
+ await page.locator("#keypad [data-key='√']").click();
+ await layout();
+ assert.equal(await page.locator("#b:focus").count(),1);
+ assert.equal(await page.locator("#previewMath .rl-root").textContent(),"□");
+ const prior=await page.evaluate(()=>attempts);
+ await page.locator("#a").fill("1");
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/根号の中に数/);
+ assert.equal(await page.evaluate(()=>attempts),prior);
+ // A fixed simplification example separates exact value from the required form.
+ await page.evaluate(()=>{q={kind:"simplify",left:{n:12,k:1},answer:[2,3,1]};});
+ await page.locator("#a").fill("");
+ await page.locator("#b").fill("12");
+ await page.locator("#submit").click();
+ assert.match(await page.locator("#feedback").innerText(),/同じ値です/);
+ assert.equal(await page.locator("#next").isEnabled(),false);
+ await page.locator("#a").fill("2");
+ await page.locator("#b").fill("3");
+ await page.locator("#submit").click();
+ assert.equal(await page.locator("#worked .rl-frac").count(),0);
+ await page.locator("#next").click();notationFlows++;
+
+ await page.locator("#kind").selectOption("rationalize");
+ await page.locator("#level").selectOption("3");
+ await page.locator("#keypad [data-key='分数']").click();
+ assert.equal(await page.locator("#d:focus").count(),1);
+ await page.locator("#a").fill("-3");
+ await page.locator("#b").fill("14");
+ await page.locator("#d").fill("16");
+ await page.locator("#hint").click();
+ await page.locator("#hint").click();
+ await layout();
+ await assertMathLayout(page,"#question,#previewMath,#worked",".rl-math-render");
+ assert.equal(await page.locator("#previewMath .rl-frac").count(),1);
+ assert.ok(await page.locator("#d").evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=20));
+ await page.locator("#d").fill("1");
+ await layout();
+ assert.equal(await page.locator("#previewMath .rl-frac").count(),0);
+ await page.locator("#d").fill("16");
+ await capture("fraction-hint");
+ await page.evaluate(()=>{
+  // A compound radicand, nested fraction and parenthesized exponent on a narrow viewport.
+  const root='<msqrt>'+fraction(mn(25)+mo("+")+mn(11),mn(4))+'</msqrt>';
+  const squared='<msup>'+neg(3)+mn(2)+'</msup>';
+  $("worked").innerHTML=math(root+mo("×")+squared+mo("=")+mn(27));
+ });
+ await layout();
+ await assertMathLayout(page,"#worked",".rl-math-render");
+ assert.ok(await page.locator("#worked").evaluate(el=>{
+  const root=el.querySelector(".rl-root"),fraction=root.querySelector(".rl-frac");
+  const [numerator,denominator]=fraction.children;
+  const content=fraction.getBoundingClientRect();
+  const stroke=root.querySelector("path");
+  const lineEnd=stroke.getPointAtLength(stroke.getTotalLength()).matrixTransform(stroke.getScreenCTM());
+  const sup=el.querySelector(".rl-sup");
+  const [base,exponent]=sup.children;
+  return Math.abs(numerator.getBoundingClientRect().bottom-denominator.getBoundingClientRect().top)<=1 &&
+    parseFloat(getComputedStyle(denominator).borderTopWidth)>0 &&
+    lineEnd.x>=content.right-1 && lineEnd.y<content.top &&
+    exponent.getBoundingClientRect().top<base.getBoundingClientRect().top &&
+    [...document.fonts].some(font=>font.family.includes("ML Latin Modern Math")&&font.status==="loaded");
+ }));
+ await capture("compound");notationFlows++;
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  await page.close();
  }
- console.log(JSON.stringify({rootLabCorrectFlows:flows,regressionFlows:regressions,lessonFlows,randomFlows,viewports:7}));
+ console.log(JSON.stringify({rootLabCorrectFlows:flows,regressionFlows:regressions,lessonFlows,randomFlows,notationFlows,viewports:7}));
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});
