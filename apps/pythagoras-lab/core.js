@@ -234,16 +234,16 @@ const stages=[
     "ja": "証明探索",
     "en": "Proof search",
     "level": "X",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["explore","predict"]
   },
   {
     "id": "X02",
     "ja": "証明検証",
     "en": "Proof checking",
     "level": "X",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["explore","predict"]
   }
 ];
 function initial(){return {stageId:"E01",stepId:0,progress:0,parameters:{},playback:"idle",mode:null,theme:"simple",locale:"ja",presentation:false,flipped:false};}
