@@ -9,7 +9,7 @@ function boundary(cursor,direction,max){return clamp(direction>0?Math.floor(curs
 function reduce(s,a,durations){const end=durations.length;
  switch(a.type){
  case 'next':case 'prev':{const target=boundary(s.cursor,a.type==='next'?1:-1,end);if(s.reduced||target===s.cursor)return {...s,cursor:target,target,status:'idle',mode:'manual'};return {...s,target,status:'playing',mode:'manual'}}
- case 'play':{if(s.status==='playing')return s;if(s.status==='paused'&&s.cursor!==s.target)return {...s,status:'playing'};if(s.cursor>=end)return s;return {...s,target:end,status:'playing',mode:'auto'}}
+ case 'play':{if(s.status==='playing')return s;if(s.status==='paused'&&s.cursor!==s.target)return {...s,status:'playing'};const limit=Number.isInteger(a.until)?clamp(a.until,0,end):end;if(s.cursor>=limit)return s;return {...s,target:limit,status:'playing',mode:'auto'}}
  case 'pause':return s.status==='playing'?{...s,status:'paused'}:s;
  case 'reset':return initial(s.speed,s.reduced);
  case 'seek':return Number.isInteger(a.step)&&a.step>=0&&a.step<=end?{...s,cursor:a.step,target:a.step,status:'idle',mode:'manual'}:s;

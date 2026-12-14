@@ -122,8 +122,8 @@ const stages=[
     "ja": "方眼と3つの正方形",
     "en": "Three squares",
     "level": "E",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict"]
   },
   {
     "id": "E02",
