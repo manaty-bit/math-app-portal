@@ -5,6 +5,7 @@ const words={ja:{subtitle:"三平方の定理の世界",dev:"開発中・画面�
 let state=initial();const $=id=>document.getElementById(id);
 function dispatch(action){const old=state;state=reduce(state,action);if(state!==old)render();}
 function button(id,label,active,action){const b=document.createElement('button');b.type='button';b.dataset.id=id;b.textContent=label;b.setAttribute('aria-current',String(active));b.addEventListener('click',()=>dispatch(action));return b;}
+function rootPreview(host,lang){globalThis.PythagorasDiagram.render(host,lang);}
 function render(){
 const stage=stages.find(x=>x.id===state.stageId),idx=stages.indexOf(stage),level=levels.find(x=>x.id===stage.level),t=words[state.locale],lang=state.locale,focus=document.activeElement?.dataset?.id;
 document.documentElement.lang=lang;document.body.classList.toggle('fun',state.theme==='fun');document.body.classList.toggle('presentation',state.presentation);document.querySelector('.layout').classList.toggle('flipped',state.flipped);
@@ -16,6 +17,9 @@ const subset=stages.filter(x=>x.level===level.id);
 $('stageList').replaceChildren(...subset.map(x=>button(x.id,x.id+'  '+x[lang],x.id===stage.id,{type:'stage',id:x.id})));
 $('stagePicker').replaceChildren(...subset.map(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.id+'  '+x[lang];return o}));$('stagePicker').value=stage.id;
 $('stageId').textContent=level[lang]+' / '+stage.id;$('stageTitle').textContent=stage[lang];$('description').textContent=descriptions[idx][lang==='ja'?0:1];$('position').textContent=(idx+1)+' / '+stages.length;$('prev').disabled=idx===0;$('next').disabled=idx===stages.length-1;
+const host=$('diagram');host.querySelectorAll('.geometry-preview,.geometry-warning').forEach(n=>n.remove());$('diagramPlaceholder').hidden=stage.id==='E01';delete host.dataset.labelFailures;
+$('reason').replaceChildren();
+if(stage.id==='E01'){rootPreview(host,lang);$('stepStatus').textContent=lang==='ja'?'図形エンジンの確認用':'Geometry engine preview';}
 if(focus){const target=[...document.querySelectorAll('button[data-id]')].find(b=>b.dataset.id===focus);if(target)target.focus({preventScroll:true});}
 }
 $('home').addEventListener('click',()=>dispatch({type:'home'}));$('theme').addEventListener('click',()=>dispatch({type:'theme'}));$('locale').addEventListener('change',e=>dispatch({type:'locale',value:e.target.value}));$('stagePicker').addEventListener('change',e=>dispatch({type:'stage',id:e.target.value}));$('flip').addEventListener('click',()=>dispatch({type:'flip'}));$('present').addEventListener('click',()=>dispatch({type:'presentation'}));$('prev').addEventListener('click',()=>dispatch({type:'adjacent',delta:-1}));$('next').addEventListener('click',()=>dispatch({type:'adjacent',delta:1}));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.presentation)dispatch({type:'presentation'})});render();
