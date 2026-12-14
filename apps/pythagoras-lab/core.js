@@ -138,8 +138,8 @@ const stages=[
     "ja": "切り貼りパズル",
     "en": "Dissection puzzle",
     "level": "E",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["explore","puzzle"]
   },
   {
     "id": "E04",
