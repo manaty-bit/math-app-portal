@@ -12,5 +12,5 @@ if(step===0){l([u,eq,O('('),N(x.u[0]),O(','),N(x.u[1]),O(')')],'\\vec u=('+x.u.j
 if(step===1){l([u,plus,v,eq,O('('),N(x.sum[0]),O(','),N(x.sum[1]),O(')')],'\\vec u+\\vec v=('+x.sum.join(',')+')')}
 if(step===2)options(target,w,m,['zero','one','always'],guess,onGuess);
 if(step>=3){l([norm(sum),eq,R(O('('),sum,O(')')),dot,R(O('('),sum,O(')'))],'\\|u+v\\|^2=(u+v)\\cdot(u+v)');l([eq,norm(u),plus,norm(v),plus,N(2),u,dot,v],'=\\|u\\|^2+\\|v\\|^2+2u\\cdot v');l([u,dot,v,eq,N(x.dot)],'\\vec u\\cdot\\vec v='+x.dot);l([N(x.sum2),eq,N(x.u2),plus,N(x.v2),O(x.crossTerm<0?'−':'+'),N(Math.abs(x.crossTerm))],x.sum2+'='+x.u2+'+'+x.v2+(x.crossTerm<0?'-':'+')+Math.abs(x.crossTerm));p(x.dot===0?w.orth:w.non);}
-if(step>=4){l([u,O('⊥'),v,O('⇒'),u,dot,v,eq,N(0)],'u\\perp v\\Rightarrow u\\cdot v=0');l([norm(sum),eq,norm(u),plus,norm(v)],'\\|u+v\\|^2=\\|u\\|^2+\\|v\\|^2');}}
+if(step>=4){p(locale==='ja'?'以下は直交する場合の一般式です。':'The following identity applies only in the orthogonal case.');l([u,O('⊥'),v,O('⇒'),u,dot,v,eq,N(0)],'u\\perp v\\Rightarrow u\\cdot v=0');l([norm(sum),eq,norm(u),plus,norm(v)],'\\|u+v\\|^2=\\|u\\|^2+\\|v\\|^2');}}
 root.PythagorasH03View={copy,mount,explain};})(globalThis);
