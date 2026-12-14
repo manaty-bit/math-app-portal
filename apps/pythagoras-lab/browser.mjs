@@ -11,10 +11,13 @@ const sizes=[[320,568],[375,667],[390,844],[844,390],[768,1024],[1024,768],[1366
 const stages=['E01','E02','E03','E04','J01','J02','J03','J04','H01','H02','H03','U01','U02','U03','X01','X02'];
 const report=[],failures=[];
 const fail=(context,error)=>failures.push({context,error:String(error?.message||error)});
-for(const [name,engine] of [['Chromium',chromium],['WebKit',webkit]]){
+const engines=[['Chromium',chromium],['WebKit',webkit]].filter(([name])=>!process.env.QA_ENGINE||name.toLowerCase()===process.env.QA_ENGINE.toLowerCase());
+assert.ok(engines.length,'valid QA_ENGINE');
+const selectedSizes=sizes.filter(([w,h])=>!process.env.QA_SIZE||process.env.QA_SIZE===w+'x'+h);assert.ok(selectedSizes.length,'valid QA_SIZE');
+for(const [name,engine] of engines){
  let browser;
  try{browser=await engine.launch()}catch(e){fail(name+' launch',e);continue}
- try{for(const [width,height] of sizes){
+ try{for(const [width,height] of selectedSizes){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method(),resource:r.resourceType(),hasBody:!!r.postData()}));
  try{
