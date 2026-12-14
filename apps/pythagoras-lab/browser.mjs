@@ -21,7 +21,7 @@ for(const [name,engine] of engines){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method(),resource:r.resourceType(),hasBody:!!r.postData()}));
  try{
- await page.goto(url);await page.locator('#position').waitFor();await page.evaluate(()=>document.fonts.ready);
+ await page.goto(url);await page.locator('#museum').waitFor();await page.evaluate(()=>document.fonts.ready);assert.equal(await page.locator('[data-open-lesson]').count(),16);await page.locator('#museumQuery').fill('Perigal');assert.equal(await page.locator('[data-open-lesson]').count(),1);await page.locator('#museumQuery').fill('');await page.locator('[data-open-lesson="E01"]').click();await page.locator('#position').waitFor();
  const measure=async context=>{
   const m=await page.evaluate(()=>{
    const d=document.querySelector('#diagram'),b=d.getBoundingClientRect();
@@ -34,7 +34,7 @@ for(const [name,engine] of engines){
   if(m.formulaOverflow.length)fail(context,'math overflow: '+m.formulaOverflow.join(' / '));
  };
  for(const locale of ['ja','en']){
- await page.locator('#locale').selectOption(locale);await page.locator('#home').click();
+ await page.locator('#locale').selectOption(locale);await page.locator('#home').click();await page.locator('[data-open-lesson="E01"]').click();
  for(const [i,id] of stages.entries()){
  const prefix=[name,width+'x'+height,locale,id].join('-');
  try{
