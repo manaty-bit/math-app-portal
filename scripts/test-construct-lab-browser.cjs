@@ -24,36 +24,28 @@ module.exports=async function(){
    assert.ok(labelCheck.length>=3&&labelCheck.every(q=>q.pass==='pass'&&q.style==='normal'&&q.gap>=.5*q.height),'measured initial angle labels '+JSON.stringify(labelCheck));
    await select(0);
    await click('compass');
-   if(width===390){
-    const quick=page.locator('#quickUndo');
-    assert.ok(await quick.isVisible(),'contextual undo visible at '+width);
-    assert.ok(await quick.isDisabled(),'empty history');
-    assert.deepEqual(await page.locator('#toolsContext').evaluate(e=>[...e.querySelectorAll('button')].filter(b=>!b.hidden&&getComputedStyle(b).display!=='none').map(b=>b.id)),['lock','circleNow','dockToggle','quickUndo']);
-    const dock=await page.locator('#dockToggle').boundingBox(),undoBox=await quick.boundingBox();
-    assert.ok(Math.abs(dock.y-undoBox.y)<2&&undoBox.x>dock.x,'quick undo beside auxiliary operation at '+width);
-    await click('circleNow');await click('circleNow');
-    assert.ok(await quick.isEnabled());
-    await click('quickUndo');assert.equal(await page.evaluate(()=>shapes.length),1);
-    await click('quickUndo');assert.equal(await page.evaluate(()=>shapes.length),0);
-    assert.ok(await quick.isDisabled());
-    await click('ruler');assert.ok(await quick.isVisible());
-    await click('rulerDraw');await click('quickUndo');assert.equal(await page.evaluate(()=>shapes.length),0);
-    await click('point');assert.ok(!(await quick.isVisible()));
-    await fit();
-    await click('compass');await click('focus');
-    assert.ok(!(await quick.isVisible()),'quick undo hidden in focus layout');
-    assert.ok(await page.locator('#undo').isVisible(),'focus layout exposes original undo');
-    await click('focus');assert.ok(await quick.isVisible());
-   }else{
-    const quick=page.locator('#quickUndo'),undo=page.locator('#undo'),redo=page.locator('#redo');
-    assert.ok(!(await quick.isVisible()),'duplicate undo hidden on desktop '+width);
-    assert.ok(await undo.isVisible()&&await redo.isVisible(),'original desktop controls remain visible');
+   {
+    const undo=page.locator('#undo'),redo=page.locator('#redo');
+    const parent=width===390?'toolsContext':'toolsEdit';
+    assert.equal(await page.locator('#quickUndo').count(),0,'no duplicate undo');
+    assert.equal(await undo.evaluate(e=>e.parentElement.id),parent);
+    assert.equal(await redo.evaluate(e=>e.parentElement.id),parent);
+    assert.ok(await undo.isVisible()&&await redo.isVisible());
+    assert.ok(await undo.isDisabled()&&await redo.isDisabled());
+    if(width===390)assert.deepEqual(await page.locator('#toolsContext').evaluate(e=>[...e.querySelectorAll('button')].filter(b=>!b.hidden&&getComputedStyle(b).display!=='none').map(b=>b.id)),['lock','circleNow','dockToggle','undo','redo']);
     await click('circleNow');await click('circleNow');
     await click('undo');assert.equal(await page.evaluate(()=>shapes.length),1);
     await click('redo');assert.equal(await page.evaluate(()=>shapes.length),2);
     await click('undo');await click('undo');assert.equal(await page.evaluate(()=>shapes.length),0);
-    await click('ruler');assert.ok(!(await quick.isVisible()));
+    assert.ok(await undo.isDisabled());
+    await click('ruler');
+    if(width===390)assert.deepEqual(await page.locator('#toolsContext').evaluate(e=>[...e.querySelectorAll('button')].filter(b=>!b.hidden&&getComputedStyle(b).display!=='none').map(b=>b.id)),['lineKind','rulerDraw','undo','redo']);
     await click('rulerDraw');await click('undo');assert.equal(await page.evaluate(()=>shapes.length),0);
+    await click('point');assert.ok(await undo.isVisible()&&await redo.isVisible(),'history remains available for every drawing tool');
+    if(width===390){
+     await click('focus');assert.equal(await undo.evaluate(e=>e.parentElement.id),'toolsEdit');
+     await click('focus');assert.equal(await undo.evaluate(e=>e.parentElement.id),'toolsContext');
+    }
     await fit();
    }
    await select(0);
