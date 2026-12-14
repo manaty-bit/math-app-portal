@@ -41,7 +41,7 @@ function lexical(text,locale='ja'){
  const out=[];let run=[];
  const flush=()=>{if(!run.length)return;let lead='',trail='';while(run.length&&/^\s+$/.test(run[0]))lead+=run.shift();while(run.length&&/^\s+$/.test(run.at(-1)))trail=run.pop()+trail;
  while(run.length&&/^[,:]$/.test(run.at(-1)))trail=run.pop()+trail;
- const s=run.join(''),meaningful=/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹∠△⊥∽∼≡≦≧≤≥=＝×÷·⋅π∞°‖√]/.test(s)||/[a-zA-Z][+＋−\-\/]/.test(s)||/^(?:[a-zA-Z]|[A-Z]{2,4}|ab|ac|bc|fg|sin|cos|tan|log)(?:\s+(?:[a-zA-Z]|[A-Z]{2,4}|sin|cos|tan|log))*$/.test(s);
+ const s=run.join(''),meaningful=/[₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹∠△⊥∽∼≡≦≧≤≥=＝×÷·⋅π∞°‖√]/.test(s)||/^\d+(?:[a-z]{1,3}|[A-Z]{1,4})$/.test(s)||/[a-zA-Z][+＋−\-\/]/.test(s)||/^(?:[a-zA-Z]|[A-Z]{2,4}|ab|ac|bc|fg|sin|cos|tan|log)(?:\s+(?:[a-zA-Z]|[A-Z]{2,4}|sin|cos|tan|log))*$/.test(s);
  const plain=locale==='en'&&/^(?:a|A|I)$/i.test(s);if(lead)out.push({text:lead});if(s)out.push(meaningful&&!plain?{math:s}:{text:s});if(trail)out.push({text:trail});run=[]};
  for(const t of tokens){if(good(t)||/^\s+$/.test(t))run.push(t);else{flush();out.push({text:t})}}flush();return out;
 }
