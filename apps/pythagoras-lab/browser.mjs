@@ -10,7 +10,9 @@ await mkdir(out,{recursive:true});
 const sizes=[[320,568],[375,667],[390,844],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
 const stages=['E01','E02','E03','E04','J01','J02','J03','J04','H01','H02','H03','U01','U02','U03','X01','X02'];
 const report=[],failures=[];
-const fail=(context,error)=>failures.push({context,error:String(error?.message||error)});
+const checkpoint=async complete=>writeFile(join(out,'results.json'),JSON.stringify({complete,report,failures},null,2));
+await checkpoint(false);
+const fail=(context,error)=>{const message=String(error?.message||error);failures.push({context,error:message});console.error('FAIL '+context+': '+message)};
 const engines=[['Chromium',chromium],['WebKit',webkit]].filter(([name])=>!process.env.QA_ENGINE||name.toLowerCase()===process.env.QA_ENGINE.toLowerCase());
 assert.ok(engines.length,'valid QA_ENGINE');
 const selectedSizes=sizes.filter(([w,h])=>!process.env.QA_SIZE||process.env.QA_SIZE===w+'x'+h);assert.ok(selectedSizes.length,'valid QA_SIZE');
@@ -19,6 +21,7 @@ for(const [name,engine] of engines){
  try{browser=await engine.launch()}catch(e){fail(name+' launch',e);continue}
  try{for(const [width,height] of selectedSizes){
  const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+ page.setDefaultTimeout(6000);page.setDefaultNavigationTimeout(12000);
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method(),resource:r.resourceType(),hasBody:!!r.postData()}));
  try{
  await page.goto(url);await page.locator('#position').waitFor();await page.evaluate(()=>document.fonts.ready);
@@ -36,12 +39,12 @@ for(const [name,engine] of engines){
  for(const locale of ['ja','en']){
  await page.locator('#locale').selectOption(locale);await page.locator('#home').click();
  for(const [i,id] of stages.entries()){
- const prefix=[name,width+'x'+height,locale,id].join('-');
+ const prefix=[name,width+'x'+height,locale,id].join('-');console.log('CHECK '+prefix);
  try{
  assert.ok((await page.locator('#stageId').innerText()).endsWith(id));assert.equal(await page.locator('#diagramPlaceholder').isVisible(),false);assert.equal(await page.locator('#position').innerText(),(i+1)+' / 16');
  await measure(prefix+' initial');
  await page.locator('#theme').click();await measure(prefix+' theme');
- await page.locator('#present').click();await measure(prefix+' presentation');await page.locator('#flip').click();await measure(prefix+' swapped');await page.keyboard.press('Escape');
+ await page.locator('#present').click();await measure(prefix+' presentation');if(await page.locator('#flip').isVisible()){await page.locator('#flip').click();await measure(prefix+' swapped')}else{assert.ok(width<=600&&height>width,'swap unexpectedly hidden');report.push({name,width,height,context:prefix+' swapped',notApplicable:'portrait single-column layout'})}await page.keyboard.press('Escape');
  assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('presentation')),false);
  if(await page.locator('#motionControls').isVisible()){
    let visits=0;while(visits++<20){
@@ -56,14 +59,14 @@ for(const [name,engine] of engines){
    assert.equal(await page.locator('#motionProgress').evaluate(e=>e.value),0);
  }else if(id==='E03'){
    await page.locator('.e03-bar button').first().click();
-   for(let j=0;j<5;j++){const pieces=page.locator('.e03-selects .e03-buttons').first().locator('button');await pieces.nth(j).click();const slots=page.locator('.e03-selects .e03-buttons').last().locator('button');await slots.nth(j).click();await page.waitForTimeout(650)}
-   await measure(prefix+' puzzle');await page.screenshot({path:join(out,prefix+'-end.png'),fullPage:true});
+   for(let j=0;j<5;j++){const pieces=page.locator('.e03-selects .e03-buttons').first().locator('button');await pieces.nth(j).click();const slots=page.locator('.e03-selects .e03-buttons').last().locator('button');await slots.nth(j).click();await page.locator('#stepStatus').filter({hasText:'PIECES '+(j+1)+' / 5'}).waitFor()}
+   assert.equal(await page.locator('#stepStatus').innerText(),'PIECES 5 / 5');await measure(prefix+' puzzle');await page.screenshot({path:join(out,prefix+'-end.png'),fullPage:true});
  }else if(id==='X01'){
    const search=page.locator('[data-research="search"]');for(let j=0;j<10&&await search.isEnabled();j++)await search.click();assert.equal(await page.locator('.research-goal').getAttribute('data-reached'),'true');await page.locator('[data-research="undo"]').click();await measure(prefix+' undo');
  }else if(id==='X02'){
    await page.locator('[data-research="answer0"]').click();assert.equal(await page.locator('[data-research="retry"]').isEnabled(),true);await page.locator('[data-research="retry"]').click();await page.locator('[data-research="next"]').click();await measure(prefix+' next quiz');
  }
- }catch(e){fail(prefix,e)}
+ }catch(e){fail(prefix,e);try{await page.screenshot({path:join(out,prefix+'-failed.png'),fullPage:true,timeout:10000})}catch(screenshotError){fail(prefix+' screenshot',screenshotError)}}finally{await checkpoint(false)}
  if(i<stages.length-1)await page.locator('#next').click();
  }
  }
@@ -74,6 +77,6 @@ for(const [name,engine] of engines){
  }catch(e){fail(name+' '+width+'x'+height,e)}finally{await page.close()}
  }}finally{await browser.close()}
 }
-await writeFile(join(out,'results.json'),JSON.stringify({report,failures},null,2));
+await checkpoint(true);
 console.log(JSON.stringify({measurements:report.length,failures:failures.length,output:out}));
 if(failures.length)process.exitCode=1;

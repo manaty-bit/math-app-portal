@@ -32,3 +32,16 @@ ID案: pythagoras-lab。名称: PYTHAGORAS LAB。説明案（ja）: 三平方の
 ## 再発防止
 
 関連: M01/M02（数式幅・書体・図形ラベル）、U01/U03（図の高さ・開始後画面）、QA03/QA05（登録同期・公開検証）。S01/S02および認定書は対象外。全テスト合格を全体公開合格・形式証明・授業実践済みと表現しない。
+
+## Phase20 追加検査記録
+
+Draft PR #127、head `10ed6b3cc64f34223223750d82e5f201ea9983c5`。CI run 49215928358: Node単体・構文・台帳validate・SEO checkはunitジョブ成功。既存Portal browser smoke test run 49215928258成功。候補Chromium・WebKitは25分のジョブ制限でキャンセル、成果物なし。公開合格ではない。PRはdraft、取得時mergeable=true/unstable、mainから3コミット遅れ。mainと登録は変更しない。
+
+対策: 8サイズ×2エンジンに独立分割（検査条件は維持）、要素操作のタイムアウト6秒、各教材のログと途中結果の保存、縦画面の左右入替は意図的非表示として対象外記録、E03は固定待ちを完了状態の検査へ。新CIは結果確認が必要。実測の失敗は隠さず修正する。
+
+### 掲載候補の準備（未登録・未公開）
+
+- ja: 三平方の定理を、面積から相似、内積、高次元、関数空間、証明探索まで16の教材で体験。
+- en: Explore the Pythagorean theorem in 16 interactive lessons, from area and similarity to inner products, higher dimensions, orthogonal functions, and proof search.
+- zh: 通过16个互动教材探索勾股定理，从面积与相似到内积、高维空间、正交函数和证明探索。（紹介文のみ。アプリUIは日英。中国語UI対応とは表示しない。）
+- `thumbnail-candidate.svg`: 240×135、3:4:5の直角三角形と外側正方形。a青・b緑・c金。文字を使わず線種・形状で直角と正方形を示す。登録前にカードと状態バッジを重ねて実寸確認し、ポータルのlibraryThumbnailへ反映する。現時点では候補ファイルのみ。
