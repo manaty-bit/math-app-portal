@@ -210,8 +210,8 @@ const stages=[
     "ja": "高次元への拡張",
     "en": "Higher dimensions",
     "level": "U",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "U02",
