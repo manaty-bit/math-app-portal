@@ -146,21 +146,84 @@ function exactInput(raw,spec){
  let spec=null,activeSlot=0,mode="practice",stage=0,level=3,q=null,locked=false,usedHint=false,tries=0,correct=0,combo=0,best=0,miss=[],last={},history={},seen={},queue=[];
  try{history=JSON.parse(localStorage.getItem(id+"-v1")||"{}");if(!history||typeof history!=="object")history={}}catch{}
  miss=Object.keys(history).filter(k=>history[k]&&(history[k].needsReview??(history[k].total>history[k].ok))).map(Number).filter(i=>i>=0&&i<bs.length); const save=()=>{try{localStorage.setItem(id+"-v1",JSON.stringify(history))}catch{}};
- function stats(){ $("accuracy").textContent=tries?Math.round(100*correct/tries)+"%":"—";$("combo").textContent=combo;$("best").textContent=best}
- function list(){ $("stages").innerHTML="";bs.forEach((f,i)=>{let b=document.createElement("button");b.textContent=String(i+1).padStart(2,"0")+"　"+f.name+(history[i]?" · "+history[i].ok+"/"+history[i].total:"");b.className=i===stage?"active":"";b.onclick=()=>{stage=i;switchMode(mode==="learn"?"learn":"practice")};$("stages").append(b)});}
- function reset(){tries=correct=combo=best=0;queue=[];stats()}
- function switchMode(m){mode=m;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));$("settings").hidden=m!=="practice"&&m!=="combo"&&m!=="review";$("scopebox").hidden=m!=="combo";$("quiz").hidden=!["practice","combo","review"].includes(m);$("lesson").hidden=m!=="learn";$("experiment").hidden=m!=="explore";$("reference").hidden=m!=="reference";reset();list();if(m==="learn")learn();else if(m==="explore")experiment();else if(m==="reference")reference();else next()}
+ const practice=window.createSequencePracticeV1?.(id,history,$("quiz"),()=>{
+   $("quiz").hidden=true;
+   $("settings").hidden=true;
+   practice.showResults();
+ },()=>switchMode(mode));
+ const actions=$("quiz").querySelector(".actions");
+ const revealButton=practice?.button("解答を見る","practiceReveal",()=>{
+   if(locked||!q)return;
+   practice.reveal();
+   finishAnswer("解答を確認しよう");
+ },actions);
+ const skipButton=practice?.button("スキップ","practiceSkip",()=>{
+   if(locked||!q)return;
+   practice.skip();
+   next();
+ },actions);
+ if(practice){
+   $("hintdialog").addEventListener("close",()=>practice.hintVisibility(false));
+   $("best").parentElement.hidden=true;
+ }
+ function stats(){
+   if(practice){
+    const state=practice.snapshot();
+    $("accuracy").textContent=state.selfRate===null?"—":Math.round(100*state.selfRate)+"%";
+    $("combo").textContent=state.combo;
+    $("best").textContent=state.bestCombo;
+    return;
+   }
+   $("accuracy").textContent=tries?Math.round(100*correct/tries)+"%":"—";$("combo").textContent=combo;$("best").textContent=best}
+ function list(){ $("stages").innerHTML="";bs.forEach((f,i)=>{let b=document.createElement("button");b.textContent=String(i+1).padStart(2,"0")+"　"+f.name+(practice
+   ?(practice.progress(i)?.total?" · "+practice.progress(i).ok+"/"+practice.progress(i).total:"")+(history[i]?" · 旧 "+history[i].ok+"/"+history[i].total:"")
+   :(history[i]?" · "+history[i].ok+"/"+history[i].total:""));b.className=i===stage?"active":"";b.onclick=()=>{stage=i;switchMode(mode==="learn"?"learn":"practice")};$("stages").append(b)});}
+ function reset(){if(practice)practice.start();tries=correct=combo=best=0;queue=[];stats()}
+ function switchMode(m){mode=m;practice?.hideResults();document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.mode===m));$("settings").hidden=m!=="practice"&&m!=="combo"&&m!=="review";$("scopebox").hidden=m!=="combo";$("quiz").hidden=!["practice","combo","review"].includes(m);$("lesson").hidden=m!=="learn";$("experiment").hidden=m!=="explore";$("reference").hidden=m!=="reference";reset();list();if(m==="learn")learn();else if(m==="explore")experiment();else if(m==="reference")reference();else next()}
  function scope(){return [...document.querySelectorAll("#scope input:checked")].map(x=>Number(x.value))}
- function next(){let ids=mode==="combo"?scope().filter(i=>bs[i].level<=level):mode==="review"?[...new Set(miss)]:[stage];if(!ids.length){q=null;locked=true;$("inputNote").textContent="";$("submitted").textContent="";$("topic").textContent=mode==="review"?"復習完了":"出題範囲なし";$("prompt").textContent=mode==="review"?"復習対象はありません。単元別演習に戻って学習を続けよう。":"範囲を選択してください。";$("formula").innerHTML="";$("choices").innerHTML="";$("numericBox").hidden=true;$("feedback").textContent="";$("next").disabled=true;$("hint").disabled=true;return}
- if(!queue.length||queue.some(i=>!ids.includes(i))){queue=shuffle(ids);if(queue.length>1&&queue[queue.length-1]===stage)[queue[queue.length-1],queue[0]]=[queue[0],queue[queue.length-1]]}let i=queue.pop();stage=i;let f=bs[i],n=f.gen();let keys=seen[i]??=new Set(),key=x=>x.formula+x.prompt;for(let k=0;k<35&&keys.has(key(n));k++)n=f.gen();if(keys.has(key(n))){keys.clear();for(let k=0;k<25&&last[i]===key(n);k++)n=f.gen()}keys.add(key(n));last[i]=key(n);q=n;locked=false;usedHint=false;$("submitted").textContent="";$("topic").textContent=names[f.level-1]+"　/　"+f.name;$("prompt").textContent=q.prompt;$("formula").innerHTML=q.formula;$("feedback").textContent="考えてから解答しよう。";$("next").disabled=true;$("hint").disabled=false;$("choices").innerHTML="";shuffle([q.answer,...q.wrong]).forEach(v=>{let b=document.createElement("button");b.className="math";b.innerHTML=v;b.dataset.correct=String(v===q.answer);b.onclick=()=>answer(v,b);$("choices").append(b)});numericUI();list()}
- function answer(v,b){if(locked)return;locked=true;tries++;$("numericSubmit").disabled=true;let ok=v===q.answer;if(ok&&!usedHint){correct++;combo++;best=Math.max(best,combo)}else{combo=0;if(!miss.includes(stage))miss.push(stage)}history[stage]??={ok:0,total:0};history[stage].total++;if(ok&&!usedHint){history[stage].ok++;if(mode==="review"){history[stage].needsReview=false;miss=miss.filter(i=>i!==stage);queue=queue.filter(i=>i!==stage)}}else history[stage].needsReview=true;save();[...$("choices").children].forEach(x=>{x.disabled=true;if(x.dataset.correct==="true")x.classList.add("good");else if(x===b)x.classList.add("bad")});$("feedback").innerHTML="<strong>"+(ok?(usedHint?"正解（ヒント使用）":"正解！"):"正解を確認しよう")+"</strong><br><span class='math'>"+q.answer+"</span><br>"+q.explain+"<details class='solutionSteps'><summary>考え方を確認</summary><p>"+bs[stage].rule+"</p><p>"+q.explain+"</p></details>";$("next").disabled=false;$("hint").disabled=true;stats();list()}
+ function next(){let ids=mode==="combo"?scope().filter(i=>bs[i].level<=level):mode==="review"?(practice?bs.map((_,i)=>i).filter(i=>practice.needsReview(i)):[...new Set(miss)]):[stage];if(!ids.length){if(practice){practice.pause();revealButton.disabled=skipButton.disabled=true;}q=null;locked=true;$("inputNote").textContent="";$("submitted").textContent="";$("topic").textContent=mode==="review"?"復習完了":"出題範囲なし";$("prompt").textContent=mode==="review"?"復習対象はありません。単元別演習に戻って学習を続けよう。":"範囲を選択してください。";$("formula").innerHTML="";$("choices").innerHTML="";$("numericBox").hidden=true;$("feedback").textContent="";$("next").disabled=true;$("hint").disabled=true;return}
+ if(!queue.length||queue.some(i=>!ids.includes(i))){queue=shuffle(ids);if(queue.length>1&&queue[queue.length-1]===stage)[queue[queue.length-1],queue[0]]=[queue[0],queue[queue.length-1]]}let i=queue.pop();stage=i;let f=bs[i],n=f.gen();let keys=seen[i]??=new Set(),key=x=>x.formula+x.prompt;for(let k=0;k<35&&keys.has(key(n));k++)n=f.gen();if(keys.has(key(n))){keys.clear();for(let k=0;k<25&&last[i]===key(n);k++)n=f.gen()}keys.add(key(n));last[i]=key(n);q=n;locked=false;usedHint=false;if(practice){practice.begin(stage);revealButton.disabled=skipButton.disabled=false;stats();}$("submitted").textContent="";$("topic").textContent=names[f.level-1]+"　/　"+f.name;$("prompt").textContent=q.prompt;$("formula").innerHTML=q.formula;$("feedback").textContent="考えてから解答しよう。";$("next").disabled=true;$("hint").disabled=false;$("choices").innerHTML="";shuffle([q.answer,...q.wrong]).forEach(v=>{let b=document.createElement("button");b.className="math";b.innerHTML=v;b.dataset.correct=String(v===q.answer);b.onclick=()=>answer(v,b);$("choices").append(b)});numericUI();list()}
+ function finishAnswer(title){
+   locked=true;
+   $("numericSubmit").disabled=true;
+   $("numericBox").hidden=true;
+   $("choices").hidden=false;
+   [...$("choices").children].forEach(choice=>{
+     choice.disabled=true;
+     choice.classList.toggle("good",choice.dataset.correct==="true");
+   });
+   $("feedback").innerHTML="<strong>"+title+"</strong><br><span class='math'>"+q.answer+"</span><br>"+q.explain+"<details class='solutionSteps'><summary>考え方を確認</summary><p>"+bs[stage].rule+"</p><p>"+q.explain+"</p></details>";
+   $("next").disabled=false;
+   $("hint").disabled=revealButton.disabled=skipButton.disabled=true;
+   stats();
+   list();
+ }
+ function answer(v,b){
+  if(locked)return;
+  if(practice){
+    const ok=v===q.answer;
+    practice.answer(ok,mode==="review");
+    if(!ok){
+      if(b){
+        b.classList.add("bad");
+        b.disabled=true;
+      }
+      $("feedback").textContent="もう一度考えてみよう。ヒントや解答も確認できます。";
+      stats();
+      return;
+    }
+    const row=practice.activeRow();
+    finishAnswer(row.wrong?"正解（再挑戦）":row.hint?"正解（ヒント使用）":"正解！");
+    return;
+  }
+locked=true;tries++;$("numericSubmit").disabled=true;let ok=v===q.answer;if(ok&&!usedHint){correct++;combo++;best=Math.max(best,combo)}else{combo=0;if(!miss.includes(stage))miss.push(stage)}history[stage]??={ok:0,total:0};history[stage].total++;if(ok&&!usedHint){history[stage].ok++;if(mode==="review"){history[stage].needsReview=false;miss=miss.filter(i=>i!==stage);queue=queue.filter(i=>i!==stage)}}else history[stage].needsReview=true;save();[...$("choices").children].forEach(x=>{x.disabled=true;if(x.dataset.correct==="true")x.classList.add("good");else if(x===b)x.classList.add("bad")});$("feedback").innerHTML="<strong>"+(ok?(usedHint?"正解（ヒント使用）":"正解！"):"正解を確認しよう")+"</strong><br><span class='math'>"+q.answer+"</span><br>"+q.explain+"<details class='solutionSteps'><summary>考え方を確認</summary><p>"+bs[stage].rule+"</p><p>"+q.explain+"</p></details>";$("next").disabled=false;$("hint").disabled=true;stats();list()}
  function numericUI(){
  spec=inputSpec(q,bs[stage].name);const on=$("direct").checked&&!!spec&&!locked;$("numericBox").hidden=!on;$("choices").hidden=on;$("inputNote").textContent=$("direct").checked&&!spec?"この問題は選択式で出題します。":"";if(!on)return;
  $("slotLabel").textContent=spec.label;$("slotArea").innerHTML=spec.template.replace(/\{(\d+)\}/g,(_,i)=>'<input class="answerSlot" '+(i==="0"?'id="numericInput"':'')+' data-slot="'+i+'" aria-label="空欄 '+String.fromCharCode(65+Number(i))+'" placeholder="'+String.fromCharCode(65+Number(i))+'" inputmode="none" autocomplete="off" maxlength="18">');activeSlot=0;$("numericSubmit").disabled=false;$("inputError").textContent="";
  const fields=[...$("slotArea").querySelectorAll("input")];fields.forEach((x,i)=>{x.onfocus=()=>{activeSlot=i;fields.forEach(y=>y.classList.toggle("focused",y===x))};x.oninput=()=>{$("inputError").textContent=""};x.onkeydown=e=>{if(e.key==="Enter"&&i<fields.length-1){e.preventDefault();fields[i+1].focus()}}});fields[0].classList.add("focused");
  $("keypad").innerHTML="";["7","8","9","4","5","6","1","2","3","−","0",".","⌫","消去","次の欄"].forEach(key=>{let b=document.createElement("button");b.type="button";b.textContent=key;b.dataset.key=key;b.onclick=()=>{let x=fields[activeSlot];if(key==="次の欄"){activeSlot=(activeSlot+1)%fields.length;fields[activeSlot].focus();return}if(key==="消去")x.value="";else if(key==="⌫")x.value=x.value.slice(0,-1);else if(key==="−")x.value=x.value.startsWith("-")||x.value.startsWith("−")?x.value.slice(1):"-"+x.value;else if(x.value.length<18)x.value+=key;x.focus();$("inputError").textContent=""};$("keypad").append(b)});
  }
- function hint(){if(locked||!q)return;usedHint=true;let f=bs[stage],ex=f.gen();for(let k=0;k<12&&(ex.formula===q.formula&&ex.prompt===q.prompt);k++)ex=f.gen();let same=ex.formula===q.formula&&ex.prompt===q.prompt;$("hintbody").innerHTML="<h3>考え方</h3><p>"+f.rule+"</p>"+(same?"<p>この考え方を使って、自分で問題を解こう。</p>":"<h3>類題</h3><p>"+ex.prompt+"</p><p class='math'>"+ex.formula+"</p><h3>解答・解説</h3><p class='math'>"+ex.answer+"</p><p>"+ex.explain+"</p>");$("hintdialog").showModal()}
+ function hint(){if(locked||!q)return;usedHint=true;if(practice){practice.hint();practice.hintVisibility(true);}let f=bs[stage],ex=f.gen();for(let k=0;k<12&&(ex.formula===q.formula&&ex.prompt===q.prompt);k++)ex=f.gen();let same=ex.formula===q.formula&&ex.prompt===q.prompt;$("hintbody").innerHTML="<h3>考え方</h3><p>"+f.rule+"</p>"+(same?"<p>この考え方を使って、自分で問題を解こう。</p>":"<h3>類題</h3><p>"+ex.prompt+"</p><p class='math'>"+ex.formula+"</p><h3>解答・解説</h3><p class='math'>"+ex.answer+"</p><p>"+ex.explain+"</p>");$("hintdialog").showModal()}
  function learn(){$("lesson").innerHTML="<h2>"+bs[stage].name+"</h2><p class='note'>"+bs[stage].rule+"</p>";let ex=bs[stage].gen();let el=document.createElement("div");el.className="lesson";el.innerHTML="<h3>例題</h3><p>"+ex.prompt+"</p><p class='formula'>"+ex.formula+"</p><details><summary>解答・解説</summary><p class='math'>"+ex.answer+"</p><p>"+ex.explain+"</p></details>";$("lesson").append(el);bs.forEach((f,i)=>{let b=document.createElement("button");b.textContent=f.name;b.style.margin="5px";b.onclick=()=>{stage=i;learn();list()};$("lesson").append(b)});}
  function reference(){$("reference").innerHTML="<h2>公式・解法集</h2>";bs.forEach(f=>{let e=document.createElement("div");e.className="lesson";e.innerHTML="<h3>"+f.name+"</h3><p>"+f.rule+"</p>";$("reference").append(e)})}
  function experiment(){
@@ -173,5 +236,5 @@ function exactInput(raw,spec){
   else if(id==="probability-flow"){e.innerHTML='<h2>状態遷移と確率の変化</h2><div class="controls">'+slider("x","A→B（%）",0,100,30,5)+slider("y","B→A（%）",0,100,20,5)+slider("n","移動回数",0,20,8)+'</div><div id="viz"></div><div id="expl" class="note"></div><button id="sim" style="margin-top:10px">1000回の試行と比較</button><p id="simout" aria-live="polite"></p>';const draw=()=>{let x=val("x")/100,y=val("y")/100,n=val("n"),v=[1];for(let i=0;i<n;i++)v.push((1-x)*v[i]+y*(1-v[i]));$("viz").innerHTML='<svg class="chart" viewBox="0 0 610 145" role="img" aria-label="AとBの状態遷移"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#51676b"/></marker></defs><path d="M155 60 Q305 4 455 60" marker-end="url(#arr)" fill="none" stroke="#51676b" stroke-width="2"/><path d="M455 86 Q305 140 155 86" marker-end="url(#arr)" fill="none" stroke="#51676b" stroke-width="2"/><circle cx="115" cy="73" r="39" fill="#087d70"/><circle cx="495" cy="73" r="39" fill="#d69a35"/><text x="115" y="79" text-anchor="middle" fill="white" font-size="20">A</text><text x="495" y="79" text-anchor="middle" fill="white" font-size="20">B</text><text x="305" y="24" text-anchor="middle">'+Math.round(100*x)+'%</text><text x="305" y="134" text-anchor="middle">'+Math.round(100*y)+'%</text><text x="115" y="128" text-anchor="middle">残留 '+Math.round(100*(1-x))+'%</text><text x="495" y="128" text-anchor="middle">残留 '+Math.round(100*(1-y))+'%</text></svg>'+plot(v,v.map(p=>1-p));$("expl").textContent="p₀=1。pₙ₊₁="+(1-x).toFixed(2)+"pₙ+"+y.toFixed(2)+"(1−pₙ)。"+n+"回後のAの確率 "+(100*v[n]).toFixed(2)+"%。"+(x+y===0?"移動なし。":x+y===2?"交互に移動し、確率は収束しない。":"定常確率 A="+(100*y/(x+y)).toFixed(2)+"%。");$("simout").textContent="";return v[n]};e.querySelectorAll("input").forEach(x=>x.oninput=draw);$("sim").onclick=()=>{let x=val("x")/100,y=val("y")/100,n=val("n"),p=draw(),count=0;for(let j=0;j<1000;j++){let a=true;for(let i=0;i<n;i++){if(Math.random()<(a?x:y))a=!a}if(a)count++}$("simout").textContent="理論値 "+(p*100).toFixed(2)+"%／実験値 "+(count/10).toFixed(1)+"%（独立1000試行）"};draw();extraExperiment(e,id)}
   else{e.innerHTML='<h2>帰納法の論理を操作する</h2><p>P(1) と P(k)⇒P(k+1) の2条件を切り替える。</p><div class="controls"><label><input type="checkbox" id="base" checked>最初の場合を確認</label><label><input type="checkbox" id="link" checked>すべてのつながりを確認</label><button id="run" class="primary">次へ進む</button><button id="restart">リセット</button></div><div id="viz"></div><div id="expl" class="note"></div>';let step=0;const draw=()=>{let base=$("base").checked,link=$("link").checked;let n=base?Math.min(step+1,link?9:4):0;$("viz").innerHTML='<svg class="chart" viewBox="0 0 610 180" role="img" aria-label="帰納法の連鎖">'+Array.from({length:9},(_,i)=>'<g transform="translate('+(35+i*65)+' 135) rotate('+(i<n?55:0)+')"><rect x="-10" y="-85" width="20" height="85" rx="4" fill="'+(i<n?'#7753a6':'#aeb9b8')+'"/></g><text x="'+(35+i*65)+'" y="163" text-anchor="middle">'+(i+1)+'</text>').join("")+'</svg>';$("expl").textContent=!base?"最初の場合がないため、連鎖は始まらない。":!link?"途中の含意が保証されないため、全自然数の成立は結論できない。":n===9?"P(1) と任意のkでの含意から、全自然数について成立する。有限個のドミノは説明用の模型。":"確認済みの命題から次の命題を導く。"};$("run").onclick=()=>{step=Math.min(step+1,8);draw()};$("restart").onclick=()=>{step=0;draw()};e.querySelectorAll("input").forEach(x=>x.onchange=()=>{step=0;draw()});draw();extraExperiment(e,id)}
  }
- $("scope").innerHTML=bs.map((f,i)=>'<label><input type="checkbox" value="'+i+'" checked>'+f.name+'</label>').join("");$("level").onchange=()=>{level=Number($("level").value);if(mode==="combo"){reset();next()}};$("scope").onchange=()=>{if(mode==="combo"){reset();next()}};$("scopeAll").onclick=()=>{$("scope").querySelectorAll("input").forEach(x=>x.checked=true);reset();next()};$("scopeNone").onclick=()=>{$("scope").querySelectorAll("input").forEach(x=>x.checked=false);reset();next()};$("direct").onchange=()=>{if(q&&!locked&&$("choices").children.length)numericUI()};$("numericBox").onsubmit=e=>{e.preventDefault();if(!spec||locked)return;let fields=[...$("slotArea").querySelectorAll("input")],raw=fields.map(x=>x.value);let result=exactInput(raw,spec);if(!result.valid){$("inputError").textContent="すべての空欄に有効な数を入力してください。分母は0にできません。";return}$("submitted").textContent="あなたの解答："+raw.join(" ／ ");$("numericBox").hidden=true;$("choices").hidden=false;answer(result.ok?q.answer:"__incorrect__",null)};$("next").onclick=next;$("hint").onclick=hint;$("closehint").onclick=()=>$("hintdialog").close();document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));switchMode("practice");
+ $("scope").innerHTML=bs.map((f,i)=>'<label><input type="checkbox" value="'+i+'" checked>'+f.name+'</label>').join("");$("level").onchange=()=>{level=Number($("level").value);if(mode==="combo"&&!$("quiz").hidden){reset();next()}};$("scope").onchange=()=>{if(mode==="combo"&&!$("quiz").hidden){reset();next()}};$("scopeAll").onclick=()=>{$("scope").querySelectorAll("input").forEach(x=>x.checked=true);reset();next()};$("scopeNone").onclick=()=>{$("scope").querySelectorAll("input").forEach(x=>x.checked=false);reset();next()};$("direct").onchange=()=>{if(q&&!locked&&$("choices").children.length)numericUI()};$("numericBox").onsubmit=e=>{e.preventDefault();if(!spec||locked)return;let fields=[...$("slotArea").querySelectorAll("input")],raw=fields.map(x=>x.value);let result=exactInput(raw,spec);if(!result.valid){$("inputError").textContent="すべての空欄に有効な数を入力してください。分母は0にできません。";return}$("submitted").textContent="あなたの解答："+raw.join(" ／ ");if(!practice){$("numericBox").hidden=true;$("choices").hidden=false;}answer(result.ok?q.answer:"__incorrect__",null)};$("next").onclick=next;$("hint").onclick=hint;$("closehint").onclick=()=>$("hintdialog").close();document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>switchMode(b.dataset.mode));switchMode("practice");
 })();

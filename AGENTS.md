@@ -7,7 +7,7 @@
 
 - FIG-LABEL v1.1 also requires geometric placement of vertex/point names, intersections, axes/ticks/coordinates, curve and function labels, arcs/regions/3D, mathematical marks/dimensions, and chart labels/legends.
 
-## Phase 4 共通仕様と再発防止
+## 共通仕様と再発防止
 
 - [共通仕様](docs/standards.md)と[演習結果](docs/exercise-results.md)を読み、承認済み規則・実装案・個別仕様を区別する。
 - [再発防止](docs/known-mistakes.md)から関連IDをPRに記載する。新たな失敗は原因・期待する設計・修正・検証・対象・再発防止を追記する。
@@ -15,3 +15,5 @@
 - 仕様変更は[決定記録](docs/decision-log.md)へ。README、FIG-LABEL、サムネイル規定、quality-gateを正本として重複を避ける。
 - 今回のPhase 4では掲載区分・順位を維持し、専用ブランチとDraft PRを使用。mainへのマージと本番公開は教員承認後。全テストの失敗・未確認を報告する。4-Cは4-Bの公開後検証を終えてから着手し、別Draft PRで承認を待つ。
 - 認定・賞状を実装する前に [課題達成認定書 v1](docs/achievement-certificates.md) を参照する。認定条件の変更と既存教材への採用は教材ごとにレビューする。
+
+- [演習エンジン適合台帳](docs/qa/phase5-practice-inventory.md)で採点単位と既存仕様を照合する。接続先を版で固定し、候補と公開版を区別する。
