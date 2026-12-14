@@ -96,11 +96,11 @@
 }
 
 
-/* Quick undo is available beside the active tool on all viewports. */
-#toolsContext #quickUndo:not([hidden]) { display: inline-flex; flex-shrink: 0; }
-#toolsContext #quickUndo svg { flex: none; }
+/* Quick undo is needed only while the compact workspace hides the original undo in settings. */
+#toolsContext #quickUndo { display: none; }
 @media (max-width: 760px), (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
-  #toolsContext #quickUndo:not([hidden]) { min-height: 44px; min-width: 44px; }
+  body:not(.focus) #toolsContext #quickUndo:not([hidden]) { display: inline-flex; flex-shrink: 0; min-height: 44px; min-width: 44px; }
+  #toolsContext #quickUndo svg { flex: none; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
   body:not(.focus) #tools #toolsContext:has(#quickUndo:not([hidden])) { flex-wrap: wrap; padding-right: 0; }
