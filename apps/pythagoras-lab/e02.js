@@ -11,7 +11,7 @@ function build(a,b){if(![a,b].every(x=>Number.isFinite(x)&&x>0)||!Number.isFinit
  const before=A.map(pose),after=B.map(pose),polys=poses=>poses.map(q=>anim.rigidFrame(base,q,q,0));
  return {a,b,L,base,before,after,triBefore:polys(before),triAfter:polys(after),central:[[a,0],[L,a],[b,L],[0,b]],remaining:[[[0,0],[a,0],[a,a],[0,a]],[[a,a],[L,a],[L,L],[a,L]]],outer:[[0,0],[L,0],[L,L],[0,L]]};
 }
-function model(index){if(!cases[index])throw RangeError('example');return build(...cases[index])}
+function model(index){if(index?.kind==='comparison'){if(!Number.isFinite(index.a)||!Number.isFinite(index.b)||index.a<=0||index.b<=0)throw RangeError('comparison legs');return build(index.a,index.b);}if(!cases[index])throw RangeError('example');return build(...cases[index])}
 function pieces(x,cursor,offset){return x.before.map((q,i)=>{const b=x.after[i],end={x:b.x+offset[0],y:b.y+offset[1],angle:b.angle};return anim.rigidFrame(x.base,q,end,Math.max(0,Math.min(1,cursor-2-i)))})}
 return {predictionStep,durations,cases,defaultIndex,validGuess,allowed,playTarget,indexFor,build,model,pieces};
 });
