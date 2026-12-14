@@ -93,3 +93,9 @@ QUAD LABはポータルの `phase5/quad-practice`。演習と学習、旧キー�
 - 2026-12-14 JST。最新mainとの合成検査、差分検査、PR CIを通過後、test1 #11（5daf8cc）、ポータル #126（c24450d）を公開。Pages実行 49215961121・49215967715 は成功。
 - 公開資産と承認済み候補を比較し、LOG LAB・QUAD LABの4画面ブラウザ検査と既存の数学検算を実施。両教材のPractice V1適合をAへ更新。配信中の公開区分と掲載順位を確認。実機・読み上げは未検証。
 - Phase 5-A-4は TWIN CIPHER と BALANCE LAB の専用ブランチを独立管理する。公開後検証が終わるまで両教材の台帳はC。続きは各教材の `PRACTICE.md` を参照。
+
+## Phase 5-A-4 公開と Phase 5-A-5 再開
+
+- 2026-12-14 JST。台帳 PR #128（52c0be9）、TWIN CIPHER #9（a2dccec）、BALANCE LAB #13（ee43e33）を公開。Pages 49236668892・49236618603・49236612601 は成功。台帳差分は別の非掲載公開と競合しないことを確認。
+- 2教材の配信HTML・Practice V1とBALANCEのランダム資産を照合。配信資産をChromiumで実行し、コンボ・結果・既存の賞状／競技／履歴の回帰を確認。限定した適用範囲でAへ。実機は未検証。
+- CALC STUDIOを先に検証し、TRIG BLOOMを別リポジトリ・別Draftで管理する。
