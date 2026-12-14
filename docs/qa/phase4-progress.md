@@ -69,3 +69,6 @@
 
 - PR #122の候補 `9870c42`、統合前main `c9808c8`、CI 49182133615／49182133617に競合・失敗なし。main `90b5934`、Pages 49183711652。配信されたHTML・core・フォント・ロゴ・台帳を照合し、ROOT LABのβ／掲載優先度35を確認。
 - Phase 5-Aのブランチは `phase5/sequence-practice`。現行4教材は同一 `apps/sequence-suite/shared.js` と個別HTML。SEQUENCE LABだけでPractice V1（既存の純粋セッション・時間計測）への接続を先に検証。既存の4択・数学入力・試行・テーマ別範囲・総合ランダム・類題・公式を維持し、旧 `<教材ID>-v1` は読取りのみ。初回試験では3画面の代表と3教材の旧経路を含む12画面が通過。次は3教材の接続、旧保存キーの実値と指定形式を含む回帰、公開版ROOTの確認。
+- ROOT LABの公開資産でChromium 7画面・630遷移が通過。320px、平方根の導入、負号と0、根号・分数、途中式、指定形、既存ランダムとSIMPLE/FUN。実機Safari／Android Chrome、拡大、読み上げは未検証。
+- 代表通過後、RECURSION LAB・PROBABILITY FLOW・INDUCTION LABを個別HTMLから同じPractice V1へ接続。横844pxを加え4教材×4画面でヒント・再挑戦・解答・スキップ・未完了・旧保存・再開始を確認。旧版の賞状や他教材の本番動作には接続していない。
+- 公開カタログの26教材を [適合台帳](phase5-practice-inventory.md) で分類。ROOTの総合認定12問を承認済み、単元別の配分と数列4教材の認定を提案として記録。認定書実装はPhase 5-C。次は候補のDraft CIと教員確認。
