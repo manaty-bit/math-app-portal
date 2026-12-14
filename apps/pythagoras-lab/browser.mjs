@@ -31,6 +31,7 @@ for(const [name,engine] of engines){
    return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,diagramWidth:Math.round(b.width),diagramHeight:Math.round(b.height),pageHeight:document.documentElement.scrollHeight,navBottom:Math.round(document.querySelector('.bottom').getBoundingClientRect().bottom),motionBottom:document.querySelector('#motionControls').getClientRects().length?Math.round(document.querySelector('#motionControls').getBoundingClientRect().bottom):null,svgHeight:Math.round(d.querySelector('svg')?.getBoundingClientRect().height||0),dockInsideExplain:document.querySelector('.explain').contains(document.querySelector('#motionControls')),labelFailures:d.dataset.labelFailures||'',formulaOverflow:[...document.querySelectorAll('#reason .math-block')].filter(el=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('math')].some(m=>{const b=m.getBoundingClientRect(),r=el.getBoundingClientRect();return b.width>r.width+1||b.left<r.left-1||b.right>r.right+1})).map(el=>el.dataset.tex||el.textContent),intrinsicOverflow:[...document.querySelectorAll('main,header,main *,header *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1&&!el.closest('svg')).slice(0,20).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',w:el.clientWidth,scroll:el.scrollWidth})),overflowElements:[...document.querySelectorAll('main *,header *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(el).position!=='absolute'&&!el.closest('svg')}).slice(0,12).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)})),fonts:document.fonts.check('16px "Latin Modern Math"'),loadedFonts:[...document.fonts].map(f=>({family:f.family,status:f.status})),lang:document.documentElement.lang};
   });
   report.push({name,width,height,context,...m});
+  const banned=await page.locator('#reason math, #description math').allTextContents();assert.ok(banned.every(s=>!s.includes(String.fromCodePoint(0x2194))),'no double-headed comparison arrow');
   if(m.documentWidth>m.viewport+1)fail(context,'document horizontal overflow '+m.documentWidth+'/'+m.viewport+' '+JSON.stringify(m.overflowElements)+' intrinsic '+JSON.stringify(m.intrinsicOverflow));if(!m.loadedFonts.some(f=>f.family.replaceAll('"','')==='Latin Modern Math'&&f.status==='loaded'))fail(context,'local math font not loaded');
   if(!(m.diagramWidth>0&&m.diagramHeight>0))fail(context,'missing diagram');if(!m.dockInsideExplain)fail(context,'progress dock not in explanation panel');if(width>=1200&&height>=680&&context.includes('-H01 ')&&m.svgHeight<250)fail(context,'cosine diagram too small '+m.svgHeight);
   if(width>=1200&&height>=680){if(m.navBottom>height+1||m.motionBottom!==null&&m.motionBottom>height+1)fail(context,'school PC navigation below viewport: '+m.navBottom+'/'+m.motionBottom+'/'+height);if(m.svgHeight>0&&m.svgHeight<135)fail(context,'school PC diagram too small: '+m.svgHeight)}
@@ -55,6 +56,20 @@ for(const [name,engine] of engines){
      await page.locator('#motionNext').click();await measure(prefix+' '+(await page.locator('#stepStatus').innerText()));
    }
    assert.ok(visits<20,'progress ended');
+   if(id==='E01'||id==='E02'){
+     const tex=await page.locator('#reason .math-block').evaluateAll(xs=>xs.map(x=>x.dataset.tex));
+     assert.ok(tex.includes('c^2=(a+b)^2-4\\times\\frac{ab}{2}'),'general left area');
+     assert.ok(tex.includes('a^2+b^2=(a+b)^2-4\\times\\frac{ab}{2}'),'general right area');
+     assert.ok(tex.includes('a^2+b^2=c^2'),'general conclusion');
+     if(id==='E02'){
+       await page.locator('#motionPrev').click();
+       const sample=await page.locator('#reason .math-block').evaluateAll(xs=>xs.map(x=>x.dataset.tex));
+       assert.ok(sample.includes('3^2+4^2=25'),'numerical example before general proof');
+       await page.locator('#motionNext').click();
+     }
+   }
+   if(id==='E04')assert.equal(await page.locator('#reason details').getAttribute('open'),'','general algebra visible by default');
+   if(id==='H01'){const tex=await page.locator('#reason .math-block').evaluateAll(xs=>xs.map(x=>x.dataset.tex));assert.ok(tex.includes('c^2=(b-a\\cos C)^2+(a\\sin C)^2'),'cosine law general derivation');}
    if(id==='X03'){const norms=page.locator('.norm-choices button');assert.equal(await norms.count(),3);await norms.nth(1).click();assert.equal(await norms.nth(1).getAttribute('aria-pressed'),'true');await measure(prefix+' L1 norm');await norms.nth(2).click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await measure(prefix+' max norm');await page.locator('#theme').click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await norms.first().click();}
    if(id==='U01'||id==='U02'||id==='U03'){
      const range=id==='U01'?page.locator('.u01-n input'):id==='U02'?page.locator('.u02-controls input').nth(1):page.locator('.u03-range input');
@@ -73,7 +88,7 @@ for(const [name,engine] of engines){
  }else if(id==='E03'){
    await page.locator('.e03-bar button').first().click();
    for(let j=0;j<5;j++){const pieces=page.locator('.e03-selects .e03-buttons').first().locator('button');await pieces.nth(j).click();const slots=page.locator('.e03-selects .e03-buttons').last().locator('button');await slots.nth(j).click();await page.locator('#stepStatus').filter({hasText:'PIECES '+(j+1)+' / 5'}).waitFor()}
-   assert.equal(await page.locator('#stepStatus').innerText(),'PIECES 5 / 5');await measure(prefix+' puzzle');await page.screenshot({path:join(out,prefix+'-end.png'),fullPage:true});
+   assert.equal(await page.locator('#stepStatus').innerText(),'PIECES 5 / 5');assert.equal(await page.locator('#reason h3').count(),1,'general dissection proof');await measure(prefix+' puzzle');await page.screenshot({path:join(out,prefix+'-end.png'),fullPage:true});
  }else if(id==='X01'){
    const search=page.locator('[data-research="search"]');for(let j=0;j<10&&await search.isEnabled();j++)await search.click();assert.equal(await page.locator('.research-goal').getAttribute('data-reached'),'true');await page.locator('[data-research="undo"]').click();await measure(prefix+' undo');
  }else if(id==='X02'){
