@@ -8,7 +8,7 @@ const url=process.env.PYTHAGORAS_URL||'http://127.0.0.1:8767/apps/pythagoras-lab
 const out=process.env.QA_ARTIFACTS||'/tmp/pythagoras-evidence';
 await mkdir(out,{recursive:true});
 const sizes=[[320,568],[375,667],[390,844],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
-const stages=['E01','E02','E03','E04','J01','J02','J03','J04','H01','H02','H03','U01','U02','U03','X01','X02'];
+const stages=['E01','E02','E03','E04','J01','J02','J03','J04','H01','H02','H03','U01','U02','U03','X01','X02','X03'];
 const report=[],failures=[];
 const checkpoint=async complete=>writeFile(join(out,'results.json'),JSON.stringify({complete,report,failures},null,2));
 await checkpoint(false);
@@ -28,11 +28,11 @@ for(const [name,engine] of engines){
  const measure=async context=>{
   const m=await page.evaluate(()=>{
    const d=document.querySelector('#diagram'),b=d.getBoundingClientRect();
-   return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,diagramWidth:Math.round(b.width),diagramHeight:Math.round(b.height),pageHeight:document.documentElement.scrollHeight,navBottom:Math.round(document.querySelector('.bottom').getBoundingClientRect().bottom),motionBottom:document.querySelector('#motionControls').getClientRects().length?Math.round(document.querySelector('#motionControls').getBoundingClientRect().bottom):null,svgHeight:Math.round(d.querySelector('svg')?.getBoundingClientRect().height||0),labelFailures:d.dataset.labelFailures||'',formulaOverflow:[...document.querySelectorAll('#reason .math-block')].filter(el=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('math')].some(m=>{const b=m.getBoundingClientRect(),r=el.getBoundingClientRect();return b.width>r.width+1||b.left<r.left-1||b.right>r.right+1})).map(el=>el.dataset.tex||el.textContent),intrinsicOverflow:[...document.querySelectorAll('main,header,main *,header *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1&&!el.closest('svg')).slice(0,20).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',w:el.clientWidth,scroll:el.scrollWidth})),overflowElements:[...document.querySelectorAll('main *,header *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(el).position!=='absolute'&&!el.closest('svg')}).slice(0,12).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)})),fonts:document.fonts.check('16px "Latin Modern Math"'),loadedFonts:[...document.fonts].map(f=>({family:f.family,status:f.status})),lang:document.documentElement.lang};
+   return {viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,diagramWidth:Math.round(b.width),diagramHeight:Math.round(b.height),pageHeight:document.documentElement.scrollHeight,navBottom:Math.round(document.querySelector('.bottom').getBoundingClientRect().bottom),motionBottom:document.querySelector('#motionControls').getClientRects().length?Math.round(document.querySelector('#motionControls').getBoundingClientRect().bottom):null,svgHeight:Math.round(d.querySelector('svg')?.getBoundingClientRect().height||0),dockInsideExplain:document.querySelector('.explain').contains(document.querySelector('#motionControls')),labelFailures:d.dataset.labelFailures||'',formulaOverflow:[...document.querySelectorAll('#reason .math-block')].filter(el=>el.scrollWidth>el.clientWidth+1||[...el.querySelectorAll('math')].some(m=>{const b=m.getBoundingClientRect(),r=el.getBoundingClientRect();return b.width>r.width+1||b.left<r.left-1||b.right>r.right+1})).map(el=>el.dataset.tex||el.textContent),intrinsicOverflow:[...document.querySelectorAll('main,header,main *,header *')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1&&!el.closest('svg')).slice(0,20).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',w:el.clientWidth,scroll:el.scrollWidth})),overflowElements:[...document.querySelectorAll('main *,header *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&getComputedStyle(el).position!=='absolute'&&!el.closest('svg')}).slice(0,12).map(el=>({tag:el.tagName,id:el.id,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)})),fonts:document.fonts.check('16px "Latin Modern Math"'),loadedFonts:[...document.fonts].map(f=>({family:f.family,status:f.status})),lang:document.documentElement.lang};
   });
   report.push({name,width,height,context,...m});
   if(m.documentWidth>m.viewport+1)fail(context,'document horizontal overflow '+m.documentWidth+'/'+m.viewport+' '+JSON.stringify(m.overflowElements)+' intrinsic '+JSON.stringify(m.intrinsicOverflow));if(!m.loadedFonts.some(f=>f.family.replaceAll('"','')==='Latin Modern Math'&&f.status==='loaded'))fail(context,'local math font not loaded');
-  if(!(m.diagramWidth>0&&m.diagramHeight>0))fail(context,'missing diagram');
+  if(!(m.diagramWidth>0&&m.diagramHeight>0))fail(context,'missing diagram');if(!m.dockInsideExplain)fail(context,'progress dock not in explanation panel');if(width>=1200&&height>=680&&context.includes('-H01 ')&&m.svgHeight<250)fail(context,'cosine diagram too small '+m.svgHeight);
   if(width>=1200&&height>=680){if(m.navBottom>height+1||m.motionBottom!==null&&m.motionBottom>height+1)fail(context,'school PC navigation below viewport: '+m.navBottom+'/'+m.motionBottom+'/'+height);if(m.svgHeight>0&&m.svgHeight<135)fail(context,'school PC diagram too small: '+m.svgHeight)}
   if(m.labelFailures)fail(context,'label placement: '+m.labelFailures);
   if(m.formulaOverflow.length)fail(context,'math overflow: '+m.formulaOverflow.join(' / '));
@@ -42,7 +42,7 @@ for(const [name,engine] of engines){
  for(const [i,id] of stages.entries()){
  const prefix=[name,width+'x'+height,locale,id].join('-');console.log('CHECK '+prefix);
  try{
- assert.ok((await page.locator('#stageId').innerText()).endsWith(id));assert.equal(await page.locator('#diagramPlaceholder').isVisible(),false);assert.equal(await page.locator('#position').innerText(),(i+1)+' / 16');
+ assert.ok((await page.locator('#stageId').innerText()).endsWith(id));assert.equal(await page.locator('#diagramPlaceholder').isVisible(),false);assert.equal(await page.locator('#position').innerText(),(i+1)+' / '+stages.length);
  await measure(prefix+' initial');
  await page.locator('#theme').click();await measure(prefix+' theme');
  await page.locator('#present').click();await measure(prefix+' presentation');if(await page.locator('#flip').isVisible()){await page.locator('#flip').click();await measure(prefix+' swapped')}else{assert.ok(width<=600&&height>width,'swap unexpectedly hidden');report.push({name,width,height,context:prefix+' swapped',notApplicable:'portrait single-column layout'})}await page.keyboard.press('Escape');
@@ -50,11 +50,12 @@ for(const [name,engine] of engines){
  if(await page.locator('#motionControls').isVisible()){
    let visits=0;while(visits++<20){
      const options=page.locator('#reason .prediction-options button');
-     if(await options.count()&&await page.locator('#motionNext').isDisabled()){await options.last().click();assert.equal(await page.locator('#motionNext').isDisabled(),false)}
+     if(await options.count()&&await page.locator('#motionNext').isDisabled()){assert.ok(await page.locator('#predictionCue').isVisible(),'prediction prompt visible');await page.locator('#predictionJump').click();assert.ok(await options.first().evaluate(el=>el===document.activeElement),'focus guided to prediction');await options.last().click();assert.equal(await page.locator('#motionNext').isDisabled(),false);assert.equal(await page.locator('#predictionCue').isVisible(),false)}
      if(await page.locator('#motionNext').isDisabled())break;
      await page.locator('#motionNext').click();await measure(prefix+' '+(await page.locator('#stepStatus').innerText()));
    }
    assert.ok(visits<20,'progress ended');
+   if(id==='X03'){const norms=page.locator('.norm-choices button');assert.equal(await norms.count(),3);await norms.nth(1).click();assert.equal(await norms.nth(1).getAttribute('aria-pressed'),'true');await measure(prefix+' L1 norm');await norms.nth(2).click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await measure(prefix+' max norm');await page.locator('#theme').click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await norms.first().click();}
    if(id==='U01'||id==='U02'||id==='U03'){
      const range=id==='U01'?page.locator('.u01-n input'):id==='U02'?page.locator('.u02-controls input').nth(1):page.locator('.u03-range input');
      if(id==='U03'){for(let j=0;j<3;j++)await page.locator('#motionPrev').click()}
