@@ -81,7 +81,7 @@ const {chromium}=require('playwright');
    await page.close();
   }
 
-  for (const [width,height,minimum] of [[390,844,4],[844,390,4],[820,900,6],[1366,768,7]]) {
+  for (const [width,height,minimum] of [[390,844,4],[844,390,4],[820,900,6],[1366,768,6]]) {
    const page=await browser.newPage({viewport:{width,height}});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto('http://127.0.0.1:8767/');
@@ -128,7 +128,8 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('#grade').inputValue(),'j1');
    await page.locator('[data-quick-grade=""]').click();
    assert.equal(await page.locator('#grade').inputValue(),'');
-   assert.equal(await page.locator('#appGrid .app-card').count(),7);
+   assert.deepEqual(await page.locator('#appGrid .app-card').evaluateAll(cards=>cards.map(card=>card.dataset.app)),['construct-lab','balance-rescue','twin-cipher','quad-lab','function-combo','log-lab'],'approved recommended order');
+   assert.equal(await page.locator('#betaGrid [data-app="proportion-quest"]').count(),1,'PROPORTION QUEST is beta');
    assert.equal(await page.locator('.kids-tab').getAttribute('href'),'./kids/');
    assert.deepEqual(errors,[]);
    console.log('APP FIRST PASS',width,height,visible);
