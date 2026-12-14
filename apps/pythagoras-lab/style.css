@@ -20,3 +20,6 @@ button,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid var
 
 /* E04 Garfield */
 .e04-diagram{display:block;width:100%;height:auto;max-height:clamp(210px,54dvh,570px);min-width:0}.e04-math-label{font-family:'Latin Modern Math','Cambria Math',serif}#reason details{border:1px solid var(--line);padding:8px;border-radius:10px;min-width:0}#reason summary{cursor:pointer;font-weight:700;min-height:44px;display:list-item;padding:8px 0}
+
+/* J01 Similarity */
+.j01-diagram{display:block;width:100%;height:auto;max-height:clamp(220px,56dvh,620px);min-width:0}.j01-math-label{font-family:'Latin Modern Math','Cambria Math',serif}.j01-correspondence{display:flex;gap:6px;justify-content:center}.j01-correspondence span{font-weight:750;padding:4px 12px;border-radius:5px;color:#233b36}.j01-correspondence .vertex-0{background:#d9e8f9}.j01-correspondence .vertex-1{background:#d7eee0}.j01-correspondence .vertex-2{background:#f9e7bd}

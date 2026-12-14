@@ -154,8 +154,8 @@ const stages=[
     "ja": "相似による証明",
     "en": "Similar triangles",
     "level": "J",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict"]
   },
   {
     "id": "J02",
