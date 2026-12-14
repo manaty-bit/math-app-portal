@@ -96,13 +96,11 @@
 }
 
 
-/* Quick undo is needed only while the compact workspace hides the original undo in settings. */
-#toolsContext #quickUndo { display: none; }
+/* Move the original history controls into the compact tool row, without duplicate buttons. */
 @media (max-width: 760px), (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
-  body:not(.focus) #toolsContext #quickUndo:not([hidden]) { display: inline-flex; flex-shrink: 0; min-height: 44px; min-width: 44px; }
-  #toolsContext #quickUndo svg { flex: none; }
+  #toolsContext :is(#undo,#redo) { min-height: 44px; min-width: 44px; flex-shrink: 0; gap: 3px; padding-inline: 5px; }
+  #toolsContext :is(#undo,#redo) svg { flex: none; width: 18px; height: 18px; }
 }
 @media (max-width: 760px) and (orientation: portrait) {
-  body:not(.focus) #tools #toolsContext:has(#quickUndo:not([hidden])) { flex-wrap: wrap; padding-right: 0; }
-  body:not(.focus) #toolsContext #quickUndo { gap: 3px; padding-inline: 5px; }
+  body:not(.focus) #tools #toolsContext { flex-wrap: wrap; padding-right: 0; }
 }
