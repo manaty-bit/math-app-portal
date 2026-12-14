@@ -9,3 +9,5 @@ const test=function testE01(m,g,assert){let count=0;const check=(v,msg)=>{assert
  return count;
 };
 console.log(test(m,g,(v,msg)=>assert.ok(v,msg))+' E01 assertions passed');
+
+const anim=require('./animation.js');let playback=anim.initial();playback=anim.reduce(playback,{type:'play',until:m.playTarget(null)},m.durations);playback=anim.reduce(playback,{type:'tick',ms:100000},m.durations);assert.equal(playback.cursor,3);assert.equal(playback.status,'idle');console.log('prediction autoplay boundary passed');

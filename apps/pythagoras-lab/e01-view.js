@@ -8,7 +8,7 @@ function node(tag,attrs={},str){const el=document.createElementNS(ns,tag);for(co
 const pts=p=>p.map(v=>v.join(',')).join(' ');
 function mount(host,index,locale){const x=m.model(index),words=copy[locale],w=380,h=330,project=g.fit([...x.triangle,...x.squares.flatMap(s=>s.poly)],w,h,36).map;
  const svg=node('svg',{viewBox:'0 0 '+w+' '+h,role:'img','aria-label':words.diagram});svg.classList.add('e01-diagram');host.append(svg);
- const outlines=[],gridSegments=[],labels=[],cells=[],squares=x.squares.map(s=>s.poly.map(project)),tri=x.triangle.map(project),stroke=1.35;
+ const outlines=[],labels=[],cells=[],squares=x.squares.map(s=>s.poly.map(project)),tri=x.triangle.map(project),stroke=1.35;
  squares.forEach((poly,i)=>{const colors=palette[i];svg.append(node('polygon',{points:pts(poly),fill:colors[0],stroke:'none'}));const group=node('g',{'aria-hidden':'true'});svg.append(group);cells[i]=x.squares[i].cells.map(p=>{const q=p.map(project);const el=node('polygon',{points:pts(q),fill:colors[1],stroke:colors[2],'stroke-width':.55,visibility:'hidden'});group.append(el);return el});svg.append(node('polygon',{points:pts(poly),fill:'none',stroke:colors[2],'stroke-width':stroke}));for(const [a,b]of g.edges(poly))outlines.push({a,b,stroke});});
  svg.append(node('polygon',{points:pts(tri),fill:'#fff',stroke:'#344b45','stroke-width':stroke}));
  for(const [a,b]of g.edges(tri))outlines.push({a,b,stroke});
@@ -16,8 +16,8 @@ function mount(host,index,locale){const x=m.model(index),words=copy[locale],w=38
  let labelKey='',latestFrame=null;
  function drawLabels(showC){svg.querySelectorAll('.e01-length').forEach(n=>n.remove());labels.length=0;const failures=[];
  squares.forEach((p,i)=>{if(i===2&&!showC)return;const a=p[2],b=p[3],el=node('text',{class:'e01-length','font-size':15,fill:palette[i][2],'font-weight':600},String(x.squares[i].n));svg.append(el);const bbox=el.getBBox();const outward=g.sub(g.mid(a,b),g.mid(p[0],p[1]));const prefer=g.dot(g.normal(g.sub(b,a)),outward)>0?1:-1;
- // Include grid boundaries as obstacles, and prioritize the exterior of the far edge.
- const placed=g.place({kind:'segment',a,b,stroke,prefer},{w:bbox.width,h:bbox.height},{bounds:{x:2,y:2,w:w-4,h:h-4},segments:outlines,labels});
+ // Restrict candidates to the exterior of the far edge; grid lies inside.
+ const placed=g.place({kind:'segment',a,b,stroke,prefer,onlyPreferred:true},{w:bbox.width,h:bbox.height},{bounds:{x:2,y:2,w:w-4,h:h-4},segments:outlines,labels});
  if(!placed||g.dot(g.sub(placed.center,g.mid(a,b)),outward)<=0){el.remove();failures.push(String(i+1));return}el.setAttribute('transform','translate('+(placed.center[0]-bbox.x-bbox.width/2)+' '+(placed.center[1]-bbox.y-bbox.height/2)+')');labels.push(placed.box)});
  host.dataset.labelFailures=failures.join(',');
  let warning=host.querySelector('.geometry-warning');if(warning)warning.remove();if(failures.length){warning=document.createElement('p');warning.className='geometry-warning';warning.textContent=locale==='ja'?'図形ラベルの配置要確認':'Label placement requires review';host.append(warning);}

@@ -21,7 +21,7 @@
   function inside(p,poly){let yes=false;for(const [a,b] of edges(poly)){if(pointSeg(p,a,b)<1e-8)return true;if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])yes=!yes}return yes}
   function regionFits(r,poly,h,stroke=0){return corners(r).every(p=>inside(p,poly))&&edges(poly).every(([a,b])=>segmentBox(a,b,r)>=.35*h+stroke/2-1e-8)}
   function candidates(spec,h){const {kind}=spec;const result=[];const steps=(origin,dirs,start)=>{for(let i=0;i<36;i++)for(const d of dirs)result.push(add(origin,mul(d,start+i*.25*h)))};
-    if(kind==='segment'){const n=unit(normal(sub(spec.b,spec.a)));steps(mid(spec.a,spec.b),spec.prefer? [mul(n,spec.prefer),mul(n,-spec.prefer)]:[n,mul(n,-1)],.5*h)}
+    if(kind==='segment'){const n=unit(normal(sub(spec.b,spec.a)));steps(mid(spec.a,spec.b),spec.prefer?(spec.onlyPreferred?[mul(n,spec.prefer)]:[mul(n,spec.prefer),mul(n,-spec.prefer)]):[n,mul(n,-1)],.5*h)}
     else if(kind==='angle'){const u=unit(sub(spec.a,spec.o)),v=unit(sub(spec.b,spec.o));steps(spec.o,[unit(add(u,v))],(spec.arcRadius||0)+.6*h)}
     else if(kind==='point'){const d=spec.directions?.map(unit)||[[1,-1],[-1,-1],[1,1],[-1,1]].map(unit);steps(spec.p,d,.5*h)}
     else if(kind==='region'){const p=spec.poly,center=mul(p.reduce(add,[0,0]),1/p.length);result.push(center);const xs=p.map(x=>x[0]),ys=p.map(x=>x[1]);for(let i=1;i<10;i++)for(let j=1;j<10;j++)result.push([Math.min(...xs)+(Math.max(...xs)-Math.min(...xs))*i/10,Math.min(...ys)+(Math.max(...ys)-Math.min(...ys))*j/10]);result.sort((a,b)=>dist(a,center)-dist(b,center))}
