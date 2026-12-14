@@ -130,8 +130,8 @@ const stages=[
     "ja": "4枚の三角形の並べ替え",
     "en": "Rearrange four triangles",
     "level": "E",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "E03",
