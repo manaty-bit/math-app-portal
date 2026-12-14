@@ -5,7 +5,7 @@ const test=function testE01(m,g,assert){let count=0;const check=(v,msg)=>{assert
  check(m.shown({cursor:1},a,0)===a*a,'first completed');check(m.shown({cursor:1},b,1)===0,'second not yet');check(m.shown({cursor:2},b,1)===b*b,'second completed');check(m.shown({cursor:3},c,2)===0,'no answer at prediction');check(m.shown({cursor:3.5},c,2)===Math.floor(c*c/2),'partial reveal');check(m.shown({cursor:4},c,2)===c*c,'third completed');
  }
  for(const guess of [null,'invalid']){check(!m.allowed(3,guess,'next'),'next gated');check(!m.allowed(3,guess,'play'),'play gated');check(m.playTarget(guess)===3,'autoplay stop');check(m.allowed(3,guess,'prev'),'back always available')}
- for(const guess of ['less','equal','greater']){check(m.validGuess(guess),'valid guess');check(m.allowed(3,guess,'next'),'prediction unlocks');check(m.playTarget(guess)===5,'full playback')}
+ for(const guess of ['less','equal','greater']){check(m.validGuess(guess),'valid guess');check(m.allowed(3,guess,'next'),'prediction unlocks');check(m.playTarget(guess)===6,'full playback')}
  return count;
 };
 console.log(test(m,g,(v,msg)=>assert.ok(v,msg))+' E01 assertions passed');

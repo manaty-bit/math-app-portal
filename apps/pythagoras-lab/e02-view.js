@@ -3,8 +3,8 @@
 'use strict';
 const m=root.PythagorasE02,g=root.PythagorasGeometry,ns='http://www.w3.org/2000/svg';
 const copy={
-ja:{title:['同じ三角形を4枚','真ん中は正方形？','残りの面積を予想','1枚目の移動完了','2枚目の移動完了','3枚目の移動完了','4枚目の移動完了','残った図形を比べる','面積が等しい！'],body:['どんな直角三角形でも、合同なものを4枚用意します。外枠は一辺が a＋b の正方形です。','真ん中の4辺はすべて斜辺です。直角三角形の2つの鋭角の和は90°なので、真ん中の角はすべて90°。よって正方形です。','同じ4枚を同じ大きさの別の正方形へ移動します。移動後の残りの面積は移動前と比べて？','1枚目は形を変えずに移動しました。','2枚目も合同なままです。','3枚目も移動しました。','4枚すべて移動しました。','残った2つの四角形は、辺の長さがそれぞれ a、b で、角がすべて直角の正方形です。左（または上）の黄色い領域は移動前の残りです。','外側の正方形も、取り除く4枚の三角形も同じ面積。したがって残りの面積は等しい。どんな直角三角形でも同じ理由が使えます。'],guess:['小さい','等しい','大きい'],chosen:'予想を選びました。動かして確かめよう。',yes:'予想どおり！',no:'同じ外枠から同じ4枚を除くことに注目しよう。',note:'移動中は部品が重なって見える場合があります。面積を比較するのは並べ終えた2つの配置です。',diagram:'同じ4枚の直角三角形を2つの正方形の間で移動する図',cases:'辺の長さ',left:'移動前',right:'移動後'},
-en:{title:['Four identical triangles','Is the middle a square?','Make a prediction','Piece 1 moved','Piece 2 moved','Piece 3 moved','All four moved','Compare the remaining shapes','Equal areas!'],body:['Arrange four copies of any right triangle in a square of side a + b.','All four inner sides are hypotenuses. The two acute angles of a right triangle sum to 90°, so all four inner angles are right angles. The middle is a square.','Move the same pieces into another square of the same size. How will the remaining area compare with the original?','The first piece moved without changing shape.','The second piece is still congruent.','The third piece moved.','All four pieces have moved.','The two remaining shapes are squares with sides a and b. The yellow region shows the original remaining area.','Both boards have the same area and lose the same four triangles. The remaining areas are equal. This argument works for every right triangle.'],guess:['Smaller','Equal','Larger'],chosen:'Prediction selected. Move the pieces to check.',yes:'Your prediction was correct!',no:'Notice that both boards lose the same four triangles.',note:'Pieces may appear to overlap during movement. Areas are compared only in the two completed arrangements.',diagram:'Four identical triangles moving between two squares',cases:'Side lengths',left:'Before',right:'After'}
+ja:{title:['同じ三角形を4枚','真ん中は正方形？','残りの面積を予想','1枚目の移動完了','2枚目の移動完了','3枚目の移動完了','4枚目の移動完了','具体例の面積を比べる','任意の直角三角形で証明する'],body:['どんな直角三角形でも、合同なものを4枚用意します。外枠は一辺が a＋b の正方形です。','真ん中の4辺はすべて斜辺です。直角三角形の2つの鋭角の和は90°なので、真ん中の角はすべて90°。よって正方形です。','同じ4枚を同じ大きさの別の正方形へ移動します。移動後の残りの面積は移動前と比べて？','1枚目は形を変えずに移動しました。','2枚目も合同なままです。','3枚目も移動しました。','4枚すべて移動しました。','残った2つの四角形は辺a、bの正方形です。選んだ具体例で、外枠の面積から4枚の三角形の面積をひいて比べましょう。','ここからはa、bを任意の正の長さとします。直角をはさむ2辺をa、b、斜辺をcとする。どちらも同じ外枠から同じ4枚を除いた面積なので、文字式で証明できます。'],guess:['小さい','等しい','大きい'],chosen:'予想を選びました。動かして確かめよう。',yes:'予想どおり！',no:'同じ外枠から同じ4枚を除くことに注目しよう。',note:'移動中は部品が重なって見える場合があります。面積を比較するのは並べ終えた2つの配置です。',diagram:'同じ4枚の直角三角形を2つの正方形の間で移動する図',cases:'辺の長さ',left:'移動前',right:'移動後'},
+en:{title:['Four identical triangles','Is the middle a square?','Make a prediction','Piece 1 moved','Piece 2 moved','Piece 3 moved','All four moved','Compare areas in this example','Prove the general case'],body:['Arrange four copies of any right triangle in a square of side a + b.','All four inner sides are hypotenuses. The two acute angles of a right triangle sum to 90°, so all four inner angles are right angles. The middle is a square.','Move the same pieces into another square of the same size. How will the remaining area compare with the original?','The first piece moved without changing shape.','The second piece is still congruent.','The third piece moved.','All four pieces have moved.','The remaining shapes are squares with sides a and b. Calculate the uncovered area for the selected numerical example.','Now let a and b be arbitrary positive leg lengths and c the hypotenuse. Both boards have equal area and lose four identical triangles. Prove the general result algebraically.'],guess:['Smaller','Equal','Larger'],chosen:'Prediction selected. Move the pieces to check.',yes:'Your prediction was correct!',no:'Notice that both boards lose the same four triangles.',note:'Pieces may appear to overlap during movement. Areas are compared only in the two completed arrangements.',diagram:'Four identical triangles moving between two squares',cases:'Side lengths',left:'Before',right:'After'}
 };
 function node(tag,attrs={},str){const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,String(v));if(str!==undefined)e.textContent=str;return e}
 function mount(host,index,locale){
@@ -52,8 +52,24 @@ function explain(target,index,step,guess,locale,onGuess){
  function equation(parts,tex){const d=document.createElement('div');M.render(d,parts,{tex});target.append(d)}
  if(step===1)equation([R(S('c'))],'c^2');
  if(step===2){const options=document.createElement('div');options.className='prediction-options';['less','equal','greater'].forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.textContent=w.guess[i];b.setAttribute('aria-pressed',String(guess===k));b.addEventListener('click',()=>onGuess(k));options.append(b)});target.append(options);if(m.validGuess(guess)){const p=document.createElement('p');p.className='prediction-feedback';p.textContent=w.chosen;target.append(p)}}
- if(step===7)equation([R(S('c')),R(O('↔'),S('a'),O('+'),S('b'))],'c^2\\leftrightarrow a^2+b^2');
- if(step===8){equation([R(S('a'),O('+'),S('b'),O('='),S('c'))],'a^2+b^2=c^2');if(m.validGuess(guess)){const p=document.createElement('p');p.className='prediction-feedback';p.textContent=guess==='equal'?w.yes:w.no;target.append(p)}}
+ 
+ if(step===7){
+ const x=m.model(index),a=x.a,b=x.b,L=a+b,removed=2*a*b,area=L*L-removed;
+ const p=s=>{const el=document.createElement('p');el.textContent=s;target.append(el)};
+ const sq=n=>M.sup(N(n),N(2));
+ p(locale==='ja'?'移動前：外枠から4枚をひいた面積':'Before: outer square minus four triangles');
+ equation([R(sq(L),O('−'),N(4),O('×'),M.frac(R(N(a),O('×'),N(b)),N(2)),O('='),N(area))],L+'^2-4\\times\\frac{'+a+'\\times'+b+'}{2}='+area);
+ p(locale==='ja'?'移動後：2つの正方形の面積':'After: the two remaining squares');
+ equation([R(sq(a),O('+'),sq(b),O('='),N(area))],a+'^2+'+b+'^2='+area);
+ }
+ if(step===8){
+ const p=s=>{const el=document.createElement('p');el.textContent=s;target.append(el)},a=V('a'),b=V('b'),whole=M.sup(R(O('('),a,O('+'),b,O(')')),N(2)),removed=R(N(4),O('×'),M.frac(R(a,b),N(2)));
+ p(locale==='ja'?'移動前の中央は4辺がcで、4つの角が直角の正方形。':'Before: the middle is a square with four sides c and four right angles.');
+ equation([R(S('c'),O('='),whole,O('−'),removed)],'c^2=(a+b)^2-4\\times\\frac{ab}{2}');
+ p(locale==='ja'?'移動後の残りは辺a、bの正方形。':'After: the remaining squares have sides a and b.');
+ equation([R(S('a'),O('+'),S('b'),O('='),whole,O('−'),removed)],'a^2+b^2=(a+b)^2-4\\times\\frac{ab}{2}');
+ p(locale==='ja'?'右辺が同じなので、':'The right-hand sides are equal. Therefore:');
+ equation([R(S('a'),O('+'),S('b'),O('='),S('c'))],'a^2+b^2=c^2');if(m.validGuess(guess)){const p=document.createElement('p');p.className='prediction-feedback';p.textContent=guess==='equal'?w.yes:w.no;target.append(p)}}
 }
 root.PythagorasE02View={copy,mount,explain};
 })(globalThis);
