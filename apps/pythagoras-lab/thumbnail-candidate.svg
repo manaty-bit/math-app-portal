@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 135" role="img" aria-label="A right triangle with squares on its three sides">
+<rect width="240" height="135" fill="#D8ECDD"/>
+<g transform="translate(9 5.0625) scale(.925)" stroke="#203B45" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M100 47 L100 77 L70 77 L70 47 Z" fill="#C9E6F6"/>
+<path d="M100 77 L140 77 L140 117 L100 117 Z" fill="#B5DCC0"/>
+<path d="M100 47 L140 77 L170 37 L130 7 Z" fill="#F9E6BB"/>
+<path d="M100 47 L140 77 L100 77 Z" fill="#FFFAF0"/>
+<path d="M100 69 H108 V77" fill="none" stroke-width="2"/>
+</g>
+</svg>

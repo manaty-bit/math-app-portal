@@ -1,0 +1,34 @@
+/* Structured MathML fallback: no network; TeX source retained for future verified renderer. */
+(function(root){
+'use strict';
+const ns='http://www.w3.org/1998/Math/MathML';
+const token=(tag,text,attrs={})=>({tag,text:String(text),attrs,children:[]});
+const node=(tag,...children)=>({tag,children});
+const mi=x=>token('mi',x),upright=x=>token('mi',x,{mathvariant:'normal'}),mn=x=>token('mn',x),mo=x=>token('mo',x),row=(...x)=>node('mrow',...x),sup=(a,b)=>node('msup',a,b),frac=(a,b)=>node('mfrac',a,b),sqrt=a=>node('msqrt',a);
+function create(document,x){const el=document.createElementNS(ns,x.tag);for(const [k,v] of Object.entries(x.attrs||{}))el.setAttribute(k,v);if(x.text!==undefined)el.textContent=x.text;else for(const child of x.children)el.append(create(document,child));return el}
+/* Break only at top-level operators. Preserve every token, subscript, radical,
+   fraction and delimited expression. The browser wraps whole MathML groups. */
+function groups(part){
+ if(part.tag!=='mrow'||part.attrs&&Object.keys(part.attrs).length)return [part];
+ const out=[],stack=[];let pending=[];
+ const opens={'(' : ')','[':']','{':'}','⟨':'⟩','〈':'〉'},closes=new Set(Object.values(opens));
+ const binary=new Set(['=','≦','≧','≤','≥','<','>','≠','⇒','＋','+','−','-','×','·','÷','∽','⊥']);
+ const previousAllowsUnary=new Set([...binary,'(',',','、','[','{']);
+ let prev=null;
+ function flush(){if(pending.length){out.push(row(...pending));pending=[]}}
+ for(const child of part.children){
+  const s=child.tag==='mo'?child.text:null;
+  if(s&&opens[s])stack.push(opens[s]);
+  else if(s&&closes.has(s)&&stack[stack.length-1]===s)stack.pop();
+  else if(s==='‖'||s==='|'){if(stack[stack.length-1]===s)stack.pop();else stack.push(s)}
+  const isUnary=(s==='−'||s==='-'||s==='+'||s==='＋')&&(!prev||previousAllowsUnary.has(prev));
+  const canBreak=stack.length===0&&s&&binary.has(s)&&pending.length&&!isUnary;
+  if(canBreak){flush();pending.push({...child,attrs:{...(child.attrs||{}),form:'infix'}})}
+  else {pending.push(child);if(stack.length===0&&(s===','||s==='、'))flush()}
+  prev=s||'operand';
+ }
+ flush();return out.length?out:[part];
+}
+function render(target,parts,{tex,ariaLabel}={}){if(!Array.isArray(parts))throw new TypeError('math parts required');target.replaceChildren();target.classList.add('math-block');if(tex)target.dataset.tex=tex;else delete target.dataset.tex;const chunks=parts.flatMap(groups);if(ariaLabel)target.setAttribute('aria-label',ariaLabel);else target.removeAttribute('aria-label');for(const part of chunks){const m=target.ownerDocument.createElementNS(ns,'math');m.setAttribute('display','inline');m.append(create(target.ownerDocument,part));target.append(m)}}
+const api={mi,upright,mn,mo,row,sup,frac,sqrt,groups,render};root.PythagorasMath=api;if(typeof module==='object'&&module.exports)module.exports=api;
+})(globalThis);

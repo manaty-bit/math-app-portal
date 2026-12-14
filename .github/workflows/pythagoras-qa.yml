@@ -1,0 +1,66 @@
+name: PYTHAGORAS LAB candidate QA
+on:
+  pull_request:
+    paths:
+      - 'apps/pythagoras-lab/**'
+      - '.github/workflows/pythagoras-qa.yml'
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check source and execute all lesson unit tests
+        run: |
+          set -e
+          for f in apps/pythagoras-lab/*.js apps/pythagoras-lab/*.mjs; do node --check "$f"; done
+          for f in apps/pythagoras-lab/test*.cjs; do node "$f"; done
+          python3 scripts/validate.py
+          node scripts/generate-seo.cjs --check
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+        size: ['320x568', '375x667', '390x844', '844x390', '768x1024', '1024x768', '1366x768', '1920x1080']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test-only browser dependency
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+          npx playwright install --with-deps "$QA_ENGINE"
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+      - name: Run candidate browser checks
+        env:
+          QA_ENGINE: ${{ matrix.engine }}
+          QA_SIZE: ${{ matrix.size }}
+          QA_ARTIFACTS: ${{ runner.temp }}/pythagoras-evidence
+        run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 >"$RUNNER_TEMP/pythagoras-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8767/apps/pythagoras-lab/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8767/apps/pythagoras-lab/ >/dev/null
+          node apps/pythagoras-lab/browser.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pythagoras-qa-${{ matrix.engine }}-${{ matrix.size }}
+          path: ${{ runner.temp }}/pythagoras-evidence
+          if-no-files-found: error
+          retention-days: 14
