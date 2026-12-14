@@ -50,7 +50,7 @@ E02 の厳密な配置A：L=a+b、正方形 [0,L]²、右角頂点(0,0),(L,0),(L
 | Phase | 内容 | 状態 |
 |---|---|---|
 | 01 | 仕様・重複確認・台帳作成 | 完了（設計のみ） |
-| 02 | 共通UI・テーマ・レスポンシブ骨格 | 未着手 |
+| 02 | 共通UI・テーマ・レスポンシブ骨格 | 実装済み（状態テスト合格・ブラウザ未確認） |
 | 03 | 幾何・数式・FIG-LABEL | 未着手 |
 | 04 | アニメーション・再生・復元 | 未着手 |
 | 05 | E01 方眼 | 未着手 |
@@ -77,3 +77,6 @@ E02 の厳密な配置A：L=a+b、正方形 [0,L]²、右角頂点(0,0),(L,0),(L
 未実施：コード実装、CI、ブラウザ実測、実機、ポータル登録、公開。外部の全リポジトリ横断監査は未実施。
 次：Phase 02 共通UI。図を最大化するレイアウト、ステージIDと未実装表示、SIMPLE/FUN、端末別ナビゲーション、状態の保存方針。後続の幾何・アニメーションエンジンの接続点を分離する。
 参考：Euclid I.47 https://www.euclids-elements.org/elements/books/bookI/propositions/propI47/ ; MAA Garfield https://old.maa.org/press/periodicals/convergence/mathematical-treasure-james-a-garfields-proof-of-the-pythagorean-theorem ; Lean https://lean-lang.org/learn/ 。各証明を実装する際に出典・前提・独立検算を個別に追記する。
+
+## Phase 02 記録
+2026-12-14。mainとの差分はPhase01の台帳1ファイルのみと確認。assets/brand/v0.9 の既存シンボルを再利用。assets/vendor と tools/manaty-engine は確認済み、共通TeX/FIG-LABELランタイムはPhase03で探索・選定。index.html/style.css/core.js/app.js/test.cjs を追加。16題・5学習区分、日英シェル文言、SIMPLE/FUN、前後教材、左右入替、発表表示（CSSによる集中表示、OS全画面ではない）、スマホ縦横のCSS、図形・操作の接続領域。未実装の証明・モード・採点・再生は有効ボタンを出さない。状態はメモリのみ（再読込で初期化、localStorageなし）。状態遷移の独立固定条件 168 件をJS実行環境で合格。Nodeでの実行、ブラウザ描画・実機・数学組版・図形検証・アクセシビリティ手動検査は未実施。Phase03で数学座標、TeX、FIG-LABELを実装し、表示検査を継続。公開・台帳登録なし。
