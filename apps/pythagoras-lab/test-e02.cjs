@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),m=require('./e02.js'),g=require('./geometry.js'),a=require('./animation.js');
+const test=function tests(m,g,anim,assert){let count=0;const check=(v,msg)=>{assert(v,msg);count++},near=(a,b)=>Math.abs(a-b)<1e-8*Math.max(1,Math.abs(a),Math.abs(b));
+ function overlap(p,q){return [...g.edges(p),...g.edges(q)].every(([a,b])=>{const n=g.unit(g.normal(g.sub(b,a))),u=p.map(x=>g.dot(x,n)),v=q.map(x=>g.dot(x,n));return Math.min(Math.max(...u),Math.max(...v))-Math.max(Math.min(...u),Math.min(...v))>1e-8})}
+ const pairs=[...m.cases,[.3,.4],[1,10],[Math.sqrt(2),Math.PI],[10,1]];
+ for(const [a,b]of pairs){const x=m.build(a,b),c=Math.hypot(a,b);check(x.central.every((p,i)=>near(g.dist(p,x.central[(i+1)%4]),c)),'central equal sides');check(x.central.every((p,i)=>near(g.dot(g.sub(x.central[(i+1)%4],p),g.sub(x.central[(i+3)%4],p)),0)),'central right corners');
+ for(const group of [[...x.triBefore,x.central],[...x.triAfter,...x.remaining]]){check(group.every(poly=>poly.every(v=>g.inside(v,x.outer))),'containment');check(group.every((poly,i)=>group.slice(i+1).every(q=>!overlap(poly,q))),'no positive-area overlap');check(near(group.reduce((s,p)=>s+g.area(p),0),x.L*x.L),'no gap by area');}
+ check(near(g.area(x.remaining[0]),a*a)&&near(g.area(x.remaining[1]),b*b),'remaining square areas');
+ for(const cursor of [2,2.25,3.5,4.75,5.9,6]){const ps=m.pieces(x,cursor,[x.L*1.3,0]);check(ps.every(p=>near(g.dist(p[0],p[1]),a)&&near(g.dist(p[0],p[2]),b)&&near(g.dist(p[1],p[2]),c)&&near(g.area(p),a*b/2)),'motion congruence');}
+ const end=m.pieces(x,6,[x.L*1.3,0]);check(end.every((poly,i)=>poly.every((v,j)=>near(v[0]-x.L*1.3,x.triAfter[i][j][0])&&near(v[1],x.triAfter[i][j][1]))),'endpoint correspondence');
+ }
+ check(m.cases[m.defaultIndex][0]===3&&m.cases[m.defaultIndex][1]===4,'default');check(m.indexFor(3,4)===m.defaultIndex,'slider encoding');check(!m.allowed(2,null,'play')&&!m.allowed(2,null,'next'),'prediction lock');check(m.allowed(2,'equal','next'),'unlock');let s=anim.reduce(anim.initial(),{type:'play',until:m.playTarget(null)},m.durations);s=anim.reduce(s,{type:'tick',ms:100000},m.durations);check(s.cursor===2&&s.status==='idle','autoplay gate');for(const v of [[0,1],[1,-1],[Infinity,1]]){let failed=false;try{m.build(...v)}catch{failed=true}check(failed,'invalid legs')}return count;
+};console.log(test(m,g,a,(v,msg)=>assert.ok(v,msg))+' E02 assertions passed');
