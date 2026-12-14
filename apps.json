@@ -970,7 +970,7 @@
         "zh": "正比例 反比例 坐标 对称 双曲线 函数 图像"
       },
       "displayPriority": 72,
-      "releaseTier": "recommended"
+      "releaseTier": "beta"
     },
     {
       "id": "tashihiki-dash",

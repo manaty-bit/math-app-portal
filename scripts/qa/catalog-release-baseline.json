@@ -73,7 +73,7 @@
     "id": "proportion-quest",
     "status": "available",
     "url": "https://manaty-bit.github.io/math-app-portal/apps/proportion-quest/",
-    "releaseTier": "recommended",
+    "releaseTier": "beta",
     "displayPriority": 72,
     "languages": [
       "ja",
