@@ -87,3 +87,9 @@ PR #123を `c3481a4` にマージ。Pages 49200441050成功。公開HTML・共�
 LOG LABは manaty-bit/test1 の `phase5/log-practice` Draft #11。公開v6の非競技レベル0〜3を接続し、先にChromiumの320／390／844／1366幅、既存60秒と最高記録、日英の検証を実施。対象範囲、版のハッシュと再開コマンドは同リポジトリの `log-lab/PRACTICE.md`。
 
 QUAD LABはポータルの `phase5/quad-practice`。演習と学習、旧キーと新キー、最終解答と途中操作を分離する。既存PNGを含む候補のQAは `node scripts/test-quad-practice.cjs`。両候補の公開は承認待ち。実機Safari／Android、拡大、読み上げは未検証。
+
+## Phase 5-A-3公開・Phase 5-A-4再開
+
+- 2026-12-14 JST。最新mainとの合成検査、差分検査、PR CIを通過後、test1 #11（5daf8cc）、ポータル #126（c24450d）を公開。Pages実行 49215961121・49215967715 は成功。
+- 公開資産と承認済み候補を比較し、LOG LAB・QUAD LABの4画面ブラウザ検査と既存の数学検算を実施。両教材のPractice V1適合をAへ更新。配信中の公開区分と掲載順位を確認。実機・読み上げは未検証。
+- Phase 5-A-4は TWIN CIPHER と BALANCE LAB の専用ブランチを独立管理する。公開後検証が終わるまで両教材の台帳はC。続きは各教材の `PRACTICE.md` を参照。
