@@ -64,3 +64,8 @@
 - ROOT LABの専用ブランチは `phase4/root-lab-quality`。数学的な値と最簡形を区別する判定APIを追加。既存の正解条件を保持し、平方根0・負号・分母0・約分・複数項の順序／未整理を検証。次は演習UIへの接続と、320px実表示での回帰確認。
 - 6桁×4項で320px viewportの改修前文書幅397pxを再現。同じ操作で改修後320px。最簡形の区別，根号／分数入力の選択と未入力ガイド，項単位の折り返しを実装。既存の15導入・全50学習ステップ，8分野・ランダム，通常／サクサク，SIMPLE/FUNを引き継ぐ。
 - 検証コマンドは `node apps/square-root-lab/test.cjs` と `ROOT_SCREENSHOTS=/tmp/root-qa node tools/manaty-engine/root-browser.cjs`。共通チェックは `node scripts/test-foundation.cjs`（HTTP 8767）。実機，読み上げ，学校端末のフォント差，認定条件承認・実装は別途。
+
+## Phase 4-E公開・Phase 5-A再開
+
+- PR #122の候補 `9870c42`、統合前main `c9808c8`、CI 49182133615／49182133617に競合・失敗なし。main `90b5934`、Pages 49183711652。配信されたHTML・core・フォント・ロゴ・台帳を照合し、ROOT LABのβ／掲載優先度35を確認。
+- Phase 5-Aのブランチは `phase5/sequence-practice`。現行4教材は同一 `apps/sequence-suite/shared.js` と個別HTML。SEQUENCE LABだけでPractice V1（既存の純粋セッション・時間計測）への接続を先に検証。既存の4択・数学入力・試行・テーマ別範囲・総合ランダム・類題・公式を維持し、旧 `<教材ID>-v1` は読取りのみ。初回試験では3画面の代表と3教材の旧経路を含む12画面が通過。次は3教材の接続、旧保存キーの実値と指定形式を含む回帰、公開版ROOTの確認。
