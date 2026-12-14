@@ -8,7 +8,7 @@ const url=process.env.PYTHAGORAS_URL||'http://127.0.0.1:8767/apps/pythagoras-lab
 const out=process.env.QA_ARTIFACTS||'/tmp/pythagoras-evidence';
 await mkdir(out,{recursive:true});
 const sizes=[[320,568],[375,667],[390,844],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]];
-const stages=['E01','E02','E03','E04','J01','J02','J03','J04','H01','H02','H03','U01','U02','U03','X01','X02'];
+const stages=['E01','E02','E03','E04','J01','J02','J03','J04','H01','H02','H03','U01','U02','U03','X01','X02','X03'];
 const report=[],failures=[];
 const checkpoint=async complete=>writeFile(join(out,'results.json'),JSON.stringify({complete,report,failures},null,2));
 await checkpoint(false);
@@ -42,7 +42,7 @@ for(const [name,engine] of engines){
  for(const [i,id] of stages.entries()){
  const prefix=[name,width+'x'+height,locale,id].join('-');console.log('CHECK '+prefix);
  try{
- assert.ok((await page.locator('#stageId').innerText()).endsWith(id));assert.equal(await page.locator('#diagramPlaceholder').isVisible(),false);assert.equal(await page.locator('#position').innerText(),(i+1)+' / 16');
+ assert.ok((await page.locator('#stageId').innerText()).endsWith(id));assert.equal(await page.locator('#diagramPlaceholder').isVisible(),false);assert.equal(await page.locator('#position').innerText(),(i+1)+' / '+stages.length);
  await measure(prefix+' initial');
  await page.locator('#theme').click();await measure(prefix+' theme');
  await page.locator('#present').click();await measure(prefix+' presentation');if(await page.locator('#flip').isVisible()){await page.locator('#flip').click();await measure(prefix+' swapped')}else{assert.ok(width<=600&&height>width,'swap unexpectedly hidden');report.push({name,width,height,context:prefix+' swapped',notApplicable:'portrait single-column layout'})}await page.keyboard.press('Escape');

@@ -61,7 +61,7 @@ const levels=[
     "stages": [
       [
         "H01",
-        "余弦定理",
+        "余弦定理への一般化",
         "Law of cosines"
       ],
       [
@@ -100,19 +100,20 @@ const levels=[
   },
   {
     "id": "X",
-    "ja": "AI・発展",
-    "en": "AI & exploration",
+    "ja": "現代数学・証明研究",
+    "en": "Modern math & proofs",
     "stages": [
       [
         "X01",
-        "証明探索",
+        "証明を組み立てる",
         "Proof search"
       ],
       [
         "X02",
-        "証明検証",
+        "証明の根拠を見抜く",
         "Proof checking"
-      ]
+      ],
+      ["X03","距離を変える数学","Geometry of norms"]
     ]
   }
 ];
@@ -183,7 +184,7 @@ const stages=[
   },
   {
     "id": "H01",
-    "ja": "余弦定理",
+    "ja": "余弦定理への一般化",
     "en": "Law of cosines",
     "level": "H",
     "status": "implemented",
@@ -231,7 +232,7 @@ const stages=[
   },
   {
     "id": "X01",
-    "ja": "証明探索",
+    "ja": "証明を組み立てる",
     "en": "Proof search",
     "level": "X",
     "status": "implemented",
@@ -239,12 +240,13 @@ const stages=[
   },
   {
     "id": "X02",
-    "ja": "証明検証",
+    "ja": "証明の根拠を見抜く",
     "en": "Proof checking",
     "level": "X",
     "status": "implemented",
     "modes": ["explore","predict"]
-  }
+  },
+  {"id":"X03","ja":"距離を変える数学","en":"Geometry of norms","level":"X","status":"implemented","modes":["observe","predict","explore"]}
 ];
 function initial(){return {stageId:"E01",stepId:0,progress:0,parameters:{},playback:"idle",mode:null,theme:"simple",locale:"ja",presentation:false,flipped:false};}
 function reduce(s,a){switch(a.type){
