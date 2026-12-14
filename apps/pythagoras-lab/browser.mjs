@@ -55,6 +55,7 @@ for(const [name,engine] of engines){
      await page.locator('#motionNext').click();await measure(prefix+' '+(await page.locator('#stepStatus').innerText()));
    }
    assert.ok(visits<20,'progress ended');
+   if(id==='X03'){const norms=page.locator('.norm-choices button');assert.equal(await norms.count(),3);await norms.nth(1).click();assert.equal(await norms.nth(1).getAttribute('aria-pressed'),'true');await measure(prefix+' L1 norm');await norms.nth(2).click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await measure(prefix+' max norm');await page.locator('#theme').click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await norms.first().click();}
    if(id==='U01'||id==='U02'||id==='U03'){
      const range=id==='U01'?page.locator('.u01-n input'):id==='U02'?page.locator('.u02-controls input').nth(1):page.locator('.u03-range input');
      if(id==='U03'){for(let j=0;j<3;j++)await page.locator('#motionPrev').click()}
