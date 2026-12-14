@@ -226,8 +226,8 @@ const stages=[
     "ja": "関数空間の三平方",
     "en": "Orthogonal functions",
     "level": "U",
-    "status": "planned",
-    "modes": []
+    "status": "implemented",
+    "modes": ["observe","predict","explore"]
   },
   {
     "id": "X01",
