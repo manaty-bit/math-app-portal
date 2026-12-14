@@ -30,7 +30,7 @@ if(step===3)line([tri('ABF'),cong,tri('ADC')],'\\triangle\\mathrm{ABF}\\equiv\\t
 if(step===4){p(w.same);line([S('b'),eq,N(2),O('×'),tri('ABF')],'b^2=2\\times\\triangle\\mathrm{ABF}');line([N(2),O('×'),tri('ADC'),eq,V('c'),O('×'),U('AH')],'2\\times\\triangle\\mathrm{ADC}=c\\times\\mathrm{AH}');line([S('b'),eq,V('c'),O('×'),U('AH')],'b^2=c\\times\\mathrm{AH}')}
 if(step===5)line([tri('BAI'),cong,tri('BEC')],'\\triangle\\mathrm{BAI}\\equiv\\triangle\\mathrm{BEC}');
 if(step===6){p(w.same);line([S('a'),eq,N(2),O('×'),tri('BAI')],'a^2=2\\times\\triangle\\mathrm{BAI}');line([N(2),O('×'),tri('BEC'),eq,V('c'),O('×'),U('BH')],'2\\times\\triangle\\mathrm{BEC}=c\\times\\mathrm{BH}');line([S('a'),eq,V('c'),O('×'),U('BH')],'a^2=c\\times\\mathrm{BH}')}
-if(step===7)line([S('a'),plus,S('b'),eq,S('c')],'a^2+b^2=c^2');
+if(step===7){line([S('a'),plus,S('b'),eq,V('c'),O('×'),U('BH'),plus,V('c'),O('×'),U('AH')],'a^2+b^2=c\\times BH+c\\times AH');line([eq,V('c'),O('('),U('BH'),plus,U('AH'),O(')')],'=c(BH+AH)');p(locale==='ja'?'HはAB上にあり、BH＋AH＝AB＝c。':'H lies on AB, so BH + AH = AB = c.');line([S('a'),plus,S('b'),eq,S('c')],'a^2+b^2=c^2');}
 }
 root.PythagorasJ03View={copy,mount,explain};
 })(globalThis);

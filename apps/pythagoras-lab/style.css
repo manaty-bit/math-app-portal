@@ -96,3 +96,6 @@ button,select{font:inherit;color:var(--ink);min-height:44px;border:1px solid var
 
 /* Tablet/landscape: prevent intrinsic width from English native controls. */
 .u03-work{grid-template-columns:minmax(0,1fr)}.u03-work>*{min-width:0;max-width:100%}.u03-range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 5px;min-width:0;max-width:100%;width:100%}.u03-range span{grid-column:1;grid-row:1;overflow-wrap:anywhere}.u03-range output{grid-column:2;grid-row:1;min-width:0}.u03-range input{grid-column:1/-1;grid-row:2;width:100%;min-width:0;max-width:100%}.explain-scroll #shapeControls{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.explain-scroll #shapeControls .case-label{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;width:100%;max-width:100%;gap:3px}.explain-scroll #shapeControls select{width:100%;max-width:100%;min-width:0}.explain-scroll #shapeControls .case-label>span{max-width:100%}
+
+/* General proof recap: the concrete example remains visible in the main diagram. */
+.proof-mini{display:block;width:100%;height:auto;max-height:145px;flex:none}.explain-scroll h3{font-size:16px;margin:5px 0}.explain-scroll details[open] summary{font-weight:700;color:var(--accent)}

@@ -17,6 +17,14 @@ function explain(target,index,step,guess,locale,onGuess){const w=copy[locale],M=
 line([S('c'),eq,S('a'),plus,S('b'),minus,N(2),V('a'),V('b'),cos,C],'c^2=a^2+b^2-2ab\\cos C');
 if(step===0)line([cos,C,O('>'),N(0)],'\\cos C>0');if(step===1){line([cos,N(90),O('°'),eq,N(0)],'\\cos90^\\circ=0');line([S('a'),plus,S('b'),eq,S('c')],'a^2+b^2=c^2');}if(step===2)line([cos,C,O('<'),N(0)],'\\cos C<0');
 if(step===3){const options=document.createElement('div');options.className='prediction-options';['zero','one','negative'].forEach((k,i)=>{const e=document.createElement('button');e.type='button';e.textContent=w.guess[i];e.setAttribute('aria-pressed',String(k===guess));e.addEventListener('click',()=>onGuess(k));options.append(e)});target.append(options);if(m.validGuess(guess))p(guess==='zero'?w.yes:w.no);}
-if(step===5){line([cos,N(90),O('°'),eq,N(0)],'\\cos90^\\circ=0');line([S('a'),plus,S('b'),eq,S('c')],'a^2+b^2=c^2');}}
+if(step===5){
+ const a=V('a'),b=V('b'),sin=U('sin'),square=q=>M.sup(R(O('('),q,O(')')),N(2));
+ p(locale==='ja'?'任意の三角形で、底辺方向の符号付き射影をa cos C、高さをa sin Cとする。三平方の定理を用いると、':'For an arbitrary triangle, the signed projection onto the base is a cos C and the height is a sin C. Apply Pythagoras:');
+ line([S('c'),eq,square(R(b,minus,a,cos,C)),plus,square(R(a,sin,C))],'c^2=(b-a\\cos C)^2+(a\\sin C)^2');
+ line([eq,S('b'),minus,N(2),a,b,cos,C,plus,S('a'),O('('),M.sup(cos,N(2)),C,plus,M.sup(sin,N(2)),C,O(')')],'=b^2-2ab\\cos C+a^2(\\cos^2 C+\\sin^2 C)');
+ p(locale==='ja'?'cos² C＋sin² C＝1を使うと、余弦定理が得られる。':'Using the identity cos² C + sin² C = 1 gives the cosine law.');
+ line([S('c'),eq,S('a'),plus,S('b'),minus,N(2),a,b,cos,C],'c^2=a^2+b^2-2ab\\cos C');
+ p(locale==='ja'?'特にC＝90°なら、次の式に戻る。これは確認であり、独立した証明ではない。':'In the special case C = 90°, the original theorem follows. This is a check, not an independent proof.');
+ line([cos,N(90),O('°'),eq,N(0)],'\\cos90^\\circ=0');line([S('a'),plus,S('b'),eq,S('c')],'a^2+b^2=c^2');}}
 root.PythagorasH01View={copy,mount,explain};
 })(globalThis);
