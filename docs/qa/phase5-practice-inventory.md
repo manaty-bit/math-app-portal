@@ -11,7 +11,7 @@
 | [MATH HISTORY](https://github.com/manaty-bit/math-app-portal/tree/main/apps/math-history) | β 80 | D・対象外 | 授業提示・72話の読み物、再開 | — | 物語と史実／伝承の区別。提示・読み物の履歴は維持。 |
 | [MATH DISCOVERY](https://github.com/manaty-bit/math-app-portal/tree/main/apps/math-discovery) | 開発中 40 | D・対象外 | 30テーマの図形・アニメと発問 | — | 発問と操作の間を守る。表示した答えは探索の段階。 |
 | [VECTOR LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/vector-lab) | 開発中 28 | C・後段 | 教科書・発展を分離。初回正答率とコンボ | 誤答で0、ヒント・再挑戦の扱いは要再確認 | 係数・領域・3D操作は独立。通常と発展、境界端点の判定を分ける。 |
-| [CALC STUDIO](https://github.com/manaty-bit/math-app-portal/tree/main/apps/calc-studio) | 開発中 36 | C・演習と達成ランクの分離が先 | 単元・難度別と総合。増減表は全欄提出で1問。総合は問題数で終了 | 現行の達成ランクが初回率・旧コンボに依存。第3段階のヒントは現問題の解法・解答を含む場合あり | 接線・増減・極値・符号付き積分と面積、グラフ探索を保持。次段落に設計判断。 |
+| [CALC STUDIO](https://github.com/manaty-bit/math-app-portal/tree/main/apps/calc-studio) | 開発中 36 | C・5-A-5単元別の候補あり | 単元・難度別と総合。増減表は全欄提出で1問。総合は問題数で終了 | 現行の達成ランクが初回率・旧コンボに依存。第3段階のヒントは現問題の解法・解答を含む場合あり | 接線・増減・極値・符号付き積分と面積、グラフ探索を保持。次段落に設計判断。 |
 | [STAT LAB](https://github.com/manaty-bit/math-app-portal/tree/main/previews/stat-lab-v2) | 開発中 32 | C・後段 | 章別、分布から検定、大問、弱点復習 | 初回／大問の分母、結果、ヒント・誤答後の扱いは要再確認 | 大問内の小問と大問完了の分離。旧版とv2を取り違えない。 |
 | [QUAD LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab) | おすすめ 84 | A・5-A-3公開検証済み | 入力と4択、段階ヒント、弱点復習、学習カルテ | 自力正答率と成果を表示。誘導付き入力と複数解の単位を要確認 | 分数、±、重解、順不同の解集合。途中枠を誤答1問にしない。 |
 | [ANGLE LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/angle-lab) | β 68 | C・後段 | 角度記入、ランダム、弱点復習、分野別結果、証明シアター | 初回採点率・コンボ・°忘れを別集計 | °忘れを再挑戦や誤答と同一視しない。補助線・別解は独立。 |
@@ -20,12 +20,12 @@
 | [PROOF RUSH](https://github.com/manaty-bit/test1/tree/main/mole-mvp) | 開発中 48 | C・後段 | 合同条件のゲーム進行 | ヒントに＋3秒表示。競技の時間と問題正誤の対応を要確認 | 時間競技は既存規則から分離。仮定・対応順を扱う。 |
 | [証明探偵団](https://github.com/manaty-bit/test1/tree/main/shomei-tanteidan) | 開発中 44 | C・後段 | 証拠を集める物語型の選択・推論 | コンボ、ヒント・再挑戦、結果、賞状の現行適用は未確認 | 章進行を正答率へ機械的に変換しない。任意の選択演習のみ評価。 |
 | [証明ビルダー](https://github.com/manaty-bit/shoumei-builder) | 開発中 64 | C・後段 | 整数証明の組立、誤りと理由の選択、学習記録 | 工程と証明全体の採点単位を要確認 | 偶奇や別順の根拠。既知の組版CDN依存は移行前に分離検証。 |
-| [TRIG BLOOM](https://github.com/manaty-bit/trig-bloom) | β 56 | C・後段 | 単位円での練習と60秒競技 | 競技は誤答減秒、連続正解で延長。非競技との集計分離を要確認 | 未定義のtan・単位円の操作。日英と時刻境界を保つ。 |
+| [TRIG BLOOM](https://github.com/manaty-bit/trig-bloom) | β 56 | C・5-A-5通常演習の候補あり | 単位円での練習と60秒競技 | 競技は誤答減秒、連続正解で延長。非競技との集計分離を要確認 | 未定義のtan・単位円の操作。日英と時刻境界を保つ。 |
 | [LOG LAB](https://github.com/manaty-bit/test1/tree/main/log-lab) | おすすめ 88 | A・5-A-3公開検証済み | 計算、再考、式とグラフ、60秒勝負 | 通常の誤答再試行と正解後の途中式、時間付き得点を分離して確認 | 真数条件・分数と指数。60秒の旧最高記録と通常演習を分ける。 |
 | [NUMBER WALK](https://github.com/manaty-bit/number-line-dash) | β 76 | C・後段 | 段階移動・直答・順序・ランダム・60秒、賞状と履歴 | 初回と再挑戦を区別。移動途中・ヒント・最終回答のイベント接続は保留 | 原点固定、操作選択と計算を別評価。旧賞状と競技は維持。 |
-| [BALANCE LAB](https://github.com/manaty-bit/balance-rescue) | おすすめ 96 | A・5-A-4公開検証済み（式で答えるランダムの最終解答） | 等式操作、途中計算、ランダム | 操作の手数と問題正誤の対応、ヒント・結果・賞状は要再確認 | 両辺に同じ操作、分配法則。数学的に正しい別手順を認める。 |
+| [BALANCE LAB](https://github.com/manaty-bit/balance-rescue) | おすすめ 96 | A・5-A-4公開検証済み（式で答えるランダムの最終解答） | 等式操作、途中計算、ランダム | 式のランダムはPractice V1。手数・初回符号判定、賞状、60秒は独立 | 両辺に同じ操作、分配法則。数学的に正しい別手順を認める。 |
 | [LINE PILOT](https://github.com/manaty-bit/line-pilot) | β 60 | C・後段 | 複数のグラフ／方程式モード | モード間の分母と採点・結果の対応は未確認 | 2点から傾き→切片。グラフ上のドラッグや許容範囲を保持。 |
-| [TWIN CIPHER](https://github.com/manaty-bit/twin-cipher) | おすすめ 100 | A・5-A-4公開検証済み（通常ランダム／サクサク） | 通常・サクサク、加減・代入、類題ヒント、記述入力。時間無制限 | 既存銀5問・金ヒントなし無誤答5連。旧演習集計と認定レコードを先に照合 | 係数と等式操作、分数、3言語、旧記録IDと賞状を維持。 |
+| [TWIN CIPHER](https://github.com/manaty-bit/twin-cipher) | おすすめ 100 | A・5-A-4公開検証済み（通常ランダム／サクサク） | 通常・サクサク、加減・代入、類題ヒント、記述入力。時間無制限 | 既存銀5問・金ヒントなし無誤答5連。ランダムはPractice V1、旧認定・競技は独立 | 係数と等式操作、分数、3言語、旧記録IDと賞状を維持。 |
 | [PROOF STEPS](https://github.com/manaty-bit/proof-steps) | β 80 | C・後段 | 工程選択で合同証明、練習・段階昇級 | 初回正答率・コンボと3題セット。工程集計を通常問題と分離 | 対応順、共通角、説明できる根拠。時間無制限。 |
 | [FUNCTION COMBO](https://github.com/manaty-bit/math-app-portal/tree/main/apps/function-combo) | おすすめ 92 | A・参照 | 通常／サクサク、範囲・公式・復習・成績・認定 | Practice V1。初回、支援、再挑戦、解答閲覧、途中終了を分類。金銀10問、時間無制限 | 選択範囲と実出題範囲は別。氏名を永続化しない。 |
 | [CONSTRUCT LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab) | おすすめ 90 | D・対象外 | 定規・コンパス作図、採点課題と自由作図、段階ヒント | 操作・提出・作図手順を個別評価。既存端末履歴を利用 | 図形の数学的成立と多様な手順。操作毎のコンボは適用外。 |
@@ -81,10 +81,10 @@ LOG LABとQUAD LABは両方とも配信中のHTML・Practice V1を承認差分�
 | --- | --- | --- | --- | --- |
 | [LOG LAB](https://manaty-bit.github.io/test1/log-lab/) | `test1/log-lab/index.html` | v6（`5daf8cc`）。5-A-3公開済み | レベル0〜3、選択式の対数演習、日英、グラフ、60秒。数学専用キー、方程式・不等式専用演習、SIMPLE／FUNはv6に未実装。公式ポータルの派生登録なし。LOG EXPLORERなど別教材との版系統は未確認 | 公開・通常のみ V1 |
 | [QUAD LAB](https://manaty-bit.github.io/math-app-portal/apps/quad-lab/) | `math-app-portal/apps/quad-lab/index.html` | 2.1（`c24450d`）。5-A-3公開済み | 解集合・構造化入力、たすき掛け、弱点復習、学習カルテ、結果PNG。公式ポータルの派生登録なし | 公開・演習のみ V1 |
-| [TWIN CIPHER](https://manaty-bit.github.io/twin-cipher/) | `twin-cipher/index.html` | 2.0.1 RC（台帳）。候補 `phase5/twin-practice` | 加減・代入・比例式・A＝B＝C・3元、類題ヒント、日英中、FUN／SIMPLE、ステージ認定と60秒。公式ポータルの派生登録なし | 候補・通常ランダム／サクサクのみ V1 |
-| [BALANCE LAB](https://manaty-bit.github.io/balance-rescue/) | `balance-rescue/index.html`、`practice-v2.js` | 2.1（台帳）。候補 `phase5/balance-practice` | 旧称てんびんレスキュー。両辺操作、途中計算、分配、ステージ賞状、60秒、日英、FUN／SIMPLE。公式ポータルの派生登録なし | 候補・ランダムの最終解答のみ V1 |
+| [TWIN CIPHER](https://manaty-bit.github.io/twin-cipher/) | `twin-cipher/index.html` | 2.0.1 RC（`a2dccec`）。5-A-4公開済み | 加減・代入・比例式・A＝B＝C・3元、類題ヒント、日英中、FUN／SIMPLE、ステージ認定と60秒。公式ポータルの派生登録なし | 公開・通常ランダム／サクサクのみ V1 |
+| [BALANCE LAB](https://manaty-bit.github.io/balance-rescue/) | `balance-rescue/index.html`、`practice-v2.js` | 2.1（`ee43e33`）。5-A-4公開済み | 旧称てんびんレスキュー。両辺操作、途中計算、分配、ステージ賞状、60秒、日英、FUN／SIMPLE。公式ポータルの派生登録なし | 公開・式で答えるランダムのみ V1 |
 
-## Phase 5-A-4の候補と認定連携
+## Phase 5-A-4の接続範囲と認定連携
 
 - TWIN CIPHERは変数値が全て入力されて初めて1組を判定する。通常は同じ問題を再試行。サクサクは誤答後の途中式・解答表示と後続の類題復習を維持する。旧金銀・60秒・学習履歴の保存と通常集計の最高コンボを分離する。
 - BALANCE LABはランダムで確定した `x` の値を1問として記録する。てんびんの正しい別解、符号選択、途中計算、無効な0倍／0除算はこの集計の対象外。ステージの誤り履歴は、既存どおり賞状の初回判定に使用する。
@@ -118,5 +118,6 @@ Phase 5-EではTWIN CIPHERとBALANCE LABの学習結果も対象にする。PC�
 
 - CALC STUDIOの候補は通常の単元別演習のみPractice V1に接続する。第1段階は方針、第2段階は別の典型例、第3段階は現問の解答・解説。既存COMBOのPLATINUM等と初回履歴は旧ルール。A判定は公開後に行う。
 - CALC STUDIO認定案。単元別は微分または積分の指定6問。総合は導関数・接線・増減表・符号付き積分・面積・交点を含む12問。金は全問自力初回、銀はヒント・再挑戦込みの全問正解。双方とも解答閲覧とスキップを除外。既存の達成ランクと別評価とし、正式条件は承認後に確定。
+- TRIG BLOOMの候補は通常演習だけを接続し、初回・ヒント・再挑戦を区別する。競技は開始60秒、誤答・パス−5秒、10連続正解ごとに＋5秒、旧レベル別最高記録。Chromium 4画面で51値と単位円座標を照合した。[Draft #2](https://github.com/manaty-bit/trig-bloom/pull/2)
 - TRIG BLOOM認定案。単元別は各関数の特別角6問。総合は4象限・軸上・tanが定義されない場合を含む12問。金は全部初回自力、銀はヒント・再挑戦込みの全問正解。解答閲覧・スキップを除外し60秒競技とは分ける。
 - 認定書導入時は既存の共通仕様を使用し、条件版・範囲・等級・ミリ秒時刻・所要時間と照合コードを固定する。同じ達成記録の再発行は同一コードを維持する。氏名は画像生成時のみ端末内で扱う。記録の照合と、本人性や真正性の保証は別に扱う。
