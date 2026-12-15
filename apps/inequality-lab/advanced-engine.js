@@ -18,15 +18,15 @@ function contains(s,x){return s.some(i=>(!i.l||x>i.l.v||i.lc&&x===i.l.v)&&(!i.u|
 const A=(s)=>({text:rangeText(s),ranges:s}), T=text=>({text});
 function solve(a,b,c,d,r){let k=sub(a,c),m=sub(d,b);if(!k.n)return reltest(0,r,num(m))?[I(null,null)]:[];return ray(k.n<0?flip(r):r,V(div(m,k)));}
 function equation(a,b,c,d,r,style=qt){return linear(a,b,style)+r+linear(c,d,style);}
-function distract(s){if(s.length===1&&(s[0].l===null)!==(s[0].u===null)){let i=s[0],v=i.l||i.u,r=i.l?(i.lc?'≧':'>'):(i.uc?'≦':'<');return [A(ray(flip(r),v)),A(ray(i.l?(i.lc?'>':'≧'):(i.uc?'<':'≦'),v)),A(ray(r,{v:-v.v,t:v.t.startsWith('−')?v.t.slice(1):'−'+v.t})),A([]),A([I(null,null)])];}
+function distract(s){if(s.length===1&&(s[0].l===null)!==(s[0].u===null)){let i=s[0],v=i.l||i.u,r=i.l?(i.lc?'≧':'>'):(i.uc?'≦':'<');return [A(ray(flip(r),v)),A(ray(i.l?(i.lc?'>':'≧'):(i.uc?'<':'≦'),v)),...(Math.abs(v.v)>1e-12?[A(ray(r,{v:-v.v,t:'−('+v.t+')'}))]:[]),A([]),A([I(null,null)])];}
  if(s.length===1&&s[0].l&&s[0].u){const i=s[0];return [A([I(null,i.l,false,!i.lc),I(i.u,null,!i.uc)]),A([I(i.l,i.u,!i.lc,!i.uc)]),A(ray('>',i.l)),A([]),A([I(null,null)])];}
  return [A([]),A([I(null,null)]),A(ray('>',N(0))),A(ray('<',N(0))),A([I(N(-1),N(1))])];}
 function build(type,prompt,answer,steps,extras=[],predicate=null){const opts=[];for(const a of [answer,...extras,...(answer.ranges?distract(answer.ranges):[])])if(!opts.some(x=>x.text===a.text))opts.push(a);if(opts.length<4)throw Error('not enough choices '+type);const options=opts.slice(0,4);for(let i=3;i>0;i--){const j=ri(0,i);[options[i],options[j]]=[options[j],options[i]];}return {type,prompt,answer,steps,options,predicate};}
 function standard(type){let a=Q(nz()),b=Q(nz()),c=Q(type==='basic'?0:nz()),d=Q(nz()*2),r=pick(rels),question;
  if(type==='basic'&&a.n===0)a=Q(2);if(type!=='basic'&&a.n===c.n)c=Q(c.n+1);
- if(type==='bracket'){let k=nz(),m=nz(),j=nz();a=Q(k);b=Q(k*m);c=Q(j===k?j+1:j);question=fmt(k)+'(x'+(m>0?'+':'')+fmt(m)+')'+r+linear(c,d);}
- if(type==='fraction'){let p=pick([2,3,4]),q=pick([3,4,5]);let k=nz(),m=nz();a=Q(1,p);b=Q(k,p);c=Q(1,q);d=Q(m,q);if(p===q){q=5;a=Q(1,p);c=Q(1,q);d=Q(m,q);}question=F('x'+(k>0?'+':'')+fmt(k),p)+r+F('x'+(m>0?'+':'')+fmt(m),q);}
- if(type==='decimal'){a=Q(nz(),10);b=Q(nz(),10);c=Q(nz(),10);if(a.n*c.d===c.n*a.d)c=add(c,Q(1,10));d=Q(nz(),10);question=equation(a,b,c,d,r,dec);}
+ if(type==='bracket'){let k=nz(),m=nz(),j=nz();a=Q(k);b=Q(k*m);c=Q(j===k?j+1:j);question=fmt(k)+'(x'+(m>0?'+':'')+fmt(m)+')'+r+linear(c,d);if(Math.random()<.5){let z=nz();c=Q(j===k?j+1:j);d=mul(c,Q(z));question=fmt(k)+'(x'+(m>0?'+':'')+fmt(m)+')'+r+qt(c)+'(x'+(z>0?'+':'')+fmt(z)+')';}}
+ if(type==='fraction'){let p=pick([2,3,4]),q=pick([3,4,5]);let k=nz(),m=nz();a=Q(1,p);b=Q(k,p);c=Q(1,q);d=Q(m,q);if(p===q){q=5;a=Q(1,p);c=Q(1,q);d=Q(m,q);}question=F('x'+(k>0?'+':'')+fmt(k),p)+r+F('x'+(m>0?'+':'')+fmt(m),q);if(Math.random()<.5){a=Q(nz());b=Q(k);question=linear(a,b)+r+F('x'+(m>0?'+':'')+fmt(m),q);}}
+ if(type==='decimal'){a=Q(nz(),10);b=Q(nz(),10);c=Q(nz(),10);if(a.n*c.d===c.n*a.d)c=add(c,Q(1,10));d=Q(nz(),10);question=equation(a,b,c,d,r,dec);if(Math.random()<.4){c=Q(1,2);if(a.n*c.d===c.n*a.d)c=Q(1,4);question=linear(a,b,dec)+r+linear(c,d,v=>v===c?qt(v):dec(v));}}
  question=question||equation(a,b,c,d,r);const s=solve(a,b,c,d,r),k=sub(a,c),m=sub(d,b);
  return build(type,question,A(s),[equation(a,b,c,d,r),linear(k,Q(0))+r+qt(m),...(k.n<0?['負の数で割るので大小逆転！']:[]),rangeText(s)],[],x=>reltest(num(a)*x+num(b),r,num(c)*x+num(d)));}
 function radical(){const kind=ri(0,2),r=pick(rels);let question,k,m,v,sgn,predicate,steps;
