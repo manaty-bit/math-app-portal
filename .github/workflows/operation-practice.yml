@@ -1,0 +1,23 @@
+name: Operation practice QA
+on:
+  pull_request:
+    paths:
+      - apps/angle-lab/**
+      - apps/proportion-quest/**
+      - scripts/test-operation-practice.cjs
+      - tools/manaty-engine/practice-session-v1.js
+      - .github/workflows/operation-practice.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-operation-practice.cjs
