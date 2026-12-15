@@ -5,14 +5,86 @@
 @font-face{font-family:CMmath;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Math-Italic.woff2") format("woff2");font-display:swap;font-style:italic}
 :root{--ink:#18352f;--muted:#516760;--accent:#176f59;--line:#cbdcd4;--bg:#edf4f1;--paper:white;--blue:#235aa3;--orange:#a95817}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif}body.fun{--bg:#f3efff;--accent:#6351aa;--line:#d9cfee}header,main{max-width:1250px;margin:auto;padding:10px 16px}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}header a{color:var(--accent);text-decoration:none;font-size:11px;font-weight:800}h1{font-size:clamp(20px,3vw,30px);margin:0;flex:1;letter-spacing:.035em}h2{margin:0;font-size:19px}p{margin:4px 0}button,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;font-weight:700;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:hover{border-color:var(--accent)}button.primary,button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}nav,.bar,.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}nav button{flex:1}small,.muted{color:var(--muted);font-size:13px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;margin-top:10px;align-items:start}.math,.axis text{font-family:CM,"Latin Modern Math",serif;font-weight:400;font-style:normal;font-synthesis:none}.math i,.axis .var{font-family:CMmath,CM,serif;font-style:italic}.math{font-size:clamp(30px,5vw,54px);text-align:center;line-height:1.35;overflow-wrap:anywhere}.question{margin:10px 0 14px}.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.choice button{min-height:74px;font-size:20px;display:grid;justify-items:center;align-content:center;gap:2px}.choice .math{font-size:42px}.choice svg{width:min(100%,160px);height:54px;display:block}.axis{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}.axis text{font-size:23px;fill:var(--ink);pointer-events:none}.axis .comparelabel{font-size:28px}.progress{display:flex;gap:5px;margin:8px 0}.progress span{flex:1;height:5px;border-radius:9px;background:#dce5e0}.progress span.on{background:var(--accent)}.message{min-height:46px;padding:8px 10px;background:#edf7f2;border-radius:9px;color:#175b45;margin-top:8px;font-weight:600}.message.bad{background:#fff2e6;color:#8e3714}.actions{margin-top:8px}.actions button.primary{flex:1}.stats{display:flex;gap:10px;justify-content:space-between;font-size:13px;margin-top:8px;font-weight:700}.stats span{flex:1;background:#e5eee9;border-radius:8px;padding:7px;text-align:center}.stagebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}.stagebar select{max-width:100%;flex:1}.tickbuttons{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0}.tickbuttons button{padding:4px 0;min-height:44px;font:21px CM,serif}.hidden{display:none!important}footer{padding:6px 0;text-align:center;color:var(--muted);font-size:11px}.range{stroke:var(--accent);stroke-width:5;fill:none;stroke-linejoin:round}.mini{stroke:currentColor;fill:none;stroke-width:3.5;stroke-linejoin:round}.dot{stroke:var(--accent);stroke-width:3}.axis .old{opacity:.4;stroke-dasharray:4 3}.result{font-size:25px;text-align:center;font-weight:800}.levelnote{min-height:26px;margin:6px 0}.preview{font-size:11px;color:var(--muted);white-space:nowrap}@media(max-width:760px){header,main{padding:7px 9px}header{gap:6px}header h1{font-size:22px}.layout{grid-template-columns:minmax(0,1fr);gap:7px;margin-top:6px}.panel{padding:12px}.choice button{min-height:58px}.choice .math{font-size:32px}.question{margin:5px 0 8px}.math{font-size:34px}.axis{max-height:210px}.message{min-height:42px}.stats{gap:4px;font-size:12px}}@media(max-height:500px) and (min-width:600px){header,main{padding:5px 9px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:7px}.panel{padding:9px}.question{margin:3px 0}.axis{max-height:150px}.choice button{min-height:48px}.choice svg{height:38px}.message{min-height:0}.stats{margin-top:4px}nav button{min-height:40px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><a href="../../">MANATY LAB</a><h1>INEQUALITY LAB</h1><span class="preview">試用版 v0.1</span><button id="theme">SIMPLE</button></header>
+<header><a href="../../">MANATY LAB</a><h1>INEQUALITY LAB</h1><span class="preview">試用版 v0.1.1</span><button id="theme">SIMPLE</button></header>
 <main><nav><button id="s0" aria-pressed="true">00　数の大小</button><button id="s1" aria-pressed="false">01　数直線</button></nav>
-<div class="layout"><section class="panel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="message" class="message" role="status" aria-live="polite"></div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></section>
+<div class="layout"><section class="panel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="message" class="message" role="status" aria-live="polite">読み込み中…</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></section>
 <section class="panel"><h2>数直線</h2><p id="lineNote" class="muted levelnote"></p><svg id="axis" class="axis" viewBox="0 0 640 185" role="img" aria-label="数直線"></svg><div id="tickbuttons" class="tickbuttons hidden"></div><div id="conclusion" class="math"></div><div id="stats" class="stats"></div></section></div>
 <footer>試用版：STAGE 00・01 ／ 日本語 ／ 学習結果は端末内のセッションのみ。外部フォントの取得通信あり。</footer></main>
-<script src="../../tools/manaty-engine/practice-session-v1.js"></script>
 <script>
+(()=>{
 'use strict';
+try {
+// Practice V1 pinned snapshot: 627839c9f2021901d923d7084a27d9913f921f22
+const ManatyPracticeV1=(()=>{
+'use strict';
+// Opt-in v1 proposal. Pure state transitions, no storage/network/timer side effects.
+function createSession() {
+  const questions = new Map();
+  let active = null, closed = false, combo = 0, best = 0, elapsedMs = 0;
+  function current(id) {
+    if (closed || id !== active) return null;
+    return questions.get(id);
+  }
+  function begin(id, stage = null) {
+    if (closed) throw new Error('session ended');
+    if (typeof id !== 'string' || !id || questions.has(id)) throw new Error('new question ID required');
+    if (active && !questions.get(active).terminal) questions.get(active).terminal = 'unfinished';
+    questions.set(id, {stage, attempts:0, hint:false, reveal:false, wrong:false, mistakes:0, correct:false, terminal:null});
+    active = id;
+  }
+  function hint(id) { const q=current(id); if(q && !q.terminal) q.hint=true; }
+  function reveal(id) { const q=current(id); if(q && !q.terminal) {q.reveal=true;q.terminal='revealed';} }
+  function answer(id, correct) {
+    if(typeof correct !== 'boolean') throw new TypeError('valid Boolean answer required');
+    const q=current(id); if(!q || q.terminal) return false;
+    q.attempts++;
+    if(!correct) {q.wrong=true;q.mistakes++;combo=0;return true;}
+    q.correct=true;q.terminal='correct';
+    if(!q.hint && !q.wrong) {combo++;best=Math.max(best,combo);}
+    return true;
+  }
+  function skip(id) {const q=current(id);if(q && !q.terminal)q.terminal='skipped';}
+  function addVisibleTime(ms) {
+    if(!Number.isFinite(ms)||ms<0)throw new RangeError('nonnegative elapsed time required');
+    if(!closed && active)elapsedMs+=ms;
+  }
+  function end() {if(!closed){if(active&&!questions.get(active).terminal)questions.get(active).terminal='unfinished';closed=true;}return snapshot();}
+  function snapshot() {
+    const rows=[...questions].map(([id,q])=>({id,...q}));
+    const attempted=rows.filter(q=>q.attempts || q.reveal || q.terminal==='skipped');
+    const self=rows.filter(q=>q.correct&&!q.hint&&!q.wrong).length;
+    const assisted=rows.filter(q=>q.correct&&q.hint&&!q.wrong).length;
+    const retry=rows.filter(q=>q.correct&&q.wrong).length;
+    return {rulesVersion:1,closed,problems:attempted.length,selfCorrect:self,hintCorrect:assisted,retryCorrect:retry,
+      incorrect:rows.filter(q=>q.wrong).length, wrongAttempts:rows.reduce((sum,q)=>sum+q.mistakes,0),answersViewed:rows.filter(q=>q.reveal).length,
+      hintsUsed:rows.filter(q=>q.hint).length,skipped:rows.filter(q=>q.terminal==='skipped').length,
+      unfinished:rows.filter(q=>q.terminal==='unfinished').length,
+      rate:attempted.length?(self+assisted+retry)/attempted.length:null,
+      selfRate:attempted.length?self/attempted.length:null,combo,bestCombo:best,elapsedMs,questions:rows};
+  }
+  return Object.freeze({begin,hint,reveal,answer,skip,addVisibleTime,end,snapshot});
+}
+// The caller decides visibility and pause policy; only the monotonic clock measures duration.
+function createVisibleTimer(now, addTime, initiallyRunning) {
+  let previous = now();
+  let running = initiallyRunning;
+  function checkpoint() {
+    const current = now();
+    if (running) addTime(Math.max(0, current - previous));
+    previous = current;
+  }
+  return Object.freeze({
+    checkpoint,
+    setRunning(value) {
+      checkpoint();
+      running = Boolean(value);
+    }
+  });
+}
+const practiceSession = Object.freeze({createSession, createVisibleTimer});
+return practiceSession;
+
+})();
 const $=id=>document.getElementById(id), S=(tag,attrs={},txt)=>{let e=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;return e;};
 const fmt=n=>String(n===0?0:n).replace('-', '−'), X=n=>320+80*n, Y=112, top=44, lo=22, hi=618;
 const pick=a=>a[Math.floor(Math.random()*a.length)], shuffle=a=>a.map(x=>({x,r:Math.random()})).sort((a,b)=>a.r-b.r).map(o=>o.x);
@@ -67,5 +139,7 @@ $('axis').addEventListener('click',ev=>{if(stage!==1||done||phase%3!==1)return;l
 $('hint').onclick=()=>{if(done||ended)return;session.hint(String(qid));note(stage===0?'数直線では、右にある数の方が大きい。':phase===6?'「かつ」は両方。「または」は少なくとも一方。':['端の値を含むか考えよう。','不等式に書かれた端の値を見よう。','右は大きい数、左は小さい数。'][phase%3]);stat();};
 $('next').onclick=()=>{if(stage===0&&phase===1){phase=2;render();animate();note('原点を中心に点が反対側に移動する。');}else if(done||ended)next();};
 $('end').onclick=()=>{if(ended){start(stage,level);return;}anim++;ended=true;let r=session.end();$('prompt').textContent='学習結果';$('question').innerHTML='';buttons([]);$('tickbuttons').classList.add('hidden');$('next').classList.add('hidden');$('hint').disabled=true;$('end').textContent='もう一度';note('演習 '+r.problems+'問 ／ 自力 '+r.selfCorrect+'問 ／ ヒント '+r.hintCorrect+'問 ／ 再挑戦 '+r.retryCorrect+'問 ／ 未完了 '+r.unfinished+'問');$('conclusion').innerHTML='';base();stat();};
-$('s0').onclick=()=>{$('end').textContent='終了';start(0);};$('s1').onclick=()=>{$('end').textContent='終了';start(1);};$('level').onchange=e=>{$('end').textContent='終了';start(stage,Number(e.target.value));};$('theme').onclick=()=>{document.body.classList.toggle('fun');$('theme').textContent=document.body.classList.contains('fun')?'FUN':'SIMPLE';};document.fonts.ready.then(()=>fitLabels());start(0);
+$('s0').onclick=()=>{$('end').textContent='終了';start(0);};$('s1').onclick=()=>{$('end').textContent='終了';start(1);};$('level').onchange=e=>{$('end').textContent='終了';start(stage,Number(e.target.value));};$('theme').onclick=()=>{document.body.classList.toggle('fun');$('theme').textContent=document.body.classList.contains('fun')?'FUN':'SIMPLE';};document.fonts?.ready.then(()=>fitLabels()).catch(console.warn);start(0);note('数の大小を選ぼう。');
+} catch(error){console.error(error);const status=document.getElementById('message');status.textContent='初期化に失敗しました。再読み込みしてください。';status.classList.add('bad');}
+})();
 </script></body></html>
