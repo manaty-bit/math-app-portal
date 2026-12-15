@@ -54,10 +54,14 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}nav butto
 @media(max-width:760px){.calc-layout{grid-template-columns:minmax(0,1fr);gap:7px}.calc-layout #leftPanel,.calc-layout #rightPanel{padding:9px}.calc-layout .question{font-size:34px;padding:6px 3px;margin:3px 0}.calc-layout #work .workline{font-size:27px}.calc-layout #work{padding:0;gap:2px}.calc-layout #axis{max-height:105px}.calc-layout #prompt{font-size:17px;margin-bottom:4px}.op-row button{min-height:48px}.number-pad button{min-height:44px}.calc-layout #visualBlock{margin:4px 0 0}.number-entry input{height:44px}}
 @media(max-height:500px) and (min-width:600px){.calc-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.calc-layout #leftPanel,.calc-layout #rightPanel{padding:7px}.calc-layout .question{font-size:30px;padding:4px;margin:3px 0}.calc-layout #work .workline{font-size:24px}.calc-layout #work .worknote{padding:0;font-size:11px}.calc-layout #axis{max-height:85px}.op-row button{min-height:44px}.op-row,.relation-row{margin-bottom:4px}.number-pad button{min-height:38px}.number-entry input{height:40px}.calc-layout #message{min-height:0}}
 .aligned-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;column-gap:.27777778em;width:100%}.aligned-eq .lhs{text-align:right;min-width:0}.aligned-eq .rhs{text-align:left;min-width:0}.aligned-eq .eq-relation{text-align:center}.calc-layout #work .aligned-eq{font-size:inherit}.calc-layout #work .workline{font-size:clamp(19px,2.5vw,33px)}@media(max-width:760px){.calc-layout #work .workline{font-size:clamp(17px,5.1vw,27px)}}
+
+.calc-layout .op-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.calc-layout .op-row button{display:grid;grid-template-columns:auto auto minmax(24px,1fr) auto;gap:4px;align-items:center;min-height:49px;padding:4px 6px;font-size:12px}.calc-layout .op-row .op-symbol{font:24px CM,serif}.op-value{background:white;color:var(--ink);font:23px CM,serif;min-height:32px;min-width:0;display:grid;place-items:center;border:1px solid var(--op-line);border-radius:6px;padding:2px;overflow-wrap:anywhere}.op-row .op-tail,.op-row .op-prefix{white-space:nowrap}.calc-layout .swap{width:100%;background:#e6dff5;border-color:#b8a8d7;color:#514078;margin-bottom:6px}.calc-layout .apply-operation{width:100%;margin:7px 0;min-height:46px}.calc-layout .number-entry{grid-template-columns:48px minmax(0,1fr);margin:0 0 5px}.calc-layout .number-entry input{height:38px;font-size:24px}.calc-layout .number-pad button{min-height:44px}.calc-layout #relationPanel{border:1px solid #d6bca0;border-radius:9px;background:#fff8ef;padding:7px;margin:5px 0}.calc-layout #relationPanel p{font-weight:700;margin:0 0 4px}.calc-layout #undoCalc{min-height:40px;margin:2px 0}.calc-layout #work{gap:4px}.calc-layout #work .workline{font-size:clamp(19px,2.7vw,34px)}.math-frac{display:inline-grid;grid-template-rows:auto auto;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.08;margin:0 .08em}.math-frac>span:first-child{border-bottom:.065em solid currentColor;padding:0 .12em .09em}.math-frac>span:last-child{padding:.09em .12em 0}.op-value .math-expression{max-width:100%}.calc-layout #question .aligned-eq{font-size:inherit}
+@media(max-width:760px){.calc-layout .op-row button{font-size:11px;min-height:46px;padding:3px;gap:2px}.calc-layout .op-row .op-symbol{font-size:20px}.op-value{font-size:20px}.calc-layout #work .workline{font-size:clamp(17px,5.1vw,27px)}}
+@media(max-height:500px) and (min-width:600px){.calc-layout .op-row button{min-height:40px}.calc-layout .number-pad button{min-height:36px}.calc-layout .apply-operation{min-height:40px;margin:4px 0}.calc-layout .swap{min-height:38px}.calc-layout .number-entry input{height:34px}.calc-layout #work .workline{font-size:22px}}
 </style></head><body>
-<header><a href="../../">MANATY LAB</a><h1>INEQUALITY LAB</h1><span class="preview">試用版 v0.2.1</span><button id="theme">SIMPLE</button></header>
+<header><a href="../../">MANATY LAB</a><h1>INEQUALITY LAB</h1><span class="preview">試用版 v0.2.2</span><button id="theme">SIMPLE</button></header>
 <main><nav><button id="s0" aria-pressed="true">00　数の大小</button><button id="s1" aria-pressed="false">01　数直線</button><button id="s2" aria-pressed="false">02　基本</button><button id="s3" aria-pressed="false">03　負の係数</button><button id="s4" aria-pressed="false">04　定数項</button></nav>
-<div class="layout" id="layout"><section class="panel" id="leftPanel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><div id="calcLeft"></div><div id="controlHome"><div id="controlBlock"><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="calcControls" class="hidden"><div id="opRow" class="op-row" role="group" aria-label="両辺にする操作"></div><div id="relationRow" class="relation-row" role="group" aria-label="不等号の向き"></div><div id="numberEntry" class="number-entry"><label for="calcInput" id="inputLabel">数値</label><input id="calcInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="6" placeholder="□"></div><div id="keypad" class="number-pad" role="group" aria-label="数値キーボード"></div></div><div id="message" class="message" role="status" aria-live="polite">読み込み中…</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></div></div></section>
+<div class="layout" id="layout"><section class="panel" id="leftPanel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><div id="calcLeft"></div><div id="controlHome"><div id="controlBlock"><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="calcControls" class="hidden"><div id="opRow" class="op-row" role="group" aria-label="両辺にする操作"></div><button id="swapSides" type="button" class="swap">⇄ 左辺と右辺を入れ替える</button><div id="numberEntry" class="number-entry"><label for="calcInput" id="inputLabel">入力</label><input id="calcInput" type="text" inputmode="none" autocomplete="off" spellcheck="false" maxlength="16" placeholder="□" aria-label="操作する数や文字の項"></div><div id="keypad" class="number-pad" role="group" aria-label="数値キーボード"></div><button id="applyNumber" class="primary apply-operation" type="button">GO・両辺に適用</button><div id="relationPanel" class="hidden"><p id="relationPrompt">不等号の向きを選ぼう</p><div id="relationRow" class="relation-row" role="group" aria-label="不等号の向き"></div></div><button id="undoCalc" type="button">1手戻す</button></div><div id="message" class="message" role="status" aria-live="polite">読み込み中…</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></div></div></section>
 <section class="panel" id="rightPanel"><div id="calcRight"></div><div id="visualHome"><div id="visualBlock"><h2 id="rightTitle">数直線</h2><p id="lineNote" class="muted levelnote"></p><svg id="axis" class="axis" viewBox="0 0 640 185" role="img" aria-label="数直線"></svg><div id="tickbuttons" class="tickbuttons hidden"></div><div id="conclusion" class="math"></div></div></div><div id="work" class="math hidden"></div><div id="stats" class="stats"></div></section></div>
 <footer>試用版：STAGE 00〜04 ／ 日本語 ／ 学習結果は端末内のセッションのみ。外部フォントの取得通信あり。</footer></main>
 <script>
@@ -143,7 +147,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 // MATH-SPACING v1: ordinary, relation and binary atoms used in this preview.
 const math=s=>{
  let prev='start';
- const expr=t=>{prev='start';return '<span class="math-expression">'+Array.from(t).map(c=>{
+ const expr=t=>{prev='start';return '<span class="math-expression">'+(t.match(/\{\d+\/\d+\}|./gu)||[]).map(c=>{if(/^\{\d+\/\d+\}$/.test(c)){prev='ord';const [n,d]=c.slice(1,-1).split('/');return '<span class="math-frac"><span>'+n+'</span><span>'+d+'</span></span>';}
   if(/[<>=≦≧≠□]/.test(c)&&!(c==='□'&&prev==='rel')){prev='rel';return '<span class="math-rel">'+esc(c)+'</span>';}
   if(/[+−×÷±]/.test(c)){const binary=!['start','rel','open','bin'].includes(prev);prev='bin';return '<span class="'+(binary?'math-bin':'math-unary')+'">'+esc(c)+'</span>';}
   prev=c==='('?'open':'ord';return c==='x'?'<i>x</i>':esc(c);
@@ -185,26 +189,25 @@ const eq=(a,b,r,c)=>coef(a)+constant(b)+r+fmt(c);
 const oppos=r=>({'<':'>','>':'<','≦':'≧','≧':'≦'})[r];
 const numOptions=(v,extra=[])=>shuffle([...new Set([v,...extra,v+1,v-1,-v,0,1,2,3,-2,-3])].slice(0,4));
 const ops=[{v:'+',name:'たす',cls:'add'},{v:'−',name:'ひく',cls:'sub'},{v:'×',name:'かける',cls:'mul'},{v:'÷',name:'わる',cls:'div'}];
+
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a||1n;}
+function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(d===0n)throw Error('zero denominator');if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
+const plus=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d), neg=a=>Q(-a.n,a.d), times=(a,b)=>Q(a.n*b.n,a.d*b.d), divide=(a,b)=>Q(a.n*b.d,a.d*b.n), zero=a=>a.n===0n, one=a=>a.n===a.d;
+const absQ=a=>Q(a.n<0n?-a.n:a.n,a.d);
+function qtext(a){return (a.n<0n?'−':'')+(a.d===1n?String(a.n<0n?-a.n:a.n):'{'+String(a.n<0n?-a.n:a.n)+'/'+a.d+'}');}
+function lin(a,b){let t=zero(a)?'':one(absQ(a))?(a.n<0n?'−x':'x'):qtext(a)+'x';if(!zero(b))t+=(t&&b.n>0n?'+':'')+qtext(b);return t||'0';}
+function eqState(s){return lin(s.a,s.b)+s.r+lin(s.c,s.d);}
+function parseAmount(raw){raw=raw.replace(/−/g,'-').trim();const variable=raw.endsWith('x');if(variable)raw=raw.slice(0,-1);if(variable&&['','-','+'].includes(raw))raw=raw==='-'?'-1':'1';let val;
+ if(/^-?\d{1,5}\/\d{1,5}$/.test(raw)){const [n,d]=raw.split('/');if(BigInt(d)===0n)return null;val=Q(n,d);}
+ else if(/^-?(?:\d{1,5}(?:\.\d{1,4})?|\.\d{1,4})$/.test(raw)){const sign=raw.startsWith('-')?-1n:1n;const [a,b='']=raw.replace('-','').split('.');val=Q(sign*BigInt((a||'0')+b),10n**BigInt(b.length));}else return null;
+ return {val,variable};}
 function makeCalc(s,initial=false){
  let a,b,n,r;
  if(initial){[a,b,n,r]=s===2?[3,0,4,'>']:s===3?[-3,0,-4,'<']:[2,3,2,'>'];}
  else{a=pick([2,3,4,5]);if(s===3||s===4&&Math.random()<.5)a=-a;b=s===4?pick([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6]):0;n=pick([-4,-3,-2,-1,0,1,2,3,4]);r=pick(['<','>','≦','≧']);}
- const c=a*n+b, d=c-b, finalR=a<0?oppos(r):r;
- const wrapNegative=v=>v<0?'('+fmt(v)+')':fmt(v);
- const original=eq(a,b,r,c), simplified=eq(a,0,r,d), answer='x'+finalR+fmt(n);
- const steps=[];
- const step=(kind,correct,prompt,hint,options,feedback,work=null)=>steps.push({kind,correct,prompt,hint,options,feedback,work});
- if(b!==0){
-  let op=b>0?'−':'+', m=Math.abs(b);
-  step('op',op,'定数項をなくすには？','文字のない項を0にするには、何をたす・ひく？',ops.map(o=>o.v),'両辺に同じ操作をする。');
-  step('num',m,(b>0?'両辺からいくつひく？':'両辺にいくつたす？'),'定数項の絶対値を考えよう。',numOptions(m,[m+2,m+1]),'不等号の向きは変わらない。',{note:'両辺'+(b>0?'から ':'に ')+fmt(m)+' を'+(b>0?'ひく':'たす'),expr:coef(a)+constant(b)+op+fmt(m)+r+fmt(c)+op+fmt(m)});
-  step('num',d,'右辺を計算すると？','右辺にも左辺と同じ数をたす・ひく。',numOptions(d,[c,c+b]),'定数項をなくせた！',{expr:simplified});
- }
- step('op','÷','xの係数を1にするには？','係数で両辺を割ることを考えよう。',ops.map(o=>o.v),'両辺を同じ0でない数で割ろう。');
- step('num',a,'両辺をいくつで割る？','xの係数を確認しよう。',numOptions(a,[-a,Math.abs(a)+1]),'次は不等号の向きを判断しよう。',{note:'両辺を '+fmt(a)+' で割る',expr:coef(a)+'÷'+wrapNegative(a)+'□'+wrapNegative(d)+'÷'+wrapNegative(a)});
- step('rel',finalR,'不等号の向きは？',a<0?'負の数で割った場合をSTAGE 00で思い出そう。':'正の数で割る場合、大小関係は変わる？',shuffle([r,oppos(r)]),a<0?'大小逆転！':'大小関係は変わらない。',{expr:'x'+finalR+'□'});
- step('num',n,'右辺の計算結果は？','右辺も係数で割って計算しよう。',numOptions(n,[-n,d]),'正解！',{expr:answer});
- return {a,b,c,n,r,finalR,original,simplified,answer,steps,ends:[endpoint(n,r==='≦'||r==='≧',finalR==='>'||finalR==='≧')]};
+ const c=a*n+b,finalR=a<0?oppos(r):r;
+ const state={a:Q(a),b:Q(b),c:Q(0),d:Q(c),r};
+ return {a,b,c,n,r,finalR,original:eqState(state),answer:'x'+finalR+fmt(n),state,history:[],pending:null,ends:[endpoint(n,r==='≦'||r==='≧',finalR==='>'||finalR==='≧')]};
 }
 let calcBuffer='',lastOperation=null,lastRelation=null;
 function configureLayout(){
@@ -221,62 +224,82 @@ function configureLayout(){
   if($('visualBlock').parentNode!==$('visualHome'))$('visualHome').append($('visualBlock'));
  }
 }
+
 function syncNumber(){
- const input=$('calcInput');input.value=calcBuffer.replace('-','−');
+ const shown=calcBuffer.replace('-','−');
+ $('calcInput').value=shown;
+ for(const b of $('opRow').children){
+  const slot=b.querySelector('.op-value');if(slot){const v=parseAmount(calcBuffer);slot.innerHTML=b.dataset.op===lastOperation&&calcBuffer?(v?math(qtext(v.val)+(v.variable?'x':'')):esc(shown)):'□';}
+ }
 }
+function chooseOp(op){if(stage<2||done||ended||q.pending)return;lastOperation=op;updateControls();note('数や文字の項を入力して、GOを押そう。');}
 function numberKey(k){
- if(stage<2||done||ended||q.steps[phase]?.kind!=='num')return;
- if(k==='enter'){submitNumber();return;}
+ if(stage<2||done||ended||q.pending)return;
  if(k==='clear')calcBuffer='';
  else if(k==='del')calcBuffer=calcBuffer.slice(0,-1);
  else if(k==='sign')calcBuffer=calcBuffer.startsWith('-')?calcBuffer.slice(1):'-'+calcBuffer;
- else if(/^\d$/.test(k)&&calcBuffer.replace('-','').length<4)calcBuffer+=k;
- syncNumber();
+ else if(k==='x'){if(!calcBuffer.endsWith('x'))calcBuffer+='x';}
+ else if(k==='frac'){if(!calcBuffer.includes('/')&&!calcBuffer.includes('.')&&!calcBuffer.endsWith('x'))calcBuffer+=(calcBuffer===''||calcBuffer==='-'?'1':'')+'/';}
+ else if(k==='dot'){if(!calcBuffer.includes('.')&&!calcBuffer.includes('/')&&!calcBuffer.endsWith('x'))calcBuffer+='.';}
+ else if(/^\d$/.test(k)&&calcBuffer.length<12&&!calcBuffer.endsWith('x'))calcBuffer+=k;
+ syncNumber();updateApply();
 }
-function submitNumber(){
- if(stage<2||done||ended||q.steps[phase]?.kind!=='num')return;
- const raw=calcBuffer.replace('−','-');
- if(!/^-?\d{1,4}$/.test(raw)){note('数値を入力してから決定しよう。',true);return;}
- calcPick(Number(raw));
-}
-function makeControlButton(container,html,label,fn){
- const b=document.createElement('button');b.type='button';b.innerHTML=html;b.setAttribute('aria-label',label);b.onclick=fn;container.append(b);return b;
-}
+function makeControlButton(container,html,label,fn){const b=document.createElement('button');b.type='button';b.innerHTML=html;b.setAttribute('aria-label',label);b.onclick=fn;container.append(b);return b;}
 function buildCalcControls(){
- for(const op of ops){const b=makeControlButton($('opRow'),'<span class="math">'+math(op.v)+'</span><small>'+op.name+'</small>',op.name,()=>calcPick(op.v));b.classList.add(op.cls);b.dataset.op=op.v;}
- for(const r of ['<','>','≦','≧']){const b=makeControlButton($('relationRow'),math(r),r,()=>calcPick(r));b.dataset.rel=r;}
- for(const k of ['7','8','9','del','4','5','6','clear','1','2','3','sign','0','enter']){
-  const labels={del:'削除',clear:'クリア',sign:'正負切替',enter:'決定'};
-  const glyph={del:'⌫',clear:'C',sign:'±',enter:'決定'};
-  const b=makeControlButton($('keypad'),esc(glyph[k]||k),labels[k]||k,()=>numberKey(k));b.dataset.key=k;if(labels[k])b.classList.add('edit');if(k==='enter'){b.style.gridColumn='span 3';b.id='applyNumber';}
- }
- $('calcInput').oninput=e=>{calcBuffer=e.target.value.replace(/−/g,'-').replace(/[^0-9-]/g,'').replace(/(?!^)-/g,'').slice(0,5);syncNumber();};
- $('calcInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitNumber();}};
+ for(const op of ops){const pref=op.v==='−'?'両辺から':op.v==='÷'?'両辺を':'両辺に';const tail={'+':'をたす','−':'をひく','×':'をかける','÷':'で割る'}[op.v];const b=makeControlButton($('opRow'),'<span class="op-symbol">'+math(op.v)+'</span><span class="op-prefix">'+pref+'</span><span class="op-value">□</span><span class="op-tail">'+tail+'</span>',op.name,()=>chooseOp(op.v));b.classList.add(op.cls);b.dataset.op=op.v;}
+ for(const r of ['<','>','≦','≧']){const b=makeControlButton($('relationRow'),math(r),r,()=>chooseRelation(r));b.dataset.rel=r;}
+ for(const k of ['7','8','9','del','4','5','6','sign','1','2','3','x','0','frac','dot','clear']){const labels={del:'削除',clear:'クリア',sign:'正負切替',frac:'分数',dot:'小数点',x:'x'},glyph={del:'⌫',clear:'C',sign:'−',frac:'分数',dot:'.',x:'x'};const b=makeControlButton($('keypad'),k==='x'?math('x'):esc(glyph[k]||k),labels[k]||k,()=>numberKey(k));b.dataset.key=k;if(labels[k])b.classList.add('edit');}
+ $('applyNumber').onclick=applyOperation;$('swapSides').onclick=swapCalc;$('undoCalc').onclick=undoCalc;
+ $('calcInput').oninput=e=>{calcBuffer=e.target.value.replace(/−/g,'-').replace(/[^0-9x.\/-]/g,'').replace(/(?!^)-/g,'').slice(0,12);syncNumber();updateApply();};
+ $('calcInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyOperation();}};
 }
+function updateApply(){$('applyNumber').disabled=stage<2||done||ended||!!q.pending||!lastOperation||!parseAmount(calcBuffer);}
 function updateControls(){
- const s=done||ended?null:q.steps[phase];
- for(const b of $('opRow').children){b.disabled=s?.kind!=='op';b.setAttribute('aria-pressed',lastOperation===b.dataset.op&&s?.kind!=='op');}
- for(const b of $('relationRow').children){b.disabled=s?.kind!=='rel'||!s.options.includes(b.dataset.rel);b.setAttribute('aria-pressed',lastRelation===b.dataset.rel&&s?.kind==='num');}
- for(const b of $('keypad').children)b.disabled=s?.kind!=='num';
- $('calcInput').disabled=s?.kind!=='num';$('applyNumber').disabled=s?.kind!=='num';
- $('inputLabel').textContent=s?.kind==='num'?(s.prompt.includes('右辺')?'計算結果':'操作する数'):'数値';
- syncNumber();
+ const locked=done||ended||!!q.pending;
+ for(const b of $('opRow').children){b.disabled=locked;b.setAttribute('aria-pressed',lastOperation===b.dataset.op);}
+ for(const b of $('relationRow').children){b.disabled=locked&&!q.pending||!q.pending||![q.state.r,oppos(q.state.r)].includes(b.dataset.rel);b.setAttribute('aria-pressed',false);}
+ for(const b of $('keypad').children)b.disabled=locked;
+ $('calcInput').disabled=locked;$('swapSides').disabled=locked;$('undoCalc').disabled=done||ended||(!q.pending&&!q.history.length);
+ $('relationPanel').classList.toggle('hidden',!q.pending||ended);
+ syncNumber();updateApply();
 }
-function calcPick(v){
- if(stage<2||done||ended)return;const s=q.steps[phase];
- if(s.kind==='op'&&!ops.some(o=>o.v===v)||s.kind==='num'&&typeof v!=='number'||s.kind==='rel'&&!s.options.includes(v))return;
- if(v!==s.correct){if(s.kind==='num'){calcBuffer='';syncNumber();}return error(s.kind==='rel'?'正の数で割るか、負の数で割るかを確認しよう。':'もう一度、両辺への操作を考えよう。');}
- if(s.kind==='op'){lastOperation=v;lastRelation=null;}if(s.kind==='rel')lastRelation=v;calcBuffer='';
- phase++;if(phase===q.steps.length){complete();return;}render();note(s.feedback);
+function appliedExpr(s,op,v,variable){const t=qtext(v)+(variable?'x':'');const arg=v.n<0n?'('+t+')':t;const wrap=t=>/[+−]/.test(t.slice(1))?'('+t+')':t;
+ const l=lin(s.a,s.b),r=lin(s.c,s.d);return (op==='×'||op==='÷'?wrap(l):l)+op+arg+'□'+(op==='×'||op==='÷'?wrap(r):r)+op+arg;
 }
+function applyOperation(){
+ if(stage<2||done||ended||q.pending||!lastOperation)return;const p=parseAmount(calcBuffer);if(!p)return;
+ const {val:v,variable}=p,op=lastOperation,s=q.state;let t={...s};
+ if(zero(v)){note(op==='×'||op==='÷'?'0をかけたり、0で割ったりする同値変形はできません。':'0をたしてもひいても式は変わらないよ。',true);return;}
+ if(variable&&(op==='×'||op==='÷')){note('文字の符号が決まらないので、文字の項でかけたり割ったりしないよ。',true);return;}
+ if(op==='+'||op==='−'){const delta=op==='+'?v:neg(v);if(variable){t.a=plus(s.a,delta);t.c=plus(s.c,delta);}else{t.b=plus(s.b,delta);t.d=plus(s.d,delta);}}
+ else{if(one(v)){note('1での操作では式は変わらないよ。',true);return;}for(const k of ['a','b','c','d'])t[k]=op==='×'?times(s[k],v):divide(s[k],v);if(v.n<0n)t.r=oppos(s.r);}
+ if(['a','b','c','d'].some(k=>absQ(t[k]).n>1000000n||t[k].d>1000000n)){note('数が大きくなりすぎるので別の操作を試そう。',true);return;}
+ const noteText=op==='+'?'両辺に':op==='−'?'両辺から':'両辺を';
+ const action=noteText+' '+qtext(v)+(variable?'x':'')+({'+' :' をたす','−':' をひく','×':' でかける','÷':' で割る'}[op]);
+ const expr=appliedExpr(s,op,v,variable);
+ calcBuffer='';lastOperation=null;
+ if(op==='×'||op==='÷'){q.pending={before:s,after:t,expr,action,reverse:v.n<0n};render();note('不等号の向きはどうなる？');}
+ else commitCalc({before:s,after:t,expr,action,reverse:false});
+}
+function swapCalc(){if(stage<2||done||ended||q.pending)return;const s=q.state,t={a:s.c,b:s.d,c:s.a,d:s.b,r:oppos(s.r)};lastOperation=null;calcBuffer='';q.pending={before:s,after:t,expr:lin(t.a,t.b)+'□'+lin(t.c,t.d),action:'左辺と右辺を入れ替える',reverse:true};render();note('入れ替えたときの不等号の向きを選ぼう。');}
+function chooseRelation(r){if(stage<2||done||ended||!q.pending)return;if(r!==q.pending.after.r)return error('大小関係をもう一度考えよう。');const p=q.pending;q.pending=null;commitCalc(p);}
+function commitCalc(p){
+ q.history.push(p);q.state=p.after;phase=q.history.length;
+ const s=q.state;
+ if(one(s.a)&&zero(s.b)&&zero(s.c)){complete();return;}
+ render();note(p.reverse?'大小逆転！':'両辺に同じ操作をしたよ。');
+}
+function undoCalc(){if(stage<2||done||ended)return;if(q.pending)q.pending=null;else if(q.history.length){q.state=q.history.pop().before;phase=q.history.length;}lastOperation=null;calcBuffer='';render();note('1手戻したよ。');}
+function calcHint(){if(q.pending)return '両辺に負の数をかける・割る場合、または左右を入れ替える場合は大小が逆になる。';const s=q.state;if(!zero(s.c))return '右辺の文字の項をなくしてみよう。';if(!zero(s.b))return '左辺の定数項をなくしてみよう。';return 'xの係数を1にするには、両辺を何で割る？';}
 function alignedMath(s){const i=s.search(/[<>=≦≧□]/);if(i<0)return math(s);return '<span class="aligned-eq"><span class="lhs">'+math(s.slice(0,i))+'</span><span class="eq-relation">'+esc(s[i])+'</span><span class="rhs">'+math(s.slice(i+1))+'</span></span>';}
 function renderCalc(){
  $('question').style.fontSize='';$('question').innerHTML=alignedMath(q.original);
- $('progress').replaceChildren();for(let i=0;i<q.steps.length;i++){const e=document.createElement('span');if(done||i<phase)e.classList.add('on');$('progress').append(e);}
- let rows=[];for(const s of q.steps.slice(0,phase)){if(!s.work)continue;if(s.work.note)rows.push('<div class="worknote">'+esc(s.work.note)+'</div>');if(s.kind==='rel'&&q.a<0)rows.push('<div class="worknote reverse">大小逆転！</div>');if(s.work.expr){let expr=s.work.expr;if(s.kind==='num'&&expr.includes('÷')&&phase>q.steps.indexOf(s)+1)expr=expr.replace('□',q.finalR);if(!(done&&expr.includes('□')))rows.push('<div class="workline">'+alignedMath(expr)+'</div>');}}
+ $('progress').replaceChildren();for(let i=0;i<3;i++){const e=document.createElement('span');if(done||i<Math.min(phase,2))e.classList.add('on');$('progress').append(e);}
+ const rows=[];for(const p of q.history){rows.push('<div class="worknote">'+esc(p.action)+'</div>');if(p.reverse)rows.push('<div class="worknote reverse">大小逆転！</div>');rows.push('<div class="workline">'+alignedMath(p.expr.replace('□',p.after.r))+'</div>');const res=eqState(p.after);if(res!==p.expr.replace('□',p.after.r))rows.push('<div class="workline">'+alignedMath(res)+'</div>');}
+ if(q.pending){rows.push('<div class="worknote">'+esc(q.pending.action)+'</div>','<div class="workline">'+alignedMath(q.pending.expr)+'</div>');}
  $('work').innerHTML=rows.join('');$('work').classList.toggle('hidden',rows.length===0);$('visualBlock').classList.toggle('hidden',!done);base();$('lineNote').textContent=done?'求めた解を数直線で確認しよう。':'';updateControls();
  if(done){$('prompt').textContent='不等式が解けた！';buttons([]);ray(q.ends[0]);fitLabels();$('conclusion').innerHTML=math(q.answer);return;}
- const s=q.steps[phase];$('prompt').textContent=s.prompt;buttons([]);
+ $('prompt').textContent=q.pending?'不等号の向きを選ぼう':'式を変形する操作を選ぼう';buttons([]);
 }
 function shape(closed,right){let x=65,k=closed?0:right?16:-16;return '<svg viewBox="0 0 130 58" aria-hidden="true"><path d="M5 48 H125" stroke="currentColor" opacity=".35"/><path class="mini" d="M65 48 L'+(x+k)+' 10 H'+(right?120:10)+'"/><circle cx="65" cy="48" r="5.5" stroke="currentColor" stroke-width="2.5" fill="'+(closed?'currentColor':'white')+'"/></svg>';}
 function render(){if(ended)return;$('stage').textContent='STAGE 0'+stage;$('hint').disabled=done;$('next').classList.toggle('hidden',!done&&!(stage===0&&phase===1));$('next').textContent=stage===0&&phase===1?'−1倍する':'次の問題';$('tickbuttons').classList.add('hidden');$('conclusion').innerHTML='';$('progress').replaceChildren();
@@ -297,7 +320,7 @@ function render(){if(ended)return;$('stage').textContent='STAGE 0'+stage;$('hint
  if(stage===0)$('question').style.fontSize='';stat();}
 function place(n){if(stage!==1||done||ended||phase%3!==1)return;let i=Math.floor(phase/3),e=q.ends[i];if(n!==e.n)return error('不等式の端の値を確認しよう。');selected[i].n=n;phase++;render();note('範囲の向きを選ぼう。');}
 $('axis').addEventListener('click',ev=>{if(stage!==1||done||phase%3!==1)return;let m=$('axis').getScreenCTM();if(!m)return;let pt=new DOMPoint(ev.clientX,ev.clientY).matrixTransform(m.inverse());if(Math.abs(pt.y-Y)>46)return;let n=Math.round((pt.x-320)/80);if(n>=-3&&n<=3)place(n);});
-$('hint').onclick=()=>{if(done||ended)return;session.hint(String(qid));note(stage>=2?q.steps[phase].hint:stage===0?'数直線では、右にある数の方が大きい。':phase===6?'「かつ」は両方。「または」は少なくとも一方。':['端の値を含むか考えよう。','不等式に書かれた端の値を見よう。','右は大きい数、左は小さい数。'][phase%3]);stat();};
+$('hint').onclick=()=>{if(done||ended)return;session.hint(String(qid));note(stage>=2?calcHint():stage===0?'数直線では、右にある数の方が大きい。':phase===6?'「かつ」は両方。「または」は少なくとも一方。':['端の値を含むか考えよう。','不等式に書かれた端の値を見よう。','右は大きい数、左は小さい数。'][phase%3]);stat();};
 $('next').onclick=()=>{if(stage===0&&phase===1){phase=2;render();animate();note('原点を中心に点が反対側に移動する。');}else if(done||ended)next();};
 $('end').onclick=()=>{if(ended){start(stage,level);return;}anim++;ended=true;let r=session.end();$('prompt').textContent='学習結果';$('question').innerHTML='';buttons([]);$('tickbuttons').classList.add('hidden');$('next').classList.add('hidden');$('hint').disabled=true;$('end').textContent='もう一度';note('演習 '+r.problems+'問 ／ 自力 '+r.selfCorrect+'問 ／ ヒント '+r.hintCorrect+'問 ／ 再挑戦 '+r.retryCorrect+'問 ／ 未完了 '+r.unfinished+'問');$('conclusion').innerHTML='';$('work').innerHTML='';$('work').classList.add('hidden');if(stage>=2){updateControls();$('visualBlock').classList.add('hidden');}base();stat();};
 $('s0').onclick=()=>{$('end').textContent='終了';start(0);};$('s1').onclick=()=>{$('end').textContent='終了';start(1);};for(let i=2;i<=4;i++)$('s'+i).onclick=()=>start(i);$('level').onchange=e=>{$('end').textContent='終了';start(stage,Number(e.target.value));};$('theme').onclick=()=>{document.body.classList.toggle('fun');$('theme').textContent=document.body.classList.contains('fun')?'FUN':'SIMPLE';};document.fonts?.ready.then(()=>fitLabels()).catch(console.warn);buildCalcControls();start(0);note('数の大小を選ぼう。');
