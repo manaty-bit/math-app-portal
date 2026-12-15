@@ -125,3 +125,8 @@ QUAD LABはポータルの `phase5/quad-practice`。演習と学習、旧キー�
 - ポータル #133（8c6d7da）、NUMBER WALK #7（83d650b）、LINE PILOT #5（4657d29）を公開。最新main上の独立変更と掲載区分・順序を保持。
 - LINE PILOTは320・390pxで生じていた選択肢と操作列の重なりを解消し、タップ操作を再検証。1366×768の左右配置を維持。
 - 配信HTML、Practice V1、数直線の追加CSSを候補資産と照合。公開版の回帰で既存採点、賞状・印刷認定、競技、履歴、端末別操作を確認。Aは通常の採点付き範囲に限定。
+
+## 2026-12-15 JST　Phase 5-A-7 公開／5-A-8 候補
+
+- #139公開コミット `3d432cb`。教材別CI 49504406862、ポータルCI 49504406793、Pages 49505208120成功。配信8資産の照合と4画面の回帰通過。同時に反映された不等式の変更も維持した。
+- 5-A-8は各リポジトリの `phase5/proof-steps-practice`、`phase5/builder-practice`、`phase5/proof-game-regressions`、ポータルの `phase5/proof-practice-inventory`。STAT見出しの統一は後者の候補。候補版の統合後は実配信、数学フォント、実機Safari・Android Chrome、拡大、読み上げを確認する。
