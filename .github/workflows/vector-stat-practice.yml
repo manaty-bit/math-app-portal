@@ -1,0 +1,25 @@
+name: Vector and Statistics practice QA
+on:
+  pull_request:
+    paths:
+      - apps/vector-lab/**
+      - previews/stat-lab-v2/**
+      - tools/manaty-engine/practice-session-v1.js
+      - scripts/test-vector-practice.cjs
+      - scripts/test-stat-practice.cjs
+      - .github/workflows/vector-stat-practice.yml
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-vector-practice.cjs
+      - run: node scripts/test-stat-practice.cjs
