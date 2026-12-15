@@ -33,6 +33,27 @@ const path=require('node:path');
  assert.ok(paths.some(p=>p.stroke==='currentColor'&&p.d.includes('M608 105 L618 112 L608 119')));
  assert.deepEqual(paths.filter(p=>p.stroke==='var(--accent)').map(p=>p.d),['M560 112 L582 44 H618']);
  assert.match(await page.locator('#stats').textContent(),/COMBO 1/);
+ // Math spacing: relation spans use 5/18 em without adding spaces to textContent.
+ assert.equal(await page.locator('#question .math-rel').count(),1);
+ const relSpacing=await page.locator('#question .math-rel').evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.marginLeft)/parseFloat(s.fontSize);});
+ assert.ok(Math.abs(relSpacing-5/18)<.002);
+ const runStage=async(stage,expected,actions,answer)=>{
+  await page.locator('#s'+stage).click();
+  assert.equal(await page.locator('#question').textContent(),expected);
+  for(const action of actions){await page.locator('#choices').getByRole('button',{name:action,exact:true}).click();}
+  assert.match(await page.locator('#prompt').textContent(),/解けた/);
+  assert.equal(await page.locator('#conclusion').textContent(),answer);
+  assert.equal(await page.locator('#axis circle').count(),1);
+  assert.match(await page.locator('#stats').textContent(),/COMBO 1/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ };
+ await runStage(2,'3x>12',['わる','3','>','4'],'x>4');
+ await runStage(3,'−3x<12',['わる','−3','>','−4'],'x>−4');
+ await runStage(4,'2x+3>7',['ひく','3','4','わる','2','>','2'],'x>2');
+ assert.equal(await page.locator('#work .workline').allTextContents().then(x=>x.join('|')),'2x+3>7|2x>4|x>2');
+ assert.equal(await page.locator('#question .math-bin').count(),1);
+ const binSpacing=await page.locator('#question .math-bin').evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.marginLeft)/parseFloat(s.fontSize);});
+ assert.ok(Math.abs(binSpacing-4/18)<.002);
  assert.deepEqual(errors,[]);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.close();
