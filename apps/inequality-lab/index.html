@@ -226,8 +226,8 @@ function makeCalc(s,initial=false,boundary='int'){
 
 let calcBuffer='',lastOperation=null,lastRelation=null,fractionFocus='d';
 const levelNames=[['正の数','負の数','正と負','0を含む','ミックス'],['1つの範囲','2つの端の値（かつ）','離れた範囲（または）','かつ・または']];
-const topicNames=['基本','負の係数','定数項','両辺に文字','かっこ','分数係数','小数係数','分数の境界値'];
-let randomTopics=[2,3,4,5,6,7,8,9],randomBoundary='int',randomMode='direct',directRelation=null;
+const topicNames=['基本','負の係数','定数項','両辺に文字','かっこ','分数係数','小数係数'];
+let randomTopics=[2,3,4,5,6,7,8],randomBoundary='int',randomMode='direct',directRelation=null;
 const isDirect=()=>stage===10&&randomMode==='direct';
 function buildLevels(){
  $('levelBar').replaceChildren();if(stage>1)return;
