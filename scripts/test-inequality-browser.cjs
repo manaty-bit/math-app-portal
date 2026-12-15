@@ -40,20 +40,50 @@ const path=require('node:path');
  const runStage=async(stage,expected,actions,answer)=>{
   await page.locator('#s'+stage).click();
   assert.equal(await page.locator('#question').textContent(),expected);
-  for(const action of actions){await page.locator('#choices').getByRole('button',{name:action,exact:true}).click();}
+  assert.equal(await page.locator('#leftPanel #work').count(),1);
+  assert.equal(await page.locator('#rightPanel #keypad').count(),1);
+  assert.equal(await page.locator('#rightPanel #opRow button').count(),4);
+  assert.equal(await page.locator('#leftPanel #visualBlock').isVisible(),false);
+  for(const action of actions){
+   if(['たす','ひく','かける','わる'].includes(action))await page.locator('#opRow').getByRole('button',{name:action,exact:true}).click();
+   else if(['<','>','≦','≧'].includes(action))await page.locator('#relationRow').getByRole('button',{name:action,exact:true}).click();
+   else{
+    if(action.startsWith('−'))await page.locator('#keypad [data-key="sign"]').click();
+    for(const digit of action.replace('−',''))await page.locator('#keypad [data-key="'+digit+'"]').click();
+    assert.equal(await page.locator('#calcInput').inputValue(),action);
+    await page.locator('#applyNumber').click();
+   }
+  }
   assert.match(await page.locator('#prompt').textContent(),/解けた/);
   assert.equal(await page.locator('#conclusion').textContent(),answer);
   assert.equal(await page.locator('#axis circle').count(),1);
+  assert.equal(await page.locator('#leftPanel #visualBlock').isVisible(),true);
   assert.match(await page.locator('#stats').textContent(),/COMBO 1/);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  };
  await runStage(2,'3x>12',['わる','3','>','4'],'x>4');
  await runStage(3,'−3x<12',['わる','−3','>','−4'],'x>−4');
+ assert.equal(await page.locator('#work .reverse').textContent(),'大小逆転！');
  await runStage(4,'2x+3>7',['ひく','3','4','わる','2','>','2'],'x>2');
- assert.equal(await page.locator('#work .workline').allTextContents().then(x=>x.join('|')),'2x+3>7|2x>4|x>2');
+ assert.deepEqual(await page.locator('#work .workline').allTextContents(),['2x+3−3>7−3','2x>4','2x÷2>4÷2','x>2']);
  assert.equal(await page.locator('#question .math-bin').count(),1);
  const binSpacing=await page.locator('#question .math-bin').evaluate(el=>{const s=getComputedStyle(el);return parseFloat(s.marginLeft)/parseFloat(s.fontSize);});
  assert.ok(Math.abs(binSpacing-4/18)<.002);
+ await page.locator('#s3').click();
+ await page.locator('#opRow').getByRole('button',{name:'わる',exact:true}).click();
+ await page.locator('#calcInput').fill('3');
+ await page.locator('#calcInput').press('Enter');
+ assert.match(await page.locator('#message').textContent(),/もう一度/);
+ await page.locator('#calcInput').fill('-3');
+ await page.locator('#calcInput').press('Enter');
+ await page.locator('#relationRow').getByRole('button',{name:'>',exact:true}).click();
+ await page.locator('#calcInput').fill('-4');
+ await page.locator('#calcInput').press('Enter');
+ assert.match(await page.locator('#stats').textContent(),/COMBO 0/);
+ await page.locator('#s1').click();
+ assert.equal(await page.locator('#leftPanel #controlBlock').count(),1);
+ assert.equal(await page.locator('#rightPanel #axis').count(),1);
+ assert.equal(await page.locator('#calcControls').isVisible(),false);
  assert.deepEqual(errors,[]);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.close();
