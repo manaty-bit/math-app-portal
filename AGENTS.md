@@ -10,7 +10,7 @@
 ## 共通仕様と再発防止
 
 - [共通仕様](docs/standards.md)と[演習結果](docs/exercise-results.md)を読み、承認済み規則・実装案・個別仕様を区別する。
-- 全教材の数式表示は [MATH-SPACING v1](docs/standards.md#math-spacing-v1数式スペーシング2026-12-15承認) に従う。フォント指定だけで済ませず、関係記号・二項演算子・単項符号・係数と文字・指数等の間隔をTeX組版に合わせ、実ブラウザで検証する。
+- 全教材の数式表示は [MATH-SPACING v1](docs/standards.md#math-spacing-v1) に従う。フォント指定だけで済ませず、関係記号・二項演算子・単項符号・係数と文字・指数等の間隔をTeX組版に合わせ、実ブラウザで検証する。
 - [再発防止](docs/known-mistakes.md)から関連IDをPRに記載する。新たな失敗は原因・期待する設計・修正・検証・対象・再発防止を追記する。
 - [QAチェックリスト](docs/qa/checklist.md)に従い、初期画面と主要操作後の検証を区別する。検査を通すために期待条件を緩めない。
 - 仕様変更は[決定記録](docs/decision-log.md)へ。README、FIG-LABEL、サムネイル規定、quality-gateを正本として重複を避ける。
