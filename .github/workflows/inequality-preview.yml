@@ -1,10 +1,10 @@
 name: Inequality preview browser
 on:
   pull_request:
-    paths: ['apps/inequality-lab/**', 'scripts/test-inequality-browser.cjs', '.github/workflows/inequality-preview.yml']
+    paths: ['apps/inequality-lab/**', 'scripts/test-inequality-browser.cjs', 'scripts/test-inequality-advanced.cjs', '.github/workflows/inequality-preview.yml']
   push:
     branches: [main]
-    paths: ['apps/inequality-lab/**', 'scripts/test-inequality-browser.cjs', '.github/workflows/inequality-preview.yml']
+    paths: ['apps/inequality-lab/**', 'scripts/test-inequality-browser.cjs', 'scripts/test-inequality-advanced.cjs', '.github/workflows/inequality-preview.yml']
 permissions:
   contents: read
 jobs:
@@ -16,6 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node scripts/test-inequality-advanced.cjs
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium
       - run: node scripts/test-inequality-browser.cjs

@@ -130,6 +130,30 @@ const path=require('node:path');
  await page.locator('#relationRow').getByRole('button',{name:m[2],exact:true}).click();await page.locator('#keypad [data-key="frac"]').click();await page.locator('#fracNum').fill(String(b));await page.locator('#fracDen').fill(String(a));await page.locator('#applyNumber').click();assert.match(await page.locator('#stats').textContent(),/COMBO 1/);assert.equal(await page.locator('#axis .fraction-label').count(),2);
  await page.locator('#next').click();assert.equal(await page.locator('#directAnswer').isVisible(),true);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.locator('.advanced-link').click();
+ assert.equal(await page.locator('#middle').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.locator('#topics input[value="radical"]').isDisabled(),true);
+ assert.equal(await page.locator('#topics input[value="radical"]').isChecked(),false);
+ await page.locator('#high').click();
+ assert.equal(await page.locator('#topics input[value="radical"]').isEnabled(),true);
+ await page.evaluate(()=>{const old=InequalityAdvanced.make;InequalityAdvanced.make=t=>{const q=old(t);window.__correct=q.options.findIndex(x=>x.text===q.answer.text);window.__type=q.type;return q;};});
+ for(const type of ['word','property','basic','both','bracket','fraction','decimal','radical','system','chain','absEq','abs','integer']){
+  for(const input of await page.locator('#topics input').all()){const v=await input.getAttribute('value');if(v===type)await input.check();else await input.uncheck();}
+  await page.locator('#begin').click();
+  assert.equal(await page.evaluate(()=>window.__type),type);
+  assert.equal(await page.locator('#choices button').count(),4);
+  if(type==='radical')assert.ok(await page.locator('#problem .root').count()>0);
+  if(type==='fraction')assert.ok(await page.locator('#problem .frac').count()>0);
+  const index=await page.evaluate(()=>window.__correct);
+  await page.locator('#choices button').nth(index).click();
+  assert.match(await page.locator('#status').textContent(),/正解/);
+  assert.match(await page.locator('#combo').textContent(),/COMBO 1/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.locator('#settingsBack').click();
+ }
+ await page.locator('#middle').click();
+ assert.equal(await page.locator('#topics input[value="radical"]').isDisabled(),true);
+ assert.equal(await page.locator('#topics input[value="radical"]').isChecked(),false);
  assert.deepEqual(errors,[]);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.close();
