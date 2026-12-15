@@ -100,3 +100,9 @@ QUAD LABはポータルの `phase5/quad-practice`。演習と学習、旧キー�
 - 2教材の配信HTML・Practice V1とBALANCEのランダム資産を照合。配信資産をChromiumで実行し、コンボ・結果・既存の賞状／競技／履歴の回帰を確認。限定した適用範囲でAへ。実機は未検証。
 - CALC STUDIOを先に検証し、TRIG BLOOMを別リポジトリ・別Draftで管理する。
 - CALC STUDIO候補は `phase5/calc-practice`。Practice V1は単元別のみ。COMBOの既存ランク、初回履歴と弱点集計は従来の意味を維持。第3段階は解答・解説、増減表は全欄を有効に提出して1問。Chromium 4画面で `node scripts/test-calc-practice.cjs` の生成576件と固定ランク・集計テストが通過。現行の数値入力は整数・分数で、式の自由入力は今回追加しない。
+
+## Phase 5-A-7 再開
+
+- VECTOR LAB：既存の教科書・発展を独立したセッションとして接続。初回提出履歴には解答閲覧を加えない。固定・生成800件と320／390／844／1366幅。再開は `node scripts/test-vector-practice.cjs`。
+- STAT LAB：配信 v2.1 βの選択式小問、大問完了、旧初回履歴を分離。固定シードの章別3,050小問と大問180題、正常・境界例、4画面。再開は `node scripts/test-stat-practice.cjs`。旧v1.8と実験はそのまま。
+- 実機Safari、Android Chrome、拡大、読み上げは未検証。認定案と証明系の準備記録は適合台帳。新規認定や証明教材の実装は本工程の対象外。
