@@ -43,7 +43,7 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}nav butto
 .relation-row button{font:25px CM,serif;min-height:43px;padding:4px}
 .relation-row button:disabled{opacity:.4}
 .relation-row button[aria-pressed=true]{opacity:1}
-.number-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1.2fr) minmax(65px,.8fr);gap:5px;align-items:center;margin-bottom:6px}
+.number-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1.8fr);gap:5px;align-items:center;margin-bottom:6px}
 .number-entry label{font-size:13px;font-weight:700}.number-entry input{font:30px CM,serif;text-align:center;min-width:0;width:100%;height:48px;padding:4px;border:2px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
 .number-entry input:not(:disabled){border-color:var(--accent);background:#f4fbf7}.number-entry input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .number-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
@@ -53,10 +53,11 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}nav butto
 .number-pad button:disabled,.number-entry input:disabled,.number-entry button:disabled{opacity:.45}
 @media(max-width:760px){.calc-layout{grid-template-columns:minmax(0,1fr);gap:7px}.calc-layout #leftPanel,.calc-layout #rightPanel{padding:9px}.calc-layout .question{font-size:34px;padding:6px 3px;margin:3px 0}.calc-layout #work .workline{font-size:27px}.calc-layout #work{padding:0;gap:2px}.calc-layout #axis{max-height:105px}.calc-layout #prompt{font-size:17px;margin-bottom:4px}.op-row button{min-height:48px}.number-pad button{min-height:44px}.calc-layout #visualBlock{margin:4px 0 0}.number-entry input{height:44px}}
 @media(max-height:500px) and (min-width:600px){.calc-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.calc-layout #leftPanel,.calc-layout #rightPanel{padding:7px}.calc-layout .question{font-size:30px;padding:4px;margin:3px 0}.calc-layout #work .workline{font-size:24px}.calc-layout #work .worknote{padding:0;font-size:11px}.calc-layout #axis{max-height:85px}.op-row button{min-height:44px}.op-row,.relation-row{margin-bottom:4px}.number-pad button{min-height:38px}.number-entry input{height:40px}.calc-layout #message{min-height:0}}
+.aligned-eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;column-gap:.27777778em;width:100%}.aligned-eq .lhs{text-align:right;min-width:0}.aligned-eq .rhs{text-align:left;min-width:0}.aligned-eq .eq-relation{text-align:center}.calc-layout #work .aligned-eq{font-size:inherit}.calc-layout #work .workline{font-size:clamp(19px,2.5vw,33px)}@media(max-width:760px){.calc-layout #work .workline{font-size:clamp(17px,5.1vw,27px)}}
 </style></head><body>
 <header><a href="../../">MANATY LAB</a><h1>INEQUALITY LAB</h1><span class="preview">試用版 v0.2.1</span><button id="theme">SIMPLE</button></header>
 <main><nav><button id="s0" aria-pressed="true">00　数の大小</button><button id="s1" aria-pressed="false">01　数直線</button><button id="s2" aria-pressed="false">02　基本</button><button id="s3" aria-pressed="false">03　負の係数</button><button id="s4" aria-pressed="false">04　定数項</button></nav>
-<div class="layout" id="layout"><section class="panel" id="leftPanel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><div id="calcLeft"></div><div id="controlHome"><div id="controlBlock"><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="calcControls" class="hidden"><div id="opRow" class="op-row" role="group" aria-label="両辺にする操作"></div><div id="relationRow" class="relation-row" role="group" aria-label="不等号の向き"></div><div id="numberEntry" class="number-entry"><label for="calcInput" id="inputLabel">数値</label><input id="calcInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="6" placeholder="□"><button id="applyNumber" class="primary" type="button">決定</button></div><div id="keypad" class="number-pad" role="group" aria-label="数値キーボード"></div></div><div id="message" class="message" role="status" aria-live="polite">読み込み中…</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></div></div></section>
+<div class="layout" id="layout"><section class="panel" id="leftPanel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><div id="calcLeft"></div><div id="controlHome"><div id="controlBlock"><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="calcControls" class="hidden"><div id="opRow" class="op-row" role="group" aria-label="両辺にする操作"></div><div id="relationRow" class="relation-row" role="group" aria-label="不等号の向き"></div><div id="numberEntry" class="number-entry"><label for="calcInput" id="inputLabel">数値</label><input id="calcInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="6" placeholder="□"></div><div id="keypad" class="number-pad" role="group" aria-label="数値キーボード"></div></div><div id="message" class="message" role="status" aria-live="polite">読み込み中…</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></div></div></section>
 <section class="panel" id="rightPanel"><div id="calcRight"></div><div id="visualHome"><div id="visualBlock"><h2 id="rightTitle">数直線</h2><p id="lineNote" class="muted levelnote"></p><svg id="axis" class="axis" viewBox="0 0 640 185" role="img" aria-label="数直線"></svg><div id="tickbuttons" class="tickbuttons hidden"></div><div id="conclusion" class="math"></div></div></div><div id="work" class="math hidden"></div><div id="stats" class="stats"></div></section></div>
 <footer>試用版：STAGE 00〜04 ／ 日本語 ／ 学習結果は端末内のセッションのみ。外部フォントの取得通信あり。</footer></main>
 <script>
@@ -247,9 +248,8 @@ function buildCalcControls(){
  for(const k of ['7','8','9','del','4','5','6','clear','1','2','3','sign','0','enter']){
   const labels={del:'削除',clear:'クリア',sign:'正負切替',enter:'決定'};
   const glyph={del:'⌫',clear:'C',sign:'±',enter:'決定'};
-  const b=makeControlButton($('keypad'),esc(glyph[k]||k),labels[k]||k,()=>numberKey(k));b.dataset.key=k;if(labels[k])b.classList.add('edit');if(k==='enter')b.style.gridColumn='span 3';
+  const b=makeControlButton($('keypad'),esc(glyph[k]||k),labels[k]||k,()=>numberKey(k));b.dataset.key=k;if(labels[k])b.classList.add('edit');if(k==='enter'){b.style.gridColumn='span 3';b.id='applyNumber';}
  }
- $('applyNumber').onclick=submitNumber;
  $('calcInput').oninput=e=>{calcBuffer=e.target.value.replace(/−/g,'-').replace(/[^0-9-]/g,'').replace(/(?!^)-/g,'').slice(0,5);syncNumber();};
  $('calcInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitNumber();}};
 }
@@ -269,10 +269,11 @@ function calcPick(v){
  if(s.kind==='op'){lastOperation=v;lastRelation=null;}if(s.kind==='rel')lastRelation=v;calcBuffer='';
  phase++;if(phase===q.steps.length){complete();return;}render();note(s.feedback);
 }
+function alignedMath(s){const i=s.search(/[<>=≦≧□]/);if(i<0)return math(s);return '<span class="aligned-eq"><span class="lhs">'+math(s.slice(0,i))+'</span><span class="eq-relation">'+esc(s[i])+'</span><span class="rhs">'+math(s.slice(i+1))+'</span></span>';}
 function renderCalc(){
- $('question').style.fontSize='';$('question').innerHTML=math(q.original);
+ $('question').style.fontSize='';$('question').innerHTML=alignedMath(q.original);
  $('progress').replaceChildren();for(let i=0;i<q.steps.length;i++){const e=document.createElement('span');if(done||i<phase)e.classList.add('on');$('progress').append(e);}
- let rows=[];for(const s of q.steps.slice(0,phase)){if(!s.work)continue;if(s.work.note)rows.push('<div class="worknote">'+esc(s.work.note)+'</div>');if(s.kind==='rel'&&q.a<0)rows.push('<div class="worknote reverse">大小逆転！</div>');if(s.work.expr){let expr=s.work.expr;if(s.kind==='num'&&expr.includes('÷')&&phase>q.steps.indexOf(s)+1)expr=expr.replace('□',q.finalR);if(!(done&&expr.includes('□')))rows.push('<div class="workline">'+math(expr)+'</div>');}}
+ let rows=[];for(const s of q.steps.slice(0,phase)){if(!s.work)continue;if(s.work.note)rows.push('<div class="worknote">'+esc(s.work.note)+'</div>');if(s.kind==='rel'&&q.a<0)rows.push('<div class="worknote reverse">大小逆転！</div>');if(s.work.expr){let expr=s.work.expr;if(s.kind==='num'&&expr.includes('÷')&&phase>q.steps.indexOf(s)+1)expr=expr.replace('□',q.finalR);if(!(done&&expr.includes('□')))rows.push('<div class="workline">'+alignedMath(expr)+'</div>');}}
  $('work').innerHTML=rows.join('');$('work').classList.toggle('hidden',rows.length===0);$('visualBlock').classList.toggle('hidden',!done);base();$('lineNote').textContent=done?'求めた解を数直線で確認しよう。':'';updateControls();
  if(done){$('prompt').textContent='不等式が解けた！';buttons([]);ray(q.ends[0]);fitLabels();$('conclusion').innerHTML=math(q.answer);return;}
  const s=q.steps[phase];$('prompt').textContent=s.prompt;buttons([]);
