@@ -12,3 +12,9 @@ for(const [type] of E.topics)for(let k=0;k<350;k++){
  count++;
 }
 console.log('Generated questions checked:',count);
+const Input=require('../apps/inequality-lab/advanced-input.js');
+for(const [a,b] of [['2/4','0.5'],['4/sqrt(2)','2sqrt(2)'],['(2+sqrt(3))/(2-sqrt(3))','7+4sqrt(3)'],['sqrt(8)','2sqrt(2)'],['\u005cfrac{2}{3}\u005csqrt{3}','2/sqrt(3)']])assert.ok(Input.equals(a,b),a);
+for(const [a,b] of [['0.3333','1/3'],['1/0','1'],['sqrt(2)','1.414213562373095']])assert.equal(Input.equals(a,b),false);
+assert.equal(Input.valid('sqrt(4)',false),false);
+for(const [type] of E.topics)for(let k=0;k<350;k++){const q=E.make(type);if(!q.answer.ranges)continue;const s=Input.spec(q.answer.ranges),entries=s.ends.map(e=>({value:e.v.t,closed:e.closed}));assert.ok(Input.check(q.answer.ranges,s.kind,entries,type==='radical'),JSON.stringify(q));if(entries.length){const wrong=entries.map((e,i)=>i?e:{...e,value:'999999'});assert.equal(Input.check(q.answer.ranges,s.kind,wrong,type==='radical'),false);const bad=entries.map((e,i)=>i?e:{...e,closed:!e.closed});assert.equal(Input.check(q.answer.ranges,s.kind,bad,type==='radical'),false);}}
+console.log('Exact input and range checks passed');
