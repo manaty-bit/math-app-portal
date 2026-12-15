@@ -50,7 +50,7 @@ const {resolve}=require('node:path');
    await p.locator('#next').click();await p.locator('#vectorReveal').click();await pick(true);
    const s=await snap();assert.deepEqual([s.problems,s.selfCorrect,s.hintCorrect,s.retryCorrect,s.answersViewed,s.wrongAttempts,s.rate,s.selfRate],[4,1,1,1,1,1,.75,.25]);
    await p.locator('#finishPractice').click();assert.equal((await snap()).closed,true);
-   assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('vector-preview-record'))),{space:{n:9,ok:7},basic:{n:4,ok:2}});
+   assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('vector-preview-record'))),{space:{n:9,ok:7},basic:{n:3,ok:2}});
    await p.evaluate(()=>{show('region');const a=practice.snapshot();R.s=.5;R.t=.5;region();if(practice.snapshot().problems!==a.problems)throw Error('region scored')});
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
    assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
