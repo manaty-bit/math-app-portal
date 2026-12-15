@@ -101,8 +101,27 @@ QUAD LABはポータルの `phase5/quad-practice`。演習と学習、旧キー�
 - CALC STUDIOを先に検証し、TRIG BLOOMを別リポジトリ・別Draftで管理する。
 - CALC STUDIO候補は `phase5/calc-practice`。Practice V1は単元別のみ。COMBOの既存ランク、初回履歴と弱点集計は従来の意味を維持。第3段階は解答・解説、増減表は全欄を有効に提出して1問。Chromium 4画面で `node scripts/test-calc-practice.cjs` の生成576件と固定ランク・集計テストが通過。現行の数値入力は整数・分数で、式の自由入力は今回追加しない。
 
+## Phase 5-A-6 再開
+
+- NUMBER WALK `phase5/number-walk-practice` は数学6,000件と既存8画面、LINE PILOT `phase5/line-pilot-practice` は393件と4画面をローカルで検証。
+- ポータル `phase5/operation-practice` はPROPORTION QUEST、ANGLE LABを別コミットで管理。 `node scripts/test-operation-practice.cjs` で各4画面、生成576件・714件、旧印刷90%境界と集計を検証。
+- 4教材は候補版。実機Safari・Android Chrome、拡大・読み上げは未検証。既存認定を維持し、新規認定の提案は適合台帳に記録。
+
+### Phase 5-A-5公開後の確定記録（2026-12-15 JST）
+
+- CALC STUDIOは #129（b3bdb47、Pages 49411621326）、TRIG BLOOMは #2（6243e41、Pages 49409919484）。
+- #129は別教材の変更を含む最新mainを取り込み、CI 49409890643を再実行。三平方教材と公開カタログに差分なし。
+- 両教材で配信中のHTMLとPractice V1を候補版に照合し、Chromiumの4画面で回帰検証。CALC STUDIOは単元別、TRIG BLOOMは通常だけA。競技・旧ランクは独立して保持。
+
 ## Phase 5-A-7 再開
 
 - VECTOR LAB：既存の教科書・発展を独立したセッションとして接続。初回提出履歴には解答閲覧を加えない。固定・生成800件と320／390／844／1366幅。再開は `node scripts/test-vector-practice.cjs`。
 - STAT LAB：配信 v2.1 βの選択式小問、大問完了、旧初回履歴を分離。固定シードの章別3,050小問と大問180題、正常・境界例、4画面。再開は `node scripts/test-stat-practice.cjs`。旧v1.8と実験はそのまま。
 - 実機Safari、Android Chrome、拡大、読み上げは未検証。認定案と証明系の準備記録は適合台帳。新規認定や証明教材の実装は本工程の対象外。
+
+
+### Phase 5-A-6 公開後の確定記録
+
+- ポータル #133（8c6d7da）、NUMBER WALK #7（83d650b）、LINE PILOT #5（4657d29）を公開。最新main上の独立変更と掲載区分・順序を保持。
+- LINE PILOTは320・390pxで生じていた選択肢と操作列の重なりを解消し、タップ操作を再検証。1366×768の左右配置を維持。
+- 配信HTML、Practice V1、数直線の追加CSSを候補資産と照合。公開版の回帰で既存採点、賞状・印刷認定、競技、履歴、端末別操作を確認。Aは通常の採点付き範囲に限定。
