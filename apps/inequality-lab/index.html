@@ -58,10 +58,11 @@ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}nav butto
 .calc-layout .op-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.calc-layout .op-row button{display:grid;grid-template-columns:auto auto minmax(24px,1fr) auto;gap:4px;align-items:center;min-height:49px;padding:4px 6px;font-size:12px}.calc-layout .op-row .op-symbol{font:24px CM,serif}.op-value{background:white;color:var(--ink);font:23px CM,serif;min-height:32px;min-width:0;display:grid;place-items:center;border:1px solid var(--op-line);border-radius:6px;padding:2px;overflow-wrap:anywhere}.op-row .op-tail,.op-row .op-prefix{white-space:nowrap}.calc-layout .swap{width:100%;background:#e6dff5;border-color:#b8a8d7;color:#514078;margin-bottom:6px}.calc-layout .apply-operation{width:100%;margin:7px 0;min-height:46px}.calc-layout .number-entry{grid-template-columns:48px minmax(0,1fr);margin:0 0 5px}.calc-layout .number-entry input{height:38px;font-size:24px}.calc-layout .number-pad button{min-height:44px}.calc-layout #relationPanel{border:1px solid #d6bca0;border-radius:9px;background:#fff8ef;padding:7px;margin:5px 0}.calc-layout #relationPanel p{font-weight:700;margin:0 0 4px}.calc-layout #undoCalc{min-height:40px;margin:2px 0}.calc-layout #work{gap:4px}.calc-layout #work .workline{font-size:clamp(19px,2.7vw,34px)}.math-frac{display:inline-grid;grid-template-rows:auto auto;vertical-align:middle;text-align:center;font-size:.88em;line-height:1.08;margin:0 .08em}.math-frac>span:first-child{border-bottom:.065em solid currentColor;padding:0 .12em .09em}.math-frac>span:last-child{padding:.09em .12em 0}.op-value .math-expression{max-width:100%}.calc-layout #question .aligned-eq{font-size:inherit}
 @media(max-width:760px){.calc-layout .op-row button{font-size:11px;min-height:46px;padding:3px;gap:2px}.calc-layout .op-row .op-symbol{font-size:20px}.op-value{font-size:20px}.calc-layout #work .workline{font-size:clamp(17px,5.1vw,27px)}}
 @media(max-height:500px) and (min-width:600px){.calc-layout .op-row button{min-height:40px}.calc-layout .number-pad button{min-height:36px}.calc-layout .apply-operation{min-height:40px;margin:4px 0}.calc-layout .swap{min-height:38px}.calc-layout .number-entry input{height:34px}.calc-layout #work .workline{font-size:22px}}
+.fraction-entry{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 2px auto;gap:3px;align-items:center;max-width:170px;justify-self:center;width:100%}.fraction-entry input{grid-column:1;height:36px;text-align:center;font:22px CM,serif}.fraction-entry input.active{border-color:var(--accent);outline:1px solid var(--accent)}.frac-bar{grid-column:1;background:var(--ink);height:2px;width:100%}.fraction-entry #fracVariable{grid-column:2;grid-row:1/4;font:italic 25px CMmath,serif}.number-pad button[data-key="frac"]{font:700 16px system-ui,sans-serif}.op-value .math-frac{font-size:1em}.calc-layout #work .worknote .math-expression{font:20px CM,serif}.calc-layout #work .worknote .math-frac{font-size:.9em}.calc-layout #work .worknote{overflow-wrap:anywhere}
 </style></head><body>
 <header><a href="../../">MANATY LAB</a><h1>INEQUALITY LAB</h1><span class="preview">試用版 v0.2.2</span><button id="theme">SIMPLE</button></header>
 <main><nav><button id="s0" aria-pressed="true">00　数の大小</button><button id="s1" aria-pressed="false">01　数直線</button><button id="s2" aria-pressed="false">02　基本</button><button id="s3" aria-pressed="false">03　負の係数</button><button id="s4" aria-pressed="false">04　定数項</button></nav>
-<div class="layout" id="layout"><section class="panel" id="leftPanel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><div id="calcLeft"></div><div id="controlHome"><div id="controlBlock"><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="calcControls" class="hidden"><div id="opRow" class="op-row" role="group" aria-label="両辺にする操作"></div><button id="swapSides" type="button" class="swap">⇄ 左辺と右辺を入れ替える</button><div id="numberEntry" class="number-entry"><label for="calcInput" id="inputLabel">入力</label><input id="calcInput" type="text" inputmode="none" autocomplete="off" spellcheck="false" maxlength="16" placeholder="□" aria-label="操作する数や文字の項"></div><div id="keypad" class="number-pad" role="group" aria-label="数値キーボード"></div><button id="applyNumber" class="primary apply-operation" type="button">GO・両辺に適用</button><div id="relationPanel" class="hidden"><p id="relationPrompt">不等号の向きを選ぼう</p><div id="relationRow" class="relation-row" role="group" aria-label="不等号の向き"></div></div><button id="undoCalc" type="button">1手戻す</button></div><div id="message" class="message" role="status" aria-live="polite">読み込み中…</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></div></div></section>
+<div class="layout" id="layout"><section class="panel" id="leftPanel"><div class="stagebar"><h2 id="stage"></h2><select id="level" aria-label="レベル"></select></div><div id="progress" class="progress"></div><div id="question" class="math question"></div><div id="calcLeft"></div><div id="controlHome"><div id="controlBlock"><h2 id="prompt"></h2><div id="choices" class="choice"></div><div id="calcControls" class="hidden"><div id="opRow" class="op-row" role="group" aria-label="両辺にする操作"></div><button id="swapSides" type="button" class="swap">⇄ 左辺と右辺を入れ替える</button><div id="numberEntry" class="number-entry"><label for="calcInput" id="inputLabel">入力</label><input id="calcInput" type="text" inputmode="none" autocomplete="off" spellcheck="false" maxlength="16" placeholder="□" aria-label="操作する数や文字の項"><div id="fractionEntry" class="fraction-entry hidden"><input id="fracNum" type="text" inputmode="none" autocomplete="off" aria-label="分子" placeholder="□"><span class="frac-bar"></span><input id="fracDen" type="text" inputmode="none" autocomplete="off" aria-label="分母" placeholder="□"><span id="fracVariable"></span></div></div><div id="keypad" class="number-pad" role="group" aria-label="数値キーボード"></div><button id="applyNumber" class="primary apply-operation" type="button">GO・両辺に適用</button><div id="relationPanel" class="hidden"><p id="relationPrompt">不等号の向きを選ぼう</p><div id="relationRow" class="relation-row" role="group" aria-label="不等号の向き"></div></div><button id="undoCalc" type="button">1手戻す</button></div><div id="message" class="message" role="status" aria-live="polite">読み込み中…</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></div></div></section>
 <section class="panel" id="rightPanel"><div id="calcRight"></div><div id="visualHome"><div id="visualBlock"><h2 id="rightTitle">数直線</h2><p id="lineNote" class="muted levelnote"></p><svg id="axis" class="axis" viewBox="0 0 640 185" role="img" aria-label="数直線"></svg><div id="tickbuttons" class="tickbuttons hidden"></div><div id="conclusion" class="math"></div></div></div><div id="work" class="math hidden"></div><div id="stats" class="stats"></div></section></div>
 <footer>試用版：STAGE 00〜04 ／ 日本語 ／ 学習結果は端末内のセッションのみ。外部フォントの取得通信あり。</footer></main>
 <script>
@@ -209,7 +210,7 @@ function makeCalc(s,initial=false){
  const state={a:Q(a),b:Q(b),c:Q(0),d:Q(c),r};
  return {a,b,c,n,r,finalR,original:eqState(state),answer:'x'+finalR+fmt(n),state,history:[],pending:null,ends:[endpoint(n,r==='≦'||r==='≧',finalR==='>'||finalR==='≧')]};
 }
-let calcBuffer='',lastOperation=null,lastRelation=null;
+let calcBuffer='',lastOperation=null,lastRelation=null,fractionFocus='d';
 function configureLayout(){
  const calc=stage>=2;
  $('layout').classList.toggle('calc-layout',calc);
@@ -226,20 +227,24 @@ function configureLayout(){
 }
 
 function syncNumber(){
- const shown=calcBuffer.replace('-','−');
- $('calcInput').value=shown;
+ const shown=calcBuffer.replace('-','−');const frac=calcBuffer.includes('/');
+ $('calcInput').value=shown;$('calcInput').classList.toggle('hidden',frac);$('fractionEntry').classList.toggle('hidden',!frac);
+ if(frac){const [n,d]=shown.replace(/x$/,'').split('/');$('fracNum').value=n;$('fracDen').value=d||'';$('fracNum').classList.toggle('active',fractionFocus==='n');$('fracDen').classList.toggle('active',fractionFocus==='d');$('fracVariable').textContent=shown.endsWith('x')?'x':'';}
  for(const b of $('opRow').children){
-  const slot=b.querySelector('.op-value');if(slot){const v=parseAmount(calcBuffer);slot.innerHTML=b.dataset.op===lastOperation&&calcBuffer?(v?math(qtext(v.val)+(v.variable?'x':'')):esc(shown)):'□';}
+  const slot=b.querySelector('.op-value');if(slot){const v=parseAmount(calcBuffer);slot.innerHTML=b.dataset.op===lastOperation&&calcBuffer?(calcBuffer.includes('/')?fractionPreview(shown):esc(shown).replace(/x$/,'<i>x</i>')):'□';}
  }
 }
+function fractionPreview(raw){const variable=raw.endsWith('x'),[n,d]=raw.replace(/x$/,'').split('/');return '<span class="math-frac"><span>'+esc(n||'□')+'</span><span>'+esc(d||'□')+'</span></span>'+(variable?'<i>x</i>':'');}
 function chooseOp(op){if(stage<2||done||ended||q.pending)return;lastOperation=op;updateControls();note('数や文字の項を入力して、GOを押そう。');}
 function numberKey(k){
  if(stage<2||done||ended||q.pending)return;
- if(k==='clear')calcBuffer='';
+ if(k==='frac'&&calcBuffer.includes('/')){calcBuffer=calcBuffer.split('/')[0];fractionFocus='n';}
+ else if(k==='clear')calcBuffer='';
+ else if(calcBuffer.includes('/')&&['del','sign',...Array.from('0123456789')].includes(k)){let variable=calcBuffer.endsWith('x'),[n,d]=calcBuffer.replace(/x$/,'').split('/');let val=fractionFocus==='n'?n:d;if(k==='sign'){if(fractionFocus==='n')n=n.startsWith('-')?n.slice(1):'-'+n;}else{val=k==='del'?val.slice(0,-1):val.length<5?val+k:val;if(fractionFocus==='n')n=val;else d=val;}calcBuffer=n+'/'+d+(variable?'x':'');}
  else if(k==='del')calcBuffer=calcBuffer.slice(0,-1);
  else if(k==='sign')calcBuffer=calcBuffer.startsWith('-')?calcBuffer.slice(1):'-'+calcBuffer;
  else if(k==='x'){if(!calcBuffer.endsWith('x'))calcBuffer+='x';}
- else if(k==='frac'){if(!calcBuffer.includes('/')&&!calcBuffer.includes('.')&&!calcBuffer.endsWith('x'))calcBuffer+=(calcBuffer===''||calcBuffer==='-'?'1':'')+'/';}
+ else if(k==='frac'){if(!calcBuffer.includes('/')&&!calcBuffer.includes('.')&&!calcBuffer.endsWith('x')){fractionFocus=calcBuffer===''||calcBuffer==='-'?'n':'d';calcBuffer+='/';}}
  else if(k==='dot'){if(!calcBuffer.includes('.')&&!calcBuffer.includes('/')&&!calcBuffer.endsWith('x'))calcBuffer+='.';}
  else if(/^\d$/.test(k)&&calcBuffer.length<12&&!calcBuffer.endsWith('x'))calcBuffer+=k;
  syncNumber();updateApply();
@@ -252,6 +257,7 @@ function buildCalcControls(){
  $('applyNumber').onclick=applyOperation;$('swapSides').onclick=swapCalc;$('undoCalc').onclick=undoCalc;
  $('calcInput').oninput=e=>{calcBuffer=e.target.value.replace(/−/g,'-').replace(/[^0-9x.\/-]/g,'').replace(/(?!^)-/g,'').slice(0,12);syncNumber();updateApply();};
  $('calcInput').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();applyOperation();}};
+ for(const [id,part] of [['fracNum','n'],['fracDen','d']]){const el=$(id);el.onfocus=()=>{fractionFocus=part;syncNumber();};el.oninput=e=>{let [n,d]=calcBuffer.replace(/x$/,'').split('/');let v=e.target.value.replace(/−/g,'-').replace(part==='n'?/[^0-9-]/g:/[^0-9]/g,'').replace(/(?!^)-/g,'').slice(0,5);if(part==='n')n=v;else d=v;calcBuffer=n+'/'+d+(calcBuffer.endsWith('x')?'x':'');syncNumber();updateApply();};el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(part==='n')$('fracDen').focus();else applyOperation();}};}
 }
 function updateApply(){$('applyNumber').disabled=stage<2||done||ended||!!q.pending||!lastOperation||!parseAmount(calcBuffer);}
 function updateControls(){
@@ -259,7 +265,7 @@ function updateControls(){
  for(const b of $('opRow').children){b.disabled=locked;b.setAttribute('aria-pressed',lastOperation===b.dataset.op);}
  for(const b of $('relationRow').children){b.disabled=locked&&!q.pending||!q.pending||![q.state.r,oppos(q.state.r)].includes(b.dataset.rel);b.setAttribute('aria-pressed',false);}
  for(const b of $('keypad').children)b.disabled=locked;
- $('calcInput').disabled=locked;$('swapSides').disabled=locked;$('undoCalc').disabled=done||ended||(!q.pending&&!q.history.length);
+ $('calcInput').disabled=locked;$('fracNum').disabled=locked;$('fracDen').disabled=locked;$('swapSides').disabled=locked;$('undoCalc').disabled=done||ended||(!q.pending&&!q.history.length);
  $('relationPanel').classList.toggle('hidden',!q.pending||ended);
  syncNumber();updateApply();
 }
@@ -275,7 +281,7 @@ function applyOperation(){
  else{if(one(v)){note('1での操作では式は変わらないよ。',true);return;}for(const k of ['a','b','c','d'])t[k]=op==='×'?times(s[k],v):divide(s[k],v);if(v.n<0n)t.r=oppos(s.r);}
  if(['a','b','c','d'].some(k=>absQ(t[k]).n>1000000n||t[k].d>1000000n)){note('数が大きくなりすぎるので別の操作を試そう。',true);return;}
  const noteText=op==='+'?'両辺に':op==='−'?'両辺から':'両辺を';
- const action=noteText+' '+qtext(v)+(variable?'x':'')+({'+' :' をたす','−':' をひく','×':' でかける','÷':' で割る'}[op]);
+ const action=noteText+' '+qtext(v).replace(/[{}]/g,'')+(variable?'x':'')+({'+' :' をたす','−':' をひく','×':' をかける','÷':' で割る'}[op]);
  const expr=appliedExpr(s,op,v,variable);
  calcBuffer='';lastOperation=null;
  if(op==='×'||op==='÷'){q.pending={before:s,after:t,expr,action,reverse:v.n<0n};render();note('不等号の向きはどうなる？');}
@@ -290,7 +296,7 @@ function commitCalc(p){
  render();note(p.reverse?'大小逆転！':'両辺に同じ操作をしたよ。');
 }
 function undoCalc(){if(stage<2||done||ended)return;if(q.pending)q.pending=null;else if(q.history.length){q.state=q.history.pop().before;phase=q.history.length;}lastOperation=null;calcBuffer='';render();note('1手戻したよ。');}
-function calcHint(){if(q.pending)return '両辺に負の数をかける・割る場合、または左右を入れ替える場合は大小が逆になる。';const s=q.state;if(!zero(s.c))return '右辺の文字の項をなくしてみよう。';if(!zero(s.b))return '左辺の定数項をなくしてみよう。';return 'xの係数を1にするには、両辺を何で割る？';}
+function calcHint(){if(q.pending)return q.pending.reverse?'負の数での操作や左右の入れ替えでは大小が逆になる。':'正の数をかけたり割ったりするとき、大小関係は変わらない。';const s=q.state;if(!zero(s.c))return '右辺の文字の項をなくしてみよう。';if(!zero(s.b))return '左辺の定数項をなくしてみよう。';return 'xの係数を1にするには、両辺を何で割る？';}
 function alignedMath(s){const i=s.search(/[<>=≦≧□]/);if(i<0)return math(s);return '<span class="aligned-eq"><span class="lhs">'+math(s.slice(0,i))+'</span><span class="eq-relation">'+esc(s[i])+'</span><span class="rhs">'+math(s.slice(i+1))+'</span></span>';}
 function renderCalc(){
  $('question').style.fontSize='';$('question').innerHTML=alignedMath(q.original);
