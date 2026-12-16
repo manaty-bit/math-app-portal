@@ -1488,9 +1488,10 @@
         shape.vertices.forEach((v, i) => {
           const vm = new THREE.Mesh(
             vGeom.clone(),
-            new THREE.MeshBasicMaterial({ color: 0x1e3a8a })
+            new THREE.MeshBasicMaterial({ color: 0x1e3a8a, transparent: true, opacity: sectionModeEl.checked ? 0 : 1, depthWrite: !sectionModeEl.checked })
           );
           vm.position.copy(v);
+          vm.scale.setScalar(sectionModeEl.checked ? 1 : 0.45);
           vm.userData = { kind: "vertex", index: i };
           vertexGroup.add(vm);
           vertexMeshes.push(vm);
@@ -2970,11 +2971,13 @@
       function animate() {
         controls.update();
 
-        const t = performance.now() * 0.002;
-        vertexMeshes.forEach((m, i) => {
-          const s = sectionModeEl.checked ? 1 + Math.sin(t + i) * 0.08 : 0.85;
-          m.scale.setScalar(s);
-          m.material.color.set(sectionModeEl.checked ? 0x3b82f6 : 0x1e3a8a);
+        // Keep the original raycast radius in section mode, without drawing vertex markers.
+        // Selected P/Q/R and the hover preview are separate meshes and remain visible.
+        const cutting = sectionModeEl.checked;
+        vertexMeshes.forEach(m => {
+          m.scale.setScalar(cutting ? 1 : 0.45);
+          m.material.opacity = cutting ? 0 : 1;
+          m.material.depthWrite = !cutting;
         });
 
         if (sectionFaceMaterial || sectionLineMaterials.length) {
