@@ -1,0 +1,3009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>立体情報ぐるっと丸わかりアプリ</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --panel: rgba(255, 255, 255, 0.94);
+      --text: #152033;
+      --muted: #607086;
+      --accent: #2563eb;
+      --accent2: #f97316;
+      --danger: #ef4444;
+      --ok: #10b981;
+      --line: #d8e0ec;
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.13), transparent 26%),
+        radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.12), transparent 24%),
+        linear-gradient(135deg, #f8fbff, #eef3fb);
+    }
+
+    #app {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 410px;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    #stageWrap {
+      position: relative;
+      min-width: 0;
+      min-height: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    #scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #scene:active {
+      cursor: grabbing;
+    }
+
+    #scene.dragging-point {
+      cursor: grabbing;
+    }
+
+    #scene.hovering-target {
+      cursor: pointer;
+    }
+
+    #hoverTooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transform: translate(-50%, -140%);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+      display: none;
+    }
+
+    .dragHelp {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: #eef6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a5f;
+      font-size: 12px;
+      line-height: 1.5;
+      font-weight: 750;
+    }
+
+    .topBadge {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .titleCard {
+      pointer-events: auto;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      border-radius: 999px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .titleIcon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: white;
+      font-size: 16px;
+    }
+
+    .hintCard {
+      pointer-events: auto;
+      max-width: 560px;
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.78);
+      color: white;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+    }
+
+    #panel {
+      min-width: 0;
+      min-height: 0;
+      overflow: auto;
+      border-radius: 24px;
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .section {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 21px;
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: 15px;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2::before {
+      content: "";
+      width: 8px;
+      height: 18px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--accent), #06b6d4);
+      display: inline-block;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #31415a;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    select, button, input[type="range"] {
+      font: inherit;
+    }
+
+    select {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      background: white;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline: none;
+      font-weight: 700;
+    }
+
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row {
+      margin-bottom: 10px;
+    }
+
+    /* 立体の面・頂点・辺ステータス */
+    .solidStats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    .statBox {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .statLabel {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+      display: block;
+    }
+
+    .statVal {
+      font-size: 17px;
+      font-weight: 950;
+      color: #0f172a;
+    }
+
+    .eulerNote {
+      font-size: 12px;
+      text-align: center;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #dbeafe;
+      border-radius: 10px;
+      padding: 5px 8px;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .btnRow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 13px;
+      padding: 10px 10px;
+      background: #e8eef8;
+      color: #17324d;
+      font-weight: 900;
+      cursor: pointer;
+      min-height: 42px;
+      transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      background: #dbeafe;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: white;
+    }
+
+    button.orange {
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      color: white;
+    }
+
+    button.danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .toggle span {
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .infoBox {
+      border-radius: 16px;
+      padding: 12px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+
+    .bigResult {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .resultItem {
+      border-radius: 14px;
+      padding: 11px 12px;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .resultItem .small {
+      font-size: 12px;
+      opacity: .78;
+    }
+
+    .resultItem .value {
+      font-size: 21px;
+      font-weight: 950;
+    }
+
+    /* 2D実寸ビュー */
+    .view2dCard {
+      margin-top: 10px;
+      border-radius: 14px;
+      border: 1px solid #dbe3ef;
+      background: #ffffff;
+      padding: 10px;
+    }
+
+    .view2dHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .view2dSub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    #section2dCanvas {
+      width: 100%;
+      height: 200px;
+      display: block;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .points {
+      display: grid;
+      gap: 8px;
+    }
+
+    .pointCard {
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+    }
+
+    .pointHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+      vertical-align: -3px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.7), 0 2px 8px rgba(15,23,42,.18);
+    }
+
+    .mini {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .sliderLine {
+      display: grid;
+      grid-template-columns: 32px 1fr 42px;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: var(--accent2);
+    }
+
+    .presetRow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 6px;
+    }
+
+    .presetBtn {
+      min-height: 28px;
+      padding: 4px 6px;
+      font-size: 11px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-weight: 800;
+    }
+
+    .presetBtn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .quizChoices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .choice {
+      border: 1px solid #dbe3ef;
+      border-radius: 13px;
+      padding: 9px 10px;
+      background: white;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .status {
+      min-height: 42px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #31415a;
+      font-size: 13px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .status.ok {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .status.warn {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #9a3412;
+    }
+
+    .status.bad {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .lineSample {
+      display: inline-block;
+      width: 30px;
+      height: 0;
+      border-top: 5px solid #000000;
+      vertical-align: middle;
+      margin-right: 5px;
+      border-radius: 999px;
+    }
+
+    .lineSample.back {
+      border-top-color: #94a3b8;
+      border-top-width: 2px;
+    }
+
+    .footerNote {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      padding: 2px 4px 10px;
+    }
+
+    @media (max-width: 980px) {
+      html, body {
+        overflow: auto;
+      }
+
+      #app {
+        height: auto;
+        min-height: 100%;
+        grid-template-columns: 1fr;
+      }
+
+      #stageWrap {
+        height: 62vh;
+        min-height: 400px;
+      }
+
+      #panel {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .topBadge {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .hintCard {
+        max-width: calc(100vw - 60px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      #app {
+        padding: 10px;
+        gap: 10px;
+      }
+
+      #stageWrap {
+        min-height: 340px;
+        height: 55vh;
+        border-radius: 18px;
+      }
+
+      #panel {
+        border-radius: 18px;
+        padding: 12px;
+      }
+
+      .grid2, .btnRow, .quizChoices {
+        grid-template-columns: 1fr;
+      }
+
+      .titleCard {
+        font-size: 13px;
+      }
+
+      .hintCard {
+        font-size: 12px;
+      }
+    }
+  </style>
+
+  <!-- Google Sites埋め込み対策：安定版のr128をグローバルスクリプトとして読み込み -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <div id="app">
+    <div id="stageWrap">
+      <canvas id="scene"></canvas>
+      <div id="hoverTooltip"></div>
+
+      <div class="topBadge">
+        <div class="titleCard">
+          <span class="titleIcon">◇</span>
+          <span>立体情報ぐるっと丸わかりアプリ</span>
+        </div>
+        <div class="hintCard" id="stageHint">
+          デフォルトで立方体を表示しています。断面モードをONにして3点を選ぶと、切り口と実寸図が見られます。
+        </div>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <div class="section">
+        <h1>立体情報ぐるっと丸わかりアプリ</h1>
+        <p class="lead">中学生向け・空間図形の観察＆切断シミュレーター。立体の基本性質と、3点を通る平面の切り口を直感的に学べます。</p>
+      </div>
+
+      <div class="section">
+        <h2>1. 立体を選ぶ</h2>
+        <div class="grid2">
+          <div class="row">
+            <label for="shapeFamily">種類</label>
+            <select id="shapeFamily">
+              <option value="prism">n角柱</option>
+              <option value="pyramid">n角錐</option>
+              <option value="solid" selected>正多面体</option>
+            </select>
+          </div>
+          <div class="row" id="nRow" style="display:none;">
+            <label for="nSelect">nの値</label>
+            <select id="nSelect">
+              <option value="3">3：三角</option>
+              <option value="4" selected>4：四角</option>
+              <option value="5">5：五角</option>
+              <option value="6">6：六角</option>
+            </select>
+          </div>
+          <div class="row" id="solidRow">
+            <label for="solidSelect">正多面体</label>
+            <select id="solidSelect">
+              <option value="tetra">正四面体</option>
+              <option value="cube" selected>正六面体・立方体</option>
+              <option value="octa">正八面体</option>
+              <option value="dodeca">正十二面体</option>
+              <option value="icosa">正二十面体</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="solidStats" aria-label="立体の面・頂点・辺の数">
+          <div class="statBox">
+            <span class="statLabel">面の数 (F)</span>
+            <span class="statVal" id="statFaces">6</span>
+          </div>
+          <div class="statBox">
+            <span class="statLabel">頂点の数 (V)</span>
+            <span class="statVal" id="statVertices">8</span>
+          </div>
+          <div class="statBox">
+            <span class="statLabel">辺の数 (E)</span>
+            <span class="statVal" id="statEdges">12</span>
+          </div>
+        </div>
+        <div class="eulerNote" id="eulerFormula">オイラーの多面体定理：V - E + F = 8 - 12 + 6 = 2</div>
+
+        <div class="btnRow">
+          <button data-view="front">真正面</button>
+          <button data-view="top">真上</button>
+          <button data-view="side">真横</button>
+          <button data-view="home">初期位置</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>2. 表示・操作モード</h2>
+        <label class="toggle">
+          <span>見取図風モード</span>
+          <input type="checkbox" id="sketchMode" />
+        </label>
+        <label class="toggle">
+          <span>頂点名を表示</span>
+          <input type="checkbox" id="vertexLabelMode" checked />
+        </label>
+        <label class="toggle">
+          <span>断面モード（3点で切断）</span>
+          <input type="checkbox" id="sectionMode" />
+        </label>
+        <label class="toggle">
+          <span>中点・内分点にマグネット吸着</span>
+          <input type="checkbox" id="snapMode" checked />
+        </label>
+
+        <div class="infoBox">
+          <strong>線の見方：</strong><br>
+          <span class="lineSample"></span>見えている辺（太線） 
+          <span class="lineSample back"></span>隠れている辺（細線）<br>
+          <div class="dragHelp">
+            <strong>点を置く・動かす：</strong> 断面モードONで辺や頂点をクリックすると点 P・Q・R を置けます。点はドラッグで辺上を動かせ、<strong>中点(1:1)や三等分点(1:2)</strong>にピタッと吸着します。頂点を経由して隣の辺へも移れます。
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>3. 選んだ3点 P・Q・R</h2>
+        <div class="points" id="pointList"></div>
+        <div class="btnRow">
+          <button class="danger" id="clearPoints">点をリセット</button>
+          <button id="autoExample">例を作る</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>4. 断面の情報・2D実寸図</h2>
+        <div class="bigResult">
+          <div class="resultItem">
+            <div class="small">現在の切り口</div>
+            <div class="value" id="sectionName">未作成</div>
+          </div>
+        </div>
+
+        <div class="view2dCard">
+          <div class="view2dHeader">
+            <span>切り口の実寸図（正面から見た形）</span>
+            <span class="view2dSub">∟：直角 / ＞：平行</span>
+          </div>
+          <canvas id="section2dCanvas"></canvas>
+        </div>
+
+        <div class="legend" id="parallelLegend">
+          <span class="pill">同じ色の線は平行</span>
+        </div>
+        <div class="status" id="statusBox">3点を選ぶと、断面と2D実寸図が表示されます。</div>
+      </div>
+
+      <div class="section">
+        <h2>5. クイズモード</h2>
+        <div class="status" id="quizQuestion">問題を作ると、断面を隠したまま3点だけ表示します。</div>
+        <div class="quizChoices">
+          <label class="choice"><input type="radio" name="quiz" value="三角形">三角形</label>
+          <label class="choice"><input type="radio" name="quiz" value="四角形">四角形</label>
+          <label class="choice"><input type="radio" name="quiz" value="五角形">五角形</label>
+          <label class="choice"><input type="radio" name="quiz" value="六角形">六角形</label>
+          <label class="choice"><input type="radio" name="quiz" value="その他">その他</label>
+        </div>
+        <div class="btnRow">
+          <button class="primary" id="makeQuiz">問題を作る</button>
+          <button class="orange" id="revealQuiz" disabled>切断！</button>
+        </div>
+      </div>
+
+      <p class="footerNote">
+        ※ 立方体は教科書と同じ「上がABCD・下がEFGH」の配置です。クイズで「切断！」を押したあとも、点をドラッグして切り口の変化を確かめられます。
+      </p>
+    </aside>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // =========================================================
+      // 基本セットアップ（Three.js r128）
+      // =========================================================
+      const canvas = document.getElementById("scene");
+      const stageWrap = document.getElementById("stageWrap");
+      const hoverTooltipEl = document.getElementById("hoverTooltip");
+      const canvas2d = document.getElementById("section2dCanvas");
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf7fbff);
+
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.set(4.8, 3.8, 5.8);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.target.set(0, 0, 0);
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+      const dirLight = new THREE.DirectionalLight(0xffffff, 2.4);
+      dirLight.position.set(5, 8, 6);
+      scene.add(dirLight);
+
+      const fillLight = new THREE.DirectionalLight(0xdbeafe, 1.0);
+      fillLight.position.set(-4, 3, -5);
+      scene.add(fillLight);
+
+      const grid = new THREE.GridHelper(8, 16, 0xd4ddeb, 0xe6edf7);
+      grid.position.y = -1.65;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.55;
+      scene.add(grid);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      const solidGroup = new THREE.Group();
+      const edgeGroup = new THREE.Group();
+      const vertexGroup = new THREE.Group();
+      const vertexLabelGroup = new THREE.Group();
+      const hitGroup = new THREE.Group();
+      const pointGroup = new THREE.Group();
+      const sectionGroup = new THREE.Group();
+      const previewGroup = new THREE.Group();
+
+      root.add(solidGroup, edgeGroup, vertexGroup, vertexLabelGroup, hitGroup, pointGroup, sectionGroup, previewGroup);
+
+      // ホバー時のプレビュー球
+      const hoverPreviewMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.082, 20, 20),
+        new THREE.MeshBasicMaterial({
+          color: 0xf97316,
+          transparent: true,
+          opacity: 0.72,
+          depthTest: false
+        })
+      );
+      hoverPreviewMesh.visible = false;
+      hoverPreviewMesh.renderOrder = 28;
+      previewGroup.add(hoverPreviewMesh);
+
+      const raycaster = new THREE.Raycaster();
+      raycaster.params.Line.threshold = 0.08;
+      const pointer = new THREE.Vector2();
+
+      // =========================================================
+      // UI参照
+      // =========================================================
+      const shapeFamilyEl = document.getElementById("shapeFamily");
+      const nSelectEl = document.getElementById("nSelect");
+      const solidSelectEl = document.getElementById("solidSelect");
+      const nRowEl = document.getElementById("nRow");
+      const solidRowEl = document.getElementById("solidRow");
+
+      const statFacesEl = document.getElementById("statFaces");
+      const statVerticesEl = document.getElementById("statVertices");
+      const statEdgesEl = document.getElementById("statEdges");
+      const eulerFormulaEl = document.getElementById("eulerFormula");
+
+      const sketchModeEl = document.getElementById("sketchMode");
+      const vertexLabelModeEl = document.getElementById("vertexLabelMode");
+      const sectionModeEl = document.getElementById("sectionMode");
+      const snapModeEl = document.getElementById("snapMode");
+      const pointListEl = document.getElementById("pointList");
+      const clearPointsEl = document.getElementById("clearPoints");
+      const autoExampleEl = document.getElementById("autoExample");
+
+      const sectionNameEl = document.getElementById("sectionName");
+      const statusBoxEl = document.getElementById("statusBox");
+      const parallelLegendEl = document.getElementById("parallelLegend");
+
+      const quizQuestionEl = document.getElementById("quizQuestion");
+      const makeQuizEl = document.getElementById("makeQuiz");
+      const revealQuizEl = document.getElementById("revealQuiz");
+      const stageHintEl = document.getElementById("stageHint");
+
+      // =========================================================
+      // 状態管理
+      // =========================================================
+      let shape = null;
+      let vertexMeshes = [];
+      let edgeHitMeshes = [];
+      let edgeVisualMeshes = [];
+      let edgeIncidentFaces = [];
+      let shapeCenter = new THREE.Vector3();
+      let pointDragMeshes = [];
+      let selectedPoints = [];
+      let pointCounter = 0;
+      let lastSectionData = null;
+
+      let draggingPoint = null;
+      let activePointerId = null;
+      let pointerGesture = null;
+      let lastPanelRefresh = 0;
+
+      let quizActive = false;
+      let quizRevealed = false;
+      let quizAnswer = null;
+
+      const pointColors = [0xef4444, 0x2563eb, 0x10b981];
+      const parallelColors = [0xff1744, 0x0284c7, 0x16a34a, 0x9333ea, 0xd97706];
+
+      let sectionFaceMaterial = null;
+      let sectionLineMaterials = [];
+      let sectionFadeStart = 0;
+      const sectionFadeDuration = 220;
+
+      // =========================================================
+      // 便利関数・幾何ユーティリティ
+      // =========================================================
+      function clearGroup(group) {
+        while (group.children.length) {
+          const obj = group.children.pop();
+          if (obj.geometry) obj.geometry.dispose();
+          if (obj.material) {
+            const disposeMaterial = (m) => {
+              if (m.map && m.map.dispose) m.map.dispose();
+              if (m.dispose) m.dispose();
+            };
+            if (Array.isArray(obj.material)) obj.material.forEach(disposeMaterial);
+            else disposeMaterial(obj.material);
+          }
+        }
+      }
+
+      function uniqueEdgesFromFaces(faces) {
+        const set = new Set();
+        for (const f of faces) {
+          for (let i = 0; i < f.length; i++) {
+            const a = f[i];
+            const b = f[(i + 1) % f.length];
+            const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+            set.add(key);
+          }
+        }
+        return [...set].map(k => k.split("-").map(Number));
+      }
+
+      // 全ての面の頂点順を外向き法線に揃える（ライティングの陰影崩れを防止）
+      function orientFacesOutward(vertices, faces) {
+        const center = new THREE.Vector3();
+        vertices.forEach(v => center.add(v));
+        center.divideScalar(vertices.length);
+
+        return faces.map(face => {
+          if (face.length < 3) return face;
+          const v0 = vertices[face[0]];
+          let normal = null;
+          for (let i = 1; i < face.length - 1; i++) {
+            const a = new THREE.Vector3().subVectors(vertices[face[i]], v0);
+            const b = new THREE.Vector3().subVectors(vertices[face[i + 1]], v0);
+            const n = new THREE.Vector3().crossVectors(a, b);
+            if (n.lengthSq() > 1e-10) {
+              normal = n;
+              break;
+            }
+          }
+          if (!normal) return face;
+          const fc = new THREE.Vector3();
+          face.forEach(idx => fc.add(vertices[idx]));
+          fc.divideScalar(face.length);
+          if (normal.dot(fc.sub(center)) < 0) {
+            return [...face].reverse();
+          }
+          return face;
+        });
+      }
+
+      function makeGeometryFromFaces(vertices, faces) {
+        const oriented = orientFacesOutward(vertices, faces);
+        const positions = [];
+        for (const face of oriented) {
+          for (let i = 1; i < face.length - 1; i++) {
+            const tri = [face[0], face[i], face[i + 1]];
+            for (const idx of tri) {
+              const v = vertices[idx];
+              positions.push(v.x, v.y, v.z);
+            }
+          }
+        }
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        geom.computeVertexNormals();
+        return geom;
+      }
+
+      function makeTextSprite(text, color = "#0f172a") {
+        const c = document.createElement("canvas");
+        c.width = 256;
+        c.height = 128;
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        roundRect(ctx, 58, 22, 140, 82, 34);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(15,23,42,0.18)";
+        ctx.lineWidth = 4;
+        roundRect(ctx, 58, 22, 140, 82, 34);
+        ctx.stroke();
+        ctx.fillStyle = color;
+        ctx.font = "bold 56px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, 128, 64);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.scale.set(0.42, 0.21, 1);
+        return sprite;
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function vertexName(index) {
+        const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        if (index < alphabet.length) return alphabet[index];
+        return `V${index + 1}`;
+      }
+
+      function edgeName(edgeIndex) {
+        const [aIdx, bIdx] = shape.edges[edgeIndex];
+        return `${vertexName(aIdx)}${vertexName(bIdx)}`;
+      }
+
+      function findEdgeByVertices(nameA, nameB) {
+        if (!shape) return 0;
+        const idxA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(nameA);
+        const idxB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".indexOf(nameB);
+        const minIdx = Math.min(idxA, idxB);
+        const maxIdx = Math.max(idxA, idxB);
+        const found = shape.edges.findIndex(([a, b]) => a === minIdx && b === maxIdx);
+        return found >= 0 ? found : 0;
+      }
+
+      function drawVertexLabels() {
+        clearGroup(vertexLabelGroup);
+        if (!shape || !vertexLabelModeEl.checked) return;
+
+        const center = new THREE.Vector3();
+        shape.vertices.forEach(v => center.add(v));
+        center.divideScalar(shape.vertices.length);
+
+        shape.vertices.forEach((pos, i) => {
+          const outward = pos.clone().sub(center);
+          if (outward.lengthSq() < 1e-8) outward.set(0, 1, 0);
+          outward.normalize().multiplyScalar(0.18);
+
+          const sprite = makeTextSprite(vertexName(i), "#0f172a");
+          sprite.scale.set(0.30, 0.15, 1);
+          sprite.position.copy(pos.clone().add(outward));
+          sprite.renderOrder = 20;
+          vertexLabelGroup.add(sprite);
+        });
+      }
+
+      function makeLineMesh(a, b, color = 0x334155, radius = 0.012, opacity = 1, depthTest = true) {
+        const dir = new THREE.Vector3().subVectors(b, a);
+        const len = dir.length();
+        if (len < 1e-6) return new THREE.Group();
+        const geom = new THREE.CylinderGeometry(radius, radius, len, 10);
+        const mat = new THREE.MeshBasicMaterial({
+          color,
+          transparent: opacity < 1,
+          opacity,
+          depthTest
+        });
+        const mesh = new THREE.Mesh(geom, mat);
+        const mid = new THREE.Vector3().addVectors(a, b).multiplyScalar(0.5);
+        mesh.position.copy(mid);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+        return mesh;
+      }
+
+      function nearlySame(a, b, eps = 1e-4) {
+        return a.distanceToSquared(b) < eps * eps;
+      }
+
+      function dedupePoints(points, eps = 1e-4) {
+        const out = [];
+        for (const p of points) {
+          if (!out.some(q => nearlySame(p, q, eps))) out.push(p.clone());
+        }
+        return out;
+      }
+
+      // 同一直線上に並ぶ余分な中間頂点を除去（正確なn角形判定のため）
+      function cleanCollinearPolygon(points) {
+        if (points.length <= 3) return points;
+        const cleaned = [];
+        const n = points.length;
+        for (let i = 0; i < n; i++) {
+          const prev = points[(i - 1 + n) % n];
+          const curr = points[i];
+          const next = points[(i + 1) % n];
+          const v1 = new THREE.Vector3().subVectors(curr, prev);
+          const v2 = new THREE.Vector3().subVectors(next, curr);
+          if (v1.lengthSq() < 1e-8 || v2.lengthSq() < 1e-8) continue;
+          v1.normalize();
+          v2.normalize();
+          // 進行方向がほぼ完全に同じ（外角0度＝内角180度）なら中間点として除外
+          if (v1.dot(v2) < 0.9998) {
+            cleaned.push(curr);
+          }
+        }
+        return cleaned.length >= 3 ? cleaned : points;
+      }
+
+      function polygonNameFromCount(n) {
+        return ["", "", "", "三角形", "四角形", "五角形", "六角形", "七角形", "八角形", "九角形", "十角形"][n] || `${n}角形`;
+      }
+
+      function sideLengths(points) {
+        const arr = [];
+        for (let i = 0; i < points.length; i++) {
+          arr.push(points[i].distanceTo(points[(i + 1) % points.length]));
+        }
+        return arr;
+      }
+
+      function interiorAngleCosines(points) {
+        const n = points.length;
+        const arr = [];
+        for (let i = 0; i < n; i++) {
+          const prev = points[(i - 1 + n) % n];
+          const curr = points[i];
+          const next = points[(i + 1) % n];
+          const v1 = prev.clone().sub(curr).normalize();
+          const v2 = next.clone().sub(curr).normalize();
+          arr.push(THREE.MathUtils.clamp(v1.dot(v2), -1, 1));
+        }
+        return arr;
+      }
+
+      function closeNum(a, b, tol = 0.008) {
+        return Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));
+      }
+
+      function isParallel(v1, v2, tol = 0.9996) {
+        const a = v1.clone().normalize();
+        const b = v2.clone().normalize();
+        return Math.abs(a.dot(b)) > tol;
+      }
+
+      function isPerpendicular(v1, v2, tol = 0.012) {
+        const a = v1.clone().normalize();
+        const b = v2.clone().normalize();
+        return Math.abs(a.dot(b)) < tol;
+      }
+
+      // ひし形・等脚台形・直角二等辺三角形・正五角形・正六角形にも対応した図形分類
+      function classifyPolygon(points) {
+        const n = points.length;
+        if (n < 3) return "未作成";
+
+        const base = polygonNameFromCount(n);
+        const sides = sideLengths(points);
+        const allSidesEqual = sides.every(s => closeNum(s, sides[0]));
+        const cosAngles = interiorAngleCosines(points);
+
+        if (n === 3) {
+          const [a, b, c] = sides;
+          const eqAB = closeNum(a, b);
+          const eqBC = closeNum(b, c);
+          const eqCA = closeNum(c, a);
+          const right = cosAngles.some(cosVal => Math.abs(cosVal) < 0.012);
+
+          if (eqAB && eqBC && eqCA) return "正三角形";
+          if (right && (eqAB || eqBC || eqCA)) return "直角二等辺三角形";
+          if (right) return "直角三角形";
+          if (eqAB || eqBC || eqCA) return "二等辺三角形";
+          return base;
+        }
+
+        if (n === 4) {
+          const e = [];
+          for (let i = 0; i < 4; i++) e.push(new THREE.Vector3().subVectors(points[(i + 1) % 4], points[i]));
+          const p02 = isParallel(e[0], e[2]);
+          const p13 = isParallel(e[1], e[3]);
+          const right = e.every((v, i) => isPerpendicular(v, e[(i + 1) % 4]));
+
+          if (p02 && p13 && right && allSidesEqual) return "正方形";
+          if (p02 && p13 && right) return "長方形";
+          if (p02 && p13 && allSidesEqual) return "ひし形";
+          if (p02 && p13) return "平行四辺形";
+          if (p02 && !p13) return closeNum(sides[1], sides[3]) ? "等脚台形" : "台形";
+          if (!p02 && p13) return closeNum(sides[0], sides[2]) ? "等脚台形" : "台形";
+          return base;
+        }
+
+        // 五角形以上：すべての辺が等しく、すべての内角も等しければ正多角形
+        const targetCos = Math.cos(((n - 2) * Math.PI) / n);
+        const allAnglesEqual = cosAngles.every(c => Math.abs(c - targetCos) < 0.018);
+        if (allSidesEqual && allAnglesEqual) {
+          return `正${base}`;
+        }
+
+        return base;
+      }
+
+      // =========================================================
+      // 立体データ生成（教科書準拠：上底ABCD・下底EFGH、真正面・真横に面が正対）
+      // =========================================================
+      function createPrism(n, radius = 1.35, height = 2.4) {
+        const vertices = [];
+        // n=4のときは面が前後左右に正対し、上がABCD（左奥A→左手前B→右手前C→右奥D）、下がEFGHになる角度設定
+        const baseOffset = n === 4 ? -3 * Math.PI / 4 : -Math.PI / 2;
+
+        // layer 0 = 上の面 (A, B, C...), layer 1 = 下の面 (E, F, G...)
+        for (let layer = 0; layer < 2; layer++) {
+          const y = layer === 0 ? height / 2 : -height / 2;
+          for (let i = 0; i < n; i++) {
+            const ang = baseOffset - (i * Math.PI * 2) / n;
+            vertices.push(new THREE.Vector3(radius * Math.cos(ang), y, radius * Math.sin(ang)));
+          }
+        }
+
+        const faces = [];
+        faces.push([...Array(n).keys()]);
+        faces.push([...Array(n).keys()].map(i => i + n).reverse());
+        for (let i = 0; i < n; i++) {
+          faces.push([i, i + n, ((i + 1) % n) + n, (i + 1) % n]);
+        }
+
+        return {
+          name: `${["", "", "", "三角", "四角", "五角", "六角"][n]}柱`,
+          vertices,
+          faces: orientFacesOutward(vertices, faces),
+          edges: uniqueEdgesFromFaces(faces),
+        };
+      }
+
+      function createPyramid(n, radius = 1.45, height = 2.55) {
+        const vertices = [];
+        // 頂点Aを一番上（錐の頂点）にし、底面をB, C, D... にすると教科書の見取図と一致しやすいが、
+        // n角錐でも底面が正面を向くようにn=4は45度オフセットにする
+        const baseOffset = n === 4 ? -3 * Math.PI / 4 : -Math.PI / 2;
+        vertices.push(new THREE.Vector3(0, height / 2, 0)); // 頂点O(A)
+
+        for (let i = 0; i < n; i++) {
+          const ang = baseOffset - (i * Math.PI * 2) / n;
+          vertices.push(new THREE.Vector3(radius * Math.cos(ang), -height / 2, radius * Math.sin(ang)));
+        }
+
+        const faces = [];
+        const baseFace = [];
+        for (let i = 1; i <= n; i++) baseFace.push(i);
+        faces.push(baseFace);
+
+        for (let i = 0; i < n; i++) {
+          const b1 = i + 1;
+          const b2 = ((i + 1) % n) + 1;
+          faces.push([0, b1, b2]);
+        }
+
+        return {
+          name: `${["", "", "", "三角", "四角", "五角", "六角"][n]}錐`,
+          vertices,
+          faces: orientFacesOutward(vertices, faces),
+          edges: uniqueEdgesFromFaces(faces),
+        };
+      }
+
+      function createTetra() {
+        // 頂点Aが真上になる安定した向きの正四面体
+        const r = 1.65;
+        const vertices = [
+          new THREE.Vector3(0, r, 0),
+          new THREE.Vector3(-r * Math.sqrt(6) / 3, -r / 3, r * Math.sqrt(2) / 3),
+          new THREE.Vector3(r * Math.sqrt(6) / 3, -r / 3, r * Math.sqrt(2) / 3),
+          new THREE.Vector3(0, -r / 3, -2 * r * Math.sqrt(2) / 3),
+        ];
+        const faces = [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]];
+        return {
+          name: "正四面体",
+          vertices,
+          faces: orientFacesOutward(vertices, faces),
+          edges: uniqueEdgesFromFaces(faces)
+        };
+      }
+
+      function createOcta() {
+        const s = 1.58;
+        const vertices = [
+          new THREE.Vector3(0, s, 0),   // A: 上
+          new THREE.Vector3(-s, 0, 0),  // B: 左
+          new THREE.Vector3(0, 0, s),   // C: 手前
+          new THREE.Vector3(s, 0, 0),   // D: 右
+          new THREE.Vector3(0, 0, -s),  // E: 奥
+          new THREE.Vector3(0, -s, 0),  // F: 下
+        ];
+        const faces = [
+          [0, 1, 2], [0, 2, 3], [0, 3, 4], [0, 4, 1],
+          [5, 2, 1], [5, 3, 2], [5, 4, 3], [5, 1, 4],
+        ];
+        return {
+          name: "正八面体",
+          vertices,
+          faces: orientFacesOutward(vertices, faces),
+          edges: uniqueEdgesFromFaces(faces)
+        };
+      }
+
+      function createIcosa() {
+        const t = (1 + Math.sqrt(5)) / 2;
+        const raw = [
+          [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
+          [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
+          [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
+        ];
+        const vertices = raw.map(p => new THREE.Vector3(...p).normalize().multiplyScalar(1.7));
+        const faces = [
+          [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+          [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+          [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+          [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1],
+        ];
+        return {
+          name: "正二十面体",
+          vertices,
+          faces: orientFacesOutward(vertices, faces),
+          edges: uniqueEdgesFromFaces(faces)
+        };
+      }
+
+      function createDodeca() {
+        const ico = createIcosa();
+        const dualVertices = ico.faces.map(face => {
+          const c = new THREE.Vector3();
+          face.forEach(idx => c.add(ico.vertices[idx]));
+          c.divideScalar(face.length);
+          return c.normalize().multiplyScalar(1.62);
+        });
+
+        const dualFaces = [];
+        for (let vi = 0; vi < ico.vertices.length; vi++) {
+          const adjacent = [];
+          ico.faces.forEach((f, fi) => {
+            if (f.includes(vi)) adjacent.push(fi);
+          });
+
+          const normal = ico.vertices[vi].clone().normalize();
+          let ref = new THREE.Vector3(0, 1, 0);
+          if (Math.abs(ref.dot(normal)) > 0.9) ref = new THREE.Vector3(1, 0, 0);
+          const u = ref.clone().sub(normal.clone().multiplyScalar(ref.dot(normal))).normalize();
+          const v = new THREE.Vector3().crossVectors(normal, u).normalize();
+
+          adjacent.sort((a, b) => {
+            const pa = dualVertices[a].clone().sub(ico.vertices[vi]);
+            const pb = dualVertices[b].clone().sub(ico.vertices[vi]);
+            return Math.atan2(pa.dot(v), pa.dot(u)) - Math.atan2(pb.dot(v), pb.dot(u));
+          });
+          dualFaces.push(adjacent);
+        }
+
+        return {
+          name: "正十二面体",
+          vertices: dualVertices,
+          faces: orientFacesOutward(dualVertices, dualFaces),
+          edges: uniqueEdgesFromFaces(dualFaces),
+        };
+      }
+
+      function createShapeFromUI() {
+        const family = shapeFamilyEl.value;
+        if (family === "prism") return createPrism(Number(nSelectEl.value));
+        if (family === "pyramid") return createPyramid(Number(nSelectEl.value));
+        const solid = solidSelectEl.value;
+        if (solid === "tetra") return createTetra();
+        if (solid === "cube") {
+          const r = 1.48;
+          const cube = createPrism(4, r, r * Math.SQRT2);
+          cube.name = "立方体（正六面体）";
+          return cube;
+        }
+        if (solid === "octa") return createOcta();
+        if (solid === "dodeca") return createDodeca();
+        if (solid === "icosa") return createIcosa();
+        return createPrism(4);
+      }
+
+      function updateSolidStats() {
+        if (!shape) return;
+        const F = shape.faces.length;
+        const V = shape.vertices.length;
+        const E = shape.edges.length;
+        statFacesEl.textContent = F;
+        statVerticesEl.textContent = V;
+        statEdgesEl.textContent = E;
+        eulerFormulaEl.textContent = `オイラーの多面体定理：V - E + F = ${V} - ${E} + ${F} = ${V - E + F}`;
+      }
+
+      // =========================================================
+      // 立体描画
+      // =========================================================
+      function renderCurrentShapeMeshes() {
+        clearGroup(solidGroup);
+        clearGroup(edgeGroup);
+        clearGroup(vertexGroup);
+        clearGroup(vertexLabelGroup);
+        clearGroup(hitGroup);
+        clearGroup(pointGroup);
+        clearGroup(sectionGroup);
+        vertexMeshes = [];
+        edgeHitMeshes = [];
+        edgeVisualMeshes = [];
+        edgeIncidentFaces = [];
+        pointDragMeshes = [];
+        hideHoverPreview();
+
+        const geom = makeGeometryFromFaces(shape.vertices, shape.faces);
+        const mat = new THREE.MeshStandardMaterial({
+          color: 0x93c5fd,
+          roughness: 0.72,
+          metalness: 0.02,
+          transparent: true,
+          opacity: 0.36,
+          side: THREE.DoubleSide,
+        });
+        solidGroup.add(new THREE.Mesh(geom, mat));
+
+        drawEdges();
+
+        const vGeom = new THREE.SphereGeometry(0.068, 18, 18);
+        shape.vertices.forEach((v, i) => {
+          const vm = new THREE.Mesh(
+            vGeom.clone(),
+            new THREE.MeshBasicMaterial({ color: 0x1e3a8a })
+          );
+          vm.position.copy(v);
+          vm.userData = { kind: "vertex", index: i };
+          vertexGroup.add(vm);
+          vertexMeshes.push(vm);
+        });
+
+        drawVertexLabels();
+
+        shape.edges.forEach(([aIdx, bIdx], ei) => {
+          const a = shape.vertices[aIdx];
+          const b = shape.vertices[bIdx];
+          const hit = makeLineMesh(a, b, 0x000000, 0.068, 0.0);
+          hit.material.transparent = true;
+          hit.material.opacity = 0;
+          hit.userData = { kind: "edge", index: ei };
+          hitGroup.add(hit);
+          edgeHitMeshes.push(hit);
+        });
+
+        updateSolidStats();
+        updateEdgeDisplay();
+      }
+
+      function buildShape() {
+        quizActive = false;
+        quizRevealed = false;
+        quizAnswer = null;
+        revealQuizEl.disabled = true;
+        quizQuestionEl.className = "status";
+        quizQuestionEl.textContent = "問題を作ると、断面を隠したまま3点だけ表示します。";
+
+        shape = createShapeFromUI();
+        selectedPoints = [];
+        pointCounter = 0;
+        draggingPoint = null;
+        activePointerId = null;
+        controls.enabled = true;
+
+        renderCurrentShapeMeshes();
+        renderPointPanel();
+        updateSection();
+        updateStatus("断面モードをONにして、一直線上にない3点 P・Q・R を選んでください。", "warn");
+        stageHintEl.textContent = `${shape.name}を表示中。ドラッグで回転、ホイールやピンチで拡大縮小できます。`;
+      }
+
+      // =========================================================
+      // 辺の可視・不可視をカメラ位置からリアルタイム判定
+      // =========================================================
+      function prepareEdgeVisibilityData() {
+        if (!shape) return;
+
+        shapeCenter.set(0, 0, 0);
+        shape.vertices.forEach(v => shapeCenter.add(v));
+        shapeCenter.divideScalar(shape.vertices.length);
+
+        edgeIncidentFaces = shape.edges.map(() => []);
+        const edgeMap = new Map();
+        shape.edges.forEach(([a, b], edgeIndex) => {
+          const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+          edgeMap.set(key, edgeIndex);
+        });
+
+        shape.faces.forEach((face, faceIndex) => {
+          for (let i = 0; i < face.length; i++) {
+            const a = face[i];
+            const b = face[(i + 1) % face.length];
+            const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+            const edgeIndex = edgeMap.get(key);
+            if (edgeIndex !== undefined) edgeIncidentFaces[edgeIndex].push(faceIndex);
+          }
+        });
+      }
+
+      function faceFacingScore(faceIndex) {
+        const face = shape.faces[faceIndex];
+        if (!face || face.length < 3) return -1;
+
+        const v0 = shape.vertices[face[0]];
+        let normal = null;
+
+        for (let i = 1; i < face.length - 1; i++) {
+          const a = new THREE.Vector3().subVectors(shape.vertices[face[i]], v0);
+          const b = new THREE.Vector3().subVectors(shape.vertices[face[i + 1]], v0);
+          const n = new THREE.Vector3().crossVectors(a, b);
+          if (n.lengthSq() > 1e-12) {
+            normal = n.normalize();
+            break;
+          }
+        }
+        if (!normal) return -1;
+
+        const centroid = new THREE.Vector3();
+        face.forEach(idx => centroid.add(shape.vertices[idx]));
+        centroid.divideScalar(face.length);
+
+        const outward = centroid.clone().sub(shapeCenter);
+        if (normal.dot(outward) < 0) normal.negate();
+
+        const toCamera = camera.position.clone().sub(centroid).normalize();
+        return normal.dot(toCamera);
+      }
+
+      function edgeIsVisible(edgeIndex) {
+        const faces = edgeIncidentFaces[edgeIndex] || [];
+        if (!faces.length) return true;
+        return faces.some(faceIndex => faceFacingScore(faceIndex) >= -0.005);
+      }
+
+      function drawEdges() {
+        clearGroup(edgeGroup);
+        edgeVisualMeshes = [];
+        if (!shape) return;
+
+        prepareEdgeVisibilityData();
+
+        const baseRadius = 0.020;
+        shape.edges.forEach(([aIdx, bIdx], edgeIndex) => {
+          const line = makeLineMesh(
+            shape.vertices[aIdx],
+            shape.vertices[bIdx],
+            0x1e293b,
+            baseRadius,
+            1.0,
+            true
+          );
+          line.userData = {
+            kind: "visualEdge",
+            edgeIndex,
+            baseRadius,
+          };
+          edgeGroup.add(line);
+          edgeVisualMeshes.push(line);
+        });
+
+        updateEdgeVisibility();
+      }
+
+      function updateEdgeVisibility() {
+        if (!shape || edgeVisualMeshes.length !== shape.edges.length) return;
+        const sketch = sketchModeEl.checked;
+
+        edgeVisualMeshes.forEach((line, edgeIndex) => {
+          const visible = edgeIsVisible(edgeIndex);
+          const baseRadius = line.userData.baseRadius || 0.020;
+          const targetRadius = visible
+            ? (sketch ? 0.032 : 0.028)
+            : (sketch ? 0.012 : 0.010);
+          const scale = targetRadius / baseRadius;
+
+          line.scale.x = scale;
+          line.scale.z = scale;
+          line.material.color.set(
+            visible
+              ? (sketch ? 0x000000 : 0x1e293b)
+              : (sketch ? 0x94a3b8 : 0xa8b4c4)
+          );
+          line.material.opacity = 1.0;
+          line.material.transparent = false;
+          line.renderOrder = visible ? 5 : 2;
+          line.userData.visibleFromCamera = visible;
+        });
+      }
+
+      function updateEdgeDisplay() {
+        if (!shape || edgeVisualMeshes.length !== shape.edges.length) {
+          drawEdges();
+        } else {
+          updateEdgeVisibility();
+        }
+
+        if (solidGroup.children[0]) {
+          solidGroup.children[0].material.opacity = sketchModeEl.checked ? 0.10 : 0.24;
+          solidGroup.children[0].material.needsUpdate = true;
+        }
+      }
+
+      // =========================================================
+      // 中点・内分点スナップ＆3点選択・ドラッグ移動
+      // =========================================================
+      const POINT_LABELS = ["P", "Q", "R"];
+      const SNAP_T = 0.026;
+      const TRANSITION_T = 0.16;
+      const VERTEX_RELEASE_T = 0.055;
+      const CLICK_MOVE_PX = 7;
+
+      const RATIO_SNAPS = [
+        { t: 0.5, tol: 0.034, short: "中点" },
+        { t: 1 / 3, tol: 0.025, short: "1:2" },
+        { t: 2 / 3, tol: 0.025, short: "2:1" },
+        { t: 0.25, tol: 0.020, short: "1:3" },
+        { t: 0.75, tol: 0.020, short: "3:1" },
+      ];
+
+      function applyEdgeRatioSnap(t) {
+        if (!snapModeEl.checked) return t;
+        for (const item of RATIO_SNAPS) {
+          if (Math.abs(t - item.t) <= item.tol) return item.t;
+        }
+        return t;
+      }
+
+      function formatEdgeRatio(t) {
+        if (Math.abs(t - 0.5) < 0.005) return "中点 (1:1)";
+        if (Math.abs(t - 1 / 3) < 0.005) return "1:2 (33%)";
+        if (Math.abs(t - 2 / 3) < 0.005) return "2:1 (67%)";
+        if (Math.abs(t - 0.25) < 0.005) return "1:3 (25%)";
+        if (Math.abs(t - 0.75) < 0.005) return "3:1 (75%)";
+        return `${Math.round(t * 100)}%`;
+      }
+
+      // 断面操作が許可されている状態か（クイズ中は「切断！」後なら操作OK）
+      function canInteractWithPoints() {
+        if (!sectionModeEl.checked) return false;
+        if (quizActive && !quizRevealed) return false;
+        return true;
+      }
+
+      function addSelectedPointFromVertex(vertexIndex) {
+        pushPoint({
+          id: pointCounter++,
+          label: POINT_LABELS[selectedPoints.length] || "?",
+          type: "vertex",
+          vertexIndex,
+        });
+      }
+
+      function addSelectedPointFromEdge(edgeIndex, rawT = 0.5) {
+        const [aIdx, bIdx] = shape.edges[edgeIndex];
+        const t = applyEdgeRatioSnap(THREE.MathUtils.clamp(rawT, 0, 1));
+        if (t <= SNAP_T) {
+          addSelectedPointFromVertex(aIdx);
+          return;
+        }
+        if (t >= 1 - SNAP_T) {
+          addSelectedPointFromVertex(bIdx);
+          return;
+        }
+        pushPoint({
+          id: pointCounter++,
+          label: POINT_LABELS[selectedPoints.length] || "?",
+          type: "edge",
+          edgeIndex,
+          t,
+        });
+      }
+
+      function pushPoint(p) {
+        if (!canInteractWithPoints()) return;
+
+        if (selectedPoints.length >= 3) {
+          selectedPoints.shift();
+        }
+        selectedPoints.push(p);
+        relabelPoints();
+        renderPointPanel();
+        updateSection();
+      }
+
+      function relabelPoints() {
+        selectedPoints.forEach((p, i) => p.label = POINT_LABELS[i]);
+      }
+
+      function pointPosition(p) {
+        if (p.type === "vertex") return shape.vertices[p.vertexIndex].clone();
+        const [aIdx, bIdx] = shape.edges[p.edgeIndex];
+        return shape.vertices[aIdx].clone().lerp(shape.vertices[bIdx], p.t);
+      }
+
+      function pointLocationText(p) {
+        if (p.type === "vertex") return `頂点 ${vertexName(p.vertexIndex)}`;
+        return `辺 ${edgeName(p.edgeIndex)}・${formatEdgeRatio(p.t)}`;
+      }
+
+      function drawSelectedPoints() {
+        clearGroup(pointGroup);
+        pointDragMeshes = [];
+
+        selectedPoints.forEach((p, i) => {
+          const pos = pointPosition(p);
+          const color = pointColors[i] || 0xffffff;
+
+          const sphere = new THREE.Mesh(
+            new THREE.SphereGeometry(0.095, 24, 24),
+            new THREE.MeshBasicMaterial({ color, depthTest: false })
+          );
+          sphere.position.copy(pos);
+          sphere.renderOrder = 30;
+          pointGroup.add(sphere);
+
+          const hitSphere = new THREE.Mesh(
+            new THREE.SphereGeometry(0.19, 18, 18),
+            new THREE.MeshBasicMaterial({
+              color: 0xffffff,
+              transparent: true,
+              opacity: 0,
+              depthWrite: false,
+              depthTest: false,
+            })
+          );
+          hitSphere.position.copy(pos);
+          hitSphere.userData = { kind: "selectedPoint", pointId: p.id };
+          pointGroup.add(hitSphere);
+          pointDragMeshes.push(hitSphere);
+
+          const label = makeTextSprite(p.label, `#${color.toString(16).padStart(6, "0")}`);
+          label.position.copy(pos.clone().add(new THREE.Vector3(0.14, 0.16, 0.14)));
+          label.renderOrder = 31;
+          pointGroup.add(label);
+        });
+      }
+
+      function renderPointPanel(redrawPoints = true) {
+        pointListEl.innerHTML = "";
+        const locked = quizActive && !quizRevealed;
+
+        for (let i = 0; i < 3; i++) {
+          const p = selectedPoints[i];
+          const color = pointColors[i];
+          const div = document.createElement("div");
+          div.className = "pointCard";
+
+          if (!p) {
+            div.innerHTML = `
+              <div class="pointHeader">
+                <strong><span class="dot" style="background:#cbd5e1"></span>点${POINT_LABELS[i]}</strong>
+                <span class="mini">未選択</span>
+              </div>
+            `;
+            pointListEl.appendChild(div);
+            continue;
+          }
+
+          div.innerHTML = `
+            <div class="pointHeader">
+              <strong><span class="dot" style="background:#${color.toString(16).padStart(6, "0")}"></span>点${p.label}</strong>
+              <span class="mini" data-role="loc">${pointLocationText(p)}</span>
+            </div>
+          `;
+
+          if (p.type === "edge") {
+            const [aIdx, bIdx] = shape.edges[p.edgeIndex];
+            const nameA = vertexName(aIdx);
+            const nameB = vertexName(bIdx);
+
+            const line = document.createElement("div");
+            line.className = "sliderLine";
+            line.innerHTML = `
+              <span>${nameA}側</span>
+              <input type="range" min="0" max="100" value="${Math.round(p.t * 100)}" ${locked ? "disabled" : ""} aria-label="点${p.label}を辺${nameA}${nameB}の上で移動">
+              <span>${nameB}側</span>
+            `;
+
+            const presets = document.createElement("div");
+            presets.className = "presetRow";
+            const presetDefs = [
+              { label: "1:2", val: 1 / 3 },
+              { label: "中点(1:1)", val: 0.5 },
+              { label: "2:1", val: 2 / 3 },
+            ];
+
+            presetDefs.forEach(def => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "presetBtn" + (Math.abs(p.t - def.val) < 0.006 ? " active" : "");
+              btn.textContent = def.label;
+              btn.disabled = locked;
+              btn.addEventListener("click", () => {
+                p.t = def.val;
+                renderPointPanel();
+                updateSection();
+              });
+              presets.appendChild(btn);
+            });
+
+            const range = line.querySelector("input");
+            const locSpan = div.querySelector('[data-role="loc"]');
+            range.addEventListener("input", () => {
+              p.t = applyEdgeRatioSnap(Number(range.value) / 100);
+              range.value = Math.round(p.t * 100);
+              locSpan.textContent = pointLocationText(p);
+              presets.querySelectorAll(".presetBtn").forEach((b, idx) => {
+                b.classList.toggle("active", Math.abs(p.t - presetDefs[idx].val) < 0.006);
+              });
+              updateSection();
+            });
+
+            div.appendChild(line);
+            div.appendChild(presets);
+          } else {
+            const mini = document.createElement("div");
+            mini.className = "mini";
+            mini.textContent = locked
+              ? "頂点上にあります。"
+              : "頂点上です。ドラッグすると、つながる辺へ移れます。";
+            div.appendChild(mini);
+          }
+
+          pointListEl.appendChild(div);
+        }
+
+        if (redrawPoints) drawSelectedPoints();
+      }
+
+      function canvasPointer(event) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        pointer.set(x, y);
+      }
+
+      function incidentEdges(vertexIndex) {
+        const result = [];
+        shape.edges.forEach(([aIdx, bIdx], edgeIndex) => {
+          if (aIdx === vertexIndex || bIdx === vertexIndex) result.push(edgeIndex);
+        });
+        return result;
+      }
+
+      function nearestRayOnEdge(edgeIndex) {
+        const [aIdx, bIdx] = shape.edges[edgeIndex];
+        const a = shape.vertices[aIdx];
+        const b = shape.vertices[bIdx];
+        const pointOnRay = new THREE.Vector3();
+        const pointOnEdge = new THREE.Vector3();
+        const distanceSq = raycaster.ray.distanceSqToSegment(a, b, pointOnRay, pointOnEdge);
+
+        const ab = b.clone().sub(a);
+        const t = ab.lengthSq() < 1e-12
+          ? 0
+          : THREE.MathUtils.clamp(pointOnEdge.clone().sub(a).dot(ab) / ab.lengthSq(), 0, 1);
+
+        return { edgeIndex, t, distanceSq, pointOnEdge };
+      }
+
+      function setPointAtVertex(p, vertexIndex) {
+        p.type = "vertex";
+        p.vertexIndex = vertexIndex;
+        delete p.edgeIndex;
+        delete p.t;
+      }
+
+      function setPointOnEdge(p, edgeIndex, rawT, allowVertexSnap = true) {
+        const [aIdx, bIdx] = shape.edges[edgeIndex];
+        let t = THREE.MathUtils.clamp(rawT, 0, 1);
+
+        if (allowVertexSnap && t <= SNAP_T) {
+          setPointAtVertex(p, aIdx);
+          return;
+        }
+        if (allowVertexSnap && t >= 1 - SNAP_T) {
+          setPointAtVertex(p, bIdx);
+          return;
+        }
+
+        t = applyEdgeRatioSnap(t);
+        p.type = "edge";
+        p.edgeIndex = edgeIndex;
+        p.t = t;
+        delete p.vertexIndex;
+      }
+
+      function distanceFromVertexAlongEdge(edgeIndex, t, vertexIndex) {
+        const [aIdx, bIdx] = shape.edges[edgeIndex];
+        if (aIdx === vertexIndex) return t;
+        if (bIdx === vertexIndex) return 1 - t;
+        return Infinity;
+      }
+
+      function moveDraggingPointAlongEdges(p) {
+        if (p.type === "vertex") {
+          const candidates = incidentEdges(p.vertexIndex)
+            .map(nearestRayOnEdge)
+            .map(r => ({
+              ...r,
+              fromVertex: distanceFromVertexAlongEdge(r.edgeIndex, r.t, p.vertexIndex),
+            }))
+            .sort((a, b) => a.distanceSq - b.distanceSq);
+
+          if (!candidates.length) return;
+          const best = candidates[0];
+          if (best.fromVertex <= VERTEX_RELEASE_T) return;
+          setPointOnEdge(p, best.edgeIndex, best.t, false);
+          return;
+        }
+
+        const current = nearestRayOnEdge(p.edgeIndex);
+        let candidates = [current];
+        let nearVertexIndex = null;
+
+        const [aIdx, bIdx] = shape.edges[p.edgeIndex];
+        if (current.t <= TRANSITION_T) nearVertexIndex = aIdx;
+        else if (current.t >= 1 - TRANSITION_T) nearVertexIndex = bIdx;
+
+        if (nearVertexIndex !== null) {
+          const extras = incidentEdges(nearVertexIndex)
+            .filter(edgeIndex => edgeIndex !== p.edgeIndex)
+            .map(nearestRayOnEdge);
+          candidates = candidates.concat(extras);
+        }
+
+        const scored = candidates.map(r => ({
+          ...r,
+          score: r.distanceSq * (r.edgeIndex === p.edgeIndex ? 0.90 : 1.0),
+        })).sort((a, b) => a.score - b.score);
+
+        const best = scored[0];
+
+        if (best.edgeIndex !== p.edgeIndex && nearVertexIndex !== null) {
+          const fromVertex = distanceFromVertexAlongEdge(best.edgeIndex, best.t, nearVertexIndex);
+          if (fromVertex <= VERTEX_RELEASE_T) {
+            setPointAtVertex(p, nearVertexIndex);
+            return;
+          }
+          setPointOnEdge(p, best.edgeIndex, best.t, false);
+          return;
+        }
+
+        setPointOnEdge(p, p.edgeIndex, current.t, true);
+      }
+
+      // ホバー時のゴースト球＆ツールチップ更新
+      function hideHoverPreview() {
+        hoverPreviewMesh.visible = false;
+        hoverTooltipEl.style.display = "none";
+        canvas.classList.remove("hovering-target");
+      }
+
+      function showTooltipAt3D(pos3d, text) {
+        const projected = pos3d.clone().project(camera);
+        const rect = stageWrap.getBoundingClientRect();
+        const x = (projected.x * 0.5 + 0.5) * rect.width;
+        const y = (-projected.y * 0.5 + 0.5) * rect.height;
+        hoverTooltipEl.textContent = text;
+        hoverTooltipEl.style.left = `${x}px`;
+        hoverTooltipEl.style.top = `${y}px`;
+        hoverTooltipEl.style.display = "block";
+      }
+
+      function updateHoverPreview(event) {
+        if (!canInteractWithPoints() || draggingPoint) {
+          hideHoverPreview();
+          return;
+        }
+
+        canvasPointer(event);
+        raycaster.setFromCamera(pointer, camera);
+
+        const pointHits = raycaster.intersectObjects(pointDragMeshes, false);
+        if (pointHits.length) {
+          const pt = selectedPoints.find(p => p.id === pointHits[0].object.userData.pointId);
+          hoverPreviewMesh.visible = false;
+          canvas.classList.add("hovering-target");
+          if (pt) {
+            showTooltipAt3D(pointPosition(pt), `点${pt.label} をドラッグして移動（${pointLocationText(pt)}）`);
+          }
+          return;
+        }
+
+        const vertexHits = raycaster.intersectObjects(vertexMeshes, false);
+        if (vertexHits.length) {
+          const vi = vertexHits[0].object.userData.index;
+          const pos = shape.vertices[vi];
+          hoverPreviewMesh.position.copy(pos);
+          hoverPreviewMesh.visible = true;
+          canvas.classList.add("hovering-target");
+          showTooltipAt3D(pos, `頂点 ${vertexName(vi)}`);
+          return;
+        }
+
+        const edgeHits = raycaster.intersectObjects(edgeHitMeshes, false);
+        if (edgeHits.length) {
+          const ei = edgeHits[0].object.userData.index;
+          const nearest = nearestRayOnEdge(ei);
+          const [aIdx, bIdx] = shape.edges[ei];
+          let t = applyEdgeRatioSnap(nearest.t);
+
+          if (t <= SNAP_T) {
+            const pos = shape.vertices[aIdx];
+            hoverPreviewMesh.position.copy(pos);
+            hoverPreviewMesh.visible = true;
+            canvas.classList.add("hovering-target");
+            showTooltipAt3D(pos, `頂点 ${vertexName(aIdx)}`);
+            return;
+          }
+          if (t >= 1 - SNAP_T) {
+            const pos = shape.vertices[bIdx];
+            hoverPreviewMesh.position.copy(pos);
+            hoverPreviewMesh.visible = true;
+            canvas.classList.add("hovering-target");
+            showTooltipAt3D(pos, `頂点 ${vertexName(bIdx)}`);
+            return;
+          }
+
+          const pos = shape.vertices[aIdx].clone().lerp(shape.vertices[bIdx], t);
+          hoverPreviewMesh.position.copy(pos);
+          hoverPreviewMesh.visible = true;
+          canvas.classList.add("hovering-target");
+          showTooltipAt3D(pos, `辺 ${edgeName(ei)}・${formatEdgeRatio(t)}`);
+          return;
+        }
+
+        hideHoverPreview();
+      }
+
+      function beginPointDrag(event, pointId) {
+        draggingPoint = selectedPoints.find(p => p.id === pointId) || null;
+        if (!draggingPoint) return false;
+
+        hideHoverPreview();
+        activePointerId = event.pointerId;
+        controls.enabled = false;
+        canvas.classList.add("dragging-point");
+        canvas.setPointerCapture(event.pointerId);
+        stageHintEl.textContent = `点${draggingPoint.label}を移動中。中点や三等分点に吸着し、頂点から別の辺へも移れます。`;
+        return true;
+      }
+
+      function finishPointDrag(event) {
+        if (!draggingPoint) return;
+        const label = draggingPoint.label;
+        draggingPoint = null;
+        activePointerId = null;
+        controls.enabled = true;
+        canvas.classList.remove("dragging-point");
+        if (canvas.hasPointerCapture && canvas.hasPointerCapture(event.pointerId)) {
+          canvas.releasePointerCapture(event.pointerId);
+        }
+        renderPointPanel();
+        updateSection();
+        stageHintEl.textContent = `点${label}を移動しました。P・Q・Rを動かすと断面と2D実寸図も連動して変化します。`;
+      }
+
+      canvas.addEventListener("pointerdown", (event) => {
+        pointerGesture = {
+          pointerId: event.pointerId,
+          x: event.clientX,
+          y: event.clientY,
+          moved: false,
+        };
+
+        if (!canInteractWithPoints()) return;
+
+        canvasPointer(event);
+        raycaster.setFromCamera(pointer, camera);
+        const pointHits = raycaster.intersectObjects(pointDragMeshes, false);
+
+        if (pointHits.length) {
+          const pointId = pointHits[0].object.userData.pointId;
+          if (beginPointDrag(event, pointId)) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }
+      }, true);
+
+      canvas.addEventListener("pointermove", (event) => {
+        if (pointerGesture && pointerGesture.pointerId === event.pointerId) {
+          const moved = Math.hypot(event.clientX - pointerGesture.x, event.clientY - pointerGesture.y);
+          if (moved > CLICK_MOVE_PX) pointerGesture.moved = true;
+        }
+
+        if (!draggingPoint || event.pointerId !== activePointerId) {
+          if (!pointerGesture) updateHoverPreview(event);
+          else hideHoverPreview();
+          return;
+        }
+
+        canvasPointer(event);
+        raycaster.setFromCamera(pointer, camera);
+        moveDraggingPointAlongEdges(draggingPoint);
+        showTooltipAt3D(pointPosition(draggingPoint), `点${draggingPoint.label}：${pointLocationText(draggingPoint)}`);
+
+        const now = performance.now();
+        if (now - lastPanelRefresh > 45) {
+          renderPointPanel(false);
+          lastPanelRefresh = now;
+        }
+        updateSection();
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }, true);
+
+      canvas.addEventListener("pointerup", (event) => {
+        if (draggingPoint && event.pointerId === activePointerId) {
+          finishPointDrag(event);
+          hideHoverPreview();
+          pointerGesture = null;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+
+        const gesture = pointerGesture;
+        pointerGesture = null;
+        if (!gesture || gesture.pointerId !== event.pointerId || gesture.moved) return;
+        if (!canInteractWithPoints()) return;
+
+        canvasPointer(event);
+        raycaster.setFromCamera(pointer, camera);
+
+        const vertexHits = raycaster.intersectObjects(vertexMeshes, false);
+        if (vertexHits.length) {
+          addSelectedPointFromVertex(vertexHits[0].object.userData.index);
+          return;
+        }
+
+        const edgeHits = raycaster.intersectObjects(edgeHitMeshes, false);
+        if (edgeHits.length) {
+          const edgeIndex = edgeHits[0].object.userData.index;
+          const nearest = nearestRayOnEdge(edgeIndex);
+          addSelectedPointFromEdge(edgeIndex, nearest.t);
+        }
+      }, true);
+
+      canvas.addEventListener("pointerleave", hideHoverPreview);
+
+      canvas.addEventListener("pointercancel", (event) => {
+        if (draggingPoint && event.pointerId === activePointerId) finishPointDrag(event);
+        hideHoverPreview();
+        pointerGesture = null;
+      }, true);
+
+      // =========================================================
+      // 断面計算＆2D実寸図レンダリング
+      // =========================================================
+      function identifyIntersectionLabel(pt3d) {
+        // P, Q, Rのいずれかと一致すれば優先表示
+        for (let i = 0; i < selectedPoints.length; i++) {
+          const sp = selectedPoints[i];
+          if (nearlySame(pt3d, pointPosition(sp), 1.5e-3)) {
+            return { text: sp.label, color: `#${pointColors[i].toString(16).padStart(6, "0")}`, isPQR: true };
+          }
+        }
+        // 頂点と一致する場合
+        for (let vi = 0; vi < shape.vertices.length; vi++) {
+          if (nearlySame(pt3d, shape.vertices[vi], 1.5e-3)) {
+            return { text: vertexName(vi), color: "#1e3a8a", isPQR: false };
+          }
+        }
+        // どの辺上にあるか
+        for (let ei = 0; ei < shape.edges.length; ei++) {
+          const [aIdx, bIdx] = shape.edges[ei];
+          const a = shape.vertices[aIdx];
+          const b = shape.vertices[bIdx];
+          const ab = b.clone().sub(a);
+          const ap = pt3d.clone().sub(a);
+          const lenSq = ab.lengthSq();
+          if (lenSq < 1e-8) continue;
+          const t = ap.dot(ab) / lenSq;
+          if (t >= -0.01 && t <= 1.01) {
+            const proj = a.clone().add(ab.multiplyScalar(t));
+            if (nearlySame(pt3d, proj, 2e-3)) {
+              return { text: `${edgeName(ei)}上`, color: "#475569", isPQR: false };
+            }
+          }
+        }
+        return { text: "", color: "#475569", isPQR: false };
+      }
+
+      function computeSectionData() {
+        if (!shape || selectedPoints.length < 3) {
+          return { valid: false, reason: "3点を選んでください。" };
+        }
+
+        const P = pointPosition(selectedPoints[0]);
+        const Q = pointPosition(selectedPoints[1]);
+        const R = pointPosition(selectedPoints[2]);
+
+        const PQ = new THREE.Vector3().subVectors(Q, P);
+        const PR = new THREE.Vector3().subVectors(R, P);
+        const normal = new THREE.Vector3().crossVectors(PQ, PR);
+
+        if (normal.length() < 1e-6) {
+          return { valid: false, reason: "P・Q・Rが一直線上にあるため、切断する平面が1つに決まりません。" };
+        }
+
+        normal.normalize();
+        const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, P);
+        const intersections = [];
+        const eps = 1e-5;
+
+        for (const [aIdx, bIdx] of shape.edges) {
+          const p1 = shape.vertices[aIdx];
+          const p2 = shape.vertices[bIdx];
+          const d1 = plane.distanceToPoint(p1);
+          const d2 = plane.distanceToPoint(p2);
+
+          if (Math.abs(d1) < eps) intersections.push(p1.clone());
+          if (Math.abs(d2) < eps) intersections.push(p2.clone());
+
+          if (d1 * d2 < -eps * eps) {
+            const t = d1 / (d1 - d2);
+            intersections.push(p1.clone().lerp(p2, t));
+          }
+        }
+
+        let pts = dedupePoints(intersections, 1e-4);
+        if (pts.length < 3) {
+          return { valid: false, reason: "断面が作れる交点が足りません。" };
+        }
+
+        const centroid = new THREE.Vector3();
+        pts.forEach(p => centroid.add(p));
+        centroid.divideScalar(pts.length);
+
+        // カメラ側から見た自然な向きになるよう法線と2D基底ベクトル(u2d:右, v2d:上)を決定
+        const viewNormal = normal.clone();
+        const toCam = camera.position.clone().sub(centroid);
+        if (viewNormal.dot(toCam) < 0) viewNormal.negate();
+
+        let worldUp = new THREE.Vector3(0, 1, 0);
+        let v2d = worldUp.clone().sub(viewNormal.clone().multiplyScalar(worldUp.dot(viewNormal)));
+        if (v2d.lengthSq() < 1e-4) {
+          const fallbackUp = new THREE.Vector3(0, 0, -1);
+          v2d = fallbackUp.sub(viewNormal.clone().multiplyScalar(fallbackUp.dot(viewNormal)));
+        }
+        v2d.normalize();
+        const u2d = new THREE.Vector3().crossVectors(v2d, viewNormal).normalize();
+
+        pts.sort((pA, pB) => {
+          const a = pA.clone().sub(centroid);
+          const b = pB.clone().sub(centroid);
+          return Math.atan2(a.dot(v2d), a.dot(u2d)) - Math.atan2(b.dot(v2d), b.dot(u2d));
+        });
+
+        pts = cleanCollinearPolygon(pts);
+        if (pts.length < 3) {
+          return { valid: false, reason: "断面が作れる交点が足りません。" };
+        }
+
+        const parallelGroups = findParallelGroups(pts);
+        return {
+          valid: true,
+          points: pts,
+          centroid,
+          normal: viewNormal,
+          u2d,
+          v2d,
+          name: classifyPolygon(pts),
+          parallelGroups,
+        };
+      }
+
+      function findParallelGroups(points) {
+        const n = points.length;
+        const edges = [];
+        for (let i = 0; i < n; i++) {
+          edges.push(new THREE.Vector3().subVectors(points[(i + 1) % n], points[i]));
+        }
+
+        const groupIndex = Array(n).fill(-1);
+        let g = 0;
+
+        for (let i = 0; i < n; i++) {
+          if (groupIndex[i] !== -1) continue;
+          const members = [i];
+          for (let j = i + 1; j < n; j++) {
+            if (isParallel(edges[i], edges[j])) members.push(j);
+          }
+          if (members.length >= 2) {
+            members.forEach(idx => groupIndex[idx] = g);
+            g++;
+          }
+        }
+
+        return groupIndex;
+      }
+
+      // 2D実寸図の描画（直角マーク・平行マーク・頂点/辺ラベル付き）
+      function drawSection2D(data, placeholderText = "") {
+        const rect = canvas2d.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(240, Math.floor(rect.width));
+        const h = Math.max(160, Math.floor(rect.height));
+
+        if (canvas2d.width !== w * dpr || canvas2d.height !== h * dpr) {
+          canvas2d.width = w * dpr;
+          canvas2d.height = h * dpr;
+        }
+
+        const ctx = canvas2d.getContext("2d");
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        // 方眼背景
+        ctx.strokeStyle = "#eef2f7";
+        ctx.lineWidth = 1;
+        const step = 20;
+        for (let x = step; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = step; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        if (!data || !data.valid) {
+          ctx.fillStyle = "#64748b";
+          ctx.font = "bold 12px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(placeholderText || "3点を選ぶと、実寸の切り口が表示されます", w / 2, h / 2);
+          ctx.restore();
+          return;
+        }
+
+        // カメラ向きに合わせて2D投影基底を更新（見ている向きと上下左右が直感的に一致）
+        const centroid = data.centroid;
+        const viewNormal = data.normal.clone();
+        const toCam = camera.position.clone().sub(centroid);
+        if (viewNormal.dot(toCam) < 0) viewNormal.negate();
+
+        let worldUp = new THREE.Vector3(0, 1, 0);
+        let v2d = worldUp.clone().sub(viewNormal.clone().multiplyScalar(worldUp.dot(viewNormal)));
+        if (v2d.lengthSq() < 1e-4) {
+          const fallbackUp = new THREE.Vector3(0, 0, -1);
+          v2d = fallbackUp.sub(viewNormal.clone().multiplyScalar(fallbackUp.dot(viewNormal)));
+        }
+        v2d.normalize();
+        const u2d = new THREE.Vector3().crossVectors(v2d, viewNormal).normalize();
+
+        const raw2d = data.points.map(p => {
+          const rel = p.clone().sub(centroid);
+          return { x: rel.dot(u2d), y: rel.dot(v2d), pt3d: p };
+        });
+
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        raw2d.forEach(p => {
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        });
+
+        const spanX = Math.max(0.01, maxX - minX);
+        const spanY = Math.max(0.01, maxY - minY);
+        const pad = 34;
+        const scale = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanY);
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+
+        const screenPts = raw2d.map(p => ({
+          x: w / 2 + (p.x - cx) * scale,
+          y: h / 2 - (p.y - cy) * scale,
+          pt3d: p.pt3d
+        }));
+
+        // 多角形内部の塗りつぶし
+        ctx.beginPath();
+        screenPts.forEach((p, idx) => {
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fillStyle = "rgba(255, 111, 174, 0.28)";
+        ctx.fill();
+
+        // 直角マーク（∟）の描画
+        const n = screenPts.length;
+        const cosAngles = interiorAngleCosines(data.points);
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.6;
+        for (let i = 0; i < n; i++) {
+          if (Math.abs(cosAngles[i]) < 0.012) {
+            const prev = screenPts[(i - 1 + n) % n];
+            const curr = screenPts[i];
+            const next = screenPts[(i + 1) % n];
+            const d1x = prev.x - curr.x, d1y = prev.y - curr.y;
+            const d2x = next.x - curr.x, d2y = next.y - curr.y;
+            const l1 = Math.hypot(d1x, d1y), l2 = Math.hypot(d2x, d2y);
+            if (l1 > 16 && l2 > 16) {
+              const s = Math.min(11, l1 * 0.26, l2 * 0.26);
+              const u1x = (d1x / l1) * s, u1y = (d1y / l1) * s;
+              const u2x = (d2x / l2) * s, u2y = (d2y / l2) * s;
+              ctx.beginPath();
+              ctx.moveTo(curr.x + u1x, curr.y + u1y);
+              ctx.lineTo(curr.x + u1x + u2x, curr.y + u1y + u2y);
+              ctx.lineTo(curr.x + u2x, curr.y + u2y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // 平行グループごとの基準向きを記録（平行矢印＞が必ず同じ向きを向くように揃える）
+        const groupRefDirs = {};
+
+        // 辺と平行マーク（＞, ＞＞）の描画
+        for (let i = 0; i < n; i++) {
+          const p1 = screenPts[i];
+          const p2 = screenPts[(i + 1) % n];
+          const g = data.parallelGroups[i];
+          const strokeColor = g >= 0
+            ? `#${parallelColors[g % parallelColors.length].toString(16).padStart(6, "0")}`
+            : "#7c2d12";
+
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = strokeColor;
+          ctx.lineWidth = g >= 0 ? 3.2 : 2.2;
+          ctx.lineCap = "round";
+          ctx.stroke();
+
+          if (g >= 0) {
+            let dx = p2.x - p1.x;
+            let dy = p2.y - p1.y;
+            const len = Math.hypot(dx, dy);
+            if (len > 24) {
+              dx /= len;
+              dy /= len;
+              if (!groupRefDirs[g]) {
+                groupRefDirs[g] = { x: dx, y: dy };
+              } else if (dx * groupRefDirs[g].x + dy * groupRefDirs[g].y < 0) {
+                dx = -dx;
+                dy = -dy;
+              }
+              const mx = (p1.x + p2.x) / 2;
+              const my = (p1.y + p2.y) / 2;
+              const nx = -dy;
+              const ny = dx;
+              const count = Math.min(3, (g % 3) + 1);
+              const spacing = 5;
+              const startOffset = -((count - 1) * spacing) / 2;
+
+              ctx.strokeStyle = strokeColor;
+              ctx.lineWidth = 2.0;
+              for (let c = 0; c < count; c++) {
+                const ox = mx + dx * (startOffset + c * spacing);
+                const oy = my + dy * (startOffset + c * spacing);
+                const sz = 4.5;
+                ctx.beginPath();
+                ctx.moveTo(ox - dx * sz + nx * sz, oy - dy * sz + ny * sz);
+                ctx.lineTo(ox + dx * 1.5, oy + dy * 1.5);
+                ctx.lineTo(ox - dx * sz - nx * sz, oy - dy * sz - ny * sz);
+                ctx.stroke();
+              }
+            }
+          }
+        }
+
+        // 2D多角形の重心（ラベルを外側に配置するため）
+        let polyCx = 0, polyCy = 0;
+        screenPts.forEach(p => { polyCx += p.x; polyCy += p.y; });
+        polyCx /= n;
+        polyCy /= n;
+
+        // 交点ドットとラベル（P, Q, R または 辺名・頂点名）の描画
+        screenPts.forEach(p => {
+          const info = identifyIntersectionLabel(p.pt3d);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, info.isPQR ? 5.2 : 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = info.color;
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = "#ffffff";
+          ctx.stroke();
+
+          if (info.text) {
+            let vx = p.x - polyCx;
+            let vy = p.y - polyCy;
+            const vLen = Math.hypot(vx, vy) || 1;
+            vx /= vLen;
+            vy /= vLen;
+            const lx = p.x + vx * 16;
+            const ly = p.y + vy * 15;
+
+            ctx.font = info.isPQR ? "900 13px system-ui, sans-serif" : "700 11px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "rgba(255,255,255,0.92)";
+            ctx.strokeText(info.text, lx, ly);
+            ctx.fillStyle = info.color;
+            ctx.fillText(info.text, lx, ly);
+          }
+        });
+
+        ctx.restore();
+      }
+
+      function updateSection() {
+        clearGroup(sectionGroup);
+        drawSelectedPoints();
+
+        if (selectedPoints.length < 3) {
+          lastSectionData = null;
+          sectionNameEl.textContent = "未作成";
+          updateStatus(`あと${3 - selectedPoints.length}点選んでください。`, "warn");
+          parallelLegendEl.innerHTML = `<span class="pill">同じ色の線は平行</span>`;
+          drawSection2D(null, "3点を選ぶと、実寸の切り口が表示されます");
+          return;
+        }
+
+        const data = computeSectionData();
+        lastSectionData = data;
+
+        if (!data.valid) {
+          sectionNameEl.textContent = "未作成";
+          updateStatus(data.reason, "bad");
+          drawSection2D(null, "3点が一直線上にあります");
+          return;
+        }
+
+        quizAnswer = data.name.includes("三角") ? "三角形"
+          : data.name.includes("四角") || ["正方形", "長方形", "ひし形", "平行四辺形", "等脚台形", "台形"].includes(data.name) ? "四角形"
+          : data.name.includes("五角") ? "五角形"
+          : data.name.includes("六角") ? "六角形"
+          : "その他";
+
+        const showSection = !(quizActive && !quizRevealed);
+        if (!showSection) {
+          sectionNameEl.textContent = "？";
+          drawSection2D(null, "クイズ中！「切断！」を押すと実寸図が出ます");
+          return;
+        }
+
+        sectionNameEl.textContent = data.name;
+        renderSection(data);
+        drawSection2D(data);
+
+        const hasParallel = data.parallelGroups.some(x => x >= 0);
+        if (hasParallel) {
+          updateStatus(`切り口は「${data.name}」（${data.points.length}本の辺）です。向かい合う平行な面を切ると、切り口の線も平行（同じ色）になります。`, "ok");
+        } else {
+          updateStatus(`切り口は「${data.name}」（${data.points.length}本の辺）です。2D実寸図と見比べると、実際の角度や辺の比がよくわかります。`, "ok");
+        }
+
+        renderParallelLegend(data.parallelGroups);
+      }
+
+      function renderSection(data) {
+        const pts = data.points;
+        const centroid = data.centroid;
+
+        const pos = [];
+        for (let i = 0; i < pts.length; i++) {
+          const p1 = pts[i];
+          const p2 = pts[(i + 1) % pts.length];
+          pos.push(centroid.x, centroid.y, centroid.z, p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+        }
+
+        const geom = new THREE.BufferGeometry();
+        geom.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+        geom.computeVertexNormals();
+
+        const mat = new THREE.MeshStandardMaterial({
+          color: 0xff6fae,
+          emissive: 0xff4f9a,
+          emissiveIntensity: 0.08,
+          roughness: 0.52,
+          metalness: 0.00,
+          transparent: true,
+          opacity: 0.0,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+        });
+        mat.userData.targetOpacity = 0.50;
+
+        const face = new THREE.Mesh(geom, mat);
+        sectionGroup.add(face);
+        sectionFaceMaterial = mat;
+
+        sectionLineMaterials = [];
+
+        for (let i = 0; i < pts.length; i++) {
+          const group = data.parallelGroups[i];
+          const color = group >= 0 ? parallelColors[group % parallelColors.length] : 0x7c2d12;
+          const line = makeLineMesh(
+            pts[i],
+            pts[(i + 1) % pts.length],
+            color,
+            group >= 0 ? 0.034 : 0.026,
+            0.0,
+            false
+          );
+          if (line.material) {
+            line.material.transparent = true;
+            line.material.opacity = 0.0;
+            line.material.userData = line.material.userData || {};
+            line.material.userData.targetOpacity = group >= 0 ? 0.82 : 0.68;
+            sectionLineMaterials.push(line.material);
+          }
+          sectionGroup.add(line);
+        }
+
+        sectionFadeStart = performance.now();
+      }
+
+      function renderParallelLegend(groups) {
+        const used = [...new Set(groups.filter(x => x >= 0))];
+        if (!used.length) {
+          parallelLegendEl.innerHTML = `<span class="pill">平行な断面辺：なし</span>`;
+          return;
+        }
+        parallelLegendEl.innerHTML = `<span class="pill">同じ色の線は平行</span>`;
+        used.forEach((g, i) => {
+          const color = `#${parallelColors[g % parallelColors.length].toString(16).padStart(6, "0")}`;
+          const span = document.createElement("span");
+          span.className = "pill";
+          span.innerHTML = `<span class="dot" style="background:${color}; width:12px; height:12px;"></span>平行グループ${i + 1}`;
+          parallelLegendEl.appendChild(span);
+        });
+      }
+
+      function updateStatus(text, type = "") {
+        statusBoxEl.textContent = text;
+        statusBoxEl.className = `status ${type}`;
+      }
+
+      // =========================================================
+      // 例・クイズ
+      // =========================================================
+      function makeNiceExample() {
+        quizActive = false;
+        quizRevealed = false;
+        revealQuizEl.disabled = true;
+        sectionModeEl.checked = true;
+        selectedPoints = [];
+
+        if (!shape || shape.edges.length < 6) return;
+
+        // 立方体の場合は有名な「正六角形」と「等脚台形」「五角形」などを押すたびに順番に切り替え
+        if (shapeFamilyEl.value === "solid" && solidSelectEl.value === "cube") {
+          makeNiceExample.cubeIdx = ((makeNiceExample.cubeIdx || 0) + 1) % 3;
+          let picks;
+          if (makeNiceExample.cubeIdx === 1) {
+            // 6辺の中点を通る正六角形
+            picks = [
+              { type: "edge", edgeIndex: findEdgeByVertices("A", "B"), t: 0.5 },
+              { type: "edge", edgeIndex: findEdgeByVertices("B", "C"), t: 0.5 },
+              { type: "edge", edgeIndex: findEdgeByVertices("C", "G"), t: 0.5 },
+            ];
+          } else if (makeNiceExample.cubeIdx === 2) {
+            // 等脚台形
+            picks = [
+              { type: "edge", edgeIndex: findEdgeByVertices("A", "B"), t: 0.5 },
+              { type: "edge", edgeIndex: findEdgeByVertices("B", "C"), t: 0.5 },
+              { type: "vertex", vertexIndex: 4 }, // 頂点E
+            ];
+          } else {
+            // ひし形
+            picks = [
+              { type: "vertex", vertexIndex: 0 }, // 頂点A
+              { type: "edge", edgeIndex: findEdgeByVertices("B", "F"), t: 0.5 },
+              { type: "edge", edgeIndex: findEdgeByVertices("D", "H"), t: 0.5 },
+            ];
+          }
+          selectedPoints = picks.map((p, i) => ({
+            id: pointCounter++,
+            label: POINT_LABELS[i],
+            ...p
+          }));
+        } else {
+          const edgeCount = shape.edges.length;
+          const picks = [
+            { edgeIndex: 0, t: 0.5 },
+            { edgeIndex: Math.floor(edgeCount / 3), t: 0.5 },
+            { edgeIndex: Math.floor(edgeCount * 2 / 3), t: 0.5 },
+          ];
+          selectedPoints = picks.map((p, i) => ({
+            id: pointCounter++,
+            label: POINT_LABELS[i],
+            type: "edge",
+            edgeIndex: Math.max(0, Math.min(edgeCount - 1, p.edgeIndex)),
+            t: p.t,
+          }));
+        }
+
+        renderPointPanel();
+        updateSection();
+        stageHintEl.textContent = "例を作りました（「例を作る」をもう一度押すと別の代表例に切り替わります）。";
+      }
+
+      function createQuiz() {
+        sectionModeEl.checked = true;
+        quizActive = true;
+        quizRevealed = false;
+        revealQuizEl.disabled = false;
+
+        // 立方体ABCD-EFGHに統一して良問を出題
+        shapeFamilyEl.value = "solid";
+        solidSelectEl.value = "cube";
+        nRowEl.style.display = "none";
+        solidRowEl.style.display = "";
+        shape = createShapeFromUI();
+        renderCurrentShapeMeshes();
+
+        const questionSets = [
+          // 1. 正三角形（頂点Bの周りの3辺の中点）
+          [
+            { type: "edge", edgeIndex: findEdgeByVertices("A", "B"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("B", "C"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("B", "F"), t: 0.5 },
+          ],
+          // 2. 等脚台形（AB中点, BC中点, 頂点E）
+          [
+            { type: "edge", edgeIndex: findEdgeByVertices("A", "B"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("B", "C"), t: 0.5 },
+            { type: "vertex", vertexIndex: 4 },
+          ],
+          // 3. ひし形（頂点A, BF中点, DH中点）
+          [
+            { type: "vertex", vertexIndex: 0 },
+            { type: "edge", edgeIndex: findEdgeByVertices("B", "F"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("D", "H"), t: 0.5 },
+          ],
+          // 4. 長方形（AB中点, CD中点, GH中点）
+          [
+            { type: "edge", edgeIndex: findEdgeByVertices("A", "B"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("C", "D"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("G", "H"), t: 0.5 },
+          ],
+          // 5. 五角形（AB中点, AD中点, CGを3:1に内分する点）
+          [
+            { type: "edge", edgeIndex: findEdgeByVertices("A", "B"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("A", "D"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("C", "G"), t: 0.75 },
+          ],
+          // 6. 正六角形（AB中点, BC中点, CG中点）
+          [
+            { type: "edge", edgeIndex: findEdgeByVertices("A", "B"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("B", "C"), t: 0.5 },
+            { type: "edge", edgeIndex: findEdgeByVertices("C", "G"), t: 0.5 },
+          ],
+        ];
+
+        const idx = Math.floor(Math.random() * questionSets.length);
+        const qs = questionSets[idx];
+
+        selectedPoints = qs.map((p, i) => ({
+          id: pointCounter++,
+          label: POINT_LABELS[i],
+          ...p
+        }));
+
+        document.querySelectorAll('input[name="quiz"]').forEach(r => r.checked = false);
+        renderPointPanel();
+        updateSection();
+
+        quizQuestionEl.className = "status warn";
+        quizQuestionEl.textContent = "この3点 P・Q・R を通る平面で立方体を切ったとき、切り口は何角形になるでしょうか？立体を回して予想してから「切断！」を押しましょう。";
+        updateStatus("クイズ中です。断面と2D実寸図は「切断！」を押すまで隠しています。", "warn");
+        stageHintEl.textContent = "クイズ中：平行な面にどんな線が引けるか想像して、切り口の形を予想しましょう。";
+      }
+
+      function revealQuiz() {
+        if (!quizActive) return;
+        const checked = document.querySelector('input[name="quiz"]:checked');
+        if (!checked) {
+          quizQuestionEl.className = "status bad";
+          quizQuestionEl.textContent = "先に予想（三角形〜その他）を選んでから「切断！」を押してください。";
+          return;
+        }
+
+        quizRevealed = true;
+        renderPointPanel(); // スライダー・ボタンのロックを解除
+        updateSection();
+
+        const your = checked.value;
+        const correct = quizAnswer || "その他";
+        if (your === correct) {
+          quizQuestionEl.className = "status ok";
+          quizQuestionEl.textContent = `正解！ 切り口は「${sectionNameEl.textContent}」です。このまま点をドラッグして形がどう変わるかも実験できます。`;
+        } else {
+          quizQuestionEl.className = "status bad";
+          quizQuestionEl.textContent = `惜しい！予想は「${your}」、正解は「${correct}（詳しい名前：${sectionNameEl.textContent}）」でした。2D実寸図と平行線の色を見比べてみましょう。`;
+        }
+
+        revealQuizEl.disabled = true;
+        stageHintEl.textContent = "答え合わせ完了！このまま P・Q・R をドラッグして動かすと、切り口の変化を自由に実験できます。";
+      }
+
+      // =========================================================
+      // イベント
+      // =========================================================
+      shapeFamilyEl.addEventListener("change", () => {
+        const isSolid = shapeFamilyEl.value === "solid";
+        nRowEl.style.display = isSolid ? "none" : "";
+        solidRowEl.style.display = isSolid ? "" : "none";
+        buildShape();
+      });
+
+      nSelectEl.addEventListener("change", buildShape);
+      solidSelectEl.addEventListener("change", buildShape);
+
+      sketchModeEl.addEventListener("change", updateEdgeDisplay);
+      vertexLabelModeEl.addEventListener("change", drawVertexLabels);
+
+      sectionModeEl.addEventListener("change", () => {
+        if (!sectionModeEl.checked) {
+          selectedPoints = [];
+          quizActive = false;
+          quizRevealed = false;
+          revealQuizEl.disabled = true;
+          draggingPoint = null;
+          activePointerId = null;
+          controls.enabled = true;
+          canvas.classList.remove("dragging-point");
+          hideHoverPreview();
+        }
+        renderPointPanel();
+        updateSection();
+        stageHintEl.textContent = sectionModeEl.checked
+          ? "断面モードON：辺や頂点をクリックして P・Q・R を置きます。中点や三等分点に自動で吸着します。"
+          : "立体を回して面・頂点・辺を観察しましょう。断面モードをONにすると3点で切断できます。";
+      });
+
+      clearPointsEl.addEventListener("click", () => {
+        selectedPoints = [];
+        quizActive = false;
+        quizRevealed = false;
+        revealQuizEl.disabled = true;
+        renderPointPanel();
+        updateSection();
+        quizQuestionEl.className = "status";
+        quizQuestionEl.textContent = "問題を作ると、断面を隠したまま3点だけ表示します。";
+      });
+
+      autoExampleEl.addEventListener("click", makeNiceExample);
+      makeQuizEl.addEventListener("click", createQuiz);
+      revealQuizEl.addEventListener("click", revealQuiz);
+
+      document.querySelectorAll("button[data-view]").forEach(btn => {
+        btn.addEventListener("click", () => setView(btn.dataset.view));
+      });
+
+      controls.addEventListener("change", () => {
+        updateEdgeVisibility();
+        // カメラ回転に合わせて2D実寸図の上下左右の向きも自然に連動
+        if (lastSectionData && lastSectionData.valid && !(quizActive && !quizRevealed)) {
+          drawSection2D(lastSectionData);
+        }
+      });
+
+      function setView(view) {
+        const dist = 6.2;
+        if (view === "front") camera.position.set(0, 0, dist);
+        if (view === "top") camera.position.set(0, dist, 0.001);
+        if (view === "side") camera.position.set(dist, 0, 0);
+        if (view === "home") camera.position.set(4.8, 3.8, 5.8);
+        camera.lookAt(0, 0, 0);
+        controls.target.set(0, 0, 0);
+        controls.update();
+        updateEdgeDisplay();
+      }
+
+      // =========================================================
+      // リサイズ・アニメーション
+      // =========================================================
+      function resize() {
+        const rect = stageWrap.getBoundingClientRect();
+        renderer.setSize(rect.width, rect.height, false);
+        camera.aspect = rect.width / rect.height;
+        camera.updateProjectionMatrix();
+        if (lastSectionData && lastSectionData.valid && !(quizActive && !quizRevealed)) {
+          drawSection2D(lastSectionData);
+        } else {
+          drawSection2D(null, quizActive && !quizRevealed
+            ? "クイズ中！「切断！」を押すと実寸図が出ます"
+            : "3点を選ぶと、実寸の切り口が表示されます");
+        }
+      }
+
+      window.addEventListener("resize", resize);
+      if ("ResizeObserver" in window) {
+        const resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(stageWrap);
+      }
+
+      function animate() {
+        controls.update();
+
+        const t = performance.now() * 0.002;
+        vertexMeshes.forEach((m, i) => {
+          const s = sectionModeEl.checked ? 1 + Math.sin(t + i) * 0.08 : 0.85;
+          m.scale.setScalar(s);
+          m.material.color.set(sectionModeEl.checked ? 0x3b82f6 : 0x1e3a8a);
+        });
+
+        if (sectionFaceMaterial || sectionLineMaterials.length) {
+          const progress = Math.min(1, (performance.now() - sectionFadeStart) / sectionFadeDuration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          if (sectionFaceMaterial) {
+            sectionFaceMaterial.opacity = (sectionFaceMaterial.userData.targetOpacity || 0) * eased;
+          }
+          sectionLineMaterials.forEach((mat) => {
+            mat.opacity = (mat.userData.targetOpacity || 0) * eased;
+          });
+        }
+
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+      }
+
+      // 初期化実行
+      shapeFamilyEl.value = "solid";
+      solidSelectEl.value = "cube";
+      nRowEl.style.display = "none";
+      solidRowEl.style.display = "";
+
+      resize();
+      buildShape();
+      renderer.render(scene, camera);
+      animate();
+    });
+  </script>
+</body>
+</html>
