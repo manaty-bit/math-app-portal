@@ -30,7 +30,7 @@ console.log('Exact input and range checks passed');
   [[interval('1','1.00000000000001',false,true)], 'inside',[{value:'1',closed:false},{value:'1.00000000000001',closed:true}]],
   [[{l:{t:'1000000000000000',v:1000000000000000},u:{t:'1000000000000000+1/100',v:1000000000000000},lc:false,uc:true}], 'inside',[{value:'1000000000000000',closed:false},{value:'1000000000000000+1/100',closed:true}]]
  ];
- for(const [ranges,kind,entries] of cases){assert.equal(Input.spec(ranges).kind,kind);assert.equal(Input.check(ranges,kind,entries,false),true);if(entries.length)assert.equal(Input.check(ranges,kind,entries.map((e,i)=>i?e:{...e,closed:!e.closed}),false);}
+ for(const [ranges,kind,entries] of cases){assert.equal(Input.spec(ranges).kind,kind);assert.equal(Input.check(ranges,kind,entries,false),true);if(entries.length)assert.equal(Input.check(ranges,kind,entries.map((e,i)=>i?e:{...e,closed:!e.closed}),false),false);}
  assert.equal(Input.valid('1/(2-2)',false),false);
  assert.equal(Input.equals('1','1.00000000000001'),false);
  console.log('Fixed boundary cases passed');
