@@ -64,6 +64,17 @@ nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}nav button{min-height:
 @media(max-width:760px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.learning-layout{grid-template-columns:minmax(0,1fr)}.learning-layout #leftPanel{padding:9px}.learning-layout .axis{max-height:145px}.level-bar{padding:4px;gap:4px}.level-bar button{min-width:90px;min-height:42px}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-layout #question{font-size:clamp(20px,6vw,32px)}.calc-layout #work .workline{font-size:clamp(15px,4.5vw,24px)}}
 @media(max-height:500px) and (min-width:600px){nav{grid-template-columns:repeat(6,minmax(0,1fr))}.learning-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.learning-layout .axis{max-height:130px}}
 .advanced-link{display:grid;place-items:center;text-align:center;background:#e6dff5;border:1px solid #b8a8d7;color:#514078;text-decoration:none;border-radius:10px;min-height:40px;padding:5px;font-weight:750;font-size:14px}.advanced-link:focus-visible{outline:3px solid var(--accent)}@media(max-width:760px){.advanced-link{font-size:12px}}
+
+/* On compact screens, do not leave disabled calculation controls above the next decision. */
+@media(max-width:760px),(max-height:500px) and (max-width:1024px){
+ #calcControls.relation-pending #opRow,#calcControls.relation-pending #swapSides,#calcControls.relation-pending #numberEntry,#calcControls.relation-pending #keypad,#calcControls.relation-pending #applyNumber{display:none}
+ #calcControls.direct-mode{display:flex;flex-direction:column}
+ #calcControls.direct-mode #directAnswer{order:-2}
+ #calcControls.direct-mode #relationPanel{order:-1}
+ .calc-layout #relationPanel{margin:0 0 6px}
+ .calc-layout #relationPanel .relation-row{margin:0}
+ .calc-layout #relationPanel .relation-row button{min-height:44px}
+}
 </style></head><body>
 <header><a href="../../">MANATY LAB</a><h1>INEQUALITY LAB</h1><span class="preview">試用版 v0.5.0</span><button id="theme">SIMPLE</button></header>
 <main><nav><button id="s0" aria-pressed="true">00　数の大小</button><button id="s1" aria-pressed="false">01　数直線</button><button id="s2" aria-pressed="false">02　基本</button><button id="s3" aria-pressed="false">03　負の係数</button><button id="s4" aria-pressed="false">04　定数項</button><button id="s5">05　両辺に文字</button><button id="s6">06　かっこ</button><button id="s7">07　分数係数</button><button id="s8">08　小数係数</button><button id="s9">09　分数の境界値</button><button id="s10">ランダム演習</button><a class="advanced-link" href="./advanced.html">発展・総合演習</a></nav><div id="levelBar" class="level-bar"></div><section id="randomSettings" class="panel hidden"><h2>ランダム演習の設定</h2><div id="topics" class="topics"></div><div class="random-options"><label>端の値 <select id="boundary"><option value="int">整数</option><option value="frac">分数（整数以外）</option><option value="mix">ミックス</option></select></label><label>演習 <select id="randomMode"><option value="direct">サクサク・答えを入力</option><option value="free">式変形で解く</option></select></label><button id="randomStart" class="primary">演習開始</button></div><p id="settingsNote" class="muted">紙とペンを用意して、エンドレスで演習しよう。</p></section>
@@ -289,6 +300,8 @@ function buildCalcControls(){
 function updateApply(){const p=parseAmount(calcBuffer);$('applyNumber').disabled=stage<2||done||ended||!!q.pending||(!isDirect()&&!q.expanded)||!(isDirect()?directRelation:lastOperation)||!p||(isDirect()&&p.variable);}
 function updateControls(){
  const direct=isDirect(),locked=done||ended||!!q.pending||(!direct&&!q.expanded);
+ $('calcControls').classList.toggle('relation-pending',!direct&&!!q.pending&&!done&&!ended);
+ $('calcControls').classList.toggle('direct-mode',direct&&!done&&!ended);
  $('opRow').classList.toggle('hidden',direct);$('swapSides').classList.toggle('hidden',direct);$('undoCalc').classList.toggle('hidden',direct);$('expandGroup').classList.toggle('hidden',direct||q.expanded||done||ended);$('directAnswer').classList.toggle('hidden',!direct);$('directAnswer').innerHTML=direct?math('x'+(directRelation||'□')+(calcBuffer?calcBuffer.includes('/')?'':calcBuffer.replace('-','−'):'□'))+(calcBuffer.includes('/')?fractionPreview(calcBuffer.replace('-','−')):''):'';$('applyNumber').textContent=direct?'答え合わせ':'GO・両辺に適用';
  for(const b of $('opRow').children){b.disabled=locked;b.setAttribute('aria-pressed',lastOperation===b.dataset.op);}
  for(const b of $('relationRow').children){b.disabled=direct?done||ended:!q.pending||![q.state.r,oppos(q.state.r)].includes(b.dataset.rel);b.setAttribute('aria-pressed',direct&&directRelation===b.dataset.rel);}
