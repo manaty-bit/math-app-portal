@@ -44,7 +44,14 @@ const path=require('node:path');
   assert.equal(await page.locator('#calcInput').inputValue(),amount);
   assert.equal(await page.locator('#opRow button[aria-pressed=true] .op-value').textContent(),amount);
   await page.locator('#applyNumber').click();
-  if(relation)await page.locator('#relationRow').getByRole('button',{name:relation,exact:true}).click();
+  if(relation){
+   if(viewport.width<=760||(viewport.height<=500&&viewport.width<=1024)){
+    assert.equal(await page.locator('#keypad').isVisible(),false);
+    assert.equal(await page.locator('#opRow').isVisible(),false);
+    assert.equal(await page.locator('#relationPanel').isVisible(),true);
+   }
+   await page.locator('#relationRow').getByRole('button',{name:relation,exact:true}).click();
+  }
  };
  const runStage=async(stage,expected,actions,answer)=>{
   await page.locator('#s'+stage).click();
@@ -162,6 +169,14 @@ const path=require('node:path');
  await page.locator('#answerModes [data-mode="direct"]').click();
  await page.locator('#begin').click();
  await page.locator('[data-shape="right"]').click();
+ assert.equal(await page.locator('#inputArea input.active-input').count(),1);
+ if(viewport.width<=760||(viewport.height<=500&&viewport.width<=1024)){
+  assert.equal(await page.locator('.shape-grid').isVisible(),false);
+  await page.locator('.shape-change').click();
+  assert.equal(await page.locator('.shape-grid').isVisible(),true);
+  await page.locator('[data-shape="right"]').click();
+  assert.equal(await page.locator('.shape-grid').isVisible(),false);
+ }
  await page.locator('#inputArea input').fill('4/sqrt(2)');
  await page.locator('#checkDirect').click();
  assert.match(await page.locator('#status').textContent(),/正解/);
