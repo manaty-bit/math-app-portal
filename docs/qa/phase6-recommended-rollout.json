@@ -1,0 +1,57 @@
+{
+  "project": "Phase 6",
+  "fixedAt": "2026-12-18",
+  "baseSha": "84ee4cf516aed1dbe9fc6bef3f16adbf1f257996",
+  "standards": {
+    "pr": 153,
+    "head": "02b85c406d53f5b03c09afb66031c48abe974b4c",
+    "checks": [],
+    "issue": "README旧コピー重複を修正。新SHAのCI確認後にマージ"
+  },
+  "targets": [
+    {
+      "id": "construct-lab",
+      "title": "CONSTRUCT LAB",
+      "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
+      "status": "未着手"
+    },
+    {
+      "id": "balance-rescue",
+      "title": "BALANCE LAB",
+      "source": "https://github.com/manaty-bit/balance-rescue",
+      "url": "https://manaty-bit.github.io/balance-rescue/",
+      "status": "未着手"
+    },
+    {
+      "id": "twin-cipher",
+      "title": "TWIN CIPHER",
+      "source": "https://github.com/manaty-bit/twin-cipher",
+      "url": "https://manaty-bit.github.io/twin-cipher/",
+      "status": "未着手"
+    },
+    {
+      "id": "quad-lab",
+      "title": "QUAD LAB",
+      "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
+      "status": "未着手"
+    },
+    {
+      "id": "function-combo",
+      "title": "FUNCTION COMBO",
+      "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/function-combo",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/function-combo/",
+      "status": "未着手"
+    },
+    {
+      "id": "log-lab",
+      "title": "LOG LAB",
+      "source": "https://github.com/manaty-bit/test1/tree/main/log-lab",
+      "url": "https://manaty-bit.github.io/test1/log-lab/",
+      "status": "未着手"
+    }
+  ],
+  "next": "PR #153の新SHAの必須CIを確認、マージ後CONSTRUCT LABを調査",
+  "reportSent": false
+}
