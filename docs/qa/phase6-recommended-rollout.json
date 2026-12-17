@@ -5,8 +5,23 @@
   "standards": {
     "pr": 153,
     "head": "02b85c406d53f5b03c09afb66031c48abe974b4c",
-    "checks": [],
-    "issue": "README旧コピー重複を修正。新SHAのCI確認後にマージ"
+    "checks": [
+      {
+        "name": "browser",
+        "conclusion": "success"
+      },
+      {
+        "name": "certificate-webkit",
+        "conclusion": "success"
+      },
+      {
+        "name": "public",
+        "conclusion": "success"
+      }
+    ],
+    "issue": null,
+    "merged": true,
+    "mergeSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d"
   },
   "targets": [
     {
@@ -14,7 +29,14 @@
       "title": "CONSTRUCT LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
-      "status": "未着手"
+      "status": "調査中",
+      "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
+      "sourceBlob": "67ac4cab7011d39cd099dfd1cf355406354c6daa",
+      "findings": [
+        "index.htmlに4種類のlocalStorageキー: construct-lang, construct-done, construct-progress-v2, construct-judge。先生モードの分離対象。",
+        "既存の作図判定・言語辞書を維持する。"
+      ],
+      "tests": "未実行"
     },
     {
       "id": "balance-rescue",
@@ -52,6 +74,6 @@
       "status": "未着手"
     }
   ],
-  "next": "PR #153の新SHAの必須CIを確認、マージ後CONSTRUCT LABを調査",
+  "next": "CONSTRUCT LAB専用ブランチで保存処理の分離、先生モードと設定UIを実装し回帰検査。",
   "reportSent": false
 }
