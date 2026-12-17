@@ -45,7 +45,7 @@ module.exports=async function(){
    await select(0);
    for(const img of await page.locator('.official-brand img').all())assert.ok(await img.evaluate(e=>e.complete&&e.naturalWidth>0),'official brand');
    for(const lang of ['Ja','En','Zh']){
-    await click('lang'+lang);await select(9);await fit();
+    await click('appSettingsLabel');await click('lang'+lang);await click('appSettingsLabel');await select(9);await fit();
     await click('hintOpen');await click('hintNext');await click('hintNext');
     assert.ok(await page.locator('#hintNext').isDisabled());assert.ok(await page.locator('#hintPanel').isVisible());
     assert.equal(await page.evaluate(()=>shapes.length),0);
