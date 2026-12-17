@@ -30,6 +30,16 @@ async function checkPhase6(browser){
     assert.equal(await page.locator('html').getAttribute('data-theme'),theme.toLowerCase());
     assert.equal(await page.locator('html').getAttribute('data-effects'),effects.toLowerCase());
     assert.equal(await snapshot(),before,'settings preserve problem, geometry and history');
+    const paint=await page.evaluate(()=>{
+     const board=document.querySelector('#boardPaper');
+     const mark=document.querySelector('#drawing circle[stroke]');
+     return {paper:getComputedStyle(board).fill,paperAttribute:board.getAttribute('fill'),mark:mark&&getComputedStyle(mark).stroke,original:mark&&mark.getAttribute('stroke'),night:mark&&mark.style.getPropertyValue('--night-stroke')};
+    });
+    assert.equal(paint.paper,theme==='Dark'?'rgb(23, 38, 56)':'rgb(255, 254, 249)');
+    assert.equal(paint.paperAttribute,'#fffef9','theme must not change export paper attribute');
+    assert.ok(paint.mark&&paint.original&&paint.night,'drawn arc has original and dark stroke');
+    if(theme==='Dark')assert.notEqual(paint.mark,paint.original);
+    assert.ok(await page.evaluate(()=>darkBoardColor('#263b39')==='#F2F5FA'&&darkBoardColor('#245c90')==='#A8D1FF'&&darkBoardColor('#fffef9')==='#fffef9'),'neutral/blue/near-white palette mapping');
     assert.ok(await fit(),'Phase6 setting horizontal fit '+width);
    }
   }
