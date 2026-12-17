@@ -1,0 +1,4 @@
+(()=>{'use strict';const key='manaty.inequality.appearance.v1',body=document.body,fun=document.getElementById('theme'),light=document.getElementById('appearance');if(!fun||!light)return;
+function load(){try{const v=JSON.parse(localStorage.getItem(key)||'{}');return {dark:v?.dark===true,fun:v?.fun===true};}catch{return {dark:false,fun:false};}}
+let p=load();function paint(){body.classList.toggle('dark',p.dark);body.classList.toggle('fun',p.fun);fun.textContent=p.fun?'FUN':'SIMPLE';fun.setAttribute('aria-pressed',String(p.fun));light.textContent=p.dark?'DARK':'LIGHT';light.setAttribute('aria-pressed',String(p.dark));}function save(){try{localStorage.setItem(key,JSON.stringify(p));}catch{}}
+fun.onclick=()=>{p.fun=!p.fun;paint();save();};light.onclick=()=>{p.dark=!p.dark;paint();save();};window.addEventListener('storage',e=>{if(e.key===key){p=load();paint();}});paint();})();
