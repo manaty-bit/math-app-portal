@@ -37,10 +37,17 @@
         "既存の作図判定・言語辞書を維持する。"
       ],
       "tests": {
-        "static": "実ソースJS構文合格、保存アクセス9箇所",
+        "static": "最新ソースの保存層直接アクセス2箇所・ラッパー11箇所を確認。前回JS構文検査は旧SHAで合格、今回の構文・実行検査は未実施。",
         "unit": "実ソースの保存ヘルパーをモックURLSearchParams/Storageで検査、初期日本語・通常読取0・書込0・保存拒否・他教材キー保持・通常復帰合格",
-        "nodeTestFile": "未実行",
-        "ci": "未確認",
+        "nodeTestFile": "新設定の検査を追加済み、未実行",
+        "ci": [
+          {
+            "id": 50175998987,
+            "name": "Portal browser smoke test",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ],
         "browser": "未実施",
         "physicalDevice": "未実施",
         "math": "未実施"
@@ -48,20 +55,25 @@
       "branch": "phase6/construct-lab",
       "pr": 154,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/154",
-      "headSha": "550692e2e80524acb0dee26c92be6956f6507dcc",
+      "headSha": "d71df10a351b91d1944b099e9271d02665158a7f",
       "implementationCommits": [
         "3d98c7001871b090c65f747de5648999cc6f7152",
-        "550692e2e80524acb0dee26c92be6956f6507dcc"
+        "550692e2e80524acb0dee26c92be6956f6507dcc",
+        "ec45e63e601c79ddd5d965636454e1c9a89ee4f1",
+        "d71df10a351b91d1944b099e9271d02665158a7f"
       ],
       "changes": [
         "先生モードを別タブで開始し、通常の4保存キーの9アクセスをメモリ分離",
         "先生モード表示・再開始・終了を日英中で追加",
-        "Node単体回帰テストを追加"
+        "Node単体回帰テストを追加",
+        "PAPER & INKトークン・パネル/操作部の明暗配色を追加。作図面は既存の数学的対応色・任意の描線色を保護するため明るい固定面とした（視覚検証・例外の適合確認が残る）",
+        "LIGHT/DARK・SIMPLE/FUNの独立した設定と日英中のアクセシブル名。FUNは正解表示を静的に強調。設定切替は作図・採点コードを呼ばない。",
+        "construct-appearance-v1を既存の先生モード分離保存層で利用。既存4キーを維持。Node回帰テストに設定の初期値・破損/拒否時のフォールバック・通常/先生モード分離を追加。"
       ],
       "remaining": [
-        "先生モードの実ブラウザでの再読込・複数タブ・終了と通常の途中作図保持の検証",
-        "共通配色・独立LIGHT/DARKとSIMPLE/FUN・UI-LABEL・本文数式・3言語全経路",
-        "8画面・12設定組合せ・作図数学判定・FIG-LABEL・操作回帰・CI・実機確認"
+        "最新SHAのNode回帰テスト、CI、実ブラウザの先生モード・通常復帰・保存拒否と12設定組合せ",
+        "8画面の作図面寸法、ヘッダーの占有・タッチ・FIG-LABEL・実フォントの測定、固定明色作図面の視覚検証",
+        "UI-LABEL・本文数式・三言語の全経路・正誤・別解・既存作図操作回帰、実機確認"
       ],
       "published": false
     },
@@ -101,6 +113,6 @@
       "status": "未着手"
     }
   ],
-  "next": "PR #154を再利用し、先生モードの実ブラウザ回帰を追加し、PAPER & INKおよびLIGHT/DARK・SIMPLE/FUNを実装。未確認事項を残したまま公開しない。",
+  "next": "PR #154を再利用。最新SHAのNode・CIを確認し、実ブラウザで外観切替と先生モードの回帰を行う。特に844×390の作図面高さ・ヘッダー、配色、設定切替で途中作図が維持されることを検査。UI-LABEL・MATH-SPACING・FIG-LABELと翻訳の監査を継続。未確認の間はDraft・未公開。",
   "reportSent": false
 }
