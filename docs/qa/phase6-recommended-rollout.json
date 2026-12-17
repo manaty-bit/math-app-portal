@@ -29,14 +29,41 @@
       "title": "CONSTRUCT LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
-      "status": "調査中",
+      "status": "実装中",
       "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
       "sourceBlob": "67ac4cab7011d39cd099dfd1cf355406354c6daa",
       "findings": [
         "index.htmlに4種類のlocalStorageキー: construct-lang, construct-done, construct-progress-v2, construct-judge。先生モードの分離対象。",
         "既存の作図判定・言語辞書を維持する。"
       ],
-      "tests": "未実行"
+      "tests": {
+        "static": "実ソースJS構文合格、保存アクセス9箇所",
+        "unit": "実ソースの保存ヘルパーをモックURLSearchParams/Storageで検査、初期日本語・通常読取0・書込0・保存拒否・他教材キー保持・通常復帰合格",
+        "nodeTestFile": "未実行",
+        "ci": "未確認",
+        "browser": "未実施",
+        "physicalDevice": "未実施",
+        "math": "未実施"
+      },
+      "branch": "phase6/construct-lab",
+      "pr": 154,
+      "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/154",
+      "headSha": "550692e2e80524acb0dee26c92be6956f6507dcc",
+      "implementationCommits": [
+        "3d98c7001871b090c65f747de5648999cc6f7152",
+        "550692e2e80524acb0dee26c92be6956f6507dcc"
+      ],
+      "changes": [
+        "先生モードを別タブで開始し、通常の4保存キーの9アクセスをメモリ分離",
+        "先生モード表示・再開始・終了を日英中で追加",
+        "Node単体回帰テストを追加"
+      ],
+      "remaining": [
+        "先生モードの実ブラウザでの再読込・複数タブ・終了と通常の途中作図保持の検証",
+        "共通配色・独立LIGHT/DARKとSIMPLE/FUN・UI-LABEL・本文数式・3言語全経路",
+        "8画面・12設定組合せ・作図数学判定・FIG-LABEL・操作回帰・CI・実機確認"
+      ],
+      "published": false
     },
     {
       "id": "balance-rescue",
@@ -74,6 +101,6 @@
       "status": "未着手"
     }
   ],
-  "next": "CONSTRUCT LAB専用ブランチで保存処理の分離、先生モードと設定UIを実装し回帰検査。",
+  "next": "PR #154を再利用し、先生モードの実ブラウザ回帰を追加し、PAPER & INKおよびLIGHT/DARK・SIMPLE/FUNを実装。未確認事項を残したまま公開しない。",
   "reportSent": false
 }
