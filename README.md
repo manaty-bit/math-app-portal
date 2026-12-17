@@ -1,6 +1,8 @@
 # MANATY LAB
 
-**数学の学びに、新しい選択肢を。**
+**数学の学びに、新たな選択肢を！**
+
+教材の改修は [開発共通仕様](docs/standards.md) と [ML-DESIGN v1](docs/design-system.md) を参照し、1教材ずつ検証・承認する。共通の色・UI・3言語対応を目標にし、教材固有の数学的な動きと学習価値を維持する。
 New possibilities for learning math.
 
 [公開ポータル](https://manaty-bit.github.io/math-app-portal/)は GitHub Pages 上の静的サイトです。日本語・英語・簡体字中国語で利用でき、教材ごとの対応言語はカードと詳細に表示します。お気に入りはブラウザ内に保存します。

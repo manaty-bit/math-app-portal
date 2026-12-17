@@ -11,6 +11,7 @@
 
 - [共通仕様](docs/standards.md)と[演習結果](docs/exercise-results.md)を読み、承認済み規則・実装案・個別仕様を区別する。
 - 全教材の数式表示は [MATH-SPACING v1](docs/standards.md#math-spacing-v1) に従う。フォント指定だけで済ませず、関係記号・二項演算子・単項符号・係数と文字・指数等の間隔をTeX組版に合わせ、実ブラウザで検証する。
+- 新規・改修教材では [共通仕様](docs/standards.md) の学習デザイン・外観・本文内数式・動きとゴーストの規定、および [演習結果](docs/exercise-results.md) の時間制限方針を参照する。PAPER & INKの基礎色・機能色・UI部品は [ML-DESIGN v1](docs/design-system.md) を基準とし、教材固有の数学的な動きと必要な例外を保つ。日本語・英語・簡体中文、独立したLIGHT/DARK・SIMPLE/FUNを目標とする。1教材ずつ改修し、既存教材への一斉適用は禁止。関連QAと既存機能の回帰を記録する。
 - [再発防止](docs/known-mistakes.md)から関連IDをPRに記載する。新たな失敗は原因・期待する設計・修正・検証・対象・再発防止を追記する。
 - [QAチェックリスト](docs/qa/checklist.md)に従い、初期画面と主要操作後の検証を区別する。検査を通すために期待条件を緩めない。
 - 仕様変更は[決定記録](docs/decision-log.md)へ。README、FIG-LABEL、サムネイル規定、quality-gateを正本として重複を避ける。
