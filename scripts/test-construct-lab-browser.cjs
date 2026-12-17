@@ -1,8 +1,80 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+async function checkPhase6(browser){
+ const url='http://127.0.0.1:8767/apps/construct-lab/';
+ for(const [width,height] of [[320,640],[375,667],[390,844],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]]){
+  const page=await browser.newPage({viewport:{width,height},hasTouch:width<1000});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(url);await page.locator('#board').waitFor();
+  const fit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+  assert.ok(await fit(),'Phase6 initial horizontal fit '+width);
+  const snapshot=()=>page.evaluate(()=>JSON.stringify({index,shapes,history,future,variantInfo,judgeMode}));
+  const header=()=>page.locator('header.app-header').boundingBox();
+  const initialHeader=await header();
+  await page.locator('#appSettingsLabel').click();
+  assert.ok(await page.locator('#appSettings').evaluate(e=>e.open));
+  const openHeader=await header();
+  assert.ok(Math.abs(openHeader.height-initialHeader.height)<2,'settings must not enlarge header '+width);
+  const menu=await page.locator('.app-settings-menu').boundingBox();
+  assert.ok(menu.x>=-1&&menu.x+menu.width<=width+1,'settings menu fits viewport '+width);
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#appSettings').evaluate(e=>e.open),false);
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'appSettingsLabel');
+  await page.locator('#compass').click();await page.locator('#circleNow').click();
+  const before=await snapshot();
+  await page.locator('#appSettingsLabel').click();
+  for(const lang of ['Ja','En','Zh']){
+   await page.locator('#lang'+lang).click();
+   for(const theme of ['Light','Dark'])for(const effects of ['Simple','Fun']){
+    await page.locator('#theme'+theme).click();await page.locator('#effect'+effects).click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'),theme.toLowerCase());
+    assert.equal(await page.locator('html').getAttribute('data-effects'),effects.toLowerCase());
+    assert.equal(await snapshot(),before,'settings preserve problem, geometry and history');
+    assert.ok(await fit(),'Phase6 setting horizontal fit '+width);
+   }
+  }
+  await page.locator('#appSettingsLabel').click();
+  await page.reload();
+  assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+  assert.equal(await page.locator('html').getAttribute('data-effects'),'fun');
+  assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN');
+  const normal=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+  await page.locator('#appSettingsLabel').click();
+  const teacherPromise=page.context().waitForEvent('page');
+  await page.locator('#teacherStart').click();
+  const teacher=await teacherPromise;teacher.on('pageerror',e=>errors.push(e.message));
+  await teacher.locator('#teacherLabel').waitFor();
+  assert.ok(await teacher.evaluate(()=>teacherMode&&index===0&&shapes.length===0));
+  assert.equal(await teacher.locator('html').getAttribute('lang'),'ja');
+  assert.equal(await teacher.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await teacher.locator('html').getAttribute('data-effects'),'simple');
+  await teacher.locator('#appSettingsLabel').click();
+  await teacher.locator('#themeDark').click();
+  await teacher.locator('#effectFun').click();
+  await teacher.locator('#langEn').click();
+  await teacher.locator('#appSettingsLabel').click();
+  await teacher.locator('#compass').click();
+  await teacher.locator('#circleNow').click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort())),normal,'teacher does not change shared storage');
+  await teacher.reload();await teacher.locator('#teacherLabel').waitFor();
+  assert.equal(await teacher.locator('html').getAttribute('lang'),'ja');
+  assert.equal(await teacher.locator('html').getAttribute('data-theme'),'light');
+  assert.equal(await teacher.locator('html').getAttribute('data-effects'),'simple');
+  assert.ok(await teacher.evaluate(()=>shapes.length===0));
+  await teacher.locator('#appSettingsLabel').click();
+  teacher.on('dialog',d=>d.accept());
+  await teacher.locator('#teacherExit').click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort())),normal);
+  assert.deepEqual(errors,[]);
+  console.log('CONSTRUCT PHASE6 PASS',width,height,'12 settings / teacher isolation / compact header');
+  await page.close();
+ }
+}
 module.exports=async function(){
+ require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'../tests/construct-teacher-session.test.cjs')],{stdio:'inherit'});
  const browser=await chromium.launch();
  try{
+  await checkPhase6(browser);
   for(const width of [390,820,1366]){
    const page=await browser.newPage({viewport:{width,height:width===390?844:768},hasTouch:width<1000});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
