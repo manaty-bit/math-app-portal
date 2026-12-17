@@ -1,0 +1,145 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>INEQUALITY LAB | EXPLORE &amp; CREATE</title><style>
+@font-face{font-family:CM;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Main-Regular.woff2")}@font-face{font-family:CMmath;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Math-Italic.woff2");font-style:italic}
+:root{--ink:#18352f;--accent:#176f59;--bg:#edf4f1;--line:#cbdcd4;--board:#143b35;--range:#9ce5c5;--blue:#94c8ff;--orange:#ffd195}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}body.fun{--accent:#6551a8;--bg:#f3efff;--line:#d9cfee;--board:#34295b;--range:#c8eeb8}header,main{max-width:1100px;margin:auto;padding:8px 14px}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header img{display:block;border-radius:8px}h1{font-size:clamp(18px,3vw,27px);margin:0;flex:1}h2{font-size:18px;margin:0}a{color:var(--accent);font-weight:700;font-size:13px}button,select,input{font:inherit;color:inherit}button,select,input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:9px;background:#fff;padding:6px 9px;font-weight:650;cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.55}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b6862b;outline-offset:2px}.hidden{display:none!important}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}nav button{font-size:14px}nav small{display:block;font-size:10px}.panel{border:1px solid var(--line);border-radius:14px;background:#fff;padding:12px}.top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}.stats{display:flex;gap:5px;flex-wrap:wrap;font-size:12px;font-weight:700}.stats span{padding:4px 7px;border-radius:6px;background:var(--bg)}p{font-size:14px;margin:6px 0}.board{background:var(--board);color:#f3f9ef;border-radius:12px;padding:6px 12px}.axis{display:block;width:100%;max-height:90px;overflow:visible}.axis text{font:23px CM,serif;fill:currentColor}.axis-label{display:flex;justify-content:space-between;align-items:center;font-size:13px}.axis-label .math{font-size:22px}.math{font:normal clamp(21px,4.5vw,35px)/1.35 CM,serif;font-synthesis:none}.math i{font:italic 1em CMmath,serif}.math-rel{margin-inline:.27777778em}.math-bin{margin-inline:.22222222em}.math-word{font:650 .5em system-ui;margin-inline:.6em}.math-expression{display:inline-block;max-width:100%;white-space:nowrap}.equation{text-align:center;padding:5px;min-height:42px}.controls,.conditions,.switch,.actions{display:flex;gap:7px;align-items:stretch;flex-wrap:wrap}.controls>.field,.conditions>div,.switch button,.actions button{flex:1;min-width:0}.conditions>div{display:grid;grid-template-columns:1fr 2fr;gap:6px;padding:5px;border:1px solid var(--line);border-radius:9px}.field{display:flex;flex-direction:column;font-size:13px;gap:3px;min-width:0}.field input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}.switch{margin:6px 0}.caption{text-align:center;font-weight:700}.feedback{font-size:14px;padding:7px;border-radius:8px;background:var(--bg);min-height:34px;margin:6px 0}.feedback.bad{background:#fff0e4;color:#8f3918}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px}.choices button{min-height:58px}.statement{text-align:center;font-size:24px;font-weight:750;padding:7px}.integer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.integer-grid button{padding:4px}.builder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.builder label{font-size:12px;display:flex;flex-direction:column;gap:4px;min-width:0}.builder input{width:100%;text-align:center;font:24px CM,serif}.wide{width:100%}.error-lines{display:grid;gap:5px}.error-lines button{display:flex;align-items:center;justify-content:center;gap:15px;min-height:50px}.error-lines small{font:13px system-ui}.join{font-size:13px}footer{font-size:11px;padding:8px;text-align:center}
+@media(max-width:600px){header,main{padding:6px 8px}header{gap:5px}header img{width:30px;height:30px}header a{font-size:11px}nav{gap:4px}nav button{font-size:11px;padding:4px 2px}.panel{padding:8px}.board{padding:4px 6px}.axis{max-height:62px}.conditions>div{grid-template-columns:1fr;gap:1px}.field{font-size:12px}.field select{padding:4px}.builder{grid-template-columns:repeat(2,minmax(0,1fr))}.builder .field{grid-column:1/-1}.stats span{padding:3px 5px}.math{font-size:25px}.axis-label .math{font-size:18px}}
+@media(max-height:500px) and (min-width:601px){header,main{padding:4px 8px}nav{grid-template-columns:repeat(8,minmax(0,1fr))}nav button{font-size:11px;padding:3px}.axis{max-height:65px}.panel{padding:7px}}
+</style><link rel="stylesheet" href="./education-ui.css"></head><body data-lab="explore"><header><a href="../../" aria-label="MANATY LAB ホーム"><img src="../../assets/brand/v0.9/manaty-icon-micro.svg" width="36" height="36" alt="MANATY LAB"></a><h1>INEQUALITY LAB</h1><a href="./index.html">基本学習</a><a href="./advanced.html">発展演習</a><button id="theme" aria-pressed="false">SIMPLE</button></header><main><nav id="modes" aria-label="学習モード"></nav><section class="panel"><div class="top"><h2 id="title"></h2><div id="stats" class="stats hidden"><span id="combo"></span><span id="rate"></span><span id="best"></span><span id="goal"></span></div></div><div id="activity"></div><div id="feedback" class="feedback" aria-live="polite"></div><div id="actions" class="actions hidden"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="finish">終了</button></div></section><footer>EXPLORE &amp; CREATE 試用版 ／ 時間制限なし ／ 学習結果は端末内のセッションのみ。外部フォント通信あり。</footer></main><script>(()=>{"use strict";
+const ManatyPracticeV1=(()=>{
+'use strict';
+// Opt-in v1 proposal. Pure state transitions, no storage/network/timer side effects.
+function createSession() {
+  const questions = new Map();
+  let active = null, closed = false, combo = 0, best = 0, elapsedMs = 0;
+  function current(id) {
+    if (closed || id !== active) return null;
+    return questions.get(id);
+  }
+  function begin(id, stage = null) {
+    if (closed) throw new Error('session ended');
+    if (typeof id !== 'string' || !id || questions.has(id)) throw new Error('new question ID required');
+    if (active && !questions.get(active).terminal) questions.get(active).terminal = 'unfinished';
+    questions.set(id, {stage, attempts:0, hint:false, reveal:false, wrong:false, mistakes:0, correct:false, terminal:null});
+    active = id;
+  }
+  function hint(id) { const q=current(id); if(q && !q.terminal) q.hint=true; }
+  function reveal(id) { const q=current(id); if(q && !q.terminal) {q.reveal=true;q.terminal='revealed';} }
+  function answer(id, correct) {
+    if(typeof correct !== 'boolean') throw new TypeError('valid Boolean answer required');
+    const q=current(id); if(!q || q.terminal) return false;
+    q.attempts++;
+    if(!correct) {q.wrong=true;q.mistakes++;combo=0;return true;}
+    q.correct=true;q.terminal='correct';
+    if(!q.hint && !q.wrong) {combo++;best=Math.max(best,combo);}
+    return true;
+  }
+  function skip(id) {const q=current(id);if(q && !q.terminal)q.terminal='skipped';}
+  function addVisibleTime(ms) {
+    if(!Number.isFinite(ms)||ms<0)throw new RangeError('nonnegative elapsed time required');
+    if(!closed && active)elapsedMs+=ms;
+  }
+  function end() {if(!closed){if(active&&!questions.get(active).terminal)questions.get(active).terminal='unfinished';closed=true;}return snapshot();}
+  function snapshot() {
+    const rows=[...questions].map(([id,q])=>({id,...q}));
+    const attempted=rows.filter(q=>q.attempts || q.reveal || q.terminal==='skipped');
+    const self=rows.filter(q=>q.correct&&!q.hint&&!q.wrong).length;
+    const assisted=rows.filter(q=>q.correct&&q.hint&&!q.wrong).length;
+    const retry=rows.filter(q=>q.correct&&q.wrong).length;
+    return {rulesVersion:1,closed,problems:attempted.length,selfCorrect:self,hintCorrect:assisted,retryCorrect:retry,
+      incorrect:rows.filter(q=>q.wrong).length, wrongAttempts:rows.reduce((sum,q)=>sum+q.mistakes,0),answersViewed:rows.filter(q=>q.reveal).length,
+      hintsUsed:rows.filter(q=>q.hint).length,skipped:rows.filter(q=>q.terminal==='skipped').length,
+      unfinished:rows.filter(q=>q.terminal==='unfinished').length,
+      rate:attempted.length?(self+assisted+retry)/attempted.length:null,
+      selfRate:attempted.length?self/attempted.length:null,combo,bestCombo:best,elapsedMs,questions:rows};
+  }
+  return Object.freeze({begin,hint,reveal,answer,skip,addVisibleTime,end,snapshot});
+}
+// The caller decides visibility and pause policy; only the monotonic clock measures duration.
+function createVisibleTimer(now, addTime, initiallyRunning) {
+  let previous = now();
+  let running = initiallyRunning;
+  function checkpoint() {
+    const current = now();
+    if (running) addTime(Math.max(0, current - previous));
+    previous = current;
+  }
+  return Object.freeze({
+    checkpoint,
+    setRunning(value) {
+      checkpoint();
+      running = Boolean(value);
+    }
+  });
+}
+const practiceSession = Object.freeze({createSession, createVisibleTimer});
+return practiceSession;
+
+})();
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// MATH-SPACING v1: ordinary, relation and binary atoms used in this preview.
+const math=s=>{
+ let prev='start';
+ const expr=t=>{prev='start';return '<span class="math-expression">'+(t.match(/\{\d+\/\d+\}|./gu)||[]).map(c=>{if(/^\{\d+\/\d+\}$/.test(c)){prev='ord';const [n,d]=c.slice(1,-1).split('/');return '<span class="math-frac"><span>'+n+'</span><span>'+d+'</span></span>';}
+  if(/[<>=≦≧≠□]/.test(c)&&!(c==='□'&&prev==='rel')){prev='rel';return '<span class="math-rel">'+esc(c)+'</span>';}
+  if(/[+−×÷±]/.test(c)){const binary=!['start','rel','open','bin'].includes(prev);prev='bin';return '<span class="'+(binary?'math-bin':'math-unary')+'">'+esc(c)+'</span>';}
+  prev=c==='('?'open':'ord';return c==='x'?'<i>x</i>':esc(c);
+ }).join('')+'</span>';};
+ return String(s).split(/(\s+|かつ|または)/u).filter(Boolean).map(t=>/^\s+$/u.test(t)?'':t==='かつ'||t==='または'?'<span class="math-word">'+t+'</span>':expr(t)).join('');
+};
+
+const R=['<','>','≦','≧'],flip=r=>({'<':'>','>':'<','≦':'≧','≧':'≦'})[r];
+function compare(a,r,b){return r==='<'?a<b:r==='>'?a>b:r==='≦'?a<=b:a>=b;}
+function ranges(a,r,b,s,join){
+ const xs=[...new Set([a,b])].sort((x,y)=>x-y),yes=x=>join==='and'?(compare(x,r,a)&&compare(x,s,b)):(compare(x,r,a)||compare(x,s,b));
+ const gaps=Array.from({length:xs.length+1},(_,i)=>yes(i===0?xs[0]-1:i===xs.length?xs.at(-1)+1:(xs[i-1]+xs[i])/2)),pts=xs.map(yes),out=[];
+ for(let i=0;i<gaps.length;i++)if(gaps[i]){
+  const z={l:i?xs[i-1]:null,u:i<xs.length?xs[i]:null,lc:i?pts[i-1]:false,uc:i<xs.length?pts[i]:false},last=out.at(-1);
+  if(last&&last.u===z.l&&last.uc&&z.lc){last.u=z.u;last.uc=z.uc;}else out.push(z);
+ }
+ for(let i=0;i<xs.length;i++)if(pts[i]&&!gaps[i]&&!gaps[i+1])out.push({l:xs[i],u:xs[i],lc:true,uc:true});
+ return out.sort((a,b)=>(a.l??-Infinity)-(b.l??-Infinity));
+}
+function ray(n,r){return r==='<'||r==='≦'?[{l:null,u:n,lc:false,uc:r==='≦'}]:[{l:n,u:null,lc:r==='≧',uc:false}];}
+function includes(zs,x){return zs.some(z=>(z.l===null||x>z.l||z.lc&&x===z.l)&&(z.u===null||x<z.u||z.uc&&x===z.u));}
+function createCheck(a,b,c,d,r,n,t){if(![a,b,c,d,n].every(Number.isSafeInteger)||!R.includes(r)||!R.includes(t))return null;let k=a-c;return k!==0&&d-b===k*n&&(k>0?r:flip(r))===t;}
+function integers(a,b,lc,uc){return Array.from({length:11},(_,i)=>i-5).filter(x=>(lc?x>=a:x>a)&&(uc?x<=b:x<b));}
+function transform(a,b,op,k){if(op==='add')return[a+k,b+k];if(op==='mul'&&k!==0)return[a*k,b*k];throw Error('operation');}
+
+const $=id=>document.getElementById(id),fmt=n=>String(n===0?0:n).replace('-','−'),eq=(r,n)=>'x'+r+fmt(n),M=s=>'<span class="math">'+math(s)+'</span>',rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[rnd(0,a.length-1)],shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const modes=[['transform','大小の実験','探究'],['logic','かつ・または','探究'],['meaning','解の意味','探究'],['reverse','数直線から式','演習'],['word','言葉から式','演習'],['integer','整数解','演習'],['create','不等式を作る','創造'],['error','間違い探し','演習']];
+const free=new Set(['transform','logic','meaning']);let mode='transform',session=ManatyPracticeV1.createSession(),serial=0,id='',q=null,done=false,ended=false,chosen=new Set();
+for(const [k,l,g] of modes){let b=document.createElement('button');b.dataset.mode=k;b.innerHTML='<small>'+g+'</small>'+l;b.onclick=()=>start(k);$('modes').append(b);}
+function stats(){let s=session.snapshot();$('stats').classList.toggle('hidden',free.has(mode));$('combo').textContent='COMBO '+s.combo;$('rate').textContent='自力 '+(s.selfRate===null?'—':Math.round(s.selfRate*100)+'%');$('best').textContent='最高 '+s.bestCombo;$('goal').textContent='目標 '+([10,20,30,50,100].find(n=>n>s.combo)||Math.ceil((s.combo+1)/50)*50);}
+function say(t,bad=false){$('feedback').textContent=t;$('feedback').classList.toggle('bad',bad);$('feedback').classList.toggle('is-correct',!bad&&/^正解！/.test(t));$('feedback').classList.toggle('is-insight',!bad&&/^大小逆転！/.test(t));}
+function submit(ok,t){if(done||ended||free.has(mode))return;session.answer(id,ok);stats();if(ok){done=true;say('正解！ '+t);$('next').classList.remove('hidden');$('hint').disabled=true;for(const b of $('activity').querySelectorAll('button,input,select'))b.disabled=true;}else say('もう一度考えよう。 '+t,true);}
+function start(k){session.end();session=ManatyPracticeV1.createSession();mode=k;done=ended=false;for(const b of $('modes').children)b.setAttribute('aria-pressed',String(b.dataset.mode===k));$('title').textContent=modes.find(x=>x[0]===k)[1];$('actions').classList.toggle('hidden',free.has(k));if(free.has(k)){say('自由に操作して観察しよう。');render();stats();}else next();}
+function next(){done=ended=false;chosen.clear();$('next').classList.add('hidden');$('hint').disabled=false;$('finish').textContent='終了';id='q'+(++serial);session.begin(id,mode);let n=rnd(-3,3),r=pick(R);
+ if(mode==='reverse'||mode==='create')q={n,r};
+ if(mode==='word')q={n:pick([3,10,50,100,500]),r,unit:pick(['円','点','個'])};
+ if(mode==='integer'){let a=rnd(-4,3);q={a,b:rnd(a+1,4),lc:Math.random()<.5,uc:Math.random()<.5};}
+ if(mode==='error'){let a=rnd(2,5),b=rnd(1,6),c=-a*n+b,type=rnd(0,1);q={rows:[fmt(-a)+'x+'+b+r+fmt(c),fmt(-a)+'x'+r+fmt(type===0?c-b+a:c-b),'x'+(type===0?flip(r):r)+fmt(type===0?n-1:n)],bad:type===0?1:2};}
+ render();say('時間制限なし。自分のペースで考えよう。');stats();}
+function pairMath(a,r,b){return '<span class="math"><span class="value-a">'+math(fmt(a))+'</span>'+math(r)+'<span class="value-b">'+math(fmt(b))+'</span></span>';}
+function segText(z){if(z.l===null&&z.u===null)return 'すべての実数';if(z.l===z.u)return 'x='+fmt(z.l);if(z.l===null)return eq(z.uc?'≦':'<',z.u);if(z.u===null)return eq(z.lc?'≧':'>',z.l);return fmt(z.l)+(z.lc?'≦':'<')+'x'+(z.uc?'≦':'<')+fmt(z.u);}
+function result(z){return z.length?z.map(segText).map(t=>t.includes('x')?M(t):esc(t)).join(' <span class="join">または</span> '):'解なし';}
+function axis(zs=[],dots=[],max=5,role='result'){const X=x=>28+(x+max)*584/(2*max),Y=57,H=28;let s='<svg class="axis axis-'+role+'" viewBox="0 0 640 100" role="img" aria-label="'+({a:'条件 A の数直線',b:'条件 B の数直線',result:'解の範囲の数直線',compare:'2つの数の数直線'}[role])+'"><path d="M10 57 H630 M620 50 L630 57 L620 64" stroke="currentColor" fill="none" stroke-width="1.7"/>';for(let n=-max;n<=max;n++){let x=X(n);s+='<path d="M'+x+' 51 V63" stroke="currentColor"/>';if(max<=5||n%2===0)s+='<text class="tick" x="'+x+'" y="85" text-anchor="middle">'+fmt(n)+'</text>';}
+ for(const z of zs){let l=z.l===null?10:X(z.l),u=z.u===null?630:X(z.u);if(z.l!==null&&z.l===z.u){s+='<circle cx="'+l+'" cy="'+Y+'" r="6" fill="var(--range)"/>';continue;}let dl=z.l===null||z.lc?0:Math.min(13,(u-l)/3),du=z.u===null||z.uc?0:Math.min(13,(u-l)/3);s+='<path class="range-stroke" d="M'+l+' '+(z.l===null?H:Y)+' L'+(l+dl)+' '+H+' H'+(u-du)+' L'+u+' '+(z.u===null?H:Y)+'" stroke="var(--range)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';for(const [x,c,f] of [[l,z.lc,z.l!==null],[u,z.uc,z.u!==null]])if(f)s+='<circle cx="'+x+'" cy="'+Y+'" r="5.8" stroke="var(--range)" stroke-width="2.5" fill="'+(c?'var(--range)':'var(--board)')+'"/>';}
+ for(let i=0;i<dots.length;i++){const x=X(dots[i]);if(i===1){s+='<path d="M'+x+' '+(Y-4)+' L'+(x+4)+' '+Y+' L'+x+' '+(Y+4)+' L'+(x-4)+' '+Y+' Z" fill="var(--orange)"/>';}else if(role==='compare'){s+='<circle cx="'+x+'" cy="'+Y+'" r="7" fill="var(--blue)"/>';}else{s+='<path d="M'+x+' 10 V17" stroke="var(--blue)" stroke-width="2"/><path d="M'+(x-5)+' 18 H'+(x+5)+' L'+x+' 24 Z" fill="var(--blue)"/>';}}return s+'</svg>';}
+function measure(){for(const t of $('activity').querySelectorAll('svg .tick')){try{let b=t.getBBox();if(b.height)t.setAttribute('y',String(Number(t.getAttribute('y'))+Math.max(0,63+.35*b.height-b.y)));}catch{}}}
+const sel=(id,opts,value,label)=>'<label class="field">'+label+'<select id="'+id+'">'+opts.map(v=>'<option value="'+esc(v)+'"'+(String(v)===String(value)?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+const slider=(id,v,label,min=-4,max=4)=>'<label class="field">'+label+' <output id="'+id+'Val">'+fmt(v)+'</output><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="1" value="'+v+'"></label>';
+function options(a,opts,correct,t){a.insertAdjacentHTML('beforeend','<div class="choices">'+opts.map((o,i)=>'<button data-answer="'+i+'">'+M(o)+'</button>').join('')+'</div>');for(const b of a.querySelectorAll('[data-answer]'))b.onclick=()=>submit(opts[+b.dataset.answer]===correct,t);}
+function render(){const a=$('activity');
+ if(mode==='transform'){a.innerHTML='<p>2つの数に同じ操作をすると？</p><div class="controls">'+sel('a',[-3,-2,-1,0,1,2,3],-1,'左の数')+sel('b',[-3,-2,-1,0,1,2,3],2,'右の数')+sel('op',['+3','−2','×2','×(−1)','×(−2)'],'×(−1)','操作')+'</div><div id="diagram"></div>';const update=()=>{let x=+$('a').value,y=+$('b').value,o=$('op').value,[p,v]=o==='+3'?transform(x,y,'add',3):o==='−2'?transform(x,y,'add',-2):transform(x,y,'mul',o==='×2'?2:o==='×(−1)'?-1:-2),sym=(a,b)=>a===b?'=':a<b?'<':'>';$('diagram').innerHTML='<div class="board"><div class="legend"><span class="value-a">● 左の数</span><span class="value-b">◆ 右の数</span></div><div class="equation">'+pairMath(x,sym(x,y),y)+'</div>'+axis([],[x,y],6,'compare')+'<div class="caption">'+esc(o)+'</div><div class="equation">'+pairMath(p,sym(p,v),v)+'</div>'+axis([],[p,v],6,'compare')+'</div>';say(x===y?'等しい数は操作後も等しい。':sym(x,y)===sym(p,v)?'大小関係は変わらない！':'大小逆転！ 負の数をかけると反対になる。');measure();};for(const e of a.querySelectorAll('select'))e.onchange=update;update();return;}
+ if(mode==='logic'){a.innerHTML='<p>境界を動かし、2つの条件の解を比べよう。</p><div class="conditions"><div>'+sel('r1',R,'>','条件 A')+slider('n1',1,'境界')+'</div><div>'+sel('r2',R,'≦','条件 B')+slider('n2',3,'境界')+'</div></div><div class="switch"><button id="and" aria-pressed="true">かつ（AND）</button><button id="or" aria-pressed="false">または（OR）</button></div><div id="diagram"></div>';let j='and';const update=()=>{let n=+$('n1').value,b=+$('n2').value,r=$('r1').value,s=$('r2').value,z=ranges(n,r,b,s,j);$('n1Val').textContent=fmt(n);$('n2Val').textContent=fmt(b);$('diagram').innerHTML='<div class="board"><div class="axis-label axis-a-label"><span class="key">条件 A</span>'+M(eq(r,n))+'</div>'+axis(ray(n,r),[],5,'a')+'<div class="axis-label axis-b-label"><span class="key">条件 B</span>'+M(eq(s,b))+'</div>'+axis(ray(b,s),[],5,'b')+'<div class="axis-label axis-result-label"><span class="key">結果：'+(j==='and'?'両方を満たす':'少なくとも一方を満たす')+'</span></div>'+axis(z)+'</div><div class="equation">'+result(z)+'</div>';measure();};for(const e of a.querySelectorAll('input,select'))e.oninput=update;for(const k of ['and','or'])$(k).onclick=()=>{j=k;for(const x of ['and','or'])$(x).setAttribute('aria-pressed',String(j===x));update();};update();return;}
+ if(mode==='meaning'){a.innerHTML='<p>解は条件を満たすすべての数。xを動かして確かめよう。</p><div class="equation">'+M('2x+1<7')+'</div>'+slider('value',2,'代入するx',-5,5)+'<div id="diagram"></div>';let update=()=>{let x=+$('value').value;$('valueVal').textContent=fmt(x);$('diagram').innerHTML='<div class="board"><div class="equation">'+M('2×('+fmt(x)+')+1<7')+'</div><div class="equation">'+M(fmt(2*x+1)+'<7')+'</div>'+axis(ray(3,'<'),[x])+'</div>';say(x<3?'成り立つ。解に含まれる。':'成り立たない。解に含まれない。');measure();};$('value').oninput=update;update();return;}
+ if(mode==='reverse'){a.innerHTML='<p>この数直線を表す不等式は？</p><div class="board">'+axis(ray(q.n,q.r))+'</div>';options(a,shuffle(R.map(r=>eq(r,q.n))),eq(q.r,q.n),'丸の種類と範囲の向きを確認しよう。');measure();return;}
+ if(mode==='word'){let w={'<':'未満','>':'より大きい','≦':'以下','≧':'以上'};a.innerHTML='<p>数量を x とする。次の条件を不等式で表そう。</p><div class="statement">'+q.n+q.unit+w[q.r]+'</div><div class="equation">'+M('x□'+q.n)+'</div>';options(a,shuffle(R),q.r,'境界の値を含むか考えよう。');return;}
+ if(mode==='integer'){a.innerHTML='<p>条件を満たす整数をすべて選ぼう。0個なら何も選ばず答え合わせ。</p><div class="equation">'+M(fmt(q.a)+(q.lc?'≦':'<')+'x'+(q.uc?'≦':'<')+fmt(q.b))+'</div><div class="integer-grid">'+Array.from({length:11},(_,i)=>'<button data-int="'+(i-5)+'" aria-pressed="false">'+M(fmt(i-5))+'</button>').join('')+'</div><p id="count">選択中 0個</p><button id="check" class="primary wide">答え合わせ</button>';for(const b of a.querySelectorAll('[data-int]'))b.onclick=()=>{let n=+b.dataset.int;if(chosen.has(n))chosen.delete(n);else chosen.add(n);b.setAttribute('aria-pressed',String(chosen.has(n)));$('count').textContent='選択中 '+chosen.size+'個';};$('check').onclick=()=>{let z=integers(q.a,q.b,q.lc,q.uc),ok=z.length===chosen.size&&z.every(n=>chosen.has(n));submit(ok,ok?'整数は '+z.length+'個。':'端の整数を含むか確認しよう。');};return;}
+ if(mode==='create'){a.innerHTML='<p>次の解をもつ一次不等式を作ろう。答えは1つではありません。</p><div class="equation">'+M(eq(q.r,q.n))+'</div><div class="builder">'+['a','b','c','d'].map((k,i)=>'<label>'+['左のx係数','左の定数','右のx係数','右の定数'][i]+'<input id="c'+k+'" type="number" step="1" min="-99" max="99" inputmode="numeric" placeholder="□"></label>').join('')+sel('cr',R,'<','不等号')+'</div><div class="equation" id="made"></div><button id="check" class="primary wide">答え合わせ</button>';const parse=()=>['a','b','c','d'].map(k=>$('c'+k).value).map(v=>/^-?\d+$/.test(v)&&Math.abs(+v)<=99?+v:NaN),lin=(k,b)=>k===0?fmt(b):(k===1?'x':k===-1?'−x':fmt(k)+'x')+(b===0?'':b>0?'+'+b:fmt(b));const update=()=>{let [a,b,c,d]=parse();$('made').innerHTML=[a,b,c,d].every(Number.isFinite)?M(lin(a,b)+$('cr').value+lin(c,d)):M('ax+b□cx+d');};for(const e of a.querySelectorAll('input,select'))e.oninput=update;update();$('check').onclick=()=>{let [a,b,c,d]=parse();if(![a,b,c,d].every(Number.isFinite)){say('4つの整数（−99〜99）を入力しよう。',true);return;}submit(createCheck(a,b,c,d,$('cr').value,q.n,q.r),a===c?'両辺のxの係数が同じだと、指定された半直線の解にはならない。':'xの係数の差と不等号の向きを確かめよう。');};return;}
+ if(mode==='error'){a.innerHTML='<p>最初に誤っている行を選ぼう。</p><div class="error-lines">'+q.rows.map((r,i)=>'<button data-line="'+i+'"><small>'+(i+1)+'</small>'+M(r)+'</button>').join('')+'</div>';for(const b of a.querySelectorAll('[data-line]'))b.onclick=()=>submit(+b.dataset.line===q.bad,'両辺への操作と負の数で割るときの向きを確認。');return;}
+}
+$('hint').onclick=()=>{if(done||ended||free.has(mode))return;session.hint(id);stats();say(({reverse:'白丸は端を含まない。黒丸は含む。',word:'ちょうどその値の場合も含むか考えよう。',integer:'小さい端と大きい端を別々に確認。',create:'(a−c)x と d−b の関係に注目。',error:'加減は両辺に同じ操作。負の数で割るときは向きが変わる。'})[mode]);};
+$('next').onclick=next;$('finish').onclick=()=>{if(ended){start(mode);return;}let s=session.end();ended=done=true;$('activity').innerHTML='<h2>学習結果</h2><p>演習 '+s.problems+'問 ／ 自力 '+s.selfCorrect+'問 ／ ヒント '+s.hintCorrect+'問 ／ 再挑戦 '+s.retryCorrect+'問</p><p>最高コンボ '+s.bestCombo+' ／ 未完了 '+s.unfinished+'問</p>';$('hint').disabled=true;$('next').classList.add('hidden');$('finish').textContent='もう一度';say('正確さを積み重ねよう。');stats();};
+$('theme').onclick=()=>{let f=document.body.classList.toggle('fun');$('theme').textContent=f?'FUN':'SIMPLE';$('theme').setAttribute('aria-pressed',String(f));};document.fonts?.ready.then(measure);start('transform');
+
+})();</script></body></html>

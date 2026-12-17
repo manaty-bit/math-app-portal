@@ -1,0 +1,78 @@
+/* INEQUALITY LAB educational palette v1 — candidate, Japanese RC2.
+   Theme colors are independent from mathematical semantics. */
+:root,body.fun{
+ --edu-paper:#fffdf8;--edu-ink:#203630;--edu-muted:#50655d;
+ --edu-board:#173b36;--edu-board-ink:#f8fbf6;--edu-board-muted:#d5e7de;
+ --edu-a:#24578e;--edu-a-bg:#eaf2fc;--edu-a-board:#9bcaff;
+ --edu-b:#84500d;--edu-b-bg:#fff2d9;--edu-b-board:#ffd18d;
+ --edu-ok:#19634e;--edu-ok-bg:#e6f3eb;--edu-ok-board:#a1e4c2;
+ --edu-error:#963b33;--edu-error-bg:#fceeea;
+ --edu-info:#24578e;--edu-info-bg:#edf4fc;
+ --edu-focus:#88600a;--edu-border:#c6d7cf;--edu-control:#809c90;
+ --edu-op-add:#24578e;--edu-op-add-bg:#e8f1fc;--edu-op-add-line:#7299c4;
+ --edu-op-sub:#84500d;--edu-op-sub-bg:#fff1d7;--edu-op-sub-line:#b28b4d;
+ --edu-op-mul:#5e438e;--edu-op-mul-bg:#f1ebfb;--edu-op-mul-line:#9e86bf;
+ --edu-op-div:#21655f;--edu-op-div-bg:#e3f2ef;--edu-op-div-line:#6c9f95;
+}
+body[data-lab]{--bg:#eef3ef;--ink:var(--edu-ink);--muted:var(--edu-muted);--accent:#17634f;--line:var(--edu-border);--paper:var(--edu-paper);--panel:var(--edu-paper);--board:var(--edu-board);--board-ink:var(--edu-board-ink);--board-muted:var(--edu-board-muted);--prob:#f8f7ed;--nl-line:var(--edu-board-ink);--nl-accent:var(--edu-ok-board);--nl-open-fill:var(--edu-board);--notice-bg:var(--edu-info-bg);--notice-ink:var(--edu-info);--notice-line:var(--edu-info);--bad-bg:var(--edu-error-bg);--bad-ink:var(--edu-error);--bad-line:var(--edu-error);--blue:var(--edu-a);--orange:var(--edu-b);--range:var(--edu-ok-board);background:var(--bg);color:var(--ink)}
+body[data-lab].fun{--bg:#f3f0f9;--accent:#634a98;--line:#d7cee6;--prob:#faf6f0;--board:#302747;--nl-open-fill:var(--board)}
+body[data-lab] header{border-bottom:1px solid var(--line)}
+body[data-lab] header h1{color:var(--ink)}
+body[data-lab] .panel{background:var(--panel);border-color:var(--line);box-shadow:0 2px 7px #2036300a}
+body[data-lab] button,body[data-lab] select{border-color:var(--edu-control)}
+body[data-lab] button.primary,body[data-lab] button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+body[data-lab] button:focus-visible,body[data-lab] select:focus-visible,body[data-lab] input:focus-visible,body[data-lab] a:focus-visible{outline:3px solid var(--edu-focus);outline-offset:2px}
+body[data-lab] .board{background:var(--board);color:var(--board-ink)}
+body[data-lab] .stats span,body[data-lab] .header-stats span{background:#edf3ee;color:var(--edu-ink);border:1px solid var(--edu-border)}
+body[data-lab] #combo{background:var(--edu-ok-bg);color:var(--edu-ok)}
+body[data-lab] .message,body[data-lab] .feedback,body[data-lab] .result{background:var(--edu-info-bg);color:var(--edu-info);border-left:3px solid var(--edu-info)}
+body[data-lab] .message.bad,body[data-lab] .feedback.bad,body[data-lab] .result.bad{background:var(--edu-error-bg);color:var(--edu-error);border-left-color:var(--edu-error)}
+body[data-lab] .message.is-correct,body[data-lab] .feedback.is-correct,body[data-lab] .result.is-correct{background:var(--edu-ok-bg);color:var(--edu-ok);border-left-color:var(--edu-ok)}
+body[data-lab] .feedback.is-insight{background:var(--edu-b-bg);color:var(--edu-b);border-left-color:var(--edu-b)}
+body[data-lab] .advanced-link,body[data-lab] .learning-link{background:var(--edu-a-bg);color:var(--edu-a);border-color:var(--edu-op-add-line)}
+body[data-lab] .learning-link{background:#f1ebfb;color:#5e438e;border-color:#9e86bf}
+body[data-lab="basic"] .learning-layout #leftPanel{background:var(--board);color:var(--board-ink)}
+body[data-lab="basic"] .learning-layout #leftPanel .stagebar h2,body[data-lab="basic"] .learning-layout #leftPanel .muted{color:var(--board-muted)}
+body[data-lab="basic"] .learning-layout .axis text{fill:var(--board-ink)}
+body[data-lab="basic"] .learning-layout .question,body[data-lab="basic"] .calc-layout .question{background:var(--prob);color:var(--ink);border:1px solid var(--line)}
+body[data-lab="basic"] .learning-layout #visualBlock{--accent:var(--edu-ok-board);--blue:var(--edu-a-board);--orange:var(--edu-b-board)}
+body[data-lab="basic"] .learning-layout .progress span{background:#617d74}
+body[data-lab="basic"] .learning-layout .progress span.on{background:var(--edu-ok-board)}
+body[data-lab="basic"] .learning-layout .result-explain{color:var(--edu-ok-board)}
+body[data-lab="basic"] .calc-layout #work .worknote.reverse{color:var(--edu-b);background:var(--edu-b-bg);border-radius:6px}
+body[data-lab="basic"] .calc-layout .op-row .add{--op-bg:var(--edu-op-add-bg);--op-ink:var(--edu-op-add);--op-line:var(--edu-op-add-line)}
+body[data-lab="basic"] .calc-layout .op-row .sub{--op-bg:var(--edu-op-sub-bg);--op-ink:var(--edu-op-sub);--op-line:var(--edu-op-sub-line)}
+body[data-lab="basic"] .calc-layout .op-row .mul{--op-bg:var(--edu-op-mul-bg);--op-ink:var(--edu-op-mul);--op-line:var(--edu-op-mul-line)}
+body[data-lab="basic"] .calc-layout .op-row .div{--op-bg:var(--edu-op-div-bg);--op-ink:var(--edu-op-div);--op-line:var(--edu-op-div-line)}
+body[data-lab="basic"] .calc-layout .op-row button[aria-pressed=true]{background:var(--op-bg);color:var(--op-ink);border-color:var(--op-ink)}
+body[data-lab="basic"] .inline-relation button{background:var(--edu-b-bg);color:var(--edu-b);border-color:var(--edu-b)}
+body[data-lab="basic"] .pending-feedback{color:var(--edu-b)}
+body[data-lab="basic"] .pending-feedback.bad{color:var(--edu-error)}
+body[data-lab="basic"] .calc-layout #relationPanel{background:var(--edu-b-bg);border-color:var(--edu-op-sub-line)}
+body[data-lab="basic"] .calc-layout .swap{background:#f1ebfb;color:#5e438e;border-color:#9e86bf}
+body[data-lab="basic"] .calc-layout #work .workline:last-child{color:var(--edu-ok)}
+body[data-lab="advanced"] .choices button.good{background:var(--edu-ok-bg);color:var(--edu-ok);border-color:var(--edu-ok)}
+body[data-lab="advanced"] .choices button.bad{background:var(--edu-error-bg);color:var(--edu-error);border-color:var(--edu-error)}
+body[data-lab="advanced"] .result.format-notice{background:var(--edu-info-bg);color:var(--edu-info);border-left-color:var(--edu-info)}
+body[data-lab="explore"] .board{--blue:var(--edu-a-board);--orange:var(--edu-b-board);--range:var(--edu-ok-board)}
+body[data-lab="explore"] .axis-a{--range:var(--edu-a-board)}
+body[data-lab="explore"] .axis-b{--range:var(--edu-b-board)}
+body[data-lab="explore"] .axis-b .range-stroke{stroke-dasharray:9 5}
+body[data-lab="explore"] .axis-result .range-stroke{stroke-width:4.4}
+body[data-lab="explore"] .axis-a-label,.value-a{color:var(--edu-a-board)}
+body[data-lab="explore"] .axis-b-label,.value-b{color:var(--edu-b-board)}
+body[data-lab="explore"] .axis-result-label{color:var(--edu-ok-board)}
+body[data-lab="explore"] .axis-label{font-weight:700}
+body[data-lab="explore"] .axis-label .key{display:inline-flex;align-items:center;gap:5px}
+body[data-lab="explore"] .key:before{content:"";width:19px;border-top:3px solid currentColor}
+body[data-lab="explore"] .axis-b-label .key:before{border-top-style:dashed}
+body[data-lab="explore"] .conditions>div:first-child,body[data-lab="explore"] .controls>.field:first-child{background:var(--edu-a-bg);color:var(--edu-a);border:1px solid var(--edu-op-add-line);border-radius:9px;padding:5px}
+body[data-lab="explore"] .conditions>div:nth-child(2),body[data-lab="explore"] .controls>.field:nth-child(2){background:var(--edu-b-bg);color:var(--edu-b);border:1px solid var(--edu-op-sub-line);border-radius:9px;padding:5px}
+body[data-lab="explore"] #diagram>.equation{color:var(--edu-ok);background:var(--edu-ok-bg);border-radius:8px;margin-top:5px}
+body[data-lab="explore"] .legend{display:flex;gap:12px;justify-content:center;font-size:12px;font-weight:650;flex-wrap:wrap}
+body[data-lab="explore"] nav button small{color:var(--edu-muted)}
+body[data-lab="explore"] nav button[aria-pressed=true] small{color:#fff}
+body[data-lab="explore"] nav button[data-mode="create"]:not([aria-pressed=true]){background:#f1ebfb;color:#5e438e}
+body[data-lab="explore"] #activity>.equation{background:var(--prob);border:1px solid var(--line);border-radius:9px;margin:5px 0}
+body[data-lab="explore"] .builder input{background:var(--prob);border-color:var(--edu-control)}
+@media(max-width:600px){body[data-lab="explore"] .controls>.field{padding:4px}body[data-lab="explore"] .legend{gap:8px}body[data-lab="explore"] .conditions>div{padding:4px}}
