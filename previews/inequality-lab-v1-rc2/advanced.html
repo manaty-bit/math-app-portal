@@ -1,0 +1,1935 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>INEQUALITY LAB — 発展・総合演習</title>
+<style>
+@font-face{font-family:CM;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Main-Regular.woff2")}@font-face{font-family:CMmath;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/fonts/KaTeX_Math-Italic.woff2")}*{box-sizing:border-box}body{margin:0;background:#edf4f1;color:#18352f;font:16px/1.5 system-ui,sans-serif}main,header{max-width:1360px;margin:auto;padding:10px 14px}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{font-size:25px;margin:0;flex:1}h2{font-size:18px;margin:0}p{margin:5px 0}a{color:#176f59;font-weight:700}button,select{font:inherit;min-height:44px;border:1px solid #b9cec5;border-radius:9px;background:#fff;color:inherit;padding:8px;cursor:pointer;font-weight:650}button:focus-visible,a:focus-visible{outline:3px solid #bb861a;outline-offset:2px}button.primary,button[aria-pressed=true]{background:#176f59;color:#fff}button:disabled{opacity:.5;cursor:default}.panel{background:white;border:1px solid #cbdcd4;border-radius:14px;padding:12px;min-width:0}.hidden{display:none!important}.modes,.actions{display:flex;gap:6px;flex-wrap:wrap}.modes button,.actions button{flex:1}.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:9px 0}.topics label{padding:8px;border:1px solid #cbdcd4;border-radius:8px;font-size:14px;display:flex;align-items:center;gap:4px}.topics label:has(input:disabled){opacity:.45;background:#eee}.topics input{width:18px;height:18px;flex:none}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bar h2{flex:1}.muted{font-size:13px;color:#516760}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:9px;margin-top:8px}.board{background:#143b35;color:#f2faf4}.board .muted{color:#d1e7de}.problem{background:#f3f9ed;color:#18352f;border-radius:11px;padding:15px 10px;margin:8px 0;min-height:100px;display:grid;align-content:center;gap:6px;text-align:center}.problem .math{font-size:clamp(22px,3.2vw,44px)}.problem .sentence{font-size:clamp(16px,2vw,23px);text-align:left}.math{font-family:CM,"Cambria Math",serif;font-size:25px;line-height:1.55;font-weight:400;font-synthesis:none;overflow-wrap:anywhere}.math i{font-family:CMmath,serif;font-style:italic}.rel{margin-inline:.27777778em}.bin{margin-inline:.22222222em}.frac{display:inline-grid;vertical-align:middle;text-align:center;grid-template-rows:auto auto;line-height:1.1;font-size:.9em;margin:0 .06em;white-space:nowrap}.frac>span:first-child{border-bottom:.065em solid;padding:0 .12em .09em}.frac>span:last-child{padding:.09em .12em 0}.root{display:inline-flex;align-items:baseline;white-space:nowrap}.root>span:last-child{border-top:.065em solid;padding:0 .08em 0 .03em;line-height:1.05}.choices{display:grid;grid-template-columns:1fr;gap:7px;margin:8px 0}.choices button{min-height:61px;overflow-wrap:anywhere}.choices .math{font-size:clamp(20px,2.5vw,32px)}.choices button.bad{background:#ffe9e4;border:2px solid #a44839}.choices button.good{background:#ddf4e6;border:2px solid #278254}.result{min-height:42px;background:#eaf4ee;border-radius:8px;padding:8px;font-weight:700}.result.bad{color:#9b3429;background:#fff0e9}.steps{margin-top:8px;display:grid;gap:5px}.steps .step{text-align:center;color:#173b31;background:#f2f8f3;padding:7px 4px;border-radius:8px}.steps .math{font-size:clamp(19px,2.5vw,31px)}.steps .sentence{font-size:14px}.stats{display:flex;gap:6px;margin:9px 0}.stats span{flex:1;text-align:center;background:#e5eee8;border-radius:7px;padding:6px;font-size:13px;font-weight:700}#numberline{width:100%;height:auto;display:block;margin-top:6px}#numberline text{font-family:CM,serif;fill:#eef8f3;font-size:15px}#numberline .axis-label{font-family:CMmath,serif}#topicName{font-weight:800;color:#d2eadc}.system{display:flex;justify-content:center;gap:8px;align-items:center}.system .brace{font:70px CM,serif;line-height:1}.system>div{display:grid;text-align:left;gap:6px}footer{font-size:11px;text-align:center;color:#516760;padding:10px}@media(max-width:760px){header,main{padding:7px}h1{font-size:20px}.layout{grid-template-columns:1fr}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topics label{font-size:12px}.problem{padding:8px;min-height:70px}.problem .math{font-size:clamp(20px,5.4vw,32px)}.choices{grid-template-columns:1fr}.choices button{min-height:48px}.panel{padding:9px}}
+
+#answerModes{margin:7px 0}#answerModes button{font-size:14px}.shape-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:7px 0}.shape-grid button{min-height:44px;padding:6px;font-size:13px}.shape-grid button .math{font-size:18px}.entry-list{display:grid;gap:6px;margin:8px 0}.entry-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}.entry-row label{display:grid;gap:3px;font-size:12px;font-weight:700}.entry-row input,.single-entry{width:100%;min-width:0;border:2px solid #b9cec5;border-radius:8px;padding:6px;font:23px CM,serif;color:#18352f;min-height:44px;background:#fff}.entry-row input:focus,.single-entry:focus{outline:2px solid #176f59;outline-offset:1px}.rel-options{display:flex;gap:4px}.rel-options button{font:21px CM,serif;padding:5px;min-width:44px}.input-pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:7px 0}.input-pad button{font:23px CM,serif;min-height:42px;padding:3px}.input-pad button.edit{font:700 13px system-ui,sans-serif;background:#e8f1ec}.check-answer{width:100%;margin:6px 0}.graph-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:7px 0}.graph-actions button{min-height:52px}.graph-actions svg{width:110px;height:45px;display:block;margin:auto}.tick-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.tick-choices .math{font-size:18px}.input-explain{font-size:13px;color:#516760}.graph-progress{font-size:13px;font-weight:700;color:#176f59;margin:6px 0}#numberline.graph-active{cursor:crosshair}.input-pad button:disabled{opacity:.45}@media(max-width:760px){.entry-row input,.single-entry{font-size:20px}.shape-grid button .math{font-size:16px}.input-pad button{min-height:40px}.graph-actions .math{font-size:16px}}
+
+/* STEP 3-C review candidate: UI only; appended after the original CSS. */
+:root{--bg:#edf4f1;--ink:#18352f;--muted:#516760;--accent:#176f59;--line:#cbdcd4;--panel:#fff;--board:#143b35;--board-ink:#f2faf4;--board-muted:#d1e7de;--prob:#f3f9ed;--nl-line:#eaf6ee;--nl-accent:#8fe2bd;--nl-open-fill:#143b35;--notice-bg:#e8f2fa;--notice-ink:#184e77;--notice-line:#235aa3;--bad-bg:#fff0e9;--bad-ink:#9b3429;--bad-line:#a44839}
+body.fun{--bg:#f3efff;--ink:#241c4a;--muted:#5b5082;--accent:#6351aa;--line:#d9cfee;--panel:#fff;--board:#291f4d;--board-ink:#f5f2ff;--board-muted:#d7cef5;--prob:#f5f1ff;--nl-line:#f2eeff;--nl-accent:#b9a5ff;--nl-open-fill:#291f4d;--notice-bg:#ece8ff;--notice-ink:#2e2366;--notice-line:#6351aa;--bad-bg:#ffeef2;--bad-ink:#8f2442;--bad-line:#c84b6e}
+body{background:var(--bg);color:var(--ink)}
+main,header{padding:8px 12px}header{gap:8px;padding-block:6px}h1{font-size:22px}a{color:var(--accent)}
+button,select{min-height:44px;border-color:var(--line);background:var(--panel);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline-color:var(--accent)}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{background:var(--panel);border-color:var(--line);padding:10px}.muted,.input-explain{color:var(--muted)}
+.layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:8px;margin-top:6px}
+.board{background:var(--board);color:var(--board-ink)}.board .muted,#topicName{color:var(--board-muted)}
+.problem{background:var(--prob);color:var(--ink);padding:12px 10px;margin:6px 0;min-height:0}.problem .math{font-size:clamp(26px,3.6vw,48px)}
+.steps .step{background:var(--prob);color:var(--ink)}.steps{gap:4px;margin-top:6px}
+.choices{gap:6px;margin:6px 0}.choices button{min-height:52px}.choices button.good{background:var(--prob);color:var(--ink);border-color:var(--accent)}.choices button.bad{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--bad-line)}
+.entry-row input,.single-entry{border-color:var(--line);color:var(--ink);background:var(--panel)}.entry-row input:focus,.single-entry:focus{outline-color:var(--accent)}
+.input-pad button.edit{background:var(--prob)}.input-pad button,.graph-actions button,.shape-grid button{min-height:44px}.graph-progress{color:var(--accent)}
+.result{background:var(--prob);color:var(--ink);border-left:4px solid var(--accent);min-height:38px;font-size:14px;padding:7px 9px;overflow-wrap:anywhere}
+.result.format-notice{background:var(--notice-bg);color:var(--notice-ink);border-left:4px solid var(--notice-line)}.result.bad{background:var(--bad-bg);color:var(--bad-ink);border-left:4px solid var(--bad-line)}
+.header-stats{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.header-stats span{text-align:center;background:var(--prob);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font-size:12px;font-weight:750;line-height:1.25;color:var(--ink)}
+#numberline{width:100%;height:auto;display:block;margin-top:4px;min-height:132px;max-height:185px}#numberline text{font-family:CM,serif;fill:var(--nl-line);font-size:16px}#numberline .axis-label{font-family:CMmath,serif}
+body.graph-stage #inputArea,body.graph-stage #choices{display:none!important}body.graph-stage #numberline{min-height:175px;max-height:255px}
+@media(max-width:760px){header,main{padding:6px 8px}h1{font-size:19px}.header-stats{order:3;width:100%}.header-stats span{flex:1;white-space:nowrap;padding:4px}.version{display:none}.layout{grid-template-columns:1fr;gap:6px;margin-top:4px}.problem{padding:8px;margin:4px 0}.problem .math{font-size:clamp(22px,6vw,34px)}.panel{padding:8px}#numberline{min-height:140px;max-height:175px}body.graph-stage #numberline{min-height:190px;max-height:245px}#numberline text{font-size:21px}#numberline foreignObject .math{font-size:20px!important}.input-pad button{min-height:44px}}
+@media(max-height:500px) and (orientation:landscape){header,main{padding:5px 10px;gap:6px}.layout{gap:6px;margin-top:4px}.panel{padding:8px}.problem{padding:8px;margin:4px 0}.input-pad button,.graph-actions button,.choices button{min-height:44px}#numberline{min-height:120px;max-height:145px}body.graph-stage #numberline{min-height:150px;max-height:180px}}
+
+
+.format-rule{background:var(--prob);border-left:3px solid var(--accent);padding:5px 8px;border-radius:5px;line-height:1.4;font-size:12px}
+.header-stats span{white-space:nowrap}.input-pad button,.graph-actions button,.shape-grid button,.rel-options button{min-height:44px}
+@media(min-width:761px){.shape-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.shape-grid .math{font-size:clamp(15px,1.8vw,22px)}}
+@media(max-width:760px){#numberline{min-height:0;height:auto;max-height:none}body.graph-stage #numberline{min-height:0;height:auto;max-height:none}.header-stats{gap:3px}.header-stats span{font-size:11px;padding:4px}.input-pad{gap:4px}}
+
+.change-shape{display:none}
+@media(max-width:760px){.shape-grid.shape-selected button[data-shape]:not([aria-pressed=true]){display:none}.shape-grid.shape-selected .change-shape{display:block;font-size:13px}.shape-grid.shape-selected button{min-height:44px;padding:3px 6px}.shape-grid.shape-selected button div{display:none}.shape-grid.shape-selected .math{font-size:20px}}
+
+@media(min-width:761px){.input-pad{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.brand-home{display:inline-flex;align-items:center;flex:none}.brand-home img{display:block;object-fit:contain;border-radius:8px}.basic-link{white-space:nowrap;font-size:13px;text-decoration:none}.basic-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}@media(max-width:760px){.brand-home img{width:32px;height:32px}.basic-link{font-size:12px}}
+</style></head><body><header><a class="brand-home" href="../../" aria-label="MANATY LAB ホーム"><img src="../../assets/brand/v0.9/manaty-icon-micro.svg" alt="" width="38" height="38"></a><a class="basic-link" href="./index.html">← 基本学習</a><h1>INEQUALITY LAB</h1><div id="headerStats" class="header-stats" aria-label="学習状況"><span id="progressBadge">進行 0問</span><span id="combo">COMBO 0</span><span id="rate">自力 —</span><span id="best">最高 0</span></div><button id="theme" type="button" aria-pressed="false" aria-label="テーマ切り替え">SIMPLE</button><span class="muted version">発展・総合演習 v1.0 RC2</span></header><main>
+<section class="panel" id="settings"><div class="bar"><h2>学習範囲</h2><button id="toggleAll">全選択／解除</button></div><div class="modes"><button id="middle" aria-pressed="true">無理数なし（中学向け）</button><button id="high" aria-pressed="false">無理数あり（高校向け）</button></div><p class="muted">出題範囲を選べます。中学向けでは無理数を含む問題・選択肢は出題しません。学年の進度に応じて絶対値なども外せます。</p><div id="topics" class="topics"></div><h2>演習方式</h2><div class="modes" id="answerModes"><button data-mode="choice" aria-pressed="true">4択演習</button><button data-mode="direct" aria-pressed="false">自力で答えを入力</button><button data-mode="graph" aria-pressed="false">自力入力＋数直線</button></div><p class="muted">文章題（立式）は4択。数直線は解集合を求める問題で出題します。</p><div class="actions"><button class="primary" id="begin">ランダム演習を始める</button></div><p id="settingNote" class="muted">紙とペンで解いて、答えを入力または選択しよう。</p></section>
+<div id="practice" class="layout hidden"><section class="panel board"><div class="bar"><h2 id="topicName"></h2><span id="number"></span></div><div id="problem" class="problem"></div><div id="steps" class="steps"></div><svg id="numberline" viewBox="0 0 640 150" class="hidden" role="img" aria-label="解の範囲"></svg></section><section class="panel"><div class="bar"><h2 id="answerTitle">答えを選ぼう</h2><button id="settingsBack">出題設定</button></div><div id="choices" class="choices"></div><div id="inputArea" class="hidden"></div><div id="graphArea" class="hidden"></div><div id="status" class="result" role="status" aria-live="polite">紙とペンで解いてみよう。</div><div class="actions"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="end">終了</button></div></section></div>
+<footer>試用版・発展演習 ／ 学習結果はセッション内のみ ／ 外部フォント取得通信あり</footer></main><script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.InequalityInput = api;
+})(globalThis, () => {
+  'use strict';
+
+  const OUTCOME = Object.freeze({
+    CORRECT: 'CORRECT',
+    INCORRECT: 'INCORRECT',
+    INVALID_INPUT: 'INVALID_INPUT',
+    INVALID_OPERATION: 'INVALID_OPERATION',
+    LIMIT_EXCEEDED: 'LIMIT_EXCEEDED',
+    UNSUPPORTED: 'UNSUPPORTED',
+    INTERNAL_ERROR: 'INTERNAL_ERROR',
+  });
+
+  const DEFAULT_LIMITS = Object.freeze({
+    maxInputLength: 100,
+    maxNumberLength: 16,
+    maxDepth: 18,
+    maxRadicand: 10000,
+    maxRadicalKey: 1000000000,
+    maxBasisSize: 128,
+    maxCoeffDigits: 180,
+    maxSteps: 6000,
+    maxBoundRefinements: 28,
+  });
+
+  const M = (n, k = 1) => (n === 0n ? new Map() : new Map([[k, n]]));
+
+  function makeError(code, message) {
+    return Object.assign(new Error(message || code), { code });
+  }
+
+  function classifyError(err) {
+    if (err && typeof err.code === 'string' && Object.hasOwn(OUTCOME, err.code)) {
+      return err.code;
+    }
+    return OUTCOME.INTERNAL_ERROR;
+  }
+
+  function absBig(n) {
+    return n < 0n ? -n : n;
+  }
+
+  function gcdBig(a, b, ctx = null) {
+    a = absBig(a);
+    b = absBig(b);
+    while (b !== 0n) {
+      if (ctx && ++ctx.steps > ctx.limits.maxSteps) {
+        throw makeError(OUTCOME.LIMIT_EXCEEDED, 'step limit exceeded in gcd');
+      }
+      const t = a % b;
+      a = b;
+      b = t;
+    }
+    return a === 0n ? 1n : a;
+  }
+
+  function gcdNum(a, b) {
+    a = Math.abs(a);
+    b = Math.abs(b);
+    while (b) {
+      const t = a % b;
+      a = b;
+      b = t;
+    }
+    return a || 1;
+  }
+
+  function isqrtBig(n) {
+    const nb = typeof n === 'bigint' ? n : BigInt(n);
+    if (nb < 0n) throw makeError(OUTCOME.INVALID_INPUT, 'negative isqrt');
+    if (nb === 0n) return 0n;
+    let x = nb;
+    let y = (x + 1n) >> 1n;
+    while (y < x) {
+      x = y;
+      y = (x + nb / x) >> 1n;
+    }
+    return x;
+  }
+
+  function isSquareFreePositiveInt(k) {
+    if (!Number.isSafeInteger(k) || k < 1) return false;
+    let rem = k;
+    for (let p = 2; p * p <= rem; p++) {
+      if (rem % (p * p) === 0) return false;
+    }
+    return true;
+  }
+
+  function sum(a, b, sign = 1n, ctx = null) {
+    const limits = ctx ? ctx.limits : DEFAULT_LIMITS;
+    if (ctx && ++ctx.steps > limits.maxSteps) {
+      throw makeError(OUTCOME.LIMIT_EXCEEDED, 'step limit exceeded in sum');
+    }
+    const c = new Map(a);
+    for (const [k, v] of b) {
+      if (ctx && ++ctx.steps > limits.maxSteps) {
+        throw makeError(OUTCOME.LIMIT_EXCEEDED, 'step limit exceeded in sum loop');
+      }
+      const n = (c.get(k) || 0n) + sign * v;
+      if (n !== 0n) {
+        if (String(absBig(n)).length > limits.maxCoeffDigits) {
+          throw makeError(OUTCOME.LIMIT_EXCEEDED, 'coeff digits exceeded in sum');
+        }
+        c.set(k, n);
+      } else {
+        c.delete(k);
+      }
+      if (c.size > limits.maxBasisSize) {
+        throw makeError(OUTCOME.LIMIT_EXCEEDED, 'basis size exceeded in sum');
+      }
+    }
+    return c;
+  }
+
+  function product(a, b, ctx = null) {
+    const limits = ctx ? ctx.limits : DEFAULT_LIMITS;
+    const c = new Map();
+    for (const [k, v] of a) {
+      for (const [l, w] of b) {
+        if (ctx && ++ctx.steps > limits.maxSteps) {
+          throw makeError(OUTCOME.LIMIT_EXCEEDED, 'step limit exceeded in product');
+        }
+        const g = gcdNum(k, l);
+        const key = (k / g) * (l / g);
+        if (!Number.isSafeInteger(key) || key > limits.maxRadicalKey) {
+          throw makeError(OUTCOME.LIMIT_EXCEEDED, 'radical key limit exceeded');
+        }
+        const z = (c.get(key) || 0n) + v * w * BigInt(g);
+        if (z !== 0n) {
+          if (String(absBig(z)).length > limits.maxCoeffDigits) {
+            throw makeError(OUTCOME.LIMIT_EXCEEDED, 'coeff digits exceeded in product');
+          }
+          c.set(key, z);
+        } else {
+          c.delete(key);
+        }
+        if (c.size > limits.maxBasisSize) {
+          throw makeError(OUTCOME.LIMIT_EXCEEDED, 'basis size exceeded in product');
+        }
+      }
+    }
+    return c;
+  }
+
+  const val = (n, d = 1n) => ({ n: M(n), d: M(d) });
+
+  function plus(a, b, sign = 1n, ctx = null) {
+    return {
+      n: sum(product(a.n, b.d, ctx), product(b.n, a.d, ctx), sign, ctx),
+      d: product(a.d, b.d, ctx),
+    };
+  }
+
+  function times(a, b, ctx = null) {
+    return {
+      n: product(a.n, b.n, ctx),
+      d: product(a.d, b.d, ctx),
+    };
+  }
+
+  function divide(a, b, ctx = null) {
+    if (!b.n.size) {
+      throw makeError(OUTCOME.INVALID_INPUT, 'zero denominator');
+    }
+    return {
+      n: product(a.n, b.d, ctx),
+      d: product(a.d, b.n, ctx),
+    };
+  }
+
+  function root(k, limits = DEFAULT_LIMITS) {
+    if (!Number.isInteger(k) || k < 0) {
+      throw makeError(OUTCOME.INVALID_INPUT, 'invalid radicand');
+    }
+    if (k > limits.maxRadicand) {
+      throw makeError(OUTCOME.LIMIT_EXCEEDED, 'radicand limit exceeded');
+    }
+    if (k === 0) return val(0n);
+    let a = 1;
+    let r = k;
+    for (let p = 2; p * p <= r; p++) {
+      while (r % (p * p) === 0) {
+        a *= p;
+        r /= p * p;
+      }
+    }
+    return { n: M(BigInt(a), r), d: M(1n) };
+  }
+
+  function parse(raw, allowRadical = true, opts = {}) {
+    const limits = { ...DEFAULT_LIMITS, ...(opts.limits || {}) };
+    const ctx = { steps: 0, limits };
+    const s = String(raw ?? '')
+      .trim()
+      .replaceAll('−', '-')
+      .replaceAll('×', '*')
+      .replaceAll('÷', '/')
+      .replaceAll('√', 'sqrt')
+      .replace(/\s/g, '');
+    if (!s || s.length > limits.maxInputLength) {
+      throw makeError(OUTCOME.INVALID_INPUT, 'invalid input length');
+    }
+    let i = 0;
+    let depth = 0;
+
+    function group(open, close) {
+      if (s[i++] !== open) {
+        throw makeError(OUTCOME.INVALID_INPUT, 'expected open bracket');
+      }
+      if (++depth > limits.maxDepth) {
+        throw makeError(OUTCOME.LIMIT_EXCEEDED, 'nesting depth limit exceeded');
+      }
+      const a = expr();
+      depth--;
+      if (s[i++] !== close) {
+        throw makeError(OUTCOME.INVALID_INPUT, 'expected close bracket');
+      }
+      return a;
+    }
+
+    function atom() {
+      if (++ctx.steps > limits.maxSteps) {
+        throw makeError(OUTCOME.LIMIT_EXCEEDED, 'step limit exceeded in atom');
+      }
+      if (s[i] === '(') return group('(', ')');
+      if (s[i] === '{') return group('{', '}');
+      if (s.startsWith('\\frac', i)) {
+        i += 5;
+        return divide(group('{', '}'), group('{', '}'), ctx);
+      }
+      if (s.startsWith('\\sqrt', i) || s.startsWith('sqrt', i)) {
+        if (!allowRadical) {
+          throw makeError(OUTCOME.UNSUPPORTED, 'radical disabled');
+        }
+        i += s[i] === '\\' ? 5 : 4;
+        let m;
+        if (s[i] === '(' || s[i] === '{') {
+          const o = s[i++];
+          const c = o === '(' ? ')' : '}';
+          m = s.slice(i).match(/^\d+/);
+          if (!m) throw makeError(OUTCOME.INVALID_INPUT, 'invalid root argument');
+          i += m[0].length;
+          if (s[i++] !== c) throw makeError(OUTCOME.INVALID_INPUT, 'unclosed root argument');
+        } else {
+          m = s.slice(i).match(/^\d+/);
+          if (!m) throw makeError(OUTCOME.INVALID_INPUT, 'missing root radicand');
+          i += m[0].length;
+        }
+        return root(Number(m[0]), limits);
+      }
+      const m = s.slice(i).match(/^(?:\d+(?:\.\d+)?|\.\d+)/);
+      if (!m || m[0].length > limits.maxNumberLength) {
+        throw makeError(OUTCOME.INVALID_INPUT, 'invalid or oversized number token');
+      }
+      i += m[0].length;
+      const [a, b = ''] = m[0].split('.');
+      const numBig = BigInt((a || '0') + b);
+      const denBig = 10n ** BigInt(b.length);
+      return val(numBig, denBig);
+    }
+
+    function unary() {
+      let sign = 1n;
+      while (s[i] === '+' || s[i] === '-') {
+        if (s[i++] === '-') sign = -sign;
+      }
+      return times(val(sign), atom(), ctx);
+    }
+
+    function term() {
+      let a = unary();
+      while (i < s.length) {
+        if (s[i] === '*' || s[i] === '/') {
+          const c = s[i++];
+          const b = unary();
+          a = c === '*' ? times(a, b, ctx) : divide(a, b, ctx);
+        } else if (
+          /[({]/.test(s[i]) ||
+          s.startsWith('sqrt', i) ||
+          s.startsWith('\\sqrt', i) ||
+          s.startsWith('\\frac', i)
+        ) {
+          a = times(a, unary(), ctx);
+        } else {
+          break;
+        }
+      }
+      return a;
+    }
+
+    function expr() {
+      let a = term();
+      while (s[i] === '+' || s[i] === '-') {
+        const c = s[i++];
+        a = plus(a, term(), c === '+' ? 1n : -1n, ctx);
+      }
+      return a;
+    }
+
+    const a = expr();
+    if (i !== s.length || !a.d.size) {
+      throw makeError(OUTCOME.INVALID_INPUT, 'trailing input or empty denominator');
+    }
+    return a;
+  }
+
+  function isRationalExpr(exprObj) {
+    if (!exprObj || !exprObj.n || !exprObj.d) return false;
+    for (const k of exprObj.n.keys()) if (k !== 1) return false;
+    for (const k of exprObj.d.keys()) if (k !== 1) return false;
+    return true;
+  }
+
+  function toRatExact(exprObj) {
+    if (!isRationalExpr(exprObj)) return null;
+    const n = exprObj.n.get(1) || 0n;
+    const d = exprObj.d.get(1) || 1n;
+    if (d === 0n) return null;
+    const g = gcdBig(n, d);
+    return d < 0n ? { n: -n / g, d: -d / g } : { n: n / g, d: d / g };
+  }
+
+  function cmpRatPair(a, b) {
+    const lhs = a.n * b.d;
+    const rhs = b.n * a.d;
+    return lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+  }
+
+  function addRatPair(a, b) {
+    const g = gcdBig(a.d, b.d);
+    const d = (a.d / g) * b.d;
+    const n = a.n * (b.d / g) + b.n * (a.d / g);
+    const g2 = gcdBig(n, d);
+    return { n: n / g2, d: d / g2 };
+  }
+
+  function mulRatPair(a, b) {
+    const g1 = gcdBig(a.n, b.d);
+    const g2 = gcdBig(b.n, a.d);
+    const n = (a.n / g1) * (b.n / g2);
+    const d = (a.d / g2) * (b.d / g1);
+    const g3 = gcdBig(n, d);
+    return d < 0n ? { n: -n / g3, d: -d / g3 } : { n: n / g3, d: d / g3 };
+  }
+
+  function divRatPair(a, b) {
+    if (!b || b.n === 0n) return null;
+    return mulRatPair(a, { n: b.d, d: b.n });
+  }
+
+  function negRatPair(a) {
+    return { n: -a.n, d: a.d };
+  }
+
+  function sqrtIntervalBigInt(rad, scalePow2) {
+    const rBig = BigInt(rad);
+    if (rBig === 0n) {
+      return { lo: { n: 0n, d: 1n }, hi: { n: 0n, d: 1n } };
+    }
+    const scaled = rBig * scalePow2 * scalePow2;
+    const loInt = isqrtBig(scaled);
+    const hiInt = loInt * loInt === scaled ? loInt : loInt + 1n;
+    return {
+      lo: { n: loInt, d: scalePow2 },
+      hi: { n: hiInt, d: scalePow2 },
+    };
+  }
+
+  function linearRadicalIntervalBigInt(mapObj, scalePow2, ctx) {
+    let lo = { n: 0n, d: 1n };
+    let hi = { n: 0n, d: 1n };
+    for (const [k, coeff] of mapObj) {
+      if (ctx && ++ctx.steps > ctx.limits.maxSteps) {
+        throw makeError(OUTCOME.LIMIT_EXCEEDED, 'step limit exceeded in radical interval');
+      }
+      if (coeff === 0n) continue;
+      if (k === 1) {
+        const exactTerm = { n: coeff, d: 1n };
+        lo = addRatPair(lo, exactTerm);
+        hi = addRatPair(hi, exactTerm);
+      } else {
+        const iv = sqrtIntervalBigInt(k, scalePow2);
+        if (coeff > 0n) {
+          const cRat = { n: coeff, d: 1n };
+          lo = addRatPair(lo, mulRatPair(cRat, iv.lo));
+          hi = addRatPair(hi, mulRatPair(cRat, iv.hi));
+        } else {
+          const absCoeffRat = { n: -coeff, d: 1n };
+          lo = addRatPair(lo, mulRatPair(absCoeffRat, negRatPair(iv.hi)));
+          hi = addRatPair(hi, mulRatPair(absCoeffRat, negRatPair(iv.lo)));
+        }
+      }
+    }
+    return { lo, hi };
+  }
+
+  function signOfExprBigInt(exprObj, ctx) {
+    if (!exprObj || !exprObj.n || !exprObj.d) return null;
+    if (exprObj.n.size === 0) return 0;
+    const limits = ctx.limits;
+    let scale = 1n;
+    for (let iter = 0; iter < limits.maxBoundRefinements; iter++) {
+      if (++ctx.steps > limits.maxSteps) {
+        throw makeError(OUTCOME.LIMIT_EXCEEDED, 'step limit exceeded in sign refinement');
+      }
+      const nIv = linearRadicalIntervalBigInt(exprObj.n, scale, ctx);
+      const dIv = linearRadicalIntervalBigInt(exprObj.d, scale, ctx);
+      const numPos = cmpRatPair(nIv.lo, { n: 0n, d: 1n }) > 0;
+      const numNeg = cmpRatPair(nIv.hi, { n: 0n, d: 1n }) < 0;
+      const denPos = cmpRatPair(dIv.lo, { n: 0n, d: 1n }) > 0;
+      const denNeg = cmpRatPair(dIv.hi, { n: 0n, d: 1n }) < 0;
+      if (denPos) {
+        if (numPos) return 1;
+        if (numNeg) return -1;
+      } else if (denNeg) {
+        if (numPos) return -1;
+        if (numNeg) return 1;
+      }
+      scale = scale * 4096n;
+    }
+    return null;
+  }
+
+  function evaluateOutcome(actualRaw, expectedRaw, opts = {}) {
+    const allowRadical = opts.allowRadical !== false;
+    const limits = { ...DEFAULT_LIMITS, ...(opts.limits || {}) };
+    const ctx = { steps: 0, limits };
+    try {
+      const x = parse(actualRaw, allowRadical, { limits });
+      const y = parse(expectedRaw, true, { limits });
+      const diffNum = sum(product(x.n, y.d, ctx), product(y.n, x.d, ctx), -1n, ctx);
+      return {
+        outcome: diffNum.size === 0 ? OUTCOME.CORRECT : OUTCOME.INCORRECT,
+        reason: diffNum.size === 0 ? 'exact_equal' : 'value_mismatch',
+      };
+    } catch (err) {
+      return {
+        outcome: classifyError(err),
+        reason: err && err.message ? err.message : 'parse_error',
+      };
+    }
+  }
+
+  function checkOutcome(actualRaw, expectedRaw, opts = {}) {
+    return evaluateOutcome(actualRaw, expectedRaw, opts);
+  }
+
+  function compareParsedExact(x, y, opts = {}) {
+    const limits = { ...DEFAULT_LIMITS, ...(opts.limits || {}) };
+    const ctx = { steps: 0, limits };
+    try {
+      const diffNum = sum(product(x.n, y.d, ctx), product(y.n, x.d, ctx), -1n, ctx);
+      if (diffNum.size === 0) return 'eq';
+
+      const rx = toRatExact(x);
+      const ry = toRatExact(y);
+      if (rx && ry) {
+        const lhs = rx.n * ry.d;
+        const rhs = ry.n * rx.d;
+        return lhs < rhs ? 'lt' : lhs > rhs ? 'gt' : 'eq';
+      }
+
+      const diffExpr = plus(x, y, -1n, ctx);
+      const sgn = signOfExprBigInt(diffExpr, ctx);
+      if (sgn === 1) return 'gt';
+      if (sgn === -1) return 'lt';
+      if (sgn === 0) return 'eq';
+      return OUTCOME.LIMIT_EXCEEDED;
+    } catch (err) {
+      return classifyError(err);
+    }
+  }
+
+  function compareExact(aRaw, bRaw, allowRadical = true, opts = {}) {
+    const limits = { ...DEFAULT_LIMITS, ...(opts.limits || {}) };
+    try {
+      const x = parse(aRaw, allowRadical, { limits });
+      const y = parse(bRaw, true, { limits });
+      return compareParsedExact(x, y, { limits });
+    } catch (err) {
+      return classifyError(err);
+    }
+  }
+
+  function equals(a, b, allowRadical = true) {
+    return evaluateOutcome(a, b, { allowRadical }).outcome === OUTCOME.CORRECT;
+  }
+
+  function valid(s, allowRadical) {
+    try {
+      parse(s, allowRadical);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function boundToExpr(b, allowRadical = true) {
+    if (!b) return null;
+    if (b.rat && typeof b.rat.n === 'bigint' && typeof b.rat.d === 'bigint') {
+      if (b.rat.d <= 0n) {
+        throw makeError(OUTCOME.INVALID_INPUT, 'invalid denominator in bound rat');
+      }
+      return divide(val(b.rat.n, 1n), val(b.rat.d, 1n));
+    }
+    if (typeof b.t === 'string' && b.t.length > 0) {
+      return parse(b.t, allowRadical);
+    }
+    return null;
+  }
+
+  function compareBoundExact(a, b, allowRadical = true) {
+    if (!a || !b) return OUTCOME.UNSUPPORTED;
+    try {
+      const exA = boundToExpr(a, allowRadical);
+      const exB = boundToExpr(b, allowRadical);
+      if (!exA || !exB) return OUTCOME.UNSUPPORTED;
+      return compareParsedExact(exA, exB);
+    } catch (err) {
+      return classifyError(err);
+    }
+  }
+
+  function shape(r) {
+    if (!Array.isArray(r)) return 'unsupported';
+    if (!r.length) return 'empty';
+    if (r.length === 1) {
+      const i = r[0];
+      if (!i || typeof i !== 'object') return 'unsupported';
+      if (!i.l && !i.u) return 'all';
+      if (!i.l) return 'left';
+      if (!i.u) return 'right';
+      const cmp = compareBoundExact(i.l, i.u, true);
+      if (cmp === 'eq') return i.lc && i.uc ? 'point' : 'empty';
+      if (cmp === 'lt') return 'inside';
+      if (cmp === 'gt') return 'empty';
+      return 'unsupported';
+    }
+    if (r.length === 2 && r.every(i => i && typeof i === 'object' && i.l && i.u &&
+        compareBoundExact(i.l, i.u, true) === 'eq' && i.lc && i.uc)) return 'points';
+    if (r.length === 2 && r[0] && r[1] && !r[0].l && r[0].u && r[1].l && !r[1].u) {
+      const cmpBounds = compareBoundExact(r[0].u, r[1].l, true);
+      if (cmpBounds === 'lt' || (cmpBounds === 'eq' && !r[0].uc && !r[1].lc)) return 'outside';
+    }
+    return 'unsupported';
+  }
+
+  function spec(r) {
+    const kind = shape(r);
+    let ends = [];
+    if (kind === 'left') ends = [{ v: r[0].u, closed: r[0].uc, dir: 'left' }];
+    if (kind === 'right') ends = [{ v: r[0].l, closed: r[0].lc, dir: 'right' }];
+    if (kind === 'inside') {
+      ends = [
+        { v: r[0].l, closed: r[0].lc, dir: 'right' },
+        { v: r[0].u, closed: r[0].uc, dir: 'left' },
+      ];
+    }
+    if (kind === 'outside') {
+      ends = [
+        { v: r[0].u, closed: r[0].uc, dir: 'left' },
+        { v: r[1].l, closed: r[1].lc, dir: 'right' },
+      ];
+    }
+    if (kind === 'point' || kind === 'points') {
+      ends = r.map((i) => ({ v: i.l, closed: true, dir: 'point' }));
+    }
+    return { kind, ends };
+  }
+
+  function checkOutcomeSet(r, kind, entries, allowRadical) {
+    const s = spec(r);
+    if (s.kind === 'unsupported') return { outcome: OUTCOME.UNSUPPORTED, reason: 'unsupported_range_shape' };
+
+    // 1. 先にすべての入力値を検証する（解の形や端点の開閉判定より優先）
+    const parsedEntries = [];
+    let sawLimit = false;
+    let sawUnsupported = false;
+    if (!Array.isArray(entries)) {
+      return { outcome: OUTCOME.INVALID_INPUT, reason: 'invalid_entries' };
+    }
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i];
+      if (!entry || typeof entry.closed !== 'boolean') {
+        return { outcome: OUTCOME.INVALID_INPUT, reason: 'invalid_closed_flag' };
+      }
+      try {
+        const parsedVal = parse(entry.value, allowRadical);
+        parsedEntries.push({ closed: entry.closed, parsedVal, raw: entry.value });
+      } catch (err) {
+        const code = classifyError(err);
+        if (code === OUTCOME.LIMIT_EXCEEDED) sawLimit = true;
+        else if (code === OUTCOME.UNSUPPORTED) sawUnsupported = true;
+        else if (code === OUTCOME.INVALID_INPUT) {
+          return { outcome: OUTCOME.INVALID_INPUT, reason: 'invalid_endpoint_input' };
+        } else {
+          return { outcome: code, reason: 'endpoint_error' };
+        }
+      }
+    }
+    if (sawLimit) {
+      return { outcome: OUTCOME.LIMIT_EXCEEDED, reason: 'limit_in_endpoint_input' };
+    }
+    if (sawUnsupported) {
+      return { outcome: OUTCOME.UNSUPPORTED, reason: 'unsupported_in_endpoint_input' };
+    }
+
+    // 2. 入力が有効と確認された後に、解の形・個数・端点開閉・値を採点する
+    if (s.kind !== kind || parsedEntries.length !== s.ends.length) {
+      return { outcome: OUTCOME.INCORRECT, reason: 'shape_or_arity_mismatch' };
+    }
+
+    const evalAttempt = (es) => {
+      let allMatched = true;
+      let nonIncorrectCode = null;
+      const setNonIncorrect = (code) => {
+        if ([OUTCOME.LIMIT_EXCEEDED, OUTCOME.UNSUPPORTED, OUTCOME.INVALID_INPUT,
+             OUTCOME.INVALID_OPERATION, OUTCOME.INTERNAL_ERROR].includes(code) && !nonIncorrectCode) nonIncorrectCode = code;
+      };
+      for (let i = 0; i < es.length; i++) {
+        const expectedEnd = s.ends[i];
+        const actual = es[i];
+        if (actual.closed !== expectedEnd.closed) { allMatched = false; continue; }
+        let expectedExpr;
+        try { expectedExpr = boundToExpr(expectedEnd.v, true); }
+        catch (err) { setNonIncorrect(classifyError(err)); allMatched = false; continue; }
+        if (!expectedExpr) { setNonIncorrect(OUTCOME.UNSUPPORTED); allMatched = false; continue; }
+        const cmp = compareParsedExact(actual.parsedVal, expectedExpr);
+        if (cmp === 'eq') continue;
+        if (cmp !== 'lt' && cmp !== 'gt') setNonIncorrect(cmp);
+        allMatched = false;
+      }
+      if (allMatched) return { outcome: OUTCOME.CORRECT, reason: 'matched' };
+      if (nonIncorrectCode) return { outcome: nonIncorrectCode, reason: 'non_incorrect_in_comparison' };
+      return { outcome: OUTCOME.INCORRECT, reason: 'value_or_closed_mismatch' };
+    };
+    const pickBetter = (a, b) => {
+      if (a.outcome === OUTCOME.CORRECT || b.outcome === OUTCOME.CORRECT) return a.outcome === OUTCOME.CORRECT ? a : b;
+      if (a.outcome !== OUTCOME.INCORRECT) return a;
+      return b;
+    };
+    const forward = evalAttempt(parsedEntries);
+    if (kind === 'points') return pickBetter(forward, evalAttempt(parsedEntries.slice().reverse()));
+    return forward;
+  }
+
+  function check(r, kind, entries, allowRadical) {
+    return checkOutcomeSet(r, kind, entries, allowRadical).outcome === OUTCOME.CORRECT;
+  }
+
+  function toJsonSafe(value) {
+    if (typeof value === 'bigint') {
+      return { __bigint__: value.toString(10) };
+    }
+    if (value instanceof Map) {
+      const entries = [];
+      for (const [k, v] of value.entries()) {
+        entries.push([toJsonSafe(k), toJsonSafe(v)]);
+      }
+      return { __map__: entries };
+    }
+    if (Array.isArray(value)) {
+      return value.map(toJsonSafe);
+    }
+    if (value && typeof value === 'object') {
+      const out = {};
+      for (const [k, v] of Object.entries(value)) {
+        out[k] = toJsonSafe(v);
+      }
+      return out;
+    }
+    return value;
+  }
+
+  function fromJsonSafe(raw, limits = DEFAULT_LIMITS) {
+    const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (Array.isArray(data)) {
+      return data.map((item) => fromJsonSafe(item, limits));
+    }
+    if (data && typeof data === 'object') {
+      const keys = Object.keys(data);
+      if (keys.length === 1 && keys[0] === '__bigint__') {
+        const s = data.__bigint__;
+        if (typeof s !== 'string' || !/^[+-]?\d+$/.test(s) || s.length > limits.maxCoeffDigits + 2) {
+          throw makeError(OUTCOME.INVALID_INPUT, 'invalid serialized bigint');
+        }
+        return BigInt(s);
+      }
+      if (keys.length === 1 && keys[0] === '__map__') {
+        if (!Array.isArray(data.__map__) || data.__map__.length > limits.maxBasisSize) {
+          throw makeError(OUTCOME.INVALID_INPUT, 'invalid serialized map');
+        }
+        const m = new Map();
+        const seenKeys = new Set();
+        for (const pair of data.__map__) {
+          if (!Array.isArray(pair) || pair.length !== 2) {
+            throw makeError(OUTCOME.INVALID_INPUT, 'invalid map entry');
+          }
+          const k = fromJsonSafe(pair[0], limits);
+          const v = fromJsonSafe(pair[1], limits);
+          if (typeof k !== 'number' || !Number.isSafeInteger(k) || k < 1 || k > limits.maxRadicalKey) {
+            throw makeError(OUTCOME.INVALID_INPUT, 'invalid radical key in map');
+          }
+          if (!isSquareFreePositiveInt(k)) {
+            throw makeError(OUTCOME.INVALID_INPUT, 'non-squarefree radical key in map');
+          }
+          if (seenKeys.has(k)) {
+            throw makeError(OUTCOME.INVALID_INPUT, 'duplicate key in serialized map');
+          }
+          seenKeys.add(k);
+          if (typeof v !== 'bigint') {
+            throw makeError(OUTCOME.INVALID_INPUT, 'invalid coefficient type in map');
+          }
+          if (String(absBig(v)).length > limits.maxCoeffDigits) {
+            throw makeError(OUTCOME.LIMIT_EXCEEDED, 'coeff digits exceeded on restore');
+          }
+          if (v !== 0n) m.set(k, v);
+        }
+        return m;
+      }
+
+      const out = {};
+      for (const [k, v] of Object.entries(data)) {
+        out[k] = fromJsonSafe(v, limits);
+      }
+
+      const hasN = Object.hasOwn(out, 'n');
+      const hasD = Object.hasOwn(out, 'd');
+      if (hasN || hasD) {
+        if (!hasN || !hasD) throw makeError(OUTCOME.INVALID_INPUT, 'incomplete rational or radical object');
+        if (out.n instanceof Map || out.d instanceof Map) {
+          if (!(out.n instanceof Map) || !(out.d instanceof Map) || !out.d.size) {
+            throw makeError(OUTCOME.INVALID_INPUT, 'invalid or zero denominator in radical expr');
+          }
+          return out;
+        }
+        if (typeof out.n !== 'bigint' || typeof out.d !== 'bigint') throw makeError(OUTCOME.INVALID_INPUT, 'Rat numerator and denominator must be bigint');
+        if (out.d <= 0n) throw makeError(OUTCOME.INVALID_INPUT, 'invalid or non-positive denominator in Rat');
+        const g = gcdBig(out.n, out.d);
+        return { n: out.n / g, d: out.d / g };
+      }
+
+      return out;
+    }
+    return data;
+  }
+
+  return {
+    OUTCOME, DEFAULT_LIMITS, parse, valid, equals, compareExact, compareParsedExact,
+    compareBoundExact, boundToExpr, evaluateOutcome, checkOutcome, spec, check,
+    checkOutcomeSet, toJsonSafe, fromJsonSafe, addRatPair, mulRatPair, divRatPair, cmpRatPair,
+  };
+});
+
+</script><script>
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.InequalityAdvanced = api;
+})(globalThis, () => {
+  'use strict';
+
+  const Input = typeof InequalityInput !== 'undefined' ? InequalityInput : typeof require === 'function' ? require('./advanced-input.js') : null;
+  const topics = [
+    ['word', '文章から不等式'],
+    ['property', '不等式の性質'],
+    ['basic', '基本・定数項'],
+    ['both', '両辺に文字'],
+    ['bracket', 'かっこ'],
+    ['fraction', '分数係数'],
+    ['decimal', '小数係数'],
+    ['radical', '無理数係数'],
+    ['system', '連立不等式'],
+    ['chain', '連続する不等式'],
+    ['absEq', '絶対値の方程式'],
+    ['abs', '絶対値の不等式'],
+    ['integer', '整数・自然数の条件'],
+  ];
+
+  const MAX_REGEN_ATTEMPTS = 32;
+
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const nz = () => pick([-4, -3, -2, -1, 1, 2, 3, 4]);
+  const rels = ['<', '>', '≦', '≧'];
+  const flip = (r) => ({ '<': '>', '>': '<', '≦': '≧', '≧': '≦' }[r]);
+  const closed = (r) => r === '≦' || r === '≧';
+  const right = (r) => r === '>' || r === '≧';
+  const fmt = (n) => String(n).replace(/-/g, '−');
+  const F = (n, d) => '\\frac{' + n + '}{' + d + '}';
+  const R = (k) => '\\sqrt{' + k + '}';
+
+  function absBig(n) {
+    return n < 0n ? -n : n;
+  }
+
+  function gcdBig(a, b) {
+    a = absBig(a);
+    b = absBig(b);
+    while (b !== 0n) {
+      const t = a % b;
+      a = b;
+      b = t;
+    }
+    return a === 0n ? 1n : a;
+  }
+
+  // Rat 型: { n: BigInt, d: BigInt }（d > 0n, 既約, 0 は { n: 0n, d: 1n }）
+  function Q(n, d = 1n) {
+    const nb = typeof n === 'bigint' ? n : BigInt(n);
+    const db = typeof d === 'bigint' ? d : BigInt(d);
+    if (db === 0n) throw Error('invalid rational');
+    if (nb === 0n) return { n: 0n, d: 1n };
+    const g = gcdBig(nb, db);
+    const sn = db < 0n ? -nb / g : nb / g;
+    const sd = db < 0n ? -db / g : db / g;
+    return { n: sn, d: sd };
+  }
+
+  const INTERNAL_PARSE_OPTS = Object.freeze({limits:Object.freeze({maxInputLength:200,maxNumberLength:40,maxDepth:24,maxRadicand:10000,maxRadicalKey:1000000000,maxBasisSize:128,maxCoeffDigits:180,maxSteps:8000,maxBoundRefinements:28})});
+  const ENGINE_ERROR_CODES = new Set(['INVALID_INPUT','INVALID_OPERATION','LIMIT_EXCEEDED','UNSUPPORTED','INTERNAL_ERROR']);
+  function isCmpCode(v) { return ENGINE_ERROR_CODES.has(v); }
+  function errorCode(e) { return isCmpCode(e?.code) ? e.code : 'INTERNAL_ERROR'; }
+  function toStrictRat(v) {
+    if (v && typeof v === 'object' && typeof v.n === 'bigint' && typeof v.d === 'bigint' && v.d > 0n) return {rat:Q(v.n,v.d)};
+    if (typeof v === 'bigint') return {rat:Q(v)};
+    if (typeof v === 'number' && Number.isInteger(v)) return Number.isSafeInteger(v) ? {rat:Q(v)} : {error:'UNSUPPORTED'};
+    return {error:'INVALID_INPUT'};
+  }
+  const add = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d);
+  const neg = (a) => Q(-a.n, a.d);
+  const sub = (a, b) => add(a, neg(b));
+  const mul = (a, b) => Q(a.n * b.n, a.d * b.d);
+  const div = (a, b) => {
+    if (b.n === 0n) throw Error('zero division');
+    return Q(a.n * b.d, a.d * b.n);
+  };
+  const cmpRat = (a, b) => {
+    const lhs = a.n * b.d;
+    const rhs = b.n * a.d;
+    return lhs < rhs ? -1 : lhs > rhs ? 1 : 0;
+  };
+  const eqRat = (a, b) => a.n === b.n && a.d === b.d;
+  const num = (a) => Number(a.n) / Number(a.d);
+
+  const qt = (a) =>
+    (a.n < 0n ? '−' : '') +
+    (a.d === 1n ? String(absBig(a.n)) : F(absBig(a.n), a.d));
+
+  const V = (a) => ({ v: num(a), t: qt(a), rat: a });
+  const N = (n) => V(Q(n));
+  function reltestRat(a,r,b) {
+    const c=cmpRat(a,b);
+    return r==='<' ? c<0 : r==='>' ? c>0 : r==='≦' ? c<=0 : r==='≧' ? c>=0 : false;
+  }
+  const reltest = (a, r, b) =>
+    r === '<' ? a < b : r === '>' ? a > b : r === '≦' ? a <= b : a >= b;
+
+  const term = (a, v = 'x', style = qt) =>
+    a.n === 0n ? '' : eqRat(a, Q(1n, 1n)) ? v : eqRat(a, Q(-1n, 1n)) ? '−' + v : style(a) + v;
+
+  const linear = (a, b, style = qt) => {
+    const t = term(a, 'x', style);
+    return t + (b.n !== 0n ? (t && b.n > 0n ? '+' : '') + style(b) : '') || '0';
+  };
+
+  const dec = (a) => fmt(Number(num(a).toFixed(8)));
+  const lin = (a, b) => linear(Q(a), Q(b));
+
+  function resolveBoundExpr(b) {
+    if (!b || typeof b!=='object' || Array.isArray(b)) return {error:'INVALID_INPUT'};
+    if (!Input || typeof Input.parse!=='function' || typeof Input.boundToExpr!=='function') return {error:'UNSUPPORTED'};
+    try {
+      if (b.rat!==undefined) {
+        if (!b.rat || typeof b.rat.n!=='bigint' || typeof b.rat.d!=='bigint') return {error:'INVALID_INPUT'};
+        const sr=toStrictRat(b.rat); if(sr.error) return sr;
+        const expr=Input.boundToExpr({rat:sr.rat},true); return expr?{expr}:{error:'UNSUPPORTED'};
+      }
+      if(typeof b.t!=='string'||!b.t.trim()) return {error:'INVALID_INPUT'};
+      const expr=Input.parse(b.t,true,INTERNAL_PARSE_OPTS); return expr?{expr}:{error:'UNSUPPORTED'};
+    } catch(e) {return {error:errorCode(e)};}
+  }
+  function compareExpr(a,b) {
+    if(!Input||typeof Input.compareParsedExact!=='function') return 'UNSUPPORTED';
+    try { const c=Input.compareParsedExact(a,b,INTERNAL_PARSE_OPTS); return ['lt','eq','gt'].includes(c)||isCmpCode(c)?c:'INTERNAL_ERROR'; }
+    catch(e){ return errorCode(e); }
+  }
+  function compareBoundExact(a,b) {
+    if(!a||!b) return 'INVALID_INPUT';
+    if(a.rat!==undefined&&b.rat!==undefined) {
+      if(!a.rat||!b.rat||typeof a.rat.n!=='bigint'||typeof a.rat.d!=='bigint'||typeof b.rat.n!=='bigint'||typeof b.rat.d!=='bigint') return 'INVALID_INPUT';
+      const ra=toStrictRat(a.rat),rb=toStrictRat(b.rat); if(ra.error||rb.error) return ra.error||rb.error;
+      return cmpRat(ra.rat,rb.rat);
+    }
+    const ra=resolveBoundExpr(a),rb=resolveBoundExpr(b); if(ra.error||rb.error)return ra.error||rb.error;
+    const c=compareExpr(ra.expr,rb.expr); return c==='lt'?-1:c==='eq'?0:c==='gt'?1:c;
+  }
+  const cmpBoundExact=compareBoundExact;
+  function I(l,u,lc=false,uc=false) {return {l,u,lc:!!l&&!!lc,uc:!!u&&!!uc};}
+  const ray=(r,v)=>right(r)?[I(v,null,closed(r),false)]:[I(null,v,false,closed(r))];
+  function validateInterval(iv) {
+    if(!iv||typeof iv!=='object'||Array.isArray(iv)||!Object.hasOwn(iv,'l')||!Object.hasOwn(iv,'u')||typeof iv.lc!=='boolean'||typeof iv.uc!=='boolean') return 'INVALID_INPUT';
+    for(const b of [iv.l,iv.u]) {
+      if(b===null)continue;
+      if(!b||typeof b!=='object'||Array.isArray(b)||typeof b.t!=='string'||!b.t.trim())return 'INVALID_INPUT';
+      if(b.rat!==undefined) {
+        if(!b.rat||typeof b.rat.n!=='bigint'||typeof b.rat.d!=='bigint')return 'INVALID_INPUT';
+        const sr=toStrictRat(b.rat);if(sr.error)return sr.error;
+      }else {const z=resolveBoundExpr(b);if(z.error)return z.error;}
+    }
+    return null;
+  }
+  function normalizeIntervals(rawList) {
+    if(isCmpCode(rawList))return rawList;
+    if(!Array.isArray(rawList))return 'INVALID_INPUT';
+    const sorted=[];
+    for(const iv of rawList){
+      const error=validateInterval(iv);if(error)return error;
+      if(iv.l&&iv.u){const c=compareBoundExact(iv.l,iv.u);if(isCmpCode(c))return c;if(c>0||(c===0&&!(iv.lc&&iv.uc)))continue;}
+      const item=I(iv.l,iv.u,iv.lc,iv.uc);
+      let j=0;
+      for(;j<sorted.length;j++){
+        const other=sorted[j];let c;
+        if(!item.l)c=other.l?-1:0;else if(!other.l)c=1;else c=compareBoundExact(item.l,other.l);
+        if(isCmpCode(c))return c;
+        if(c===0&&item.lc!==other.lc)c=item.lc?-1:1;
+        if(c<0)break;
+      }
+      sorted.splice(j,0,item);
+    }
+    const merged=[];
+    for(const cur of sorted){
+      const prev=merged.at(-1);
+      if(!prev){merged.push(cur);continue;}
+      if(!prev.u)continue;
+      let c=cur.l?compareBoundExact(cur.l,prev.u):-1;
+      if(isCmpCode(c))return c;
+      if(c>0||(c===0&&!(cur.lc||prev.uc))){merged.push(cur);continue;}
+      if(!cur.u){prev.u=null;prev.uc=false;continue;}
+      c=compareBoundExact(cur.u,prev.u);if(isCmpCode(c))return c;
+      if(c>0){prev.u=cur.u;prev.uc=cur.uc;}else if(c===0)prev.uc=prev.uc||cur.uc;
+    }
+    return merged;
+  }
+  function intersect(a,b) {
+    a=normalizeIntervals(a);b=normalizeIntervals(b);if(isCmpCode(a)||isCmpCode(b))return isCmpCode(a)?a:b;
+    const out=[];
+    for(const x of a)for(const y of b){
+      let l,lc,u,uc;
+      if(!x.l){l=y.l;lc=y.lc;}else if(!y.l){l=x.l;lc=x.lc;}else{
+        const c=compareBoundExact(x.l,y.l);if(isCmpCode(c))return c;
+        l=c>=0?x.l:y.l;lc=c===0?x.lc&&y.lc:c>0?x.lc:y.lc;
+      }
+      if(!x.u){u=y.u;uc=y.uc;}else if(!y.u){u=x.u;uc=x.uc;}else{
+        const c=compareBoundExact(x.u,y.u);if(isCmpCode(c))return c;
+        u=c<=0?x.u:y.u;uc=c===0?x.uc&&y.uc:c<0?x.uc:y.uc;
+      }
+      out.push(I(l,u,lc,uc));
+    }
+    return normalizeIntervals(out);
+  }
+  function rangeText(s){
+    const norm=normalizeIntervals(s);if(isCmpCode(norm))return norm;
+    if(!norm.length)return '解なし';
+    if(norm.length===1&&!norm[0].l&&!norm[0].u)return 'すべての実数';
+    const pieces=[];
+    for(const i of norm){
+      if(i.l&&i.u){const c=compareBoundExact(i.l,i.u);if(isCmpCode(c))return c;
+        pieces.push(c===0?'x='+i.l.t:i.l.t+(i.lc?'≦':'<')+'x'+(i.uc?'≦':'<')+i.u.t);
+      }else pieces.push(i.l?'x'+(i.lc?'≧':'>')+i.l.t:'x'+(i.uc?'≦':'<')+i.u.t);
+    }
+    return pieces.join('，');
+  }
+  function valueToParsedExpr(x){
+    if(!Input||typeof Input.parse!=='function')return {error:'UNSUPPORTED'};
+    try {
+      if(x&&typeof x==='object') {
+        if(typeof x.n!=='bigint'||typeof x.d!=='bigint')return {error:'INVALID_INPUT'};
+        const sr=toStrictRat(x);if(sr.error)return sr;
+        return {expr:Input.boundToExpr({rat:sr.rat},true)};
+      }
+      if(typeof x==='number'){
+        if(!Number.isFinite(x))return {error:'INVALID_INPUT'};
+        if(Number.isInteger(x)&&!Number.isSafeInteger(x))return {error:'UNSUPPORTED'};
+        x=String(x);if(!/^[+-]?\d+(?:\.\d+)?$/.test(x))return {error:'UNSUPPORTED'};
+      }
+      if(typeof x!=='string')return {error:'UNSUPPORTED'};
+      return {expr:Input.parse(x,true,INTERNAL_PARSE_OPTS)};
+    }catch(e){return {error:errorCode(e)};}
+  }
+  function contains(s,x){
+    const norm=normalizeIntervals(s);if(isCmpCode(norm))return norm;
+    const target=valueToParsedExpr(x);if(target.error)return target.error;
+    let unresolved=null;
+    for(const i of norm){let failed=false,err=null;
+      for(const [b,lower,inc] of [[i.l,true,i.lc],[i.u,false,i.uc]]){
+        if(!b)continue;const z=resolveBoundExpr(b);const c=z.error||compareExpr(target.expr,z.expr);
+        if(isCmpCode(c)){err=c;continue;}
+        if(!(c==='eq'?inc:lower?c==='gt':c==='lt'))failed=true;
+      }
+      if(!failed&&!err)return true;
+      if(!failed&&err)unresolved=unresolved||err;
+    }
+    return unresolved||false;
+  }
+
+  // BigInt 床関数 floor(n / d)（d > 0n）
+  function floorDivBig(n, d) {
+    let q = n / d;
+    const r = n % d;
+    if (r !== 0n && n < 0n) q -= 1n;
+    return q;
+  }
+
+  // Rat（{ n: BigInt, d: BigInt }）を直接受け取り、途中で Number へ変換せずに整数・自然数解を評価
+  // mode: 'maxInt' | 'minInt' | 'natCount'
+  function solveIntegerBoundRat(aRat, bRat, cRat, dRat, r, mode = 'maxInt') {
+    const k = sub(aRat, cRat);
+    const m = sub(dRat, bRat);
+    if (k.n === 0n) {
+      const all=reltestRat(Q(0),r,m);
+      if(mode==='natCount')return all?{kind:'infinite_count',value:'INFINITY'}:{kind:'finite_count',value:0n};
+      return {kind:all?(mode==='minInt'?'unbounded_below':'unbounded_above'):'empty',value:null};
+    }
+    const sol = div(m, k); // 既約 Rat
+    const finalRel = k.n < 0n ? flip(r) : r;
+
+    if (mode === 'natCount') {
+      // 自然数は 1, 2, 3, ...（1 以上の整数）
+      // x < sol または x <= sol における自然数 x の個数
+      if (finalRel === '>' || finalRel === '≧') {
+        return { kind: 'infinite_count', value: 'INFINITY' };
+      }
+      let maxNaturalBig;
+      if (sol.d === 1n) {
+        maxNaturalBig = finalRel === '≦' ? sol.n : sol.n - 1n;
+      } else {
+        maxNaturalBig = floorDivBig(sol.n, sol.d);
+      }
+      const cnt = maxNaturalBig < 0n ? 0n : maxNaturalBig;
+      return { kind: 'finite_count', value: cnt };
+    }
+
+    if (mode === 'minInt') {
+      if (finalRel === '<' || finalRel === '≦') {
+        return { kind: 'unbounded_below', value: null };
+      }
+      // x > sol または x >= sol の最小整数
+      let minIntBig;
+      if (sol.d === 1n) {
+        minIntBig = finalRel === '≧' ? sol.n : sol.n + 1n;
+      } else {
+        minIntBig = floorDivBig(sol.n, sol.d) + 1n;
+      }
+      return { kind: 'min_int', value: minIntBig };
+    }
+
+    // mode === 'maxInt'
+    if (finalRel === '>' || finalRel === '≧') {
+      return { kind: 'unbounded_above', value: null };
+    }
+    let maxIntBig;
+    if (sol.d === 1n) {
+      maxIntBig = finalRel === '≦' ? sol.n : sol.n - 1n;
+    } else {
+      maxIntBig = floorDivBig(sol.n, sol.d);
+    }
+    return { kind: 'max_int', value: maxIntBig };
+  }
+
+  // 互換ヘルパー（引数が Rat ならそのまま、数値／文字列なら Q で変換）
+  function solveIntegerBound(a, b, c, d, r, mode = 'maxInt') {
+    const toR = (v) =>
+      v && typeof v === 'object' && typeof v.n === 'bigint' && typeof v.d === 'bigint'
+        ? Q(v.n, v.d)
+        : Q(v);
+    const res = solveIntegerBoundRat(toR(a), toR(b), toR(c), toR(d), r, mode);
+    if (res.value === null || res.value === undefined) return null;
+    if (typeof res.value === 'bigint') return absBig(res.value)<=BigInt(Number.MAX_SAFE_INTEGER)?Number(res.value):res.value;
+    return res.value;
+  }
+
+  const A = (s) => {const n=normalizeIntervals(s);if(isCmpCode(n))return {text:n,ranges:null,errorCode:n};const t=rangeText(n);return isCmpCode(t)?{text:t,ranges:null,errorCode:t}:{text:t,ranges:n};};
+  const T = (text,extra=null) => ({text,...(extra&&typeof extra==='object'?extra:{})});
+
+  function solve(a, b, c, d, r) {
+    const k = sub(a, c);
+    const m = sub(d, b);
+    if (k.n === 0n) return reltestRat(Q(0), r, m) ? [I(null, null)] : [];
+    return ray(k.n < 0n ? flip(r) : r, V(div(m, k)));
+  }
+
+  function equation(a, b, c, d, r, style = qt) {
+    return linear(a, b, style) + r + linear(c, d, style);
+  }
+
+  function distract(s) {
+    const norm = normalizeIntervals(s);
+    if (isCmpCode(norm)) return [];
+    if (norm.length === 1 && (norm[0].l === null) !== (norm[0].u === null)) {
+      const iv = norm[0];
+      const v = iv.l || iv.u;
+      const r = iv.l ? (iv.lc ? '≧' : '>') : iv.uc ? '≦' : '<';
+      const hasNonZero = v.rat ? v.rat.n !== 0n : Math.abs(v.v) > 1e-12;
+      return [
+        A(ray(flip(r), v)),
+        A(ray(iv.l ? (iv.lc ? '>' : '≧') : iv.uc ? '<' : '≦', v)),
+        ...(hasNonZero
+          ? [A(ray(r, { v: -v.v, t: '−(' + v.t + ')', rat: v.rat ? neg(v.rat) : undefined }))]
+          : []),
+        A([]),
+        A([I(null, null)]),
+      ];
+    }
+    if (norm.length === 1 && norm[0].l && norm[0].u) {
+      const iv = norm[0];
+      return [
+        A([I(null, iv.l, false, !iv.lc), I(iv.u, null, !iv.uc, false)]),
+        A([I(iv.l, iv.u, !iv.lc, !iv.uc)]),
+        A(ray('>', iv.l)),
+        A([]),
+        A([I(null, null)]),
+      ];
+    }
+    return [A([]), A([I(null, null)]), A(ray('>', N(0))), A(ray('<', N(0))), A([I(N(-1), N(1))])];
+  }
+
+  function semanticKey(item){
+    if(!item)return null;
+    if(Array.isArray(item.ranges)){
+      const n=normalizeIntervals(item.ranges);if(isCmpCode(n))return null;
+      function key(b){if(!b)return null;if(b.rat){const s=toStrictRat(b.rat);if(s.error)return null;return `Q:${s.rat.n}/${s.rat.d}`;}
+        const z=resolveBoundExpr(b);if(z.error)return null;
+        const fmt=m=>[...m.entries()].sort((a,b)=>a[0]-b[0]).map(([k,v])=>`${k}:${v}`).join(',');return `E:N[${fmt(z.expr.n)}]/D[${fmt(z.expr.d)}]`;
+      }
+      const parts=[];for(const iv of n){const l=iv.l?key(iv.l):'-INF',u=iv.u?key(iv.u):'+INF';if(l===null||u===null)return null;parts.push(`${iv.lc?'[':'('}${l},${u}${iv.uc?']':')'}`);}return 'R:'+parts.join('|');
+    }
+    return typeof item.text==='string'&&item.text.trim()?'T:'+item.text.trim():null;
+  }
+  function ceilDivBig(n,d){return -floorDivBig(-n,d);}
+  function computeNonNegIntSet(a,b,c,d,r){
+    const k=sub(a,c),rhs=sub(d,b);if(k.n===0n)return reltestRat(Q(0),r,rhs)?{kind:'range',min:0n,max:null}:{kind:'empty'};
+    const q=div(rhs,k),rel=k.n<0n?flip(r):r;let min=0n,max=null;
+    if(right(rel)){min=closed(rel)?ceilDivBig(q.n,q.d):floorDivBig(q.n,q.d)+1n;if(min<0n)min=0n;}
+    else max=closed(rel)?floorDivBig(q.n,q.d):ceilDivBig(q.n,q.d)-1n;
+    return max!==null&&max<min?{kind:'empty'}:{kind:'range',min,max};
+  }
+  function ineqSpecToRanges(s){
+    if(!s||typeof s!=='object'||Array.isArray(s))return {error:'INVALID_INPUT'};
+    const xs=[];for(const key of ['a','b','c','d']){if(!Object.hasOwn(s,key))return {error:'INVALID_INPUT'};const z=toStrictRat(s[key]);if(z.error)return z;xs.push(z.rat);}
+    if(!rels.includes(s.rel))return {error:'UNSUPPORTED'};
+    const domain=s.domain??'real';if(!['real','nonneg_int'].includes(domain))return {error:'UNSUPPORTED'};
+    return {domain,ranges:solve(...xs,s.rel),nonNegIntSet:domain==='nonneg_int'?computeNonNegIntSet(...xs,s.rel):null};
+  }
+  function validateIntSet(s){return !!s&&typeof s==='object'&&(s.kind==='empty'||(s.kind==='range'&&typeof s.min==='bigint'&&s.min>=0n&&(s.max===null||typeof s.max==='bigint'&&s.max>=s.min)));}
+  function compareNonNegIntSets(a,b){if(!validateIntSet(a)||!validateIntSet(b))return null;if(a.kind==='empty'||b.kind==='empty')return a.kind===b.kind;return a.min===b.min&&a.max===b.max;}
+  function extractRangesForComparison(item){
+    if(!item||typeof item!=='object')return null;
+    if(item.errorCode)return isCmpCode(item.errorCode)?item.errorCode:'INTERNAL_ERROR';
+    if(Object.hasOwn(item,'ranges')){
+      const n=normalizeIntervals(item.ranges);if(isCmpCode(n))return n;
+      const domain=item.domain??'real';if(!['real','nonneg_int'].includes(domain))return 'UNSUPPORTED';
+      return {domain,ranges:n,nonNegIntSet:item.nonNegIntSet??null};
+    }
+    if(Object.hasOwn(item,'ineqSpec')){const z=ineqSpecToRanges(item.ineqSpec);if(z.error)return z.error;const n=normalizeIntervals(z.ranges);return isCmpCode(n)?n:{...z,ranges:n};}
+    return null;
+  }
+  function areEndpointsEquivalent(a,b){if(!a&&!b)return true;if(!a||!b)return false;const c=compareBoundExact(a,b);return isCmpCode(c)?c:c===0;}
+  function areSetsEquivalent(a,b){
+    if(!a||!b)return null;
+    const aa=extractRangesForComparison(a),bb=extractRangesForComparison(b);
+    if(isCmpCode(aa)||isCmpCode(bb))return isCmpCode(aa)?aa:bb;
+    if(aa&&bb){if(aa.domain!==bb.domain)return null;if(aa.domain==='nonneg_int')return compareNonNegIntSets(aa.nonNegIntSet,bb.nonNegIntSet);
+      if(aa.ranges.length!==bb.ranges.length)return false;
+      for(let j=0;j<aa.ranges.length;j++){const x=aa.ranges[j],y=bb.ranges[j];if(x.lc!==y.lc||x.uc!==y.uc)return false;
+        for(const [p,q] of [[x.l,y.l],[x.u,y.u]]){const e=areEndpointsEquivalent(p,q);if(e!==true)return e;}}
+      return true;
+    }
+    if(aa||bb)return null;
+    const ta=String(a.text??'').trim(),tb=String(b.text??'').trim();if(!ta||!tb)return null;
+    if(rels.includes(ta)&&rels.includes(tb))return ta===tb;
+    // A text-only inequality is not a numeric expression. No new inequality parser.
+    if(/[<>≦≧=≤≥]/.test(ta)||/[<>≦≧=≤≥]/.test(tb))return null;
+    if(!Input||typeof Input.parse!=='function')return 'UNSUPPORTED';
+    try{const pa=Input.parse(ta.replace(/\s*個$/,''),true,INTERNAL_PARSE_OPTS),pb=Input.parse(tb.replace(/\s*個$/,''),true,INTERNAL_PARSE_OPTS);const c=compareExpr(pa,pb);return c==='eq'?true:c==='lt'||c==='gt'?false:c;}
+    catch(e){return errorCode(e);}
+  }
+  function buildOnce(type,prompt,answer,steps,extras=[],predicate=null){
+    if(!answer||typeof answer.text!=='string'||!answer.text.trim()||answer.errorCode||areSetsEquivalent(answer,answer)!==true)return null;
+    const opts=[],seen=new Set();const candidates=[answer,...extras,...(Array.isArray(answer.ranges)?distract(answer.ranges):[])];
+    for(const cand of candidates){if(!cand||typeof cand.text!=='string'||!cand.text.trim()||cand.errorCode||seen.has(cand.text.trim()))continue;
+      if(opts.some(o=>areSetsEquivalent(cand,o)!==false))continue;opts.push(cand);seen.add(cand.text.trim());if(opts.length===4)break;}
+    if(opts.length!==4)return null;
+    for(let i=3;i>0;i--){const j=ri(0,i);[opts[i],opts[j]]=[opts[j],opts[i]];}
+    return {type,prompt,answer,steps,options:opts,predicate};
+  }
+
+  function standardOnce(type) {
+    let a = Q(nz());
+    let b = Q(nz());
+    let c = Q(type === 'basic' ? 0 : nz());
+    let d = Q(nz() * 2);
+    const r = pick(rels);
+    let question;
+    if (type === 'basic' && a.n === 0n) a = Q(2);
+    if (type !== 'basic' && a.n === c.n) c = Q(c.n + 1n);
+    if (type === 'bracket') {
+      const k = nz();
+      const m = nz();
+      const j = nz();
+      a = Q(k);
+      b = Q(k * m);
+      c = Q(j === k ? pick([-4, -3, -2, -1, 1, 2, 3, 4].filter((v) => v !== k)) : j);
+      question = fmt(k) + '(x' + (m > 0 ? '+' : '') + fmt(m) + ')' + r + linear(c, d);
+      if (Math.random() < 0.5) {
+        const z = nz();
+        c = Q(j === k ? pick([-4, -3, -2, -1, 1, 2, 3, 4].filter((v) => v !== k)) : j);
+        d = mul(c, Q(z));
+        question =
+          fmt(k) + '(x' + (m > 0 ? '+' : '') + fmt(m) + ')' + r + qt(c) + '(x' + (z > 0 ? '+' : '') + fmt(z) + ')';
+      }
+    }
+    if (type === 'fraction') {
+      const p = pick([2, 3, 4]);
+      let qDen = pick([3, 4, 5]);
+      const k = nz();
+      const m = nz();
+      a = Q(1, p);
+      b = Q(k, p);
+      c = Q(1, qDen);
+      d = Q(m, qDen);
+      if (p === qDen) {
+        qDen = 5;
+        a = Q(1, p);
+        c = Q(1, qDen);
+        d = Q(m, qDen);
+      }
+      question = F('x' + (k > 0 ? '+' : '') + fmt(k), p) + r + F('x' + (m > 0 ? '+' : '') + fmt(m), qDen);
+      if (Math.random() < 0.5) {
+        a = Q(nz());
+        b = Q(k);
+        question = linear(a, b) + r + F('x' + (m > 0 ? '+' : '') + fmt(m), qDen);
+      }
+    }
+    if (type === 'decimal') {
+      a = Q(nz(), 10);
+      b = Q(nz(), 10);
+      c = Q(nz(), 10);
+      if (a.n * c.d === c.n * a.d) c = add(c, Q(1, 10));
+      d = Q(nz(), 10);
+      question = equation(a, b, c, d, r, dec);
+      if (Math.random() < 0.4) {
+        c = Q(1, 2);
+        if (a.n * c.d === c.n * a.d) c = Q(1, 4);
+        question = linear(a, b, dec) + r + linear(c, d, (v) => (v === c ? qt(v) : dec(v)));
+      }
+    }
+    question = question || equation(a, b, c, d, r);
+    const s = solve(a, b, c, d, r);
+    const kDiff = sub(a, c);
+    const mDiff = sub(d, b);
+    return buildOnce(
+      type,
+      question,
+      A(s),
+      [
+        equation(a, b, c, d, r),
+        linear(kDiff, Q(0)) + r + qt(mDiff),
+        ...(kDiff.n < 0n ? ['負の数で割るので大小逆転！'] : []),
+        rangeText(s),
+      ],
+      [],
+      (x) => reltest(num(a) * x + num(b), r, num(c) * x + num(d))
+    );
+  }
+
+  function radicalOnce() {
+    const kind = ri(0, 2);
+    const r = pick(rels);
+    let question;
+    let v;
+    let sgn;
+    let predicate;
+    let steps;
+    if (kind === 0) {
+      const k = pick([2, 3, 5, 7]);
+      let b = nz();
+      let c = nz();
+      if (c === b) c += 1;
+      const a = c - b;
+      const qCoeff = Q(a, k);
+      v = { v: a / Math.sqrt(k), t: term(qCoeff, R(k)) };
+      sgn = 1;
+      question = R(k) + 'x' + (b > 0 ? '+' : '') + fmt(b) + r + fmt(c);
+      steps = [R(k) + 'x' + r + fmt(a), '両辺を正の ' + R(k) + ' で割る'];
+      predicate = (x) => reltest(Math.sqrt(k) * x + b, r, c);
+    } else if (kind === 1) {
+      const k = pick([2, 3, 5, 7]);
+      const a = pick([2, 3]);
+      const b = nz();
+      const den = a * a - k;
+      v = {
+        v: (b * Math.sqrt(k)) / (a - Math.sqrt(k)),
+        t: qt(Q(b * k, den)) + (b * a / den > 0 ? '+' : '') + term(Q(b * a, den), R(k)),
+      };
+      sgn = Math.sign(den);
+      question = fmt(a) + 'x' + r + R(k) + '(x' + (b > 0 ? '+' : '') + fmt(b) + ')';
+      steps = ['(' + fmt(a) + '−' + R(k) + ')x' + r + term(Q(b), R(k)), '係数の符号を調べる。分母を有理化する。'];
+      predicate = (x) => reltest(a * x, r, Math.sqrt(k) * (x + b));
+    } else {
+      const u = pick([2, 3, 5]);
+      const w = pick([2, 3, 5].filter((n) => n !== u));
+      const b = pick([1, 4, 6]);
+      const den = u - w;
+      const p = Q(b - w, den);
+      const qCoeff = Q(b - u, den);
+      v = {
+        v: (b - Math.sqrt(u * w)) / (Math.sqrt(u) - Math.sqrt(w)),
+        t: term(p, R(u)) + (qCoeff.n > 0n ? '+' : '') + term(qCoeff, R(w)),
+      };
+      sgn = Math.sign(den);
+      question = R(u) + 'x−' + b + r + R(w) + '(x−' + R(u) + ')';
+      steps = ['(' + R(u) + '−' + R(w) + ')x' + r + fmt(b) + '−' + R(u * w), '係数の符号を調べ、共役な式を使って有理化する。'];
+      predicate = (x) => reltest(Math.sqrt(u) * x - b, r, Math.sqrt(w) * (x - Math.sqrt(u)));
+    }
+    const rr = sgn < 0 ? flip(r) : r;
+    const s = ray(rr, v);
+    return buildOnce(
+      'radical',
+      question,
+      A(s),
+      [...steps, ...(sgn < 0 ? ['負の数で割るので大小逆転！'] : []), rangeText(s)],
+      [],
+      predicate
+    );
+  }
+
+  function twoOnce(type) {
+    let l = ri(-5, 1);
+    let u = ri(l + 1, l + 6);
+    let r1 = pick(['>', '≧']);
+    let r2 = pick(['<', '≦']);
+    if (type === 'system' && Math.random() < 0.35) {
+      r1 = pick(rels);
+      r2 = pick(rels);
+      if (Math.random() < 0.5) [l, u] = [u, l];
+    }
+    const s1 = ray(r1, N(l));
+    const s2 = ray(r2, N(u));
+    const s = intersect(s1, s2);
+    if (type === 'chain') {
+      const denominator = pick([1, 1, 2, 3]);
+      const mid = Q(nz(), denominator);
+      const offset = Q(nz(), denominator);
+      const left = sub(mid, Q(ri(1, 3), denominator));
+      const rr = sub(mid, Q(ri(1, 3), denominator));
+      const lb = add(offset, mul(sub(mid, left), Q(l)));
+      const rb = add(offset, mul(sub(mid, rr), Q(u)));
+      const rL = closed(r1) ? '≦' : '<';
+      const rR = closed(r2) ? '≦' : '<';
+      const L = linear(left, lb);
+      const M = linear(mid, offset);
+      const U = linear(rr, rb);
+      const prompt = Math.random() < 0.5 ? L + rL + M + rR + U : U + flip(rR) + M + flip(rL) + L;
+      return buildOnce(
+        type,
+        prompt,
+        A(s),
+        [rangeText(s1), rangeText(s2), '両方を満たす共通範囲', rangeText(s)],
+        [A(s1), A(s2)],
+        (x) =>
+          reltest(num(left) * x + num(lb), rL, num(mid) * x + num(offset)) &&
+          reltest(num(mid) * x + num(offset), rR, num(rr) * x + num(rb))
+      );
+    }
+    function condition(bound, rr) {
+      const mode = ri(0, 3);
+      let a = Q(nz());
+      let c = Q(nz());
+      let b = Q(nz());
+      let d;
+      let r;
+      let question;
+      if (a.n === c.n) c = add(c, Q(1));
+      if (mode === 1) {
+        const k = nz();
+        const m = nz();
+        a = Q(k);
+        b = Q(k * m);
+        if (a.n === c.n) c = add(c, Q(1));
+        d = add(mul(sub(a, c), Q(bound)), b);
+        r = sub(a, c).n < 0n ? flip(rr) : rr;
+        question = fmt(k) + '(x' + (m > 0 ? '+' : '') + fmt(m) + ')' + r + linear(c, d);
+      } else if (mode === 2) {
+        a = Q(nz(), 10);
+        b = Q(nz(), 10);
+        c = Q(nz(), 10);
+        if (sub(a, c).n === 0n) c = add(c, Q(1, 10));
+        d = add(mul(sub(a, c), Q(bound)), b);
+        r = sub(a, c).n < 0n ? flip(rr) : rr;
+        question = equation(a, b, c, d, r, dec);
+      } else if (mode === 3) {
+        const p = pick([2, 3, 4]);
+        const m = nz();
+        a = Q(1, p);
+        b = Q(m, p);
+        c = Q(nz());
+        d = add(mul(sub(a, c), Q(bound)), b);
+        r = sub(a, c).n < 0n ? flip(rr) : rr;
+        question = F('x' + (m > 0 ? '+' : '') + fmt(m), p) + r + linear(c, d);
+      } else {
+        d = add(mul(sub(a, c), Q(bound)), b);
+        r = sub(a, c).n < 0n ? flip(rr) : rr;
+        question = equation(a, b, c, d, r);
+      }
+      return { question, predicate: (x) => reltest(num(a) * x + num(b), r, num(c) * x + num(d)) };
+    }
+    const p = condition(l, r1);
+    const qItem = condition(u, r2);
+    return buildOnce(
+      type,
+      [p.question, qItem.question],
+      A(s),
+      [rangeText(s1), rangeText(s2), '両方を満たす共通範囲', rangeText(s)],
+      [A(s1), A(s2)],
+      (x) => p.predicate(x) && qItem.predicate(x)
+    );
+  }
+
+  function absoluteOnce(type) {
+    const a = nz();
+    const b = nz();
+    const c = ri(1, 6);
+    const r = type === 'absEq' ? '=' : pick(rels);
+    let l = V(Q(-c - b, a));
+    let u = V(Q(c - b, a));
+    if (cmpBoundExact(l, u) > 0) [l, u] = [u, l];
+    const s =
+      type === 'absEq'
+        ? [I(l, l, true, true), I(u, u, true, true)]
+        : right(r)
+          ? [I(null, l, false, closed(r)), I(u, null, closed(r), false)]
+          : [I(l, u, closed(r), closed(r))];
+    const question = '|' + lin(a, b) + '|' + r + c;
+    return buildOnce(
+      type,
+      question,
+      A(s),
+      [
+        type === 'absEq'
+          ? lin(a, b) + '=±' + c
+          : right(r)
+            ? lin(a, b) + (closed(r) ? '≦' : '<') + '−' + c + '，' + lin(a, b) + (closed(r) ? '≧' : '>') + c
+            : '−' + c + (closed(r) ? '≦' : '<') + lin(a, b) + (closed(r) ? '≦' : '<') + c,
+        rangeText(s),
+      ],
+      [A([I(l, u, true, true)]), A([I(l, l, true, true)]), A([I(u, u, true, true)])],
+      (x) => (type === 'absEq' ? Math.abs(a * x + b) === c : reltest(Math.abs(a * x + b), r, c))
+    );
+  }
+
+  function propertyOnce() {
+    const a = nz();
+    const b = nz();
+    const mode = ri(0, 2);
+    const r = a < 0 ? '<' : '>';
+    const left =
+      mode === 0
+        ? linear(Q(a), Q(b)).replace('x', 'a')
+        : mode === 1
+          ? F('a' + (b > 0 ? '+' : '') + fmt(b), Math.abs(a))
+          : F('a' + (b > 0 ? '+' : '') + fmt(b), fmt(a));
+    const rightText = left.replace(/a(?=[+−}]|$)/g, 'b');
+    const answer = mode === 1 ? '>' : r;
+    const candidates = ['<', '>', '≦', '≧'].filter((x) => x !== answer);
+    return buildOnce(
+      'property',
+      ['a>b のとき、成立する最も強い大小関係（□に入る記号）は？', left + '□' + rightText],
+      T(answer),
+      [
+        mode === 1 || a > 0 ? '正の数での操作：大小関係は変わらない。' : '負の数での操作：大小逆転！',
+        left + answer + rightText,
+      ],
+      candidates.map(T)
+    );
+  }
+
+  function wordOnce(){
+    const a=ri(2,6),b=ri(1,8),c=ri(10,30),mode=ri(0,1);
+    function opt(text,domain,a,b,rel,c,d){return T(text,{ineqSpec:{domain,a:Q(a),b:Q(b),rel,c:Q(c),d:Q(d)}});}
+    if(mode===0){const s=a+'(x−'+b+')';const o=(text,B,r)=>opt(text,'real',a,B,r,1,0);
+      return buildOnce('word','ある数 x から '+b+' をひいた数の '+a+' 倍は、x より大きい。',o(s+'>x',-a*b,'>'),['「ひいた数の倍」はかっこでまとめる。',s+'>x'],[o(a+'x−'+b+'>x',-b,'>'),o(s+'<x',-a*b,'<'),o(s+'≧x',-a*b,'≧'),o(a+'x−'+b+'<x',-b,'<'),o(a+'x−'+b+'≧x',-b,'≧'),o(s+'≦x',-a*b,'≦')]);}
+    const unit=a*100,base=b*100,limit=c*100,s=unit+'x+'+base;
+    const o=(text,A,B,r)=>opt(text,'nonneg_int',A,B,r,0,limit);
+    const ans=o(s+'≦'+limit,unit,base,'≦');
+    const extras=[o(s+'<'+limit,unit,base,'<'),o(s+'≧'+limit,unit,base,'≧'),o(s+'>'+limit,unit,base,'>'),o(unit+'x≦'+limit,unit,0,'≦'),o(unit+'x<'+limit,unit,0,'<'),o(unit+'x≧'+limit,unit,0,'≧'),o(unit+'x>'+limit,unit,0,'>'),o(base+'x+'+unit+'≦'+limit,base,unit,'≦'),o(unit+'(x+1)+'+base+'≦'+limit,unit,base+unit,'≦'),o(unit+'(x−1)+'+base+'≦'+limit,unit,base-unit,'≦')];
+    return buildOnce('word','重さ '+base+' g の箱に、1個 '+unit+' g の品物を x 個入れる。全体が '+limit+' g 以下になる。',ans,['全体の重さ＝箱の重さ＋品物の重さ','「以下」は端の値を含む。',ans.text],extras);
+  }
+
+  function integerOnce() {
+    let a = Q(ri(2, 5));
+    let b = Q(nz());
+    let c = Q(0);
+    let d = Q(ri(5, 18));
+    const r = pick(['<', '≦']);
+    let question;
+    const mode = ri(0, 2);
+    if (mode === 1) {
+      const m = nz();
+      const k = ri(1, 3);
+      b = mul(a, Q(m));
+      c = Q(-k);
+      question = qt(a) + '(x' + (m > 0 ? '+' : '') + fmt(m) + ')' + r + linear(c, d);
+    }
+    if (mode === 2) {
+      a = Q(3, 2);
+      b = Q(nz(), 3);
+      c = Q(1, 2);
+      d = Q(ri(5, 18), 3);
+    }
+    question = question || equation(a, b, c, d, r);
+    const s = solve(a, b, c, d, r);
+    const ask = Math.random() < 0.5;
+    const boundRes = solveIntegerBoundRat(a, b, c, d, r, ask ? 'maxInt' : 'natCount');
+    if (!boundRes || boundRes.value === null || boundRes.value === 'INFINITY') return null;
+    const ansBig = boundRes.value;
+    const ansStr = fmt(ansBig.toString(10)) + (ask ? '' : ' 個');
+    const c1 = fmt((ansBig + 1n).toString(10)) + (ask ? '' : ' 個');
+    const c2 = fmt((ansBig + 2n).toString(10)) + (ask ? '' : ' 個');
+    const prevBig = ask ? ansBig - 1n : ansBig - 1n < 0n ? 0n : ansBig - 1n;
+    const c3 = fmt(prevBig.toString(10)) + (ask ? '' : ' 個');
+    const c4 = fmt((ansBig + 3n).toString(10)) + (ask ? '' : ' 個');
+
+    return buildOnce(
+      'integer',
+      [
+        question,
+        ask ? 'を満たす最大の整数 x を求めよ。' : 'を満たす自然数 x（1, 2, 3, …）の個数を求めよ。',
+      ],
+      T(ansStr),
+      [
+        rangeText(s),
+        ask ? '端の値を含むか確認し、最大の整数を選ぶ。' : '1から最大の自然数まで数える。',
+        ansStr,
+      ],
+      [T(c1), T(c2), T(c3), T(c4)]
+    );
+  }
+
+  function makeSingle(type) {
+    if (type === 'radical') return radicalOnce();
+    if (type === 'system' || type === 'chain') return twoOnce(type);
+    if (type === 'abs' || type === 'absEq') return absoluteOnce(type);
+    if (type === 'word') return wordOnce();
+    if (type === 'property') return propertyOnce();
+    if (type === 'integer') return integerOnce();
+    return standardOnce(type);
+  }
+
+  function make(type) {
+    if (!topics.some(([key])=>key===type)) throw Error('unknown topic: '+type);
+    for (let attempt = 0; attempt < MAX_REGEN_ATTEMPTS; attempt++) {
+      const candidate = makeSingle(type);
+      if (candidate) return candidate;
+    }
+    throw Error('failed to generate 4 mathematically distinct choices for ' + type);
+  }
+
+  return {
+    topics,
+    make,
+    contains,
+    rangeText,
+    intersect,
+    normalizeIntervals,
+    compareBoundExact,
+    areSetsEquivalent,
+    solveIntegerBound,
+    solveIntegerBoundRat,
+    semanticKey,
+  };
+});
+
+</script><script>
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.InequalityFormat=api;})(globalThis,()=>{
+'use strict';
+const FORMAT_STATUS=Object.freeze({OK:'FORMAT_OK',REQUIRED:'FORMAT_REQUIRED',UNDETERMINED:'FORMAT_UNDETERMINED'});
+const ISSUE_CODE=Object.freeze({SQRT_FACTOR:'SQRT_FACTOR',UNRATIONALIZED_DEN:'UNRATIONALIZED_DEN',REDUCIBLE_FRAC:'REDUCIBLE_FRAC',UNMERGED_TERMS:'UNMERGED_TERMS'});
+const ISSUE_HINTS=Object.freeze({SQRT_FACTOR:'根号を簡単にしよう。',UNRATIONALIZED_DEN:'分母を有理化しよう。',REDUCIBLE_FRAC:'分数を約分しよう（分母が1なら整数に）。',UNMERGED_TERMS:'同じ根号の項や定数項をまとめよう。'});
+const abs=n=>n<0n?-n:n;
+function gcdBig(a,b){a=abs(a);b=abs(b);while(b){[a,b]=[b,a%b];}return a;}
+function factorRadical(k){if(!Number.isSafeInteger(k)||k<0||k>1000000)return null;if(k===0)return {outside:0n,core:1,hasSquareFactor:false,requiresSimplify:true,isConstantCore:true};let outside=1n,core=k;for(let p=2;p*p<=core;p++){while(core%(p*p)===0){outside*=BigInt(p);core/=p*p;}}return {outside,core,hasSquareFactor:outside>1n,requiresSimplify:outside>1n||core===1,isConstantCore:core===1};}
+// Syntax only. Never calculates equivalence; that belongs to InequalityInput.
+function parseSyntax(raw,allowRadical){const s=String(raw??'').trim().replaceAll('−','-').replaceAll('×','*').replaceAll('÷','/').replaceAll('√','sqrt').replace(/\s/g,'');if(!s||s.length>100)throw Error('length');let i=0,depth=0,nodes=0;
+const node=(kind,props)=>{if(++nodes>200)throw Error('limit');return {kind,...props};};
+function group(a,b){if(s[i++]!==a||++depth>18)throw Error('group');const x=sum();if(s[i++]!==b)throw Error('group');depth--;return x;}
+function atom(){if(s[i]==='(')return group('(',')');if(s[i]==='{')return group('{','}');if(s.startsWith('\\frac',i)){i+=5;const a=group('{','}'),b=group('{','}');return node('div',{a,b});}if(s.startsWith('\\sqrt',i)||s.startsWith('sqrt',i)){if(!allowRadical)throw Error('disabled');i+=s[i]==='\\'?5:4;let close=null;if(s[i]==='('||s[i]==='{')close=s[i++]==='('?')':'}';const m=s.slice(i).match(/^\d+/);if(!m)throw Error('root');i+=m[0].length;if(close&&s[i++]!==close)throw Error('root');const f=factorRadical(Number(m[0]));if(!f)throw Error('root');return node('root',{f});}const m=s.slice(i).match(/^(?:\d+(?:\.\d+)?|\.\d+)/);if(!m||m[0].length>20)throw Error('number');i+=m[0].length;return node('num',{raw:m[0]});}
+function unary(){let sign=1;while(s[i]==='-'||s[i]==='+'){if(s[i++]==='-')sign=-sign;}const x=atom();return sign===1?x:node('neg',{x});}
+function term(){let a=unary();while(i<s.length){const c=s[i];if(c==='*'||c==='/'){i++;a=node(c==='*'?'mul':'div',{a,b:unary()});}else if(c==='('||c==='{'||s.startsWith('sqrt',i)||s.startsWith('\\sqrt',i)||s.startsWith('\\frac',i)){a=node('mul',{a,b:unary()});}else break;}return a;}
+function sum(){let a=term();while(s[i]==='+'||s[i]==='-'){const op=s[i++];a=node('sum',{a,b:term(),op});}return a;}
+const tree=sum();if(i!==s.length)throw Error('trailing');return tree;}
+const signed=(x)=>{let sign=1n;while(x.kind==='neg'){sign=-sign;x=x.x;}return {x,sign};};
+const integer=x=>{const v=signed(x);return v.x.kind==='num'&&!v.x.raw.includes('.')?v.sign*BigInt(v.x.raw):null;};
+function terms(x){const z=signed(x);return z.x.kind==='sum'?[...terms(z.x.a),...terms(z.x.b)]:[z.x];}
+function hasRoot(x){return x.kind==='root'||(x.x&&hasRoot(x.x))||(x.a&&hasRoot(x.a))||(x.b&&hasRoot(x.b));}
+// Return a single written term's coefficient and radical signature, not its value.
+// Used only for like-term identity and common-factor inspection.
+function signature(x){const v=signed(x);x=v.x;const sg=v.sign;switch(x.kind){case 'num':return {core:0,n:x.raw.includes('.')?null:sg*BigInt(x.raw),d:1n};case 'root':return {core:x.f.isConstantCore?0:x.f.core,n:sg*x.f.outside,d:1n};case 'mul':{const a=signature(x.a),b=signature(x.b);if(!a||!b||a.core&&b.core)return null;return {core:a.core||b.core,n:a.n===null||b.n===null?null:sg*a.n*b.n,d:a.d*b.d};}case 'div':{const a=signature(x.a),b=integer(x.b);if(!a||b===null||b===0n)return null;return {core:a.core,n:a.n===null?null:sg*a.n,d:a.d*abs(b)};}default:return null;}}
+function analyzeNumericExpression(raw,allowRadical=true){const issues=new Set();let uncertain=false;const result=()=>({status:issues.size?FORMAT_STATUS.REQUIRED:uncertain?FORMAT_STATUS.UNDETERMINED:FORMAT_STATUS.OK,issues:[...issues],hints:[...issues].map(k=>ISSUE_HINTS[k])});try{const tree=parseSyntax(raw,allowRadical);
+function inspect(x){switch(x.kind){case 'num':return;case 'neg':inspect(x.x);return;case 'root':if(x.f.requiresSimplify)issues.add(ISSUE_CODE.SQRT_FACTOR);return;case 'sum':{const ts=terms(x),seen=new Set();for(const t of ts){const v=signature(t);if(!v){uncertain=true;continue;}if(seen.has(v.core))issues.add(ISSUE_CODE.UNMERGED_TERMS);seen.add(v.core);}for(const t of ts)inspect(t);return;}
+case 'mul':{inspect(x.a);inspect(x.b);const a=signature(x.a),b=signature(x.b);if(a&&b&&a.core&&b.core)issues.add(ISSUE_CODE.SQRT_FACTOR);else if(!a||!b)uncertain=true;else if(!a.core&&!b.core)issues.add(ISSUE_CODE.UNMERGED_TERMS);else if(a.n!==null&&b.n!==null&&gcdBig(a.n*b.n,a.d*b.d)>1n)issues.add(ISSUE_CODE.REDUCIBLE_FRAC);return;}
+case 'div':{inspect(x.a);inspect(x.b);if(hasRoot(x.b)){issues.add(ISSUE_CODE.UNRATIONALIZED_DEN);return;}const d=integer(x.b);if(d===null||d===0n){uncertain=true;return;}if(abs(d)===1n)issues.add(ISSUE_CODE.REDUCIBLE_FRAC);const sigs=terms(x.a).map(signature);if(sigs.some(v=>!v||v.n===null||v.d!==1n)){uncertain=true;return;}let g=abs(d);for(const v of sigs)g=gcdBig(g,v.n);if(g>1n)issues.add(ISSUE_CODE.REDUCIBLE_FRAC);return;}}}
+inspect(tree);return result();}catch(_){return {status:FORMAT_STATUS.UNDETERMINED,issues:[],hints:[]};}}
+function checkFormatEntries(entries,allowRadical=true){if(!Array.isArray(entries))return {status:FORMAT_STATUS.UNDETERMINED,issues:[],hints:[]};const issues=new Set();let uncertain=false;for(const e of entries){const r=analyzeNumericExpression(e&&typeof e==='object'?e.value:e,allowRadical);if(r.status===FORMAT_STATUS.UNDETERMINED)uncertain=true;for(const k of r.issues)issues.add(k);}return {status:issues.size?FORMAT_STATUS.REQUIRED:uncertain?FORMAT_STATUS.UNDETERMINED:FORMAT_STATUS.OK,issues:[...issues],hints:[...issues].map(k=>ISSUE_HINTS[k])};}
+return Object.freeze({FORMAT_STATUS,ISSUE_CODE,ISSUE_HINTS,factorRadical,analyzeNumericExpression,checkFormatEntries});});
+
+</script><script>
+(()=>{'use strict';
+const ManatyPracticeV1=(()=>{
+'use strict';
+// Opt-in v1 proposal. Pure state transitions, no storage/network/timer side effects.
+function createSession() {
+  const questions = new Map();
+  let active = null, closed = false, combo = 0, best = 0, elapsedMs = 0;
+  function current(id) {
+    if (closed || id !== active) return null;
+    return questions.get(id);
+  }
+  function begin(id, stage = null) {
+    if (closed) throw new Error('session ended');
+    if (typeof id !== 'string' || !id || questions.has(id)) throw new Error('new question ID required');
+    if (active && !questions.get(active).terminal) questions.get(active).terminal = 'unfinished';
+    questions.set(id, {stage, attempts:0, hint:false, reveal:false, wrong:false, mistakes:0, correct:false, terminal:null});
+    active = id;
+  }
+  function hint(id) { const q=current(id); if(q && !q.terminal) q.hint=true; }
+  function reveal(id) { const q=current(id); if(q && !q.terminal) {q.reveal=true;q.terminal='revealed';} }
+  function answer(id, correct) {
+    if(typeof correct !== 'boolean') throw new TypeError('valid Boolean answer required');
+    const q=current(id); if(!q || q.terminal) return false;
+    q.attempts++;
+    if(!correct) {q.wrong=true;q.mistakes++;combo=0;return true;}
+    q.correct=true;q.terminal='correct';
+    if(!q.hint && !q.wrong) {combo++;best=Math.max(best,combo);}
+    return true;
+  }
+  function skip(id) {const q=current(id);if(q && !q.terminal)q.terminal='skipped';}
+  function addVisibleTime(ms) {
+    if(!Number.isFinite(ms)||ms<0)throw new RangeError('nonnegative elapsed time required');
+    if(!closed && active)elapsedMs+=ms;
+  }
+  function end() {if(!closed){if(active&&!questions.get(active).terminal)questions.get(active).terminal='unfinished';closed=true;}return snapshot();}
+  function snapshot() {
+    const rows=[...questions].map(([id,q])=>({id,...q}));
+    const attempted=rows.filter(q=>q.attempts || q.reveal || q.terminal==='skipped');
+    const self=rows.filter(q=>q.correct&&!q.hint&&!q.wrong).length;
+    const assisted=rows.filter(q=>q.correct&&q.hint&&!q.wrong).length;
+    const retry=rows.filter(q=>q.correct&&q.wrong).length;
+    return {rulesVersion:1,closed,problems:attempted.length,selfCorrect:self,hintCorrect:assisted,retryCorrect:retry,
+      incorrect:rows.filter(q=>q.wrong).length, wrongAttempts:rows.reduce((sum,q)=>sum+q.mistakes,0),answersViewed:rows.filter(q=>q.reveal).length,
+      hintsUsed:rows.filter(q=>q.hint).length,skipped:rows.filter(q=>q.terminal==='skipped').length,
+      unfinished:rows.filter(q=>q.terminal==='unfinished').length,
+      rate:attempted.length?(self+assisted+retry)/attempted.length:null,
+      selfRate:attempted.length?self/attempted.length:null,combo,bestCombo:best,elapsedMs,questions:rows};
+  }
+  return Object.freeze({begin,hint,reveal,answer,skip,addVisibleTime,end,snapshot});
+}
+// The caller decides visibility and pause policy; only the monotonic clock measures duration.
+function createVisibleTimer(now, addTime, initiallyRunning) {
+  let previous = now();
+  let running = initiallyRunning;
+  function checkpoint() {
+    const current = now();
+    if (running) addTime(Math.max(0, current - previous));
+    previous = current;
+  }
+  return Object.freeze({
+    checkpoint,
+    setRunning(value) {
+      checkpoint();
+      running = Boolean(value);
+    }
+  });
+}
+const practiceSession = Object.freeze({createSession, createVisibleTimer});
+return practiceSession;
+
+})();
+const $=id=>document.getElementById(id), E=InequalityAdvanced, Input=InequalityInput, esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function math(s){let i=0;function group(){if(s[i]!=='{')throw Error('bad math group');i++;const t=read(true);i++;return t;}function read(stop=false){let out='',prev='start';while(i<s.length&&!(stop&&s[i]==='}')){if(s.startsWith('\\frac',i)){i+=5;const a=group(),b=group();out+='<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';prev='ord';continue;}if(s.startsWith('\\sqrt',i)){i+=5;out+='<span class="root"><span>√</span><span>'+group()+'</span></span>';prev='ord';continue;}let c=s[i++];if(/[<>=≦≧≠□]/.test(c)){out+='<span class="rel">'+esc(c)+'</span>';prev='rel';}else if(/[+−×÷±]/.test(c)){const cls=['start','rel','open','bin'].includes(prev)?'unary':'bin';out+='<span class="'+cls+'">'+c+'</span>';prev='bin';}else{out+=/[a-z]/.test(c)?'<i>'+c+'</i>':esc(c);prev=c==='('?'open':'ord';}}return out;}return '<span class="math">'+read()+'</span>';}
+const hasJapanese=s=>/[\u3040-\u30ff\u3400-\u9fff]/.test(s), line=s=>hasJapanese(s)?'<div class="sentence">'+s.split(/(\\sqrt\{\d+\})/g).map(t=>t.startsWith('\\sqrt')?math(t):esc(t)).join('')+'</div>':math(s);
+let answerMode='choice',direct=null,graph=null,focused=null;let high=false,selected=new Set(E.topics.filter(([k])=>k!=='radical').map(([k])=>k)),q=null,n=0,session=null,wrong=false,hinted=false,done=false,active=false;
+function settings(){setGraphStageClass(false);graph=null;direct=null;if(active&&session)session.end(); $('settings').classList.remove('hidden');$('practice').classList.add('hidden');active=false;if(session)stats();renderTopics();}
+function renderTopics(){ $('middle').setAttribute('aria-pressed',!high);$('high').setAttribute('aria-pressed',high);$('topics').replaceChildren();for(const [k,name] of E.topics){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=k;c.disabled=k==='radical'&&!high;c.checked=selected.has(k)&&!c.disabled;c.onchange=()=>{if(c.checked)selected.add(k);else selected.delete(k);};l.append(c,document.createTextNode(name));$('topics').append(l);}}
+for(const b of $('answerModes').children)b.onclick=()=>{answerMode=b.dataset.mode;for(const x of $('answerModes').children)x.setAttribute('aria-pressed',x===b);};
+$('middle').onclick=()=>{high=false;selected.delete('radical');renderTopics();};$('high').onclick=()=>{high=true;selected.add('radical');renderTopics();};$('toggleAll').onclick=()=>{const ids=E.topics.map(x=>x[0]).filter(k=>high||k!=='radical');selected=new Set(ids.every(k=>selected.has(k))?[]:ids);renderTopics();};
+function setGraphStageClass(isGraph){document.body.classList.toggle('graph-stage',Boolean(isGraph));}
+function stats(){const r=session.snapshot();$('combo').textContent='COMBO '+r.combo;$('rate').textContent='自力 '+(r.selfRate===null?'—':Math.round(r.selfRate*100)+'%');$('best').textContent='最高 '+r.bestCombo;$('progressBadge').textContent=(active?'問題 '+n+' ／ 完了 ':'終了 ／ 完了 ')+(r.selfCorrect+r.hintCorrect+r.retryCorrect)+'問';}
+$('theme').onclick=()=>{const fun=document.body.classList.toggle('fun');$('theme').textContent=fun?'FUN':'SIMPLE';$('theme').setAttribute('aria-pressed',String(fun));};
+function message(t,bad=false,kind='normal'){const el=$('status');el.textContent=t;el.classList.toggle('bad',bad&&kind!=='format');el.classList.toggle('format-notice',kind==='format');}
+function nonIncorrectNotice(outcome){
+  if (outcome === Input.OUTCOME.LIMIT_EXCEEDED) {
+    return '計算量・桁数の上限を超えたため判定を保留しました（誤答にはなりません）。別の表し方を試してください。';
+  }
+  if (outcome === Input.OUTCOME.UNSUPPORTED) {
+    return '現在の設定では扱えない形式が含まれています（誤答にはなりません）。';
+  }
+  return '入力形式を確認してください。分母は0にできません（誤答にはなりません）。';
+}
+function draw(ranges){const svg=$('numberline');svg.setAttribute('viewBox','0 0 640 150');svg.replaceChildren();svg.classList.remove('hidden');const S=(t,a={},v)=>{let e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const [k,x] of Object.entries(a))e.setAttribute(k,x);if(v!==undefined)e.textContent=v;svg.append(e);return e;};const ends=ranges.flatMap(i=>[i.l,i.u]).filter(Boolean),max=Math.max(4,...ends.map(e=>Math.abs(e.v)*1.3)),X=x=>320+x/max*285,y=87,top=30,col='var(--nl-accent)';const path=(d,stroke,w=2)=>S('path',{d,stroke,'stroke-width':w,fill:'none','stroke-linejoin':'round'});path('M20 87 H620 M611 81 L620 87 L611 93','var(--nl-line)');S('text',{x:320,y:111,'text-anchor':'middle'},'0');path('M320 82 V92','var(--nl-line)',1);S('text',{x:628,y:107,class:'axis-label'},'x');
+ if(!ranges.length){S('text',{x:320,y:45,'text-anchor':'middle'},'解なし');return;}
+ for(const i of ranges){let a=i.l?X(i.l.v):23,b=i.u?X(i.u.v):615;if(i.l&&i.u){const cmp=Input.compareBoundExact(i.l,i.u,true);if(cmp==='gt'||(cmp==='eq'&&!(i.lc&&i.uc)))continue;if(cmp!=='lt'&&cmp!=='eq'){S('text',{x:320,y:45,'text-anchor':'middle'},'数直線の表示を保留しました');return;}if(cmp==='eq'){S('circle',{cx:a,cy:y,r:5,fill:col});continue;}}const sl=i.l&&!i.lc?Math.min(16,(b-a)/3):0,sr=i.u&&!i.uc?Math.min(16,(b-a)/3):0;path((i.l?'M'+a+' '+y+' L'+(a+sl)+' '+top:'M'+a+' '+top)+' H'+(b-sr)+(i.u?' L'+b+' '+y:''),col,4);for(const [v,c] of [[i.l,i.lc],[i.u,i.uc]])if(v)S('circle',{cx:X(v.v),cy:y,r:5,stroke:col,'stroke-width':2.5,fill:c?col:'var(--nl-open-fill)'});}
+ for(const e of ends.filter((v,i,a)=>a.findIndex(x=>x===v||Input.compareBoundExact(x,v,true)==='eq')===i)){if(Input.compareBoundExact(e,{rat:{n:0n,d:1n}},true)==='eq')continue;const x=X(e.v);path('M'+x+' 92 V99','var(--nl-line)',1);const fo=S('foreignObject',{x:x-80,y:100,width:160,height:48});const div=document.createElement('div');div.style.cssText='text-align:center;color:var(--nl-line);font-size:14px;line-height:1.1';div.innerHTML=math(e.t);div.querySelector('.math').style.fontSize='16px';fo.append(div);}
+}
+const shapes=[['left','x<□','左側'],['right','x>□','右側'],['inside','□<x<□','内側'],['outside','x<□，□<x','外側'],['point','x=□','1点'],['points','x=□，□','2点'],['all','すべての実数',''],['empty','解なし','']];
+const defs={left:['left'],right:['right'],inside:['right','left'],outside:['left','right'],point:['point'],points:['point','point'],all:[],empty:[]};
+function mk(parent,html,fn,id){const b=document.createElement('button');b.type='button';b.innerHTML=html;if(id)b.id=id;b.onclick=fn;parent.append(b);return b;}
+function block(parent,cls){const d=document.createElement('div');d.className=cls;parent.append(d);return d;}
+function failure(t){wrong=true;session.answer(String(n),false);message(t,true);stats();}
+function setHeading(s){$('answerTitle').textContent=s;}
+function numericInput(parent,value,fn,label){const i=document.createElement('input');i.type='text';i.inputMode='none';i.autocomplete='off';i.spellcheck=false;i.maxLength=100;i.placeholder='□';i.value=value;i.setAttribute('aria-label',label);i.onfocus=()=>focused=i;i.onclick=()=>focused=i;i.oninput=()=>fn(i.value);i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submitDirect();}};parent.append(i);return i;}
+function makePad(parent){const row=block(parent,'input-pad');const radical=high&&q.type==='radical';const keys=['7','8','9','⌫','4','5','6','−','1','2','3','/','0','.','(',')','C',...(radical?['√','+','×']:[])];for(const key of keys){const b=mk(row,esc(key),()=>{if(!focused||!focused.isConnected||done||!active)return;let i=focused,start=i.selectionStart??i.value.length,end=i.selectionEnd??start;let v=i.value,ins=key==='√'?'sqrt(':key==='−'?'-':key==='×'?'*':key;if(key==='C'){v='';start=0;}else if(key==='⌫'){if(start===end)start=Math.max(0,start-1);v=v.slice(0,start)+v.slice(end);}else{v=v.slice(0,start)+ins+v.slice(end);start+=ins.length;}i.value=v.slice(0,100);i.dispatchEvent(new Event('input'));i.focus();i.setSelectionRange(start,start);});if(['C','⌫','√'].includes(key))b.classList.add('edit');}}
+function chooseShape(k){direct.kind=k;direct.entries=defs[k].map(dir=>({value:'',closed:dir==='point',dir}));renderDirect();}
+function renderDirect(){const area=$('inputArea');area.replaceChildren();area.classList.remove('hidden');setHeading('自分で答えを入力しよう');focused=null;
+ if(q.answer.ranges){const grid=block(area,'shape-grid'+(direct.kind?' shape-selected':''));for(const [k,template,label] of shapes){const b=mk(grid,(hasJapanese(template)?esc(template):math(template))+(label?'<div>'+label+'</div>':''),()=>chooseShape(k));b.dataset.shape=k;b.setAttribute('aria-pressed',k===direct.kind);}
+  if(direct.kind){const change=mk(grid,'解の形を変更',()=>{grid.classList.remove('shape-selected');change.classList.add('hidden');});change.className='change-shape';}
+  if(!direct.kind){const p=block(area,'input-explain');p.textContent='解の形を選び、端の値と等号の有無を入力しよう。';return;}
+  const list=block(area,'entry-list');direct.entries.forEach((e,i)=>{const row=block(list,'entry-row'),l=document.createElement('label');l.textContent=direct.entries.length===1?'端の値':i===0?'左の値':'右の値';row.append(l);const inp=numericInput(l,e.value,v=>e.value=v,'端の値 '+(i+1));if(!focused)focused=inp;if(e.dir!=='point'){const group=block(row,'rel-options');for(const c of [false,true]){const symbol=e.dir==='left'||direct.kind==='inside'||direct.kind==='outside'?(c?'≦':'<'):(c?'≧':'>');const b=mk(group,math(symbol),()=>{e.closed=c;for(const x of group.children)x.setAttribute('aria-pressed',x===b);});b.dataset.closed=String(c);b.setAttribute('aria-pressed',e.closed===c);b.setAttribute('aria-label',c?'端の値を含む':'端の値を含まない');}}});
+  if(direct.entries.length){const p=block(area,'input-explain');p.textContent=high&&q.type==='radical'?'分数は 2/3、根号は sqrt(3) のように入力。かっこも使えます。':'整数・小数・分数（例：2/3）で入力できます。';const tip=block(area,'input-explain format-rule');tip.textContent=high&&q.type==='radical'?'解答上の注意：根号の中はできる限り小さい自然数にし、分母は有理化すること。分数は約分し、同類項はまとめること。':'分数は約分し、同類項はまとめること。';makePad(area);}
+ }else if(q.type==='property'){const row=block(area,'rel-options');for(const r of ['<','>','≦','≧']){const b=mk(row,math(r),()=>{direct.value=r;for(const x of row.children)x.setAttribute('aria-pressed',x===b);});b.dataset.rel=r;b.setAttribute('aria-pressed',direct.value===r);}}
+ else{const i=numericInput(area,direct.value,v=>direct.value=v,'答えの整数');i.className='single-entry';focused=i;makePad(area);}
+ const check=mk(area,'答え合わせ',submitDirect,'checkDirect');check.className='primary check-answer';
+}
+function formatReady(entries,radicals){
+  const F=globalThis.InequalityFormat;
+  if(!entries.length)return true;
+  if(!F||typeof F.checkFormatEntries!=='function'){message('解答形式の確認機能を読み込めませんでした。再読み込みしてください（成績は変更しません）。',false,'format');return false;}
+  let res;try{res=F.checkFormatEntries(entries,radicals);}catch(_){message('解答形式の確認を保留しました（誤答にはなりません）。',false,'format');return false;}
+  if(res.status===F.FORMAT_STATUS.OK)return true;
+  if(res.status===F.FORMAT_STATUS.REQUIRED){message('値は合っています。'+res.hints.join(' ')+'（コンボ維持）',false,'format');return false;}
+  message('値は合っています。'+(radicals?'整数・分数・簡単にした根号の形':'整数・小数・既約分数')+'で入力しよう（コンボ維持）。',false,'format');return false;
+}
+function submitDirect(){
+  if(!active||done||graph||!direct)return;
+  const radicals=high&&q.type==='radical';
+  if(q.answer.ranges){
+    if(!direct.kind){message('先に解の形を選ぼう。',true);return;}
+    if(direct.entries.some(e=>!String(e.value??'').trim())){message('端の値を正しく入力しよう。分母は0にできません。',true);return;}
+    const res=Input.checkOutcomeSet(q.answer.ranges,direct.kind,direct.entries,radicals);
+    if(res.outcome===Input.OUTCOME.CORRECT){
+      if(!formatReady(direct.entries,radicals))return;
+      if(answerMode==='graph'){startGraph();return;}
+      finish();
+      return;
+    }
+    if(res.outcome===Input.OUTCOME.INCORRECT){
+      failure('解の形、不等号の向き、端の値を確認しよう。');
+      return;
+    }
+    message(nonIncorrectNotice(res.outcome),true);
+    return;
+  }
+  if(q.type==='property'){
+    if(!direct.value){message('不等号を選ぼう。',true);return;}
+    if(direct.value!==q.answer.text){failure('不等号の向きを確認しよう。');return;}
+    finish();
+    return;
+  }
+  if(!String(direct.value??'').trim()){message('答えを入力しよう。',true);return;}
+  const expectedText=q.answer.text.replace(/ 個$/,'');
+  const res=Input.checkOutcome(direct.value,expectedText,{allowRadical:false});
+  if(res.outcome===Input.OUTCOME.CORRECT){
+    if(!formatReady([{value:direct.value}],false))return;
+    finish();
+    return;
+  }
+  if(res.outcome===Input.OUTCOME.INCORRECT){
+    failure('答えを確認しよう。');
+    return;
+  }
+  message(nonIncorrectNotice(res.outcome),true);
+}
+function graphTicks(ends){
+  const vals=[], boundEnds=[];
+  for(const e of ends){
+    const b=e.v;
+    if(!b || !Number.isFinite(b.v)) return {error:Input.OUTCOME.UNSUPPORTED};
+    let matched=null;
+    for(const tick of vals){
+      const cmp=Input.compareBoundExact(tick,b,true);
+      if(cmp==='eq'){matched=tick;break;}
+      if(cmp!=='lt'&&cmp!=='gt') return {error:cmp};
+    }
+    if(!matched){
+      const cmp=Input.compareBoundExact(b,b,true);
+      if(cmp!=='eq') return {error:cmp};
+      matched={v:b.v,t:b.t,rat:b.rat,id:'end-'+(vals.length+1)};
+      vals.push(matched);
+    }
+    boundEnds.push({...e,targetTickId:matched.id});
+  }
+  const limit=Math.max(3,...vals.map(v=>Math.abs(v.v)));
+  const step=Math.max(1,Math.ceil(limit/3));
+  if(!Number.isSafeInteger(2*step)) return {error:Input.OUTCOME.UNSUPPORTED};
+  for(const n of [-2*step,-step,0,step,2*step]){
+    const tick={v:n,t:String(n).replace('-','−'),rat:{n:BigInt(n),d:1n},id:'tick-'+n};
+    let skip=false;
+    for(const other of vals){
+      const cmp=Input.compareBoundExact(other,tick,true);
+      if(cmp==='eq'||(cmp!=='lt'&&cmp!=='gt')){skip=true;break;}
+    }
+    if(!skip) vals.push(tick);
+  }
+  // 厳密な順序が確定した目盛りだけを表示する。
+  const sorted=[];
+  for(const tick of vals){
+    let i=0;
+    while(i<sorted.length){
+      const cmp=Input.compareBoundExact(tick,sorted[i],true);
+      if(cmp==='lt') break;
+      if(cmp!=='gt') return {error:cmp==='eq'?Input.OUTCOME.INTERNAL_ERROR:cmp};
+      i++;
+    }
+    sorted.splice(i,0,tick);
+  }
+  return {ticks:sorted,ends:boundEnds};
+}
+function startGraph(){
+  const s=Input.spec(q.answer.ranges);
+  if(s.kind==='unsupported'){
+    message(nonIncorrectNotice(Input.OUTCOME.UNSUPPORTED),true);return;
+  }
+  const built=graphTicks(s.ends);
+  if(built.error){message(nonIncorrectNotice(built.error),true);return;}
+  graph={...s,ends:built.ends,index:0,step:0,placed:[],ticks:built.ticks};
+  $('inputArea').classList.add('hidden');
+  $('choices').classList.add('hidden');
+  $('graphArea').classList.remove('hidden');
+  setHeading('数直線を完成させよう');
+  message('式は正解！ 続いて数直線を描こう（数直線完了後に記録が確定します）。');
+  renderGraph();
+  setGraphStageClass(true);
+}
+function graphWrong(t){failure(t);}
+function graphMark(c){const e=graph.ends[graph.index];if(c!==e.closed)return graphWrong('端の値を含むか考えよう。');graph.step=1;graph.mark=c;renderGraph();message('丸を置く位置を選ぼう。');}
+function matchesTickExact(tickItem,targetEnd){
+  if(!tickItem||!targetEnd||!targetEnd.v) return Input.OUTCOME.INTERNAL_ERROR;
+  const cmp=Input.compareBoundExact(tickItem,targetEnd.v,true);
+  if(cmp==='eq') return Input.OUTCOME.CORRECT;
+  if(cmp==='lt'||cmp==='gt') return Input.OUTCOME.INCORRECT;
+  return cmp;
+}
+function graphPosition(t){
+  if(!active||done||!graph||graph.step!==1) return;
+  const tick=graph.ticks.find(item=>item===t);
+  const e=graph.ends[graph.index];
+  const outcome=matchesTickExact(tick,e);
+  if(outcome===Input.OUTCOME.INCORRECT) return graphWrong('端の値の位置を確認しよう。');
+  if(outcome!==Input.OUTCOME.CORRECT){message(nonIncorrectNotice(outcome),true);return;}
+  graph.placed.push({...e,dir:null});
+  if(e.dir==='point'){graphNext();return;}
+  graph.step=2;renderGraph();message('解の範囲の向きを選ぼう。');
+}
+function graphDirection(d){const e=graph.ends[graph.index];if(d!==e.dir)return graphWrong('解の範囲の向きを考えよう。');graph.placed[graph.placed.length-1].dir=d;graphNext();}
+function graphNext(){graph.index++;graph.step=0;if(graph.index===graph.ends.length){finish();return;}renderGraph();message('次の端の値について考えよう。');}
+function drawBuild(final=false){const svg=$('numberline');svg.setAttribute('viewBox','0 0 640 165');svg.replaceChildren();svg.classList.remove('hidden');svg.classList.toggle('graph-active',!final&&graph.step===1);const S=(tag,attrs={},txt)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;svg.append(e);return e;};const max=Math.max(4,...graph.ticks.map(e=>Math.abs(e.v)*1.2)),X=n=>320+n/max*260,y=83,top=24,col='var(--nl-accent)';const path=(d,c,w=2)=>S('path',{d,stroke:c,'stroke-width':w,fill:'none','stroke-linejoin':'round'});path('M20 83 H620 M611 77 L620 83 L611 89','var(--nl-line)');S('text',{x:630,y:108,class:'axis-label'},'x');
+ let last=-1000,lane=0;for(const t of graph.ticks){const x=X(t.v);path('M'+x+' 78 V89','var(--nl-line)',1.4);lane=x-last<60?1-lane:0;last=x;const fo=S('foreignObject',{x:x-53,y:93+lane*25,width:106,height:37});const div=document.createElement('div');div.style.cssText='text-align:center;color:var(--nl-line);line-height:1';div.innerHTML=math(t.t);div.querySelector('.math').style.fontSize='14px';fo.append(div);if(!final&&graph.step===1){const hit=S('rect',{x:x-9,y:66,width:18,height:32,fill:'transparent',tabindex:'0',role:'button','aria-label':t.t,'data-tick-id':t.id||''});hit.addEventListener('click',()=>graphPosition(t));hit.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();graphPosition(t);}});}}
+ const point=(x,c)=>S('circle',{cx:x,cy:y,r:5.5,stroke:col,'stroke-width':2.5,fill:c?col:'var(--nl-open-fill)'});
+ if(final){if(graph.kind==='empty'){S('text',{x:320,y:45,'text-anchor':'middle'},'解なし');return;}for(const i of q.answer.ranges){const a=i.l?X(i.l.v):23,b=i.u?X(i.u.v):615;if(i.l&&i.u){const cmp=Input.compareBoundExact(i.l,i.u,true);if(cmp==='gt'||(cmp==='eq'&&!(i.lc&&i.uc)))continue;if(cmp!=='lt'&&cmp!=='eq'){S('text',{x:320,y:45,'text-anchor':'middle'},'数直線の表示を保留しました');return;}if(cmp==='eq'){point(a,true);continue;}}const sl=i.l&&!i.lc?Math.min(17,(b-a)/3):0,sr=i.u&&!i.uc?Math.min(17,(b-a)/3):0;path((i.l?'M'+a+' '+y+' L'+(a+sl)+' '+top:'M'+a+' '+top)+' H'+(b-sr)+(i.u?' L'+b+' '+y:''),col,4);if(i.l)point(a,i.lc);if(i.u)point(b,i.uc);}return;}
+ for(const [i,e] of graph.placed.entries()){const x=X(e.v.v),h=top+i*18;if(e.dir==='left'||e.dir==='right'){const d=e.closed?0:e.dir==='right'?17:-17;path('M'+x+' '+y+' L'+(x+d)+' '+h+' H'+(e.dir==='right'?615:23),col,3.5);}point(x,e.closed);}
+}
+function renderGraph(){const area=$('graphArea');area.replaceChildren();drawBuild();if(!graph.ends.length){const p=block(area,'graph-progress');p.textContent='数直線で表す範囲を選ぼう';const row=block(area,'graph-actions');for(const k of ['all','empty'])mk(row,k==='all'?'すべての実数':'解なし',()=>k===graph.kind?finish():graphWrong('解の範囲を確認しよう。'));return;}
+ const solution=block(area,'input-explain');solution.innerHTML='入力した解： '+math(q.answer.text);const e=graph.ends[graph.index],p=block(area,'graph-progress');p.textContent='端 '+(graph.index+1)+' / '+graph.ends.length+' '+['丸の種類','位置','範囲の向き'][graph.step];const row=block(area,'graph-actions'+(graph.step===1?' tick-choices':''));
+ if(graph.step===0){for(const c of [false,true]){const b=mk(row,'<svg viewBox="0 0 110 45"><circle cx="55" cy="22" r="11" stroke="currentColor" stroke-width="3" fill="'+(c?'currentColor':'white')+'"/></svg>'+(c?'黒丸':'白丸'),()=>graphMark(c));b.dataset.mark=String(c);}}
+ else if(graph.step===1){for(const [i,t] of graph.ticks.entries()){const b=mk(row,math(t.t),()=>graphPosition(t));b.dataset.tick=String(i);b.dataset.tickId=t.id;}}
+ else{for(const d of ['left','right']){const k=graph.mark?55:d==='right'?69:41;const b=mk(row,'<svg viewBox="0 0 110 45"><path d="M5 37 H105" stroke="currentColor" opacity=".4"/><path d="M55 37 L'+k+' 9 H'+(d==='right'?104:6)+'" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="55" cy="37" r="4" stroke="currentColor" stroke-width="2" fill="'+(graph.mark?'currentColor':'white')+'"/></svg>'+(d==='left'?'左側':'右側'),()=>graphDirection(d));b.dataset.dir=d;}}
+}
+function newQuestion(){setGraphStageClass(false);const pool=[...selected].filter(k=>high||k!=='radical');if(!pool.length)return settings();q=E.make(pool[Math.floor(Math.random()*pool.length)]);n++;session.begin(String(n),q.type);wrong=false;hinted=false;done=false;direct=null;graph=null;focused=null;$('inputArea').classList.add('hidden');$('graphArea').classList.add('hidden');$('choices').classList.remove('hidden');$('numberline').classList.remove('graph-active');setHeading('答えを選ぼう');$('number').textContent='問題 '+n;$('topicName').textContent=E.topics.find(t=>t[0]===q.type)[1];let p=q.prompt;$('problem').innerHTML=Array.isArray(p)?q.type==='system'?'<div class="system"><span class="brace">{</span><div>'+p.map(line).join('')+'</div></div>':p.map(line).join(''):line(p);$('steps').replaceChildren();$('numberline').classList.add('hidden');$('choices').replaceChildren();$('next').classList.add('hidden');$('hint').disabled=false;$('end').textContent='終了';message('紙とペンで解いてみよう。');if(answerMode!=='choice'&&q.type!=='word'){direct={kind:null,entries:[],value:''};$('choices').classList.add('hidden');renderDirect();stats();return;}for(const a of q.options){let b=document.createElement('button');b.innerHTML=line(a.text);b.onclick=()=>answer(a,b);$('choices').append(b);}stats();}
+function answer(a,b){if(done||!active)return;if(a.text!==q.answer.text){b.classList.add('bad');failure('もう一度、式変形や範囲を確認しよう。');return;}b.classList.add('good');finish();}
+function finish(){if(done||!active)return;setGraphStageClass(false);done=true;session.answer(String(n),true);for(const x of $('choices').children)x.disabled=true;$('inputArea').classList.add('hidden');$('graphArea').classList.add('hidden');$('steps').innerHTML=q.steps.map(s=>'<div class="step">'+line(s)+'</div>').join('');if(q.answer.ranges){if(graph)drawBuild(true);else draw(q.answer.ranges);}$('next').classList.remove('hidden');$('hint').disabled=true;message(wrong?'再挑戦で正解！':'正解！');stats();}
+$('hint').onclick=()=>{if(done||!active)return;hinted=true;session.hint(String(n));if(graph){message(graph.step===0?'等号があれば黒丸、なければ白丸。':graph.step===1?'答えの端の値と同じ位置を選ぼう。':'大きい数は右、小さい数は左。');}else{const t=q.steps[0];$('steps').innerHTML='<div class="step">'+line(t)+'</div>';message('最初の考え方を確認しよう。');}stats();};$('next').onclick=()=>{if(done&&active)newQuestion();};$('settingsBack').onclick=settings;$('end').onclick=()=>{if(!active){settings();return;}setGraphStageClass(false);active=false;$('inputArea').classList.add('hidden');$('graphArea').classList.add('hidden');$('numberline').classList.remove('graph-active');for(const x of $('choices').children)x.disabled=true;$('next').classList.add('hidden');$('hint').disabled=true;const r=session.end();message('終了：'+r.problems+'問 ／ 正解 '+(r.selfCorrect+r.retryCorrect+r.hintCorrect)+'問 ／ 自力 '+r.selfCorrect+'問 ／ 最高 '+r.bestCombo+'コンボ');stats();$('end').textContent='設定に戻る';};
+$('begin').onclick=()=>{if(![...selected].some(k=>high||k!=='radical')){$('settingNote').textContent='出題範囲を1つ以上選んでください。';return;}n=0;session=ManatyPracticeV1.createSession();active=true;$('settings').classList.add('hidden');$('practice').classList.remove('hidden');newQuestion();};renderTopics();
+})();</script></body></html>
+
