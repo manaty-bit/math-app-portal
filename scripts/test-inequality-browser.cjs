@@ -44,7 +44,14 @@ const path=require('node:path');
   assert.equal(await page.locator('#calcInput').inputValue(),amount);
   assert.equal(await page.locator('#opRow button[aria-pressed=true] .op-value').textContent(),amount);
   await page.locator('#applyNumber').click();
-  if(relation)await page.locator('#relationRow').getByRole('button',{name:relation,exact:true}).click();
+  if(relation){
+   if(viewport.width<=760||(viewport.height<=500&&viewport.width<=1024)){
+    assert.equal(await page.locator('#keypad').isVisible(),false);
+    assert.equal(await page.locator('#opRow').isVisible(),false);
+    assert.equal(await page.locator('#relationPanel').isVisible(),true);
+   }
+   await page.locator('#relationRow').getByRole('button',{name:relation,exact:true}).click();
+  }
  };
  const runStage=async(stage,expected,actions,answer)=>{
   await page.locator('#s'+stage).click();
@@ -154,6 +161,65 @@ const path=require('node:path');
  await page.locator('#middle').click();
  assert.equal(await page.locator('#topics input[value="radical"]').isDisabled(),true);
  assert.equal(await page.locator('#topics input[value="radical"]').isChecked(),false);
+ // Direct and graph mode: use fixed mathematical examples, not the generator's answer key.
+ await page.locator('#high').click();
+ await page.evaluate(()=>{const old=InequalityAdvanced.make;InequalityAdvanced.make=t=>{const q=old(t);if(t==='chain'){q.prompt='1<x≦3';q.answer={text:'1<x≦3',ranges:[{l:{v:1,t:'1'},u:{v:3,t:'3'},lc:false,uc:true}]};q.steps=['1<x≦3'];}if(t==='radical'){q.prompt='\\sqrt{2}x>4';q.answer={text:'x>2\\sqrt{2}',ranges:[{l:{v:2*Math.sqrt(2),t:'2\\sqrt{2}'},u:null,lc:false,uc:false}]};q.steps=['x>2\\sqrt{2}'];}return q;};});
+ async function onlyTopic(type){for(const input of await page.locator('#topics input').all()){if(await input.getAttribute('value')===type)await input.check();else await input.uncheck();}}
+ await onlyTopic('radical');
+ await page.locator('#answerModes [data-mode="direct"]').click();
+ await page.locator('#begin').click();
+ await page.locator('[data-shape="right"]').click();
+ assert.equal(await page.locator('#inputArea input.active-input').count(),1);
+ if(viewport.width<=760||(viewport.height<=500&&viewport.width<=1024)){
+  assert.equal(await page.locator('.shape-grid').isVisible(),false);
+  await page.locator('.shape-change').click();
+  assert.equal(await page.locator('.shape-grid').isVisible(),true);
+  await page.locator('[data-shape="right"]').click();
+  assert.equal(await page.locator('.shape-grid').isVisible(),false);
+ }
+ await page.locator('#inputArea input').fill('4/sqrt(2)');
+ await page.locator('#checkDirect').click();
+ assert.match(await page.locator('#status').textContent(),/正解/);
+ assert.match(await page.locator('#combo').textContent(),/COMBO 1/);
+ await page.locator('#settingsBack').click();
+ await page.locator('#middle').click();
+ await onlyTopic('chain');
+ await page.locator('#answerModes [data-mode="graph"]').click();
+ await page.locator('#begin').click();
+ await page.locator('[data-shape="inside"]').click();
+ await page.locator('#inputArea input').nth(0).fill('2/2');
+ await page.locator('#inputArea input').nth(1).fill('3.0');
+ await page.locator('#inputArea [data-closed="true"]').nth(1).click();
+ await page.locator('#checkDirect').click();
+ assert.equal(await page.locator('#graphArea').isVisible(),true);
+ assert.match(await page.locator('#combo').textContent(),/COMBO 0/);
+ await page.locator('[data-mark="false"]').click();
+ await page.locator('#graphArea [data-tick]').filter({hasText:/^1$/}).click();
+ await page.locator('[data-dir="right"]').click();
+ await page.locator('[data-mark="true"]').click();
+ await page.locator('#graphArea [data-tick]').filter({hasText:/^3$/}).click();
+ await page.locator('[data-dir="left"]').click();
+ assert.match(await page.locator('#combo').textContent(),/COMBO 1/);
+ assert.equal(await page.locator('#numberline circle').count(),2);
+ assert.equal(await page.locator('#graphArea').isVisible(),false);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ // Ending during graph-position selection must invalidate even a retained SVG click handler.
+ await page.locator('#next').click();
+ await page.locator('[data-shape="inside"]').click();
+ await page.locator('#inputArea input').nth(0).fill('1');
+ await page.locator('#inputArea input').nth(1).fill('3');
+ await page.locator('#inputArea [data-closed="true"]').nth(1).click();
+ await page.locator('#checkDirect').click();
+ await page.locator('[data-mark="false"]').click();
+ const stale=await page.locator('#numberline [role="button"][aria-label="1"]').elementHandle();
+ assert.ok(stale);
+ await page.locator('#end').click();
+ const ended=await page.locator('#status').textContent();
+ assert.match(ended,/終了：1問/);
+ assert.equal(await page.locator('#numberline [role="button"]').count(),0);
+ await stale.evaluate(el=>el.dispatchEvent(new MouseEvent('click',{bubbles:true})));
+ assert.equal(await page.locator('#status').textContent(),ended);
+ assert.equal(await page.locator('#graphArea').isVisible(),false);
  assert.deepEqual(errors,[]);
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.close();
