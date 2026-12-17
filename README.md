@@ -1,5 +1,8 @@
 # MANATY LAB
 
+**数学の学びに、新たな選択肢を！**
+
+教材の改修は [開発共通仕様](docs/standards.md) と [ML-DESIGN v1](docs/design-system.md) を参照し、1教材ずつ検証・承認する。共通の色・UI・3言語対応を目標にし、教材固有の数学的な動きと学習価値を維持する。
 **数学の学びに、新しい選択肢を。**
 New possibilities for learning math.
 
