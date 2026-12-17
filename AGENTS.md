@@ -18,3 +18,4 @@
 - 認定・賞状を実装する前に [課題達成認定書 v1](docs/achievement-certificates.md) を参照する。認定条件の変更と既存教材への採用は教材ごとにレビューする。
 
 - [演習エンジン適合台帳](docs/qa/phase5-practice-inventory.md)で採点単位と既存仕様を照合する。接続先を版で固定し、候補と公開版を区別する。
+- 証明教材の [採点単位](docs/exercise-results.md#証明教材の採点単位) と [回帰項目](docs/qa/checklist.md#証明教材の回帰) を参照する。

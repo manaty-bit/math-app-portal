@@ -105,6 +105,7 @@ const type={'.css':'text/css','.html':'text/html','.js':'text/javascript','.svg'
    assert.deepEqual([s.problems,s.selfCorrect,s.hintCorrect,s.retryCorrect,s.answersViewed,s.wrongAttempts,s.rate,s.selfRate],[6,3,1,1,1,1,5/6,3/6]);
    assert.equal(await p.evaluate(()=>statFixture.cases()),1);
    await p.locator('#endPractice').click();
+   assert.equal(await p.locator('.eyebrow').first().textContent(),'STAT LAB / 2.1 β');
    assert.match(await p.locator('#metrics').textContent(),/最終正答率83%.*自力正答率50%.*完了した大問1/s);
    assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('stat-lab-study-v1-before-v2'))),{'quick:prob':{n:7,c:5,miss:2}});
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));

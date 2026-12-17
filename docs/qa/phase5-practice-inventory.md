@@ -10,25 +10,25 @@
 | --- | --- | --- | --- | --- | --- |
 | [MATH HISTORY](https://github.com/manaty-bit/math-app-portal/tree/main/apps/math-history) | β 80 | D・対象外 | 授業提示・72話の読み物、再開 | — | 物語と史実／伝承の区別。提示・読み物の履歴は維持。 |
 | [MATH DISCOVERY](https://github.com/manaty-bit/math-app-portal/tree/main/apps/math-discovery) | 開発中 40 | D・対象外 | 30テーマの図形・アニメと発問 | — | 発問と操作の間を守る。表示した答えは探索の段階。 |
-| [VECTOR LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/vector-lab) | 開発中 28 | C・5-A-7候補 | 教科書・発展を分離。初回正答率とコンボ | 誤答で0、ヒント・再挑戦の扱いは要再確認 | 係数・領域・3D操作は独立。通常と発展、境界端点の判定を分ける。 |
+| [VECTOR LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/vector-lab) | 開発中 28 | A・5-A-7公開確認（教科書・発展の選択演習） | 教科書・発展を分離。初回正答率とコンボ | 誤答で0、ヒント・再挑戦の扱いは要再確認 | 係数・領域・3D操作は独立。通常と発展、境界端点の判定を分ける。 |
 | [CALC STUDIO](https://github.com/manaty-bit/math-app-portal/tree/main/apps/calc-studio) | 開発中 36 | A・5-A-5公開検証済み（単元別演習） | 単元・難度別と総合。増減表は全欄提出で1問。総合は問題数で終了 | 現行の達成ランクが初回率・旧コンボに依存。第3段階のヒントは現問題の解法・解答を含む場合あり | 接線・増減・極値・符号付き積分と面積、グラフ探索を保持。次段落に設計判断。 |
-| [STAT LAB](https://github.com/manaty-bit/math-app-portal/tree/main/previews/stat-lab-v2) | 開発中 32 | C・5-A-7候補 | 章別、分布から検定、大問、弱点復習 | 初回／大問の分母、結果、ヒント・誤答後の扱いは要再確認 | 大問内の小問と大問完了の分離。旧版とv2を取り違えない。 |
-| [QUAD LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab) | おすすめ 84 | A・5-A-3公開検証済み | 入力と4択、段階ヒント、弱点復習、学習カルテ | 自力正答率と成果を表示。誘導付き入力と複数解の単位を要確認 | 分数、±、重解、順不同の解集合。途中枠を誤答1問にしない。 |
+| [STAT LAB](https://github.com/manaty-bit/math-app-portal/tree/main/previews/stat-lab-v2) | 開発中 32 | A・5-A-7公開確認（v2.1 βの採点付き小問） | 章別、分布から検定、大問、弱点復習 | 初回／大問の分母、結果、ヒント・誤答後の扱いは要再確認 | 大問内の小問と大問完了の分離。旧版とv2を取り違えない。 |
+| [QUAD LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab) | おすすめ 94 | A・5-A-3公開検証済み | 入力と4択、段階ヒント、弱点復習、学習カルテ | 自力正答率と成果を表示。誘導付き入力と複数解の単位を要確認 | 分数、±、重解、順不同の解集合。途中枠を誤答1問にしない。 |
 | [ANGLE LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/angle-lab) | β 68 | A・5-A-6公開検証済み（通常・ランダム・弱点復習） | 角度記入、ランダム、弱点復習、分野別結果、証明シアター | 初回採点率・コンボ・°忘れを別集計 | °忘れを再挑戦や誤答と同一視しない。補助線・別解は独立。 |
 | [PROPORTION QUEST](https://github.com/manaty-bit/math-app-portal/tree/main/apps/proportion-quest) | β 72 | A・5-A-6公開検証済み（通常演習の有効提出） | 実験・学習・演習・チャレンジ、点の配置 | 初回提出のみの正答率・連続正解。時間無制限の演習と既存印刷認定（90%以上の条件あり） | 表式グラフの対応と押し間違いの区別。既存認定の分母・得点を移行前に固定。 |
 | [たしひきダッシュ！](https://github.com/manaty-bit/math-app-portal/tree/main/apps/tashihiki-dash) | β 52 | A・5-A-2公開検証済み | 数直線、おはじき、暗算。5・10・20問のランダム。時間無制限 | 公開版は答えの提出のみPractice V1。既存の星と初回自力正解ベストを維持 | 数量操作は認定対象の回答と区別。音声とタッチのテンポを保存。 |
-| [PROOF RUSH](https://github.com/manaty-bit/test1/tree/main/mole-mvp) | 開発中 48 | C・後段 | 合同条件のゲーム進行 | ヒントに＋3秒表示。競技の時間と問題正誤の対応を要確認 | 時間競技は既存規則から分離。仮定・対応順を扱う。 |
-| [証明探偵団](https://github.com/manaty-bit/test1/tree/main/shomei-tanteidan) | 開発中 44 | C・後段 | 証拠を集める物語型の選択・推論 | コンボ、ヒント・再挑戦、結果、賞状の現行適用は未確認 | 章進行を正答率へ機械的に変換しない。任意の選択演習のみ評価。 |
-| [証明ビルダー](https://github.com/manaty-bit/shoumei-builder) | 開発中 64 | C・後段 | 整数証明の組立、誤りと理由の選択、学習記録 | 工程と証明全体の採点単位を要確認 | 偶奇や別順の根拠。既知の組版CDN依存は移行前に分離検証。 |
+| [PROOF RUSH](https://github.com/manaty-bit/test1/tree/main/mole-mvp) | 開発中 48 | D・時間競技 | 合同条件のゲーム進行 | ヒントに＋3秒表示。競技の時間と問題正誤の対応を要確認 | 時間競技は既存規則から分離。仮定・対応順を扱う。 |
+| [証明探偵団](https://github.com/manaty-bit/test1/tree/main/shomei-tanteidan) | 開発中 44 | D・物語と章別認定 | 証拠を集める物語型の選択・推論 | コンボ、ヒント・再挑戦、結果、賞状の現行適用は未確認 | 章進行を正答率へ機械的に変換しない。任意の選択演習のみ評価。 |
+| [証明ビルダー](https://github.com/manaty-bit/shoumei-builder) | 開発中 64 | C（公開版）／A候補（誘導組立・誤り修復） | 整数証明の組立、誤りと理由の選択、学習記録 | 工程と証明全体の採点単位を要確認 | 偶奇や別順の根拠。既知の組版CDN依存は移行前に分離検証。 |
 | [TRIG BLOOM](https://github.com/manaty-bit/trig-bloom) | β 56 | A・5-A-5公開検証済み（通常演習） | 単位円での練習と60秒競技 | 競技は誤答減秒、連続正解で延長。非競技との集計分離を要確認 | 未定義のtan・単位円の操作。日英と時刻境界を保つ。 |
 | [LOG LAB](https://github.com/manaty-bit/test1/tree/main/log-lab) | おすすめ 88 | A・5-A-3公開検証済み | 計算、再考、式とグラフ、60秒勝負 | 通常の誤答再試行と正解後の途中式、時間付き得点を分離して確認 | 真数条件・分数と指数。60秒の旧最高記録と通常演習を分ける。 |
 | [NUMBER WALK](https://github.com/manaty-bit/number-line-dash) | β 76 | A・5-A-6公開検証済み（通常の数直線演習） | 段階移動・直答・順序・ランダム・60秒、賞状と履歴 | 初回と再挑戦を区別。移動途中・ヒント・最終回答のイベント接続は保留 | 原点固定、操作選択と計算を別評価。旧賞状と競技は維持。 |
-| [BALANCE LAB](https://github.com/manaty-bit/balance-rescue) | おすすめ 96 | A・5-A-4公開検証済み（式で答えるランダムの最終解答） | 等式操作、途中計算、ランダム | 式のランダムはPractice V1。手数・初回符号判定、賞状、60秒は独立 | 両辺に同じ操作、分配法則。数学的に正しい別手順を認める。 |
+| [BALANCE LAB](https://github.com/manaty-bit/balance-rescue) | おすすめ 98 | A・5-A-4公開検証済み（式で答えるランダムの最終解答） | 等式操作、途中計算、ランダム | 式のランダムはPractice V1。手数・初回符号判定、賞状、60秒は独立 | 両辺に同じ操作、分配法則。数学的に正しい別手順を認める。 |
 | [LINE PILOT](https://github.com/manaty-bit/line-pilot) | β 60 | A・5-A-6公開検証済み（通常の採点付きミッション） | 複数のグラフ／方程式モード | モード間の分母と採点・結果の対応は未確認 | 2点から傾き→切片。グラフ上のドラッグや許容範囲を保持。 |
-| [TWIN CIPHER](https://github.com/manaty-bit/twin-cipher) | おすすめ 100 | A・5-A-4公開検証済み（通常ランダム／サクサク） | 通常・サクサク、加減・代入、類題ヒント、記述入力。時間無制限 | 既存銀5問・金ヒントなし無誤答5連。ランダムはPractice V1、旧認定・競技は独立 | 係数と等式操作、分数、3言語、旧記録IDと賞状を維持。 |
-| [PROOF STEPS](https://github.com/manaty-bit/proof-steps) | β 80 | C・後段 | 工程選択で合同証明、練習・段階昇級 | 初回正答率・コンボと3題セット。工程集計を通常問題と分離 | 対応順、共通角、説明できる根拠。時間無制限。 |
+| [TWIN CIPHER](https://github.com/manaty-bit/twin-cipher) | おすすめ 96 | A・5-A-4公開検証済み（通常ランダム／サクサク） | 通常・サクサク、加減・代入、類題ヒント、記述入力。時間無制限 | 既存銀5問・金ヒントなし無誤答5連。ランダムはPractice V1、旧認定・競技は独立 | 係数と等式操作、分数、3言語、旧記録IDと賞状を維持。 |
+| [PROOF STEPS](https://github.com/manaty-bit/proof-steps) | β 80 | C（公開版）／A候補（自由演習の穴埋め・記号組立） | 工程選択で合同証明、練習・段階昇級 | 初回正答率・コンボと3題セット。工程集計を通常問題と分離 | 対応順、共通角、説明できる根拠。時間無制限。 |
 | [FUNCTION COMBO](https://github.com/manaty-bit/math-app-portal/tree/main/apps/function-combo) | おすすめ 92 | A・参照 | 通常／サクサク、範囲・公式・復習・成績・認定 | Practice V1。初回、支援、再挑戦、解答閲覧、途中終了を分類。金銀10問、時間無制限 | 選択範囲と実出題範囲は別。氏名を永続化しない。 |
-| [CONSTRUCT LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab) | おすすめ 90 | D・対象外 | 定規・コンパス作図、採点課題と自由作図、段階ヒント | 操作・提出・作図手順を個別評価。既存端末履歴を利用 | 図形の数学的成立と多様な手順。操作毎のコンボは適用外。 |
+| [CONSTRUCT LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab) | おすすめ 100 | D・対象外 | 定規・コンパス作図、採点課題と自由作図、段階ヒント | 操作・提出・作図手順を個別評価。既存端末履歴を利用 | 図形の数学的成立と多様な手順。操作毎のコンボは適用外。 |
 | [SEQUENCE LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/sequence-lab) | 開発中 24 | A・1・代表 | 21段階。等差・等比・和・Σ・階差・群数列 | 公開版はPractice V1で検証済み | 同率最大の順不同、初項、等比の公比1、式変形の実験。 |
 | [RECURSION LAB](https://github.com/manaty-bit/math-app-portal/tree/main/apps/recursion-lab) | 開発中 20 | A・1・展開 | 22段階。漸化式の変換・一般項・重根・連立 | 公開版はPractice V1で検証済み | 重根と負根、初期条件復元、分数と指定枠を維持。 |
 | [PROBABILITY FLOW](https://github.com/manaty-bit/math-app-portal/tree/main/apps/probability-flow) | 開発中 16 | A・1・展開 | 16段階。流入経路、確率漸化式、吸収、期待値 | 公開版はPractice V1で検証済み | 確率と百分率、分母0、理論と実験を区別。 |
@@ -146,7 +146,7 @@ Phase 5-EではTWIN CIPHERとBALANCE LABの学習結果も対象にする。PC�
 
 共通認定のミリ秒表示、認定番号、照合コード、氏名の端末内処理、PNG、別名再発行時の記録固定は [認定書仕様](../achievement-certificates.md) に従う。
 
-## Phase 5-A-7 候補の採点単位
+## Phase 5-A-7 公開版の採点単位
 
 | 教材 | 適用範囲 | 維持・対象外 |
 | --- | --- | --- |
@@ -169,13 +169,34 @@ Phase 5-EではTWIN CIPHERとBALANCE LABの学習結果も対象にする。PC�
 - Phase 5-E：NUMBER WALKはヒントとコンボを既存成績・操作に統合。LINE PILOTは全選択肢が操作列に隠れないことを継続確認し、PCの左右配置を維持。PROPORTION QUESTはスマホのヘッダーを圧縮し、グラフと回答を優先。ANGLE LABは縦画面の図形を拡大し、PCのステージ・図形・入力の3列を維持。
 - LINE PILOTの面積二等分・等積変形は将来の追加候補。
 
-### Phase 5-A-8 証明教材の移行準備
+### Phase 5-A-8 証明教材の適用範囲
 
-| 教材 | 採点ID・比較の単位 | 維持する範囲 |
+| 教材 | 採点単位と対象 | 維持・対象外 |
 | --- | --- | --- |
-| PROOF RUSH | 個別の根拠選択はステップ用。通常練習で証明を通して成立したときに全体の完了を記録 | 時間競技、既存得点、問題順 |
-| PROOF STEPS | 各推論の成立と証明全体の成立を別記録。最終判定は結論に到達したとき | 途中のヒント、既存段階と3題セット |
-| 証明探偵団 | 証拠集めは記録対象外。独立した推論の確定とケース全体の完了を分ける | 物語、探索、既存の進行履歴 |
-| 証明ビルダー | 構成・理由が成立した証明を1問。理由だけを問う独立問題は別 | 正しい別解と異なる順序。同じ結論に至る有効な推論を受理 |
+| PROOF STEPS | 自由演習は結論まで完成した1題。根拠や行の確定誤答は同じ題の履歴 | 3題昇級は旧工程別・初回80％。白紙は自己確認。行採点は対応を保つ頂点順、辺の反転などを受理。自由な行順の組立は未実装 |
+| 証明ビルダー | 誘導組立は証明全体で1題。誤り修復は位置・理由・修復が揃って1題 | 基本順チャレンジ、従来の途中再開・学習履歴。直接答えに触れる自動補足は解答閲覧 |
+| PROOF RUSH | D。合同条件の入口・復習も時間競技 | ヒント＋3秒（閲覧中停止）、誤答−2秒、競技成功率、クリアと賞状 |
+| 証明探偵団 | D。ケース選択の得点と章の進行・認定が連動 | 物語、既存減点と進捗、端末内の認定証 |
 
-すべて、前提がそろっていない飛躍、循環論法、必要条件と十分条件の逆転を、表記や順序の違いと区別する。証明教材への実装は本工程の対象外。
+認定は提案のみ。PROOF STEPSは合同条件と根拠選択6題、または合同から結論までの組立3題。証明ビルダーは誘導組立4題、または誤り修復4題。PROOF RUSHと証明探偵団は独立演習を設ける場合に限り、合同条件の識別3題と根拠選択3題、または証拠からの推論4題と証明組立3題を別に評価する。金は全問初回自力、銀はヒント・再挑戦可で全問正解。解答閲覧とスキップは両等級から除外。組立・選択式の達成範囲を認定書に明記し、白紙証明は別評価とする。
+
+### 公開後の差分確認
+
+- [PR #139](https://github.com/manaty-bit/math-app-portal/pull/139) は `3d432cb` で配信。Chromium 320×568、390×844、844×390、1366×768でVECTOR LABの800検算、STAT LABの3,050生成例と境界事例を各画面で通過。大問完了数と小問の正答率は別の指標。STAT LABの結果「2.0」は旧表示の残存で、候補版では「2.1 β」へ統一。不偏分散の独立演習は未確認。
+- 最新の掲載26教材は `apps.json` が正本。直接URLで確認できた下記2教材は掲載外として追加する。
+
+| 教材 | 配信・開発状態 | 分類・次の検証 |
+| --- | --- | --- |
+| PYTHAGORAS LAB | [直接URL](https://manaty-bit.github.io/math-app-portal/apps/pythagoras-lab/)、掲載外、noindex。開発記録は `apps/pythagoras-lab/docs/` | C。例・一般証明の閲覧と操作は対象外。採点付きモードと分母は個別評価 |
+| INEQUALITY LAB | [直接URL](https://manaty-bit.github.io/math-app-portal/apps/inequality-lab/)、掲載外、試用版v0.3.0 | C。途中の同値変形、方向・端点、解集合の確定を分離してから接続を判断 |
+
+### Phase 5-Eの追加候補
+
+- VECTOR LABはPC下部を問題・数式・選択肢・解説に活かし、スマートフォンの出題設定と学習履歴を再配置する。
+- STAT LABはPCの題材と設問の左右配置を保つ。スマートフォンで成績を圧縮し、題材と設問を往復しやすくする。結果画面の余白を見直す。
+
+### Phase 5-Bの改善計画
+
+1. ROOT LABの構造化根号・分数、QUAD LABの順不同入力と最終形式、PROOF STEPSのLatin Modern MathとCONSTRUCT LABのFIG-LABELから回帰例を選ぶ。
+2. Computer Modern系、MATH-SPACING、負号、日本式の関係記号、点名の立体、分母1の省略、分数・根号・指数・括弧、ベクトル、文章中の数式を共通の描画テストにする。320px・縦横・拡大・フォント取得前後で測る。
+3. 数学入力キーボードの枠とカーソルは共通化候補。途中式に必要な分母1、指定形式、図の許容誤差、証明の採点は教材固有。証明ビルダーの既存組版CDNは可用性、外部通信、固定バージョンとローカル代替を比較する。
