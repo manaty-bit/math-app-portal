@@ -43,15 +43,15 @@
         "nodeTestFile": "CI既存CONSTRUCTテストから実行するよう接続。新SHA結果待ち",
         "ci": [
           {
-            "id": 50178315015,
+            "id": 50180582077,
             "name": "Portal browser smoke test",
-            "status": "in_progress",
+            "status": "queued",
             "conclusion": null
           }
         ],
-        "browser": "前SHAのActionsは成功。濃紺作図面の変更後SHAではブラウザ・実画面の確認未完了。",
+        "browser": "濃紺作図面版32744c7のbrowser CI・portalゲート合格。新MathML版の結果未確認。",
         "physicalDevice": "未実施",
-        "math": "未実施",
+        "math": "独立78ケース追加済み・結果未確認。既存作図全問題の独立検算とは区別。",
         "previousCi": {
           "head": "d71df10a351b91d1944b099e9271d02665158a7f",
           "run": 50175998987,
@@ -63,15 +63,20 @@
           "assertion": "未特定"
         },
         "lastPassedCi": {
-          "head": "7cb0a1623f6668db7bd4e47b3ba57a797ef460fd",
-          "run": 50177165944,
-          "conclusion": "success"
+          "head": "32744c73d47da7a7fe76b3a4a0badcd19311767b",
+          "run": 50178315015,
+          "conclusion": "success",
+          "jobs": {
+            "browser": "success",
+            "public": "success",
+            "certificate-webkit": "success"
+          }
         }
       },
       "branch": "phase6/construct-lab",
       "pr": 154,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/154",
-      "headSha": "32744c73d47da7a7fe76b3a4a0badcd19311767b",
+      "headSha": "6701131337be8df74c57af6df7ff5859e4919c13",
       "implementationCommits": [
         "3d98c7001871b090c65f747de5648999cc6f7152",
         "550692e2e80524acb0dee26c92be6956f6507dcc",
@@ -82,7 +87,9 @@
         "7cb0a1623f6668db7bd4e47b3ba57a797ef460fd",
         "f6569b2857a8df76e2f96435f0949ca5673dec96",
         "88a097cbbf2626decfa973cd5189b30bfaad2b51",
-        "32744c73d47da7a7fe76b3a4a0badcd19311767b"
+        "32744c73d47da7a7fe76b3a4a0badcd19311767b",
+        "4e4fe8289683c57cf914722d2d5f6f97167cfe7a",
+        "6701131337be8df74c57af6df7ff5859e4919c13"
       ],
       "changes": [
         "先生モードを別タブで開始し、通常の4保存キーの9アクセスをメモリ分離",
@@ -95,11 +102,13 @@
         "UI-LABELの1手戻す・1手進める・最初から・答え合わせ・解答を見る・次の問題・前/次の手順をID単位で日英中対応。",
         "既存ブラウザCIへNode保存回帰と8画面×12組合せ、設定保持、別タブ先生モード・再読込・終了、メニュー寸法のテストを追加。既存言語テストは設定を開閉する操作に更新、判定条件は維持。",
         "2026-12-18教員指示：授業モニターでの視認性を優先し、DARKでは作図面も濃紺#172638、基本線・点・文字は白系#F2F5FA。数学的な対応色は明るい青・緑・赤・琥珀等に変換。方眼・文字の縁・道具の操作点・色見本も対応。元の作図・判定・SVG印刷用色は維持。",
-        "8画面×12組合せの既存テストに作図面の computed fill、元SVG属性保持、円弧色、色変換確認を追加。"
+        "8画面×12組合せの既存テストに作図面の computed fill、元SVG属性保持、円弧色、色変換確認を追加。",
+        "本文・ヒント・解説の明示指定した数式断片をMathMLで組版。根号・指数・角度、関係記号5mu・二項演算子4muを指定。幾何の点・線分名は立体、代数のx・πは変数として区別。全文章を機械的に変換せず、未登録式・実フォント検証は残る。",
+        "独立角度11種類×6ケース、根号2種類×6ケースの正誤・逆順・ゼロ長・別方向（合計78ケース）をブラウザCIに追加。3言語の√2解説MathMLと演算子間隔の属性テストを追加。"
       ],
       "remaining": [
-        "最新SHAのCIと画面証拠、濃紺の線・文字・補助線・透過塗り・任意色・道具・ラベル・SVG書き出しの視認性/回帰確認",
-        "実機・授業用モニターでの見え方、FIG-LABELと数式・書体、翻訳全経路、独立数学検算"
+        "最新SHAのCI結果・MathMLの実際のフォント/根号バー/間隔/小画面での折返しと翻訳全経路を検証。未登録の数学断片・図中ラベルを監査。",
+        "濃紺の視覚証拠、FIG-LABEL実測、実機・授業モニター、独立数学検算の残り、保存/外部通信・SVG出力の最終回帰"
       ],
       "published": false
     },
@@ -139,6 +148,6 @@
       "status": "未着手"
     }
   ],
-  "next": "PR #154 最新SHAのCIを確認。教員指示の濃紺作図面と白系文字・線を実測検査し、必要に応じて修正。数学表記と実機検査を継続。未確認のまま公開しない。",
+  "next": "最新PR #154のCIを照合、MathMLの組版・独立数学検算の結果を確認し、必要なら修正。残る実測・実機・翻訳・数学検査を進める。未確認のまま公開しない。",
   "reportSent": false
 }
