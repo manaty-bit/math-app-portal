@@ -237,7 +237,7 @@ function cmpDraw(t=phase>=2?1:0){
  if(phase>=2)q.pair.forEach((n,i)=>{$('axis').append(S('circle',{cx:X(n),cy:Y,r:13,stroke:i===0?'var(--blue)':'var(--orange)','stroke-width':2.5,fill:'none',class:'old ghost-ring','aria-hidden':'true'}));});
  fitLabels();
 }
-function animate(){let token=++anim,start=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:600;function frame(now){if(token!==anim)return;let t=dur?Math.min(1,(now-start)/dur):1;cmpDraw(t*t*(3-2*t));if(t<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
+function animate(){let token=++anim,start=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?0:600;if(!dur){cmpDraw(1);return;}cmpDraw(0);function frame(now){if(token!==anim)return;let t=Math.max(0,Math.min(1,(now-start)/dur));cmpDraw(t*t*(3-2*t));if(t<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
 function drawRange(){base();if(done){if(level===1)ray(q.ends[0]);else if(level===2||level===4&&q.join==='and')interval(...q.ends);else if(level===3)q.ends.forEach(e=>ray(e));else{path('M22 44 H618','var(--accent)',4);}fitLabels();return;}
  if(level===4&&selected.length===2&&selected.every(e=>e.complete)){q.ends.forEach((e,i)=>ray(e,i?'var(--orange)':'var(--blue)',Y,top+i*25));return;}
  selected.forEach((e,i)=>{if(e.n===undefined)return;if(e.complete)ray(e,level===1?'var(--accent)':i?'var(--orange)':'var(--blue)',Y,level>1?top+i*25:top);else point(e);});fitLabels();}
