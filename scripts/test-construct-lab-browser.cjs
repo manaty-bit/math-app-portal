@@ -1,5 +1,57 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
+async function checkIndependentConstructMath(browser){
+ const page=await browser.newPage({viewport:{width:1366,height:768}});
+ await page.goto('http://127.0.0.1:8767/apps/construct-lab/');
+ const checks=await page.evaluate(()=>{
+  const outcomes=[];
+  const accept=(i,ss,want,label)=>outcomes.push({label,actual:resultFor(i,ss).ok,expected:want});
+  const segment=(a,b)=>({k:"l",a,b,inf:false});
+  // Independent expected angles fixed by curriculum, not by L[i].targets.
+  for(const [i,deg] of [[13,60],[26,90],[27,45],[28,15],[29,75],[30,120],[31,105],[32,135],[33,150],[34,22.5],[35,67.5]]){
+   const [o,a]=L[i].base.filter(s=>s.k==="p").map(s=>s.p);
+   const heading=Math.atan2(a.y-o.y,a.x-o.x);
+   for(const sign of [-1,1]){
+    const theta=heading+sign*deg*Math.PI/180;
+    const b={x:o.x+100*Math.cos(theta),y:o.y+100*Math.sin(theta)};
+    accept(i,[segment(o,b)],1,"angle "+deg+" sign "+sign);
+    accept(i,[segment(b,o)],1,"angle "+deg+" reversed endpoints "+sign);
+   }
+   const wrong=heading+(deg+12)*Math.PI/180;
+   accept(i,[segment(o,{x:o.x+100*Math.cos(wrong),y:o.y+100*Math.sin(wrong)})],0,"wrong angle "+deg);
+   accept(i,[segment(o,o)],0,"zero segment "+deg);
+  }
+  for(const [i,k] of [[20,2],[21,3]]){
+   const pts=L[i].base.filter(s=>s.k==="p").map(s=>s.p),o=pts[i===20?0:1],b=pts[i===20?1:2];
+   const length=Math.sqrt(k*((o.x-b.x)**2+(o.y-b.y)**2));
+   for(const theta of [0,1.2,3.1,4.9]){
+    const end={x:o.x+length*Math.cos(theta),y:o.y+length*Math.sin(theta)};
+    accept(i,[segment(o,end)],1,"radical "+k+" "+theta);
+   }
+   accept(i,[segment(o,{x:o.x+length+20,y:o.y})],0,"wrong radical length "+k);
+   accept(i,[segment(o,o)],0,"zero radical length "+k);
+  }
+  return outcomes;
+ });
+ for(const {label,actual,expected} of checks)assert.equal(actual,expected,label);
+ console.log('CONSTRUCT INDEPENDENT MATH PASS',checks.length,'angles and radicals');
+ for(const lang of ['Ja','En','Zh']){
+  await page.locator('#appSettingsLabel').click();await page.locator('#lang'+lang).click();await page.locator('#appSettingsLabel').click();
+  await page.locator('#lesson').selectOption('20');
+  assert.ok(await page.locator('#prompt math msqrt').count(),'radical is semantic MathML '+lang);
+  await page.locator('#hint').click();
+  for(let i=0;i<30;i++){
+   if(await page.locator('#nextStep').isDisabled())break;
+   await page.locator('#nextStep').click();
+  }
+  assert.ok(await page.locator('#demoText math msup').count(),'squares are semantic MathML '+lang);
+  const ops=await page.locator('#demoText math mo').evaluateAll(es=>es.map(e=>[e.textContent,e.getAttribute('lspace'),e.getAttribute('rspace')]));
+  assert.ok(ops.some(x=>x[0]==='='&&x[1]==='0.2777778em'&&x[2]==='0.2777778em'),'Rel spacing '+lang);
+  assert.ok(ops.some(x=>x[0]==='+'&&x[1]==='0.2222222em'&&x[2]==='0.2222222em'),'Bin spacing '+lang);
+  await page.locator('#exitDemo').click();
+ }
+ await page.close();
+}
 async function checkPhase6(browser){
  const url='http://127.0.0.1:8767/apps/construct-lab/';
  for(const [width,height] of [[320,640],[375,667],[390,844],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]]){
@@ -85,6 +137,7 @@ module.exports=async function(){
  const browser=await chromium.launch();
  try{
   await checkPhase6(browser);
+  await checkIndependentConstructMath(browser);
   for(const width of [390,820,1366]){
    const page=await browser.newPage({viewport:{width,height:width===390?844:768},hasTouch:width<1000});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
