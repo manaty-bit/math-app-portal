@@ -472,7 +472,7 @@ button("select","選択","select",()=>setTool("select"));button("point","点・�
 // Screen-only colour mapping: keep original SVG attributes and all geometry intact.
 // The printed/downloaded SVG retains its original light-paper presentation.
 const nightPaper="#172638";
-const nightPalette={"#213c39":"#F2F5FA","#31443f":"#F2F5FA","#263b39":"#F2F5FA","#37433f":"#F2F5FA","#000000":"#F2F5FA","#245c90":"#A8D1FF","#256cb3":"#A8D1FF","#ce4d48":"#FFB4A9","#198363":"#8DE0B5","#176957":"#8DE0B5","#12795e":"#8DE0B5","#31977a":"#8DE0B5","#247d64":"#8DE0B5","#23785e":"#8DE0B5","#e4ab33":"#FFD18D","#b46b25":"#FFD18D","#b56b25":"#FFD18D","#a86622":"#FFD18D","#775ab4":"#D9C6FF","#8657b2":"#D9C6FF","#789c8e":"#B0BDCB","#607e77":"#B0BDCB","#677d70":"#B0BDCB","#fffef9":nightPaper,"#fffefa":nightPaper,"#fffdf7":nightPaper};
+const nightPalette={"#213c39":"#F2F5FA","#31443f":"#F2F5FA","#263b39":"#F2F5FA","#37433f":"#F2F5FA","#000000":"#F2F5FA","#245c90":"#A8D1FF","#256cb3":"#A8D1FF","#ce4d48":"#FFB4A9","#198363":"#8DE0B5","#176957":"#8DE0B5","#12795e":"#8DE0B5","#31977a":"#8DE0B5","#247d64":"#8DE0B5","#23785e":"#8DE0B5","#e4ab33":"#FFD18D","#b46b25":"#FFD18D","#b56b25":"#FFD18D","#a86622":"#FFD18D","#775ab4":"#D9C6FF","#8657b2":"#D9C6FF","#789c8e":"#B0BDCB","#607e77":"#B0BDCB","#677d70":"#B0BDCB"};
 function darkBoardColor(value){
  const raw=String(value).toLowerCase();
  if(!/^#[0-9a-f]{3}([0-9a-f]{3})?$/.test(raw))return null;
@@ -496,7 +496,8 @@ function node(parent,tag,attrs={},text){
   // Tool bodies retain their natural pencil/metal colours; grips, guides and labels adapt.
   const toolAccent=isTool&&(tag==="text"||attrs["data-h"]||["#256cb3","#b46b25","#8657b2","#23785e","#d18d35","#a86622","#9b8050"].includes(value));
   if(!isBoard&&!toolAccent)continue;
-  const mapped=darkBoardColor(value);
+  const paperTone=["#fffef9","#fffefa","#fffdf7"].includes(value);
+  const mapped=paperTone&&((tag==="text"&&key==="stroke")||(tag==="rect"&&key==="fill")||(isTool&&attrs["data-h"]&&key==="fill"))?nightPaper:darkBoardColor(value);
   if(mapped){e.setAttribute("data-night-"+key,"");e.style.setProperty("--night-"+key,mapped)}
  }
  parent.append(e);return e
