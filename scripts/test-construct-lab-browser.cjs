@@ -1,5 +1,75 @@
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright');
+const {chromium,webkit}=require('playwright');
+async function checkDrawingCamera(browser,isWebKit=false){
+ for(const width of [390,844,1366]){
+  const page=await browser.newPage({viewport:{width,height:width===844?390:844},hasTouch:width!==1366});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8767/apps/construct-lab/');
+  const state=()=>page.evaluate(()=>({zoom:boardView.zoom,x:boardView.x,y:boardView.y,shapes:JSON.stringify(shapes),history:history.length,tool,comp:JSON.stringify(comp),ruler:JSON.stringify(ruler)}));
+  const point=(x,y)=>page.evaluate(([x,y])=>{const p=svg.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(svg.getScreenCTM());return {x:q.x,y:q.y}},[x,y]);
+  await page.locator('#board').scrollIntoViewIfNeeded();
+  await page.locator('#point').click();
+  await page.locator('#board').scrollIntoViewIfNeeded();
+  const initial=await state();
+  const originalGeometry=s=>[s.shapes,s.history,s.tool,s.comp,s.ruler];
+  if(width===1366){
+   await page.locator('#viewIn').click();await page.locator('#viewIn').click();
+   assert.ok(Math.abs((await state()).zoom-2)<1e-6);
+   await page.locator('#viewPan').click();
+   const p=await point(500,300);
+   await page.mouse.move(p.x,p.y);await page.mouse.down();await page.mouse.move(p.x+45,p.y+20,{steps:5});await page.mouse.up();
+   assert.ok((await state()).x<250);
+   await page.locator('#viewPan').click();
+  }else{
+   // Real Chromium touch input: first finger alone must not create a point before the second arrives.
+   const cdp=isWebKit?null:await page.context().newCDPSession(page);
+   const a=await point(370,300),b=await point(630,300),aa=await point(270,300),bb=await point(730,300);
+   const touch=(id,p)=>({id,x:p.x,y:p.y});
+   const active=new Map();
+   const dispatch=async(type,touchPoints)=>{
+    if(cdp)return cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+    // WebKit: emulated pointer event sequence (not physical iPhone touch).
+    const next=new Map(touchPoints.map(p=>[p.id,p]));
+    const emit=(name,p)=>page.locator('#board').dispatchEvent(name,{pointerId:p.id,pointerType:'touch',clientX:p.x,clientY:p.y,button:0,buttons:name==='pointerup'?0:1,bubbles:true,cancelable:true});
+    for(const [id,p] of next)await emit(active.has(id)?'pointermove':'pointerdown',p);
+    for(const [id,p] of active)if(!next.has(id))await emit('pointerup',p);
+    active.clear();for(const [id,p] of next)active.set(id,p);
+   };
+   await dispatch('touchStart',[touch(1,a)]);
+   assert.deepEqual(originalGeometry(await state()),originalGeometry(initial),'defer single touch until release');
+   await dispatch('touchStart',[touch(1,a),touch(2,b)]);
+   await dispatch('touchMove',[touch(1,aa),touch(2,bb)]);
+   // CDP may acknowledge input before the coalesced pointermove reaches JS.
+   await page.waitForFunction(()=>Math.abs(boardView.zoom-460/260)<.06,{},{timeout:4000});
+   const zoomed=await state();
+   assert.ok(zoomed.zoom>1.5&&zoomed.zoom<2.1,JSON.stringify(zoomed));
+   await dispatch('touchMove',[touch(1,{x:aa.x+20,y:aa.y}),touch(2,{x:bb.x+20,y:bb.y})]);
+   try{await page.waitForFunction(x=>boardView.x<x-1,zoomed.x,{timeout:4000});}catch(e){console.log('PAN STATE',JSON.stringify({zoomed,after:await state()}));throw e;}
+   assert.ok((await state()).x<zoomed.x,'two-finger translation pans camera');
+   await dispatch('touchEnd',[]);
+   if(cdp)await cdp.detach();
+  }
+  assert.deepEqual(originalGeometry(await state()),originalGeometry(initial),'view gestures must not alter geometry, history or tools');
+  // A normal point on the zoomed view uses inverse SVG coordinates, not screen pixels.
+  const target=await page.evaluate(()=>({x:boardView.x+W/(2*boardView.zoom),y:boardView.y+H/(2*boardView.zoom)}));
+  const p=await point(target.x,target.y);
+  if(width===1366)await page.mouse.click(p.x,p.y);else await page.touchscreen.tap(p.x,p.y);
+  const drawn=await page.evaluate(()=>shapes.filter(s=>s.k==='p').map(s=>s.p));
+  assert.equal(drawn.length,1);
+  assert.ok(Math.hypot(drawn[0].x-target.x,drawn[0].y-target.y)<2,JSON.stringify({drawn,target}));
+  await page.locator('#viewReset').click();
+  assert.deepEqual(await page.locator('#board').getAttribute('viewBox'),'0 0 1000 600');
+  assert.equal(await page.evaluate(()=>shapes.length),1);
+  await page.locator('#viewIn').click();await page.locator('#viewIn').click();await page.locator('#viewIn').click();await page.locator('#viewIn').click();
+  assert.ok(await page.locator('#viewIn').isDisabled());
+  assert.equal(await page.evaluate(()=>boardView.zoom),4);
+  await page.locator('#viewReset').click();
+  assert.deepEqual(errors,[]);
+  console.log('CONSTRUCT CAMERA PASS',isWebKit?'webkit':'chromium',width,'zoom, pan, unchanged geometry, point after zoom, fit');
+  await page.close();
+ }
+}
+
 async function checkIndependentConstructMath(browser){
  const page=await browser.newPage({viewport:{width:1366,height:768}});
  await page.goto('http://127.0.0.1:8767/apps/construct-lab/');
@@ -203,10 +273,16 @@ async function checkPhase6(browser){
  }
 }
 module.exports=async function(){
+ if(process.env.CONSTRUCT_CAMERA_ONLY==='1'){
+  const isWebKit=process.env.QA_BROWSER==='webkit';
+  const browser=await (isWebKit?webkit:chromium).launch();
+  try{await checkDrawingCamera(browser,isWebKit);}finally{await browser.close();}return;
+ }
  require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'../tests/construct-teacher-session.test.cjs')],{stdio:'inherit'});
  require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'../tests/construct-independent-geometry.test.cjs')],{stdio:'inherit'});
  const browser=await chromium.launch();
  try{
+  await checkDrawingCamera(browser);
   await checkPhase6(browser);
   await checkIndependentConstructMath(browser);
   await checkConstructLayout(browser);
