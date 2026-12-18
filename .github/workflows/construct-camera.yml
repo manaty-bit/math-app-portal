@@ -1,0 +1,34 @@
+name: CONSTRUCT LAB camera
+on:
+  pull_request:
+    paths:
+      - 'apps/construct-lab/**'
+      - 'scripts/test-construct-lab-browser.cjs'
+      - '.github/workflows/construct-camera.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'apps/construct-lab/**'
+      - 'scripts/test-construct-lab-browser.cjs'
+      - '.github/workflows/construct-camera.yml'
+permissions:
+  contents: read
+jobs:
+  camera:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps ${{ matrix.browser }}
+      - run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 >/tmp/construct-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8767/apps/construct-lab/ >/dev/null && break; sleep 1; done
+          node tests/construct-teacher-session.test.cjs
+          node tests/construct-independent-geometry.test.cjs
+          CONSTRUCT_CAMERA_ONLY=1 QA_BROWSER=${{ matrix.browser }} node scripts/test-construct-lab-browser.cjs
