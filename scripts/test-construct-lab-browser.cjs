@@ -49,9 +49,48 @@ async function checkIndependentConstructMath(browser){
   assert.ok(ops.some(x=>x[0]==='='&&x[1]==='0.2777778em'&&x[2]==='0.2777778em'),'Rel spacing '+lang);
   assert.ok(ops.some(x=>x[0]==='+'&&x[1]==='0.2222222em'&&x[2]==='0.2222222em'),'Bin spacing '+lang);
   await page.locator('#exitDemo').click();
+  await page.locator('#lesson').selectOption('61');
+  assert.ok(await page.locator('#prompt math').evaluateAll(es=>es.some(e=>/^1[：:]2$/.test(e.getAttribute('aria-label')))),'ratio semantic MathML '+lang);
+  await page.locator('#lesson').selectOption('18');
+  assert.ok(await page.locator('#prompt math').evaluateAll(es=>es.some(e=>/^AP\\s*[＋+]\\s*PB$/.test(e.getAttribute('aria-label')))),'shortest path semantic MathML '+lang);
  }
  await page.close();
 }
+
+// Report measured results for every initial lesson, every language, both narrow and desktop widths.
+// Any unresolved initial label or clipped math is a regression, not a screenshot-only judgment.
+async function checkConstructLayout(browser){
+ for(const width of [320,1366]){
+  const page=await browser.newPage({viewport:{width,height:width===320?640:768}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8767/apps/construct-lab/');
+  await page.evaluate(()=>document.fonts.ready);
+  const checks=await page.evaluate(()=>{
+   const findings=[],stats={states:0,labels:0,math:0};
+   for(const lang of ['ja','en','zh']){
+    language=lang;applyLanguage();
+    for(const i of lessonOrder){
+     load(i);stats.states++;
+     if(document.documentElement.scrollWidth>innerWidth+1)findings.push({i,lang,kind:'viewport-overflow'});
+     for(const e of document.querySelectorAll('#drawing text[data-label-kind="point"]')){
+      stats.labels++;
+      if(e.dataset.labelClearance!=='pass')findings.push({i,lang,kind:'label-clearance',label:e.textContent});
+     }
+     for(const e of document.querySelectorAll('math.construct-inline-math')){
+      const b=e.getBoundingClientRect();if(b.width<=0||b.height<=0)continue;stats.math++;
+      if(b.left<-1||b.right>innerWidth+1)findings.push({i,lang,kind:'math-overflow',formula:e.getAttribute('aria-label'),left:b.left,right:b.right});
+     }
+    }
+   }
+   return {stats,findings};
+  });
+  console.log('CONSTRUCT measured layout',width,JSON.stringify(checks));
+  assert.deepEqual(errors,[]);
+  assert.deepEqual(checks.findings,[],'initial rendered layout '+width);
+  await page.close();
+ }
+}
+
 async function checkPhase6(browser){
  const url='http://127.0.0.1:8767/apps/construct-lab/';
  for(const [width,height] of [[320,640],[375,667],[390,844],[844,390],[768,1024],[1024,768],[1366,768],[1920,1080]]){
@@ -134,10 +173,12 @@ async function checkPhase6(browser){
 }
 module.exports=async function(){
  require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'../tests/construct-teacher-session.test.cjs')],{stdio:'inherit'});
+ require('node:child_process').execFileSync(process.execPath,[require('node:path').join(__dirname,'../tests/construct-independent-geometry.test.cjs')],{stdio:'inherit'});
  const browser=await chromium.launch();
  try{
   await checkPhase6(browser);
   await checkIndependentConstructMath(browser);
+  await checkConstructLayout(browser);
   for(const width of [390,820,1366]){
    const page=await browser.newPage({viewport:{width,height:width===390?844:768},hasTouch:width<1000});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
