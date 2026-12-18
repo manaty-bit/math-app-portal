@@ -78,7 +78,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
     seen.push([state.Q.stage,state.Q.ans.length]);
     if(i===0&&kind==='hint')showHint();
     if(i===0&&kind==='retry')judge(false);
-    if(i===0&&kind==='reveal')judge(false,-1,true);else judge(true);
+    if(i===0&&kind==='reveal')judge(false,-1,true);
+    else {
+     const {stage,extra,ans}=state.Q;
+     if(stage===8||stage===9){state.cross=[extra.m,extra.p,extra.u,extra.t].map(String);submit()}
+     if(stage===3)state.factorPad=ans.map(v=>String(v[0]));
+     if(state.Q.kind==='roots'){
+      state.answerMode=ans.length;
+      state.pad=ans.map(([p,q,r,d])=>({...makePad(),form:(q?(p?'mix':'rad'):'int')+(d===1?'':'frac'),
+       sign:(p||q)<0?'-':'',p:String(Math.abs(p)),q:String(Math.abs(q)),op:q<0?'-':'+',r:String(r),d:String(d)}));
+     }
+     if(stage!==9)submit();
+     if(!state.answered)throw Error('Rejected '+JSON.stringify([state.Q,state.pad,$('feedback').textContent]));
+    }
     $('next').click();
    }
    return seen;
@@ -128,6 +140,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.deepEqual(await records(),[]);
  await awards.tap('#recordToggle');await awards.tap('#home');
  await take('squares',6,'gold');await awards.waitForSelector('#awardShow');assert.deepEqual(await records(),[]);
+ await awards.tap('#backMenu');await awards.evaluate(()=>openTool('record'));await awards.tap('#recordToggle');await awards.tap('#home');
+ await take('formula',8,'gold');await awards.waitForSelector('#awardShow');
+ assert.equal((await records()).length,1);assert.equal((await records())[0].challengeId,'formula');
  assert.deepEqual(remote,[]);await awards.close();
 
  await p.evaluate(()=>{state.session='practice';buildMenu();start(1);padPress('3');window.exercise=state.Q;window.entry=JSON.stringify(state.pad)});
@@ -189,7 +204,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await Promise.all([t.waitForEvent('load'),t.click('#lessonReset')]);
  await t.waitForSelector('#lessonEnd');
  assert.deepEqual(await t.evaluate(()=>[readRecord().length,readRecord(PRACTICE_RECORD_KEY).length,touches]),[0,0,[]]);
- await Promise.all([t.waitForEvent('close'),t.click('#lessonEnd')]);assert.equal(await snapshot(),before)
+ await Promise.all([t.waitForEvent('close'),t.click('#lessonEnd').catch(e=>{if(!t.isClosed()||!e.message.includes('has been closed'))throw e})]);assert.equal(await snapshot(),before)
  }
  assert.deepEqual(errors,[]);console.log('PASS QUAD teaching isolation')
  }finally{await b.close()}
