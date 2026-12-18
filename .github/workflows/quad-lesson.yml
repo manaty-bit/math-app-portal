@@ -1,0 +1,23 @@
+name: QUAD teaching isolation
+on:
+  pull_request:
+    paths:
+      - 'apps/quad-lab/**'
+      - 'scripts/quad-lesson.cjs'
+      - '.github/workflows/quad-lesson.yml'
+permissions:
+  contents: read
+jobs:
+  lesson:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 &
+          sleep 1
+          node scripts/quad-lesson.cjs
