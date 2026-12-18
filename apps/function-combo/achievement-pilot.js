@@ -79,7 +79,7 @@ const functionComboPilot = (() => {
     },policy,scores).then(record=>{
       if (record && sessionId===thisSession) {
         const notice=node('achievementNotice');
-        node('achievementMessage').textContent=record.tier==='GOLD'?'★ 金認定のを達成しました':'◆ 銀認定のを達成しました';
+        node('achievementMessage').textContent=record.tier==='GOLD'?'★ 金認定を達成しました':'◆ 銀認定を達成しました';
         node('issueAchievement').hidden=false;
         node('issueAchievement').onclick=()=>openCertificate(record);
         notice.hidden=false;
