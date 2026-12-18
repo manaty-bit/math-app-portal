@@ -1405,7 +1405,7 @@ for(const [ja,pair] of Object.entries({
  ]
 }))copy.set(ja,[ja,...pair]);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
-const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\function localize(k,idx=')).join('|'),'g');
+const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c)).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
  if(!idx)return k;
  if(k==='学習ツール')return idx===1?'Study tools':'学习工具';
