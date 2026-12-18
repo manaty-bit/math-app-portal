@@ -136,3 +136,61 @@ body[data-lab].fun .is-correct{animation:edu-confirm .24s ease-out}
 @keyframes edu-confirm{from{transform:translateY(2px);opacity:.85}to{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){body[data-lab].fun .is-correct{animation:none}}
 @media(max-width:760px){body[data-lab="basic"] .ghost-formula{font-size:22px}body[data-lab="explore"] .next-step-choices button{min-height:55px}}
+
+/* Shared navigation and appearance controls */
+body[data-lab] .lab-head {
+ display:grid;grid-template-columns:48px 1fr auto auto;gap:10px;align-items:center;
+ max-width:1250px;margin:auto;padding:8px 16px;background:var(--bg);
+}
+.lab-head .portal {display:grid;place-items:center;min-height:44px}
+.lab-head img {display:block;width:44px;height:44px;object-fit:contain;border-radius:10px}
+body[data-lab] .lab-head h1 {margin:0;font:800 21px/1.2 system-ui;letter-spacing:.02em}
+body[data-lab] .lab-head h1 a {font:inherit;color:var(--ink);text-decoration:none}
+body[data-lab] :is(#choose,#preferences,.lab-menu button,.lab-menu nav a) {
+ display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;margin:0;
+ font:650 14px/1.35 system-ui;padding:7px 12px;border-radius:8px;text-decoration:none;
+}
+#choose::after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+body[data-lab] #choose {color:var(--edu-a);background:var(--edu-a-bg);border:1px solid var(--edu-op-add-line)}
+body[data-lab] #headerStats {display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px auto}
+.lab-menu {width:min(480px,94vw);max-height:90dvh;margin:auto;padding:16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 60px #0003;overscroll-behavior:contain}
+.lab-menu::backdrop {background:#08132199}
+.menu-top {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+body[data-lab] .menu-top h2 {font:700 18px system-ui;margin:0;color:var(--ink)}
+body[data-lab] .lab-menu nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0}
+body[data-lab] .lab-menu nav a {border:1px solid var(--edu-op-add-line);background:var(--edu-a-bg);color:var(--edu-a)}
+body[data-lab] .lab-menu nav button {padding:6px 3px}
+.lab-menu fieldset {display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;padding:0;margin:0 0 16px;min-width:0}
+.lab-menu legend {padding:0;margin-bottom:6px;font-weight:700}
+.lab-menu small {color:var(--muted)}
+.lab-menu [aria-pressed=true] small {color:inherit}
+body[data-lab] :is(button,a,select,input):focus-visible {outline:3px solid var(--edu-focus);outline-offset:2px}
+body[data-lab] input::placeholder {color:var(--muted);opacity:1}
+@media(max-width:620px){
+ body[data-lab] .lab-head {grid-template-columns:44px 1fr auto;padding:5px 9px 8px;gap:4px 8px}
+ body[data-lab] .lab-head h1 {font-size:17px}
+ #choose {grid-column:1/-1;grid-row:2}
+ #preferences {grid-column:3;grid-row:1}
+ body[data-lab] .lab-menu nav :is(a,button) {font-size:13px;padding:5px 2px}
+ .lab-menu {padding:12px}
+}
+@media(max-width:365px){#preferences span {display:none}}
+body[data-lab] select {
+ font:600 16px/1.4 Arial,"Noto Sans CJK JP",sans-serif;
+ padding:4px 5px;min-height:44px;
+}
+body[data-lab="basic"] .calc-layout .actions {grid-template-columns:1fr 1.25fr 1.5fr}
+body[data-lab] .actions :is(#end,#finish,#next,#hint) {padding:5px 3px;font-size:14px;min-height:44px}
+body[data-lab] .actions :is(#end,#finish) {flex:1 0 auto}
+body[data-lab="basic"] .actions #end {flex:none}
+body[data-lab] .lab-menu nav > :last-child:nth-child(odd) {grid-column:1/-1}
+@media(max-width:380px) {
+ body[data-lab] .actions :is(#end,#finish,#next,#hint) {font-size:13px}
+ body[data-lab="explore"] .controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-lab="explore"] .controls > :last-child:nth-child(odd) {grid-column:1/-1}
+}
+body[data-lab] footer {color:var(--muted)}
+body[data-lab] .topics label:has(input:disabled) {opacity:1;color:var(--muted);border-style:dashed}
+body[data-lab] button:disabled {opacity:1;color:var(--muted);background:var(--soft);border-color:var(--line)}
+body[data-lab] .choices button:is(.bad,.good):disabled {opacity:1}
+body[data-lab] .lab-menu nav button small {color:inherit}
