@@ -62,6 +62,74 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await file.saveAs('quad-check/result-'+lang+'.png');
  }
  await audit.close();
+ const awards=await b.newPage({hasTouch:true,viewport:{width:320,height:780}});
+ awards.setDefaultTimeout(8000);
+ awards.on('pageerror',e=>errors.push(e.message));
+ const remote=[];
+ awards.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:8767/'))remote.push(r.url())});
+ await awards.goto(p.url());await awards.tap('#quadDark');
+ const key='manaty.quad.awards.v1';
+ const records=()=>awards.evaluate(k=>JSON.parse(localStorage.getItem(k)||'[]'),key);
+ async function take(id,n,kind){
+  await awards.tap('[data-award="'+id+'"]');
+  const stages=await awards.evaluate(({n,kind})=>{
+   const seen=[];
+   for(let i=0;i<n;i++){
+    seen.push([state.Q.stage,state.Q.ans.length]);
+    if(i===0&&kind==='hint')showHint();
+    if(i===0&&kind==='retry')judge(false);
+    if(i===0&&kind==='reveal')judge(false,-1,true);else judge(true);
+    $('next').click();
+   }
+   return seen;
+  },{n,kind});
+  assert.ok(await awards.isVisible('#results'));
+  return stages;
+ }
+ await awards.tap('[data-award="squares"]');await awards.tap('#finish');
+ assert.equal(await awards.locator('#awardShow').count(),0);
+ await awards.tap('#backMenu');await take('squares',6,'reveal');
+ assert.deepEqual(await records(),[]);await awards.tap('#backMenu');
+ let initial;
+ for(const [id,n,kind,lang] of [['squares',6,'hint','ja'],['factors',6,'retry','en'],['cross',6,'gold','zh'],['formula',8,'gold','en'],['final',14,'gold','ja']]){
+  await awards.selectOption('#quadLang',lang);
+  const stages=await take(id,n,kind);
+  if(id==='final'){
+   assert.deepEqual(stages.map(x=>x[0]),[1,1,2,3,4,4,5,5,6,6,7,7,9,8]);
+   assert.deepEqual(stages.slice(0,3).map(x=>x[1]),[2,1,0]);
+  }
+  await awards.tap('#awardShow');
+  const r=(await records())[0];initial=r;
+  assert.equal(r.tier,kind==='gold'?'GOLD':'SILVER');assert.equal(r.scores.problems,n);
+  await awards.fill('#awardName','Sample 123');
+  await awards.waitForSelector('#awardDialog a:visible');
+  await awards.locator('#awardDialog img').evaluate(el=>el.decode());
+  assert.deepEqual(await awards.locator('#awardDialog img').evaluate(el=>[el.naturalWidth,el.naturalHeight,el.src===el.nextElementSibling.href]),[2400,1600,true]);
+  assert.ok(await awards.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  const [download]=await Promise.all([awards.waitForEvent('download'),awards.tap('#awardDialog a')]);
+  await download.saveAs('quad-check/award-'+id+'.png');
+  assert.ok(!download.suggestedFilename().includes('Sample'));
+  await awards.tap('#awardDialog button');await awards.tap('#backMenu');
+ }
+ assert.equal((await records()).length,5);
+ assert.ok(await awards.evaluate(()=>!JSON.stringify(localStorage).includes('Sample 123')));
+ await awards.reload();await awards.tap('#awardHistory');await awards.locator('.award-list button').first().tap();
+ assert.equal(await awards.inputValue('#awardName'),'');
+ await awards.fill('#awardName','Second');
+ await awards.waitForSelector('#awardDialog a:visible');
+ assert.deepEqual((await records())[0],initial);
+ await awards.tap('#awardDialog button');
+ await awards.evaluate(k=>{let rows=JSON.parse(localStorage.getItem(k));rows[0].scores.selfCorrect=0;localStorage.setItem(k,JSON.stringify(rows))},key);
+ await awards.tap('#awardHistory');await awards.waitForSelector('.award-list button');
+ assert.equal(await awards.locator('.award-list button').count(),4);
+ await awards.tap('#awardDialog button');
+ awards.on('dialog',d=>d.accept());
+ await awards.evaluate(()=>openTool('record'));await awards.tap('#recordDelete');
+ assert.deepEqual(await records(),[]);
+ await awards.tap('#recordToggle');await awards.tap('#home');
+ await take('squares',6,'gold');await awards.waitForSelector('#awardShow');assert.deepEqual(await records(),[]);
+ assert.deepEqual(remote,[]);await awards.close();
+
  await p.evaluate(()=>{state.session='practice';buildMenu();start(1);padPress('3');window.exercise=state.Q;window.entry=JSON.stringify(state.pad)});
  for(const lang of ['en','zh','ja']){
   await p.selectOption('#quadLang',lang);
@@ -106,7 +174,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  assert.equal(await t.inputValue('#quadLang'),'ja');
  assert.equal(await t.locator('html').getAttribute('data-quad-tone'),'light');
  await t.selectOption('#quadLang','zh');await t.click('#quadDark');
- await t.waitForSelector('#lessonReset');
+ await t.waitForSelector('#lessonReset');assert.equal(await t.locator('#awardMenu,#awardDialog').count(),0);
  assert.deepEqual(await t.evaluate(()=>[state.theme,saveEnabled(),readRecord().length,readRecord(PRACTICE_RECORD_KEY).length]),['SIMPLE',true,0,0]);
  for(const width of [320,390,1366]){
  await t.setViewportSize({width,height:768});
