@@ -176,7 +176,7 @@ async function checkPhase6(browser){
   await page.locator('#teacherStart').click();
   const teacher=await teacherPromise;teacher.on('pageerror',e=>errors.push(e.message));
   await teacher.locator('#teacherLabel').waitFor();
-  assert.ok(await teacher.evaluate(()=>teacherMode&&index===0&&shapes.length===0));
+  assert.ok(await teacher.evaluate(()=>teacherMode&&index===0&&shapes.length===0&&constructionAwards===null));
   assert.equal(await teacher.locator('html').getAttribute('lang'),'ja');
   assert.equal(await teacher.locator('html').getAttribute('data-theme'),'light');
   assert.equal(await teacher.locator('html').getAttribute('data-effects'),'simple');
@@ -269,6 +269,16 @@ module.exports=async function(){
     await page.locator('#judgeMode').selectOption('exam');
     await page.evaluate(()=>{shapes=L[index].demoPlan.flatMap(s=>s.shapes);candidateCache=null;render()});
     await click('check');assert.ok(await page.locator('#traceResult').isVisible());assert.ok(await page.evaluate(()=>traceCheck(index,shapes)));
+    await click('caIssue');
+    await page.fill('#caName','Example XYZ');
+    await page.waitForSelector('#caImage:not([hidden])');
+    assert.deepEqual(await page.locator('#caImage').evaluate(async img=>{
+     await img.decode();
+     return [img.naturalWidth,img.naturalHeight,img.src===document.querySelector('#caSave').href,JSON.stringify(localStorage).includes('Example XYZ')];
+    }),[2400,1600,true,false]);
+    await click('caClose');
+    await page.evaluate(()=>markHelp());await click('check');
+    assert.equal(await page.locator('#caIssue').count(),0);
     await fit();
    }
    await select(1);await click('ruler');await page.locator('#board').scrollIntoViewIfNeeded();
