@@ -216,7 +216,7 @@
       "title": "TWIN CIPHER",
       "source": "https://github.com/manaty-bit/twin-cipher",
       "url": "https://manaty-bit.github.io/twin-cipher/",
-      "status": "認定証・卒業証明書修正済み、公開前確認待ち",
+      "status": "公開前自動検査合格・公開承認待ち",
       "preflight": {
         "mainSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
         "sourceBlob": "e6f204c49c577d09900212e35c596a502a020a2b",
@@ -230,7 +230,7 @@
       },
       "startSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
       "branch": "phase6/twin-teacher-session",
-      "headSha": "f4e48ce86820bc5adafd5f61f0f6f28e3be9ced0",
+      "headSha": "467241cc8b0d0afbb22c28d694ba48f5c7291a13",
       "pr": 10,
       "prUrl": "https://github.com/manaty-bit/twin-cipher/pull/10",
       "published": false,
@@ -249,9 +249,9 @@
       "tests": {
         "node": "14キーの読書削除、共有アクセス0、再開始と通常、保存拒否の単体テスト合格。インラインJS全構文・ブラウザテスト構文合格。",
         "ci": {
-          "run": 50223281934,
-          "job": 154895675141,
-          "head": "f4e48ce86820bc5adafd5f61f0f6f28e3be9ced0",
+          "run": 50223588032,
+          "job": 154896682925,
+          "head": "467241cc8b0d0afbb22c28d694ba48f5c7291a13",
           "conclusion": "success"
         },
         "browser": "既存browser.mjs・practice.mjs合格（演習バンク55,683問、認定境界）。先生タブ実操作：通常保存ON/OFF、別タブ、日本語・SIMPLE、4幅、設定変更、記録・認定・演習設定、保存停止/削除、再開始、終了、通常localStorage全項目不変、共有メソッド呼出0、外部HTTP要求0。",
@@ -276,7 +276,8 @@
           "finalHead": "e278620ed0f6990622d9c20be41d7709a4a70cb0",
           "finalArtifact": 17193565502,
           "conclusion": "success"
-        }
+        },
+        "release": "CI 50223588032 全7スクリプト成功。WebKitのタッチ操作で320×568・390×844・844×390の3条件、日英中、銀賞・卒業PNGとプレビューのバイト一致、再読込・先生モード往復で通常認定記録不変、外部要求0。実機Safari・学校端末は未確認。"
       },
       "remaining": [
         "学校端末・Safari実機、全動的文言、旧記録は照合情報なし"
@@ -304,6 +305,6 @@
       "status": "未着手"
     }
   ],
-  "next": "TWIN CIPHERの公開前確認。",
+  "next": "TWIN CIPHERは公開承認待ち。次の教材はQUAD LAB。",
   "reportSent": false
 }
