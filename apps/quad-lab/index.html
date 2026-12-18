@@ -493,4 +493,4 @@ if(quadLesson){
  $('lessonReset').onclick=()=>{if(confirm('この授業だけを最初からやり直しますか？'))location.reload()};
  $('lessonEnd').onclick=()=>{window.close();setTimeout(()=>alert('この授業用タブを閉じてください。通常の記録は変わりません。'),150)};
 }else $('lessonOpen').onclick=()=>{const u=new URL(location.href);u.searchParams.set('teacher','1');u.hash='';window.open(u.href,'_blank','noopener')};
-</script></body></html>
+</script><link rel="stylesheet" href="./view.css"><script src="./view.js"></script></body></html>
