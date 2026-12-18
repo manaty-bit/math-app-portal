@@ -826,14 +826,19 @@ function pairState(){
  const [a,b]=Array.from(touches.values());if(!a||!b)return null;
  return {mid:{clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2},distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
 }
-function startPinch(){if(drag)finish({pointerId:drag.id},true);pendingTap=null;panDrag=null;touchBlocked=true;pinch=pairState()}
+function pinchBaseline(){
+ const pair=pairState();return pair?{...pair,anchor:pos(pair.mid),zoom:boardView.zoom}:null;
+}
+function startPinch(){if(drag)finish({pointerId:drag.id},true);pendingTap=null;panDrag=null;touchBlocked=true;pinch=pinchBaseline()}
 function movePinch(){
  const next=pairState();if(!next||!pinch)return;
- const oldAnchor=pos(pinch.mid),at=pos(next.mid),z=clamp(boardView.zoom*next.distance/pinch.distance,1,4),ratio=boardView.zoom/z;
- setBoardView(z,oldAnchor.x-(at.x-boardView.x)*ratio,oldAnchor.y-(at.y-boardView.y)*ratio);pinch=next;
+ // Anchor the entire gesture to its initial world point. Do not accumulate
+ // rounding or clipping error as each of the two pointer moves arrives.
+ const at=pos(next.mid),z=clamp(pinch.zoom*next.distance/pinch.distance,1,4),ratio=boardView.zoom/z;
+ setBoardView(z,pinch.anchor.x-(at.x-boardView.x)*ratio,pinch.anchor.y-(at.y-boardView.y)*ratio);
 }
 svg.addEventListener("pointerdown",e=>{
- if(e.button!==0)return;
+ if(e.button!==0||dialDrag)return;
  if(e.pointerType==="touch"){
   e.preventDefault();touches.set(e.pointerId,{clientX:e.clientX,clientY:e.clientY});captureBoardPointer(e.pointerId);
   if(touches.size>=2){startPinch();return}
@@ -857,7 +862,7 @@ function endBoardPointer(e,cancel=false){
  const wasTouch=touches.delete(e.pointerId);
  if(panDrag?.id===e.pointerId)panDrag=null;
  if(wasTouch&&touchBlocked){
-  pinch=pairState();if(!touches.size){touchBlocked=false;pinch=null}return;
+  pinch=pinchBaseline();if(!touches.size){touchBlocked=false;pinch=null}return;
  }
  if(pendingTap?.id===e.pointerId){
   const t=pendingTap;pendingTap=null;
