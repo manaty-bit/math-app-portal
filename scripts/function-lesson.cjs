@@ -1,0 +1,54 @@
+const {chromium,webkit}=require('playwright');
+const assert=require('node:assert/strict');
+async function verify(engine){
+ const b=await engine.launch();
+ try{
+  const c=await b.newContext({hasTouch:true,viewport:{width:390,height:844}});
+  const errors=[];
+  c.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
+  await c.addInitScript(()=>{
+   if(new URLSearchParams(location.search).get('teacher')!=='1')return;
+   window.accesses=[];
+   for(const name of ['localStorage','sessionStorage'])Object.defineProperty(window,name,{get(){accesses.push(name);throw Error(name)}});
+  });
+  const p=await c.newPage();
+  await p.goto('http://127.0.0.1:8767/apps/function-combo/');
+  await p.waitForSelector('#fcOpen');
+  const ten=page=>page.evaluate(()=>{
+   for(let i=0;i<10;i++){answer(q.opts.indexOf(q.ans));if(i<9)selectProblem()}
+   return [combo,attempts,getBest()];
+  });
+  await p.tap('#style');
+  assert.deepEqual(await ten(p),[10,10,10]);
+  await p.waitForSelector('#issueAchievement');
+  const snapshot=()=>p.evaluate(()=>[JSON.stringify(localStorage),q.key,combo,fun]);
+  const before=await snapshot();
+  const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#fcOpen')]);
+  t.on('dialog',d=>d.accept());
+  await t.waitForSelector('#fcEnd');
+  const empty=()=>t.evaluate(()=>[combo,getBest(),attempts,fun,$('accuracy').textContent,accesses]);
+  assert.deepEqual(await empty(),[0,0,0,false,'—',[]]);
+  for(const width of [320,390,1366]){
+   await t.setViewportSize({width,height:768});
+   assert.ok(await t.locator('#fcLesson button').evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44)));
+   if(width===320)await t.screenshot({path:'lesson-'+engine.name()+'.png'});
+  }
+  await t.tap('#style');
+  assert.deepEqual(await ten(t),[10,10,10]);
+  await t.tap('#finishPractice');
+  assert.equal(await t.isVisible('#issueAchievement'),false);
+  assert.equal(await t.isVisible('#certificateDialog'),false);
+  await t.tap('#close');await t.tap('#terms');
+  assert.equal(await t.locator('#erase').count(),0);
+  await t.tap('#close');
+  assert.deepEqual(await t.evaluate(()=>accesses),[]);
+  assert.deepEqual(await snapshot(),before);
+  await Promise.all([t.waitForEvent('load'),t.tap('#fcReset')]);
+  await t.waitForSelector('#fcEnd');
+  assert.deepEqual(await empty(),[0,0,0,false,'—',[]]);
+  await Promise.all([t.waitForEvent('close'),t.tap('#fcEnd').catch(e=>{if(!t.isClosed()||!e.message.includes('closed'))throw e})]);
+  assert.deepEqual(await snapshot(),before);assert.deepEqual(errors,[]);
+  console.log('PASS',engine.name());
+ }finally{await b.close()}
+}
+verify(chromium).then(()=>verify(webkit)).catch(e=>{console.error(e);process.exitCode=1});
