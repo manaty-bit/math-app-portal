@@ -113,3 +113,28 @@ html[data-theme="dark"] header.app-header .official-symbol{content:url("../../as
 html[data-theme="dark"] header.app-header .official-wordmark{filter:brightness(0) invert(1)}
 html[data-theme="dark"] header.app-header .app-title h1{color:#f2f7ff!important}
 html[data-theme="dark"] header.app-header .app-title small{color:var(--muted)}
+
+/* Compact settings header — common layout, no changes to board or tool coordinates. */
+body[data-header] header.app-header,body.focus header.app-header{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;align-items:center;gap:8px;min-height:0;padding:6px 8px}
+body[data-header] header.app-header .official-brand,body.focus header.app-header .official-brand{width:44px;min-height:44px;justify-content:center;border:0;padding:0}
+body[data-header] header.app-header .official-brand .official-symbol,body.focus header.app-header .official-brand .official-symbol{width:42px;height:auto}
+body[data-header] header.app-header .official-brand .official-wordmark{display:none}
+body[data-header] header.app-header .app-title h1,body.focus header.app-header .app-title h1{font-size:clamp(16px,4.4vw,26px);line-height:1.1;letter-spacing:-.035em;font-weight:800}
+body[data-header] header.app-header .app-title small{display:none}
+header.app-header .header-actions{grid-column:3;grid-row:1;display:flex;gap:5px;align-items:center;justify-content:flex-end;min-width:0}
+header.app-header .header-actions button{min-height:44px;padding:4px 8px;font-size:13px;white-space:nowrap}
+header.app-header #appSettings{grid-column:4;grid-row:1;justify-self:end}
+header.app-header .app-settings-menu{width:min(330px,calc(100vw - 16px));max-height:min(70dvh,440px);padding:12px;gap:12px}
+header.app-header .app-settings-menu .language,header.app-header .app-settings-menu .appearance-controls{display:grid;gap:8px;align-items:stretch;max-width:100%}
+header.app-header .app-settings-menu :is(#appLanguage,#themeGroup,#effectsGroup){display:flex;flex-wrap:wrap;gap:5px;min-width:0;border:0;background:transparent;padding:0}
+header.app-header .app-settings-menu .settings-caption{flex:0 0 100%;font-size:12px;font-weight:750;line-height:1.2}
+header.app-header .app-settings-menu :is(#appLanguage,#themeGroup,#effectsGroup)>button{flex:1;min-width:0;min-height:44px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px) and (orientation:portrait){
+ body[data-header] header.app-header,body.focus header.app-header{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 7px}
+ header.app-header #appSettings{grid-column:3;grid-row:1}
+ header.app-header .header-actions{grid-column:1/-1;grid-row:2;justify-content:flex-start}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:1100px){
+ body[data-header] header.app-header,body.focus header.app-header{padding:2px 6px;gap:6px}
+ body[data-header] header.app-header .app-title h1,body.focus header.app-header .app-title h1{font-size:17px}
+}
