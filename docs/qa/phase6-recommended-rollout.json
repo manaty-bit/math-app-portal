@@ -383,12 +383,13 @@
       "title": "FUNCTION COMBO",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/function-combo",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/function-combo/",
-      "status": "先生モード・3言語・ダーク検査合格、Draft",
-      "headSha": "922a69d83490271d3c7aaed52339db5c6d2fa6c9",
+      "status": "多言語認定書・最終CI合格、公開承認待ち",
+      "headSha": "e0999fb4ab8361106268c4abe1d7784413a844b5",
       "pr": 156,
       "changes": [
         "三角・指数・対数。別タブの先生モード、再開始・終了、授業中の認定停止、通常版の金銀メッセージ誤字修正。Chromium・WebKitで通常10問正解と認定ボタン、授業10問正解と保存領域アクセス0、再開始・終了後の通常状態不変、320/390/1366幅の操作確認。320幅の3分野名の折返しを修正し再目視。CI 50233941344 / 50233941281 成功。実機未確認。",
-        "日本語・英語・簡体字、LIGHT/DARKをSIMPLE/FUNと独立。通常設定保持、先生は日本語ライトから。22,968件の出題・条件・ヒント・途中式・正答の英中残存文字検査。旧2ボタン前提の失敗を4ボタン検査に更新。Chromium/WebKitでヒント中の切替、通常と授業の分離、英語認定書の生成を確認。ダークの切替直後の背景色と選択中の色を修正。CI 50235934247 / 50235934219 成功。全訳目視・実機未確認。"
+        "日本語・英語・簡体字、LIGHT/DARKをSIMPLE/FUNと独立。通常設定保持、先生は日本語ライトから。22,968件の出題・条件・ヒント・途中式・正答の英中残存文字検査。旧2ボタン前提の失敗を4ボタン検査に更新。Chromium/WebKitでヒント中の切替、通常と授業の分離、英語認定書の生成を確認。ダークの切替直後の背景色と選択中の色を修正。CI 50235934247 / 50235934219 成功。全訳目視・実機未確認。",
+        "最終認定書QA。英中PNGに残った最初の10問の注記を教材指定で翻訳。共通描画の既定値を保持。未入力エラー・横向きプレビュー改善。Chromium/WebKitで日英中の金銀PNG 2400×1600、描画文字、保存バイト一致、再読込後の別名再発行・固定記録と氏名非保存を確認。最終CI 50237344928 / 50237344897 / 50237344873 合格。実機Safari未確認。"
       ],
       "tests": [
         {
@@ -413,6 +414,23 @@
           "id": 50235934219,
           "conclusion": "success"
         }
+      ],
+      "finalTests": [
+        {
+          "name": "Portal browser smoke test",
+          "id": 50237344897,
+          "conclusion": "success"
+        },
+        {
+          "name": "FUNCTION COMBO lesson",
+          "id": 50237344928,
+          "conclusion": "success"
+        },
+        {
+          "name": "MANATY ENGINE QA",
+          "id": 50237344873,
+          "conclusion": "success"
+        }
       ]
     },
     {
@@ -423,6 +441,6 @@
       "status": "未着手"
     }
   ],
-  "next": "FUNCTION COMBOの多言語の認定画像と実機での確認。",
+  "next": "LOG LABの現行確認と先生モード。",
   "reportSent": false
 }
