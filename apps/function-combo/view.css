@@ -58,3 +58,9 @@ html[data-tone="dark"] .shell>header .brand :is(strong,h1){color:#f2f7ff!importa
 html[data-tone=dark] :is(.solution-result,.solution-compare>div:last-child){background:#123831;color:#f2f7ff;border:1px solid #6be5bb}
 html[data-tone=dark] .solution-compare>div:first-child:not(:last-child){background:#482936;color:#f2f7ff;border:1px solid #ff99a8}
 html[data-tone=dark] :is(.solution-result>strong,.solution-compare>div>span:first-child){color:#e4f4ef}
+
+/* Portal logo links: retain the original header measurements and theme colors. */
+.fc-portal-link{color:inherit;text-decoration:none;border-radius:5px}
+.brand>.fc-portal-link{display:flex;align-items:center;flex:none;min-height:44px}
+.fc-portal-link:focus-visible{outline:3px solid #2586c2;outline-offset:3px}
+html[data-tone=dark] .fc-portal-link:focus-visible{outline-color:#ffd46f}
