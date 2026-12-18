@@ -198,7 +198,119 @@ PNGを保存できます。保存が難しい場合は、画像を長押しし�
 氏名は認定書の画像にのみ記載し、アプリは保存・送信しません。達成記録はブラウザ内に最大20件保存します。照合コードは同一達成の使い回しを見つける手がかりで、本人確認や改ざん防止の署名ではありません。|Names appear only on the certificate image and are never stored or sent by the app. This browser keeps up to 20 records. Codes help detect reused records but cannot verify identity or prevent tampering.|姓名仅用于证书图片，应用不会保存或发送。浏览器最多保存20条记录。核对码可帮助发现重复记录，不能验证身份或防止篡改。
 時間制限なし。初回自力正解でコンボ＋1、誤答で0。ヒント、解答閲覧、再挑戦正解では加算しません。|No time limit. An unaided first try adds one to your streak. A mistake resets it. Hints, reveals and retries add nothing. |不限时。首次独立答对连击加1，答错归零。提示、查看答案和重试不增加连击。
 範囲・モード別に最高コンボを保存します。|Best streaks are saved by topics and mode.|按范围和模式保存最高连击。
-授業中の最高コンボはこのタブだけに表示します。|Lesson streaks stay in this tab.|授课纪录仅在本标签页显示。`.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
+授業中の最高コンボはこのタブだけに表示します。|Lesson streaks stay in this tab.|授课纪录仅在本标签页显示。
+動径の位置と符号を確認する。|Check the terminal side and signs.|确认终边位置和符号。
+sin の符号は y、cos の符号は x、tan の符号は y/x で決まる。|The signs of sin, cos and tan follow y, x and y/x.|sin、cos、tan 的符号分别由 y、x、y/x 决定。
+相互関係から絶対値を求め、象限から符号を決める。|Find the magnitude from identities and the sign from the quadrant.|由恒等式求绝对值，由象限定符号。
+2乗の値を求め、象限から符号を決める。|Find the square, then use the quadrant to choose the sign.|先求平方值，再由象限定符号。
+sin²θ + cos²θ = 1 を用いる。|Use sin²θ + cos²θ = 1.|利用 sin²θ + cos²θ = 1。
+加法定理を利用し、既知の角の和や差に分ける。角の符号にも注意する。|Split the angle into a sum or difference of familiar angles. Check signs.|拆成熟悉角的和或差，注意符号。
+不足する三角関数の値を象限から求め、加法定理に代入する。|Use the quadrant to find missing values before applying angle addition.|根据象限补齐三角函数值，再用和差角公式。
+分子と分母の符号が反対になる。|The numerator and denominator use opposite signs.|分子和分母的运算符号相反。
+2倍角の公式に既知の値を代入する。|Insert known values into the double-angle formula.|把已知值代入二倍角公式。
+角の2倍の cos の値を使い、元の角の象限から符号を決める。|Use the cosine of twice the angle. Choose the sign from the original quadrant.|利用二倍角的余弦值，按原角的象限定符号。
+偶数乗根の根号は非負の値を表す。奇数乗根では負の数も扱える。根指数と指数を対応させよう。|Even roots are nonnegative. Odd roots can take negative radicands. Match indices and powers.|偶次算术根非负，奇次根允许负被开方数。注意根指数与幂的对应。
+底をそろえて指数法則を使う。負の指数は逆数、分数指数は累乗根を表す（底は正）。|Use a common positive base. Negative powers give reciprocals and fractional powers give roots.|统一正底数。负指数表示倒数，分数指数与根式对应。
+対数の値は、底を何乗すると真数になるかを表す。真数は正、底は正かつ1以外。|A log is the exponent that produces its argument. Use a positive argument and a positive base other than 1.|对数表示底数的幂等于真数时的指数。真数为正，底数为正且不等于1。
+同じ底の対数の和は真数の積、差は商、係数は指数。底の変換では分母の対数を忘れない。|Sums give products, differences give quotients and coefficients give powers. Keep the denominator when changing base.|同底对数和化积、差化商、系数化指数。换底别漏分母。
+底が違う場合は底の変換公式でそろえてから計算する。|Change to a common base first.|先用换底公式统一底数。
+対数の差は真数の商に直す。真数の引き算ではない。|Subtract logs by dividing their arguments, not subtracting them.|对数相减时真数相除，不能相减。
+対数の前の係数は真数の指数に直す。積・商の性質と組み合わせよう。|Turn the coefficient into a power of the argument, then use product or quotient rules.|把系数移到真数的指数，再用积商法则。
+それぞれの対数の値を先に求める必要はない。同じ底の対数の和は真数の積に直してから計算する。|Combine same-base logs by multiplying the arguments before evaluating.|先把同底对数的和化为真数乘积的对数，无须分别求值。
+sin の加法定理は sinα cosβ と cosα sinβ を組み合わせ、角の符号と同じ符号を使う。|Combine sinα cosβ and cosα sinβ with the same sign as the angle operation.|将 sinα cosβ 与 cosα sinβ 按角的和差同号组合。
+cos の加法定理は cos 同士と sin 同士の積。角の符号と反対の符号を使う。|Combine the cosine product and sine product with the opposite sign.|余弦乘积与正弦乘积之间用与角的和差相反的符号。
+tan の加法定理は分子と分母で符号が反対になる。|In the tangent formula, use opposite signs above and below the fraction bar.|正切和差公式中分子与分母的运算符号相反。
+単位円の x²+y²=1 から得られる相互関係。|Use x² + y² = 1 on the unit circle.|利用单位圆方程 x² + y² = 1。
+tan は sin を cos で割ったもの。|Divide sine by cosine to get tangent.|正切等于正弦除以余弦。
+sin²θ+cos²θ=1 の両辺を cos²θ で割る。|Divide sin²θ + cos²θ = 1 by cos²θ.|等式 sin²θ + cos²θ = 1 两边同除以 cos²θ。
+sin の加法定理で α=β=θ とおくと同じ項が2つになる。|Set α = β in the sine addition formula.|在正弦和角公式中令 α = β。
+cos の加法定理で α=β=θ とおく。|Set α = β in the cosine addition formula.|在余弦和角公式中令 α = β。
+cos²θ−sin²θ に sin²θ=1−cos²θ を代入する。|Replace sin²θ with 1−cos²θ in cos²θ−sin²θ.|将 sin²θ = 1−cos²θ 代入 cos²θ−sin²θ。
+cos²θ−sin²θ に cos²θ=1−sin²θ を代入する。|Replace cos²θ with 1−sin²θ in cos²θ−sin²θ.|将 cos²θ = 1−sin²θ 代入 cos²θ−sin²θ。
+tan の加法定理に α=β=θ を代入する。|Set α = β in the tangent addition formula.|在正切和角公式中令 α = β。
+cos θ=1−2sin²(θ/2) を変形する。|Use cos θ = 1−2sin²(θ/2).|利用 cos θ = 1−2sin²(θ/2)。
+cos θ=2cos²(θ/2)−1 を変形する。|Use cos θ = 2cos²(θ/2)−1.|利用 cos θ = 2cos²(θ/2)−1。
+半角の sin² を cos² で割る。|Divide squared sine by squared cosine of the half angle.|半角的正弦平方除以余弦平方。
+第2象限では sin は同じ値、cos は符号が逆になる。|For the supplementary angle in quadrant II, sine stays the same and cosine changes sign.|第二象限的补角关系中，正弦不变，余弦变号。
+余角では sin と cos が入れ替わる。|Complementary angles swap sine and cosine.|互余角的正弦与余弦互换。
+負の角では sin は符号が逆、cos は同じ値になる。|Negating an angle changes the sign of sine but leaves cosine unchanged.|角变为相反数时，正弦变号，余弦不变。
+同じ底の積では指数を加える。|Add exponents when multiplying powers with the same base.|同底幂相乘，指数相加。
+同じ底の商では分子の指数から分母の指数を引く。|Subtract the denominator exponent from the numerator exponent.|同底幂相除，分子指数减分母指数。
+累乗の累乗では指数を掛ける。|Multiply exponents for a power of a power.|幂的乘方，指数相乘。
+積の累乗はそれぞれを同じ指数で累乗する。|Raise each factor to the same power.|积的乘方，各因数分别乘方。
+商の累乗は分子・分母をそれぞれ累乗する。|Raise both numerator and denominator to the same power.|分子分母分别乘方。
+負の指数は負の数ではなく逆数を表す。|A negative exponent means a reciprocal.|负指数表示取倒数。
+分母 n は累乗根の根指数になる。|The denominator n is the root index.|分母 n 是根指数。
+分数指数 m/n は n 乗根の m 乗。|The exponent m/n means taking the nth root and raising to power m.|指数 m/n 表示开 n 次方再取 m 次幂。
+根指数が同じなら根号の中を掛け合わせる。|With equal root indices, multiply the radicands.|根指数相同时，被开方数相乘。
+根指数が同じなら根号の中を割る。|With equal root indices, divide the radicands.|根指数相同时，被开方数相除。
+真数の積を対数の和に変換する。|Split a product inside a log into a sum of logs.|积的对数化为对数之和。
+真数の商を対数の差に変換する。|Split a quotient inside a log into a difference of logs.|商的对数化为对数之差。
+真数の指数は対数の前に係数として出せる。|Move the exponent in front of the log.|真数的指数移到对数前作系数。
+同じ底の対数の和は真数の積。真数を足さない。|Add logs of the same base by multiplying arguments.|同底对数相加，真数相乘。
+同じ底の対数の差は真数の商。真数を引かない。|Subtract logs of the same base by dividing arguments.|同底对数相减，真数相除。
+係数は真数の指数に移せる。|Move the coefficient into the exponent of the argument.|把系数变为真数的指数。
+底の変換公式では分子が元の真数、分母が元の底。|In change of base, log the argument above and the base below.|换底时，分子是真数的对数，分母是原底数的对数。
+底と真数を入れ替えると逆数になる。|Swapping base and argument gives the reciprocal.|交换底数与真数得到倒数。
+a⁰=1 だから logₐ1=0。|Since a⁰ = 1, logₐ 1 = 0.|因为 a⁰ = 1，所以 logₐ 1 = 0。
+a¹=a だから logₐa=1。|Since a¹ = a, logₐ a = 1.|因为 a¹ = a，所以 logₐ a = 1。
+底 a を p 乗したものの対数は p。|Raising a to p gives the argument.|底数 a 的 p 次幂等于真数。
+対数の定義を指数の形に戻す。|Rewrite the log definition in exponential form.|将对数定义改写成指数形式。
+底の変換を利用すると途中の log b が約分できる。|Change base and cancel the common log b.|换底后约去公因式 log b。
+180° = π ラジアン。度数法から弧度法へは π/180 を掛け、弧度法から度数法へは 180/π を掛ける。|180° = π radians. Multiply by π/180 for radians or 180/π for degrees.|180° = π 弧度。度转弧度乘 π/180，反之乘 180/π。
+弧度法で表した中心角 θ を用いて、弧の長さ l=rθ。|With θ in radians, arc length is l = rθ.|θ 用弧度表示时，弧长 l = rθ。
+弧度法で表した中心角 θ を用いて、面積 S=1/2 r²θ。|With θ in radians, area is S = r²θ/2.|θ 用弧度表示时，面积 S = r²θ/2。
+180° と π ラジアンは同じ角。|180° and π radians are the same angle.|180° 等于 π 弧度。
+半径と弧度法の角を掛ける。|Multiply the radius by the angle in radians.|半径乘弧度数。
+面積は半径と弧の長さの積の半分。|Area is half the product of radius and arc length.|面积等于半径与弧长乘积的一半。
+1回転は360°。最小の正の角は 0° より大きく 360° 以下。|One turn is 360°. Choose the smallest positive angle.|一周为360°，取最小正角。
+1回転以内の角に直して考える。|Reduce the angle to one turn.|将角化到一周以内。
+単位円を用いて求めよ。|Use the unit circle.|利用单位圆。
+条件を満たす角の動径は第何象限にあるか。|Which quadrant satisfies the conditions?|满足条件的角的终边在哪个象限？
+単位円で符号を確認せよ。|Check signs on the unit circle.|用单位圆确定符号。
+三角関数の相互関係を用いよ。|Use trig identities.|利用三角恒等式。
+与えられた式の両辺を2乗せよ。|Square both sides.|两边平方。
+まず三角関数だけの形に直せ。|First isolate the trigonometric term.|先将三角函数项单独移到一边。
+加法定理を用いて求めよ。|Use angle addition.|用和差角公式。
+tan の加法定理を用いて求めよ。|Use the tangent addition formula.|利用正切和差角公式。
+角を一つの文字に置き換え、範囲を確認せよ。|Substitute for the angle and check its range.|对角换元，确认范围。
+2倍角の公式を用いて求めよ。|Use double-angle formulas.|用二倍角公式。
+半角の公式を用いて求めよ。|Use half-angle formulas.|用半角公式。
+半角の公式を用い、符号を確認せよ。|Use half-angle formulas and check signs.|用半角公式并检查符号。
+合成後の振幅は正、位相は −π より大きく π 以下|Positive amplitude and phase in (−π, π]|振幅为正，相位在 (−π, π] 内
+係数と位相を対応させよ。|Match coefficients to the phase.|根据系数确定相位。
+三角関数を一つの文字に置き換えよ。|Substitute for the trig function.|对三角函数换元。
+平方完成し、置き換えた文字の範囲を確認せよ。|Complete the square and check the variable’s range.|配方并检查新变量的范围。
+底が1より小さいことに注意せよ。|The base is less than 1.|注意底数小于1。
+指数の部分を置き換え、平方完成せよ。|Substitute for the exponential term and complete the square.|对指数项换元并配方。
+真数条件を確認し、対数を一つにまとめよ。|Check the domain and combine the logs.|检查真数条件，合并对数。
+文字は正の数とする|Variables are positive|字母均表示正数
+底の大小と指数を確認せよ。|Compare the bases and exponents.|比较底数与指数。
+次の関係を logₐ M = p の形に書け。|Rewrite as logₐ M = p.|写成 logₐ M = p 的形式。
+次の関係を M = aᵖ の形に書け。|Rewrite as M = aᵖ.|写成 M = aᵖ 的形式。
+底と真数の大小関係を確認せよ。|Compare the bases and arguments.|比较底数与真数。
+底の変換公式を用いて求めよ。|Use change of base.|用换底公式。
+対数の商の性質を用いて求めよ。|Use the logarithm quotient rule.|用商的对数公式。
+次の式を p を用いて表せ。|Express in terms of p.|用 p 表示下式。
+積・累乗の性質を用いて表せ。|Apply product and power rules.|利用积与幂的性质。
+各式が定義される範囲|Where all expressions are defined|各式有意义的范围
+は2以上の整数|are integers ≥ 2|为不小于2的整数
+は異なる3以上の整数|are distinct integers ≥ 3|为不同且不小于3的整数
+半径|Radius|半径
+中心角 θ は弧度法|θ is in radians|圆心角 θ 用弧度表示
+中心角|Central angle|圆心角
+360° の整数倍を加減せよ。|Add or subtract multiples of 360°.|加减360°的整数倍。
+角の動径は第何象限にあるか。|Which quadrant contains the terminal side?|终边在哪个象限？
+x 軸の正の部分を始線とする|Start on the positive x-axis|以 x 轴正半轴为始边
+単位円で動径を確認せよ。|Locate the terminal side on the unit circle.|在单位圆上确定终边。
+今回の誤答はありません。|No mistakes this session.|本次没有错题。
+今回は認定対象外です。|No certificate this time. |本次未达认证条件。
+解答を閲覧した問題がある|Answer revealed|已查看答案
+スキップした問題がある|Question skipped|有跳过的题目
+全問正解に達していない|Some answers were incorrect|未全部答对
+ためです。このまま演習を続けるか、同じ範囲の新しい10問で再挑戦できます。|. Continue or try 10 new questions on the same topics.|。可继续练习或重新挑战相同范围的10题。
+正答 |Correct |答对 
+問　｜　|　｜　|题　｜　`.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
  const pattern=new RegExp([...table.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
  const bar=document.createElement('div');
  bar.id='fcView';
@@ -212,7 +324,11 @@ PNGを保存できます。保存が難しい場合は、画像を長押しし�
   const i=lang.selectedIndex;
   if(!i)return s;
   const en=i===1;
-  return s.replace(/(\d+) ステージ/g,en?'$1 stages':'$1个阶段')
+  return s.replace(/第([1-4])象限の角 θ/g,en?'θ in quadrant $1':'第$1象限的角 θ')
+   .replace(/([αβ]) は第([1-4])象限(の角)?/g,en?'$1 in quadrant $2':'$1 在第$2象限')
+   .replace(/^第([1-4])象限$/g,en?'Quadrant $1':'第$1象限')
+   .replace(/(m，)?n は2以上の整数/g,(v,m)=>en?(m?'m and n are integers ≥ 2':'n is an integer ≥ 2'):v.replace('は2以上の整数','为不小于2的整数'))
+   .replace(/(\d+) ステージ/g,en?'$1 stages':'$1个阶段')
    .replace(/([\d,]+) 問/g,en?'$1 questions':'$1题')
    .replace(/(\d+)分([\d.]+)秒/g,en?'$1 min $2 s':'$1分$2秒')
    .replace(/ほか (\d+) ステージ/g,en?'and $1 more':'另有$1个阶段')
