@@ -52,15 +52,21 @@ async function verify(engine){
   const original=await history();
   assert.equal(JSON.parse(original)[0].tier,'GOLD');
   const render=async(lang,tier,name)=>{
+   await p.tap('#certificateRender');
+   await p.waitForFunction(()=>document.querySelector('#certificateStatus').textContent.includes('64'));
+   const message=await p.textContent('#certificateStatus');
+   assert.ok(message.includes({ja:'氏名',en:'Enter',zh:'请输入'}[lang]));
    await p.fill('#certificateName',name);
    await p.tap('#certificateRender');
    await p.waitForSelector('#certificateSave',{timeout:9000});
    const info=await p.evaluate(async()=>{
     const img=$('certificatePreview');await img.decode();
     const d=$('certificateDialog');
-    return [img.naturalWidth,img.naturalHeight,d.scrollWidth<=d.clientWidth+1,img.src===$('certificateSave').href]
+    return [img.naturalWidth,img.naturalHeight,d.scrollWidth<=d.clientWidth+1&&img.offsetHeight<=innerHeight,img.src===$('certificateSave').href]
    });
    assert.deepEqual(info,[2400,1600,true,true]);
+   await p.locator('#certificatePreview').scrollIntoViewIfNeeded();
+   if(tier==='gold')await p.screenshot({path:'lesson-preview-'+engine.name()+'-'+lang+'.png'});
    const [file]=await Promise.all([p.waitForEvent('download'),p.tap('#certificateSave')]);
    const path='lesson-cert-'+engine.name()+'-'+tier+'-'+lang+'.png';
    await file.saveAs(path);
