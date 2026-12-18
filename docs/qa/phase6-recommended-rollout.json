@@ -216,7 +216,7 @@
       "title": "TWIN CIPHER",
       "source": "https://github.com/manaty-bit/twin-cipher",
       "url": "https://manaty-bit.github.io/twin-cipher/",
-      "status": "着手準備・読み取り専用",
+      "status": "実装中・先生モードCI待ち",
       "preflight": {
         "mainSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
         "sourceBlob": "e6f204c49c577d09900212e35c596a502a020a2b",
@@ -227,7 +227,26 @@
           "現行tcAwardは5問修了で銀、5連続自力無誤答で金。READMEの1問は初期版の記録。内部IDは0,1,2,3,4,5,9,7,8、旧MIX ID6保護。既存認定/採点/出題/タイマーを変えない。",
           "既存テスト5サイズ・10内部ID、3言語・通常/サクサクのPractice V1・認定境界を維持。次は先生モード分離、LIGHT/DARKとSIMPLE/FUN、数式表示・モバイルの順。"
         ]
-      }
+      },
+      "startSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
+      "branch": "phase6/twin-teacher-session",
+      "headSha": "c28b01ca590c9b8d982aada7798919c306ebc354",
+      "pr": 10,
+      "prUrl": "https://github.com/manaty-bit/twin-cipher/pull/10",
+      "published": false,
+      "changes": [
+        "先生モードを別タブで起動。初期日本語・SIMPLE、一時メモリの記録と設定、日英中の再開始・終了。",
+        "14キーを遅延Storageへ分離。既存v2Storageと保存停止、直接削除、通常の保存挙動を維持。授業中のプライバシー画面は一時記録を説明し通常保存停止・削除ボタンを出さない。",
+        "既存の学習・演習・認定・タイマーの数学処理は変更なし。単体テストと先生タブのブラウザ回帰を追加。"
+      ],
+      "tests": {
+        "node": "14キーの読書削除、共有アクセス0、再開始と通常、保存拒否の単体テスト合格。インラインJS全構文・ブラウザテスト構文合格。",
+        "ci": "実行待ち。"
+      },
+      "remaining": [
+        "既存CIおよび先生タブ4幅と保存ON/OFFのブラウザ検証。",
+        "外観独立化・数式配置・モバイル・全動的文言、学校端末実機。"
+      ]
     },
     {
       "id": "quad-lab",
@@ -251,6 +270,6 @@
       "status": "未着手"
     }
   ],
-  "next": "TWIN CIPHER：既存記録・設定・保存停止と分離した先生モードのDraft実装。BALANCE LABは候補のまま教員承認待ち。",
+  "next": "TWIN CIPHER 先生モードCIを確認し、不具合があれば修正。",
   "reportSent": false
 }
