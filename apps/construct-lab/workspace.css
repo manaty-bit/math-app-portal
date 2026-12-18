@@ -113,3 +113,12 @@ html[data-theme="dark"] header.app-header .official-symbol{content:url("../../as
 html[data-theme="dark"] header.app-header .official-wordmark{filter:brightness(0) invert(1)}
 html[data-theme="dark"] header.app-header .app-title h1{color:#f2f7ff!important}
 html[data-theme="dark"] header.app-header .app-title small{color:var(--muted)}
+
+/* U01: keep the 44px camera controls beside the board on short landscape screens. */
+@media (orientation:landscape) and (min-width:640px) and (max-width:1100px) and (max-height:430px) {
+  body .canvas { grid-template: minmax(0,1fr) / 56px minmax(0,1fr); }
+  .canvas #boardViewControls {
+    flex-direction:column; justify-content:safe center; overflow-y:auto;
+    border-bottom:0; border-right:1px solid var(--line); padding:3px 0;
+  }
+}
