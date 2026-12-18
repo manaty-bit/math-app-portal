@@ -47,11 +47,53 @@ async function verify(engine){
   await p.tap('#style');
   assert.deepEqual(await ten(p),[10,10,10]);
   await p.waitForSelector('#issueAchievement');
-  await p.tap('#issueAchievement');
-  await p.fill('#certificateName','Sample');
-  await p.tap('#certificateRender');
-  await p.waitForSelector('#certificateSave',{timeout:8000});
-  await p.locator('#certificateDialog button').first().tap();
+  const awardKey='manaty-function-combo-achievements-v1';
+  const history=()=>p.evaluate(key=>localStorage.getItem(key),awardKey);
+  const original=await history();
+  assert.equal(JSON.parse(original)[0].tier,'GOLD');
+  const render=async(lang,tier,name)=>{
+   await p.fill('#certificateName',name);
+   await p.tap('#certificateRender');
+   await p.waitForSelector('#certificateSave',{timeout:9000});
+   const info=await p.evaluate(async()=>{
+    const img=$('certificatePreview');await img.decode();
+    const d=$('certificateDialog');
+    return [img.naturalWidth,img.naturalHeight,d.scrollWidth<=d.clientWidth+1,img.src===$('certificateSave').href]
+   });
+   assert.deepEqual(info,[2400,1600,true,true]);
+   const [file]=await Promise.all([p.waitForEvent('download'),p.tap('#certificateSave')]);
+   const path='lesson-cert-'+engine.name()+'-'+tier+'-'+lang+'.png';
+   await file.saveAs(path);
+   assert.ok(!file.suggestedFilename().includes(name));
+   const bytes=await p.evaluate(async()=>{
+    const blob=await (await fetch($('certificatePreview').src)).blob();
+    return new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve(r.result.split(',')[1]);r.readAsDataURL(blob)});
+   });
+   assert.equal(require('node:fs').readFileSync(path).toString('base64')===bytes,true);
+   await p.locator('#certificateDialog button').first().tap();
+   assert.ok(await p.evaluate(n=>!JSON.stringify(localStorage).includes(n),name));
+  };
+  for(const [lang,width,height,name] of [['ja',320,568,'数学・認定書の表示確認用サンプル'],['en',390,844,'Alex Taylor'],['zh',844,390,'测试姓名']]){
+   await p.setViewportSize({width,height});
+   await p.selectOption('#fcLanguage',lang);await p.tap('#issueAchievement');
+   await render(lang,'gold',name);
+   assert.equal(await history(),original);
+  }
+  await p.reload();await p.waitForSelector('#terms');
+  await p.tap('#terms');await p.locator('#savedCertificates button').first().tap();
+  assert.equal(await p.inputValue('#certificateName'),'');
+  await render('zh','reissue','另一个姓名');
+  assert.equal(await history(),original);await p.tap('#close');
+  await p.evaluate(()=>hint());await ten(p);await p.waitForSelector('#issueAchievement');
+  const promoted=JSON.parse(await history());
+  assert.equal(promoted[0].tier,'SILVER');assert.deepEqual(promoted[1],JSON.parse(original)[0]);
+  assert.notEqual(promoted[0].number,promoted[1].number);
+  for(const lang of ['ja','en','zh']){
+   await p.selectOption('#fcLanguage',lang);await p.tap('#issueAchievement');
+   await render(lang,'silver','Sample Student');
+  }
+  await p.setViewportSize({width:390,height:844});
+  await p.selectOption('#fcLanguage','en');
   const snapshot=()=>p.evaluate(()=>[JSON.stringify(localStorage),q.key,combo,fun]);
   const before=await snapshot();
   const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#fcOpen')]);
