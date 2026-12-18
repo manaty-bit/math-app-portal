@@ -1,9 +1,10 @@
 'use strict';
 const functionComboPilot = (() => {
+  const teaching=new URLSearchParams(location.search).get('teacher')==='1';
   const {createSession,createVisibleTimer}=ManatyPracticeV1;
   const {createRecordStore,formatJst,formatTime}=ManatyAchievementV1;
   const renderer=ManatyCertificateRendererV1;
-  const store=createRecordStore({
+  const store=teaching?null:createRecordStore({
     storage: {
       getItem:key=>localStorage.getItem(key),
       setItem:(key,value)=>localStorage.setItem(key,value),
@@ -17,7 +18,7 @@ const functionComboPilot = (() => {
     SILVER:Object.freeze({minProblems:target,minFinalRate:1,maxReveals:0,maxSkips:0}),
     GOLD:Object.freeze({minProblems:target,minSelfRate:1,maxHints:0,maxSupportViews:0,maxWrongAttempts:0,maxReveals:0,maxSkips:0})
   });
-  const conditionText='選択範囲の最初の10問が対象です。金：ヒント・公式一覧・誤答の復習を使わず、全問を初回自力正解。銀：ヒントや再挑戦を使っても、最終的に全問正解。どちらも解答閲覧・スキップなし。制限時間なし。';
+  const conditionText=teaching?'先生モードでは認定を行いません。':'選択範囲の最初の10問が対象です。金：ヒント・公式一覧・誤答の復習を使わず、全問を初回自力正解。銀：ヒントや再挑戦を使っても、最終的に全問正解。どちらも解答閲覧・スキップなし。制限時間なし。';
   const stats=[
     ['problems','演習問題数'],['selfCorrect','自力正解数'],['hintCorrect','ヒント利用正解数'],
     ['retryCorrect','再挑戦正解数'],['incorrect','不正解経験のある問題数'],
@@ -55,6 +56,7 @@ const functionComboPilot = (() => {
   function consultSupport() { if (active && !firstCheck) supportViews++; }
   function end() { active=false; syncClock(); return session.end(); }
   function check(mode,scope) {
+    if(teaching)return;
     const scores=snapshot();
     if (!sessionId || firstCheck || scores.problems!==target || !scores.questions.at(-1)?.terminal) return;
     firstCheck=true;
@@ -77,7 +79,7 @@ const functionComboPilot = (() => {
     },policy,scores).then(record=>{
       if (record && sessionId===thisSession) {
         const notice=node('achievementNotice');
-        node('achievementMessage').textContent=record.tier==='GOLD'?'★ 金認定のを達成しました':'◆ 銀認定のを達成しました';
+        node('achievementMessage').textContent=record.tier==='GOLD'?'★ 金認定を達成しました':'◆ 銀認定を達成しました';
         node('issueAchievement').hidden=false;
         node('issueAchievement').onclick=()=>openCertificate(record);
         notice.hidden=false;
@@ -133,6 +135,7 @@ const functionComboPilot = (() => {
     node('certificateSave').removeAttribute('href');
   }
   function openCertificate(record) {
+    if(teaching)return;
     const dialog=node('certificateDialog'), input=node('certificateName'), button=node('certificateRender');
     clearPreview();
     input.value='';
@@ -162,14 +165,18 @@ const functionComboPilot = (() => {
       node('certificateStatus').textContent='画像を準備しています…';
       try {
         const canvas=await renderer.render(record,input.value,{
-          lang:'ja',appTitle:'FUNCTION COMBO',
+          lang:document.documentElement.lang.split('-')[0],appTitle:'FUNCTION COMBO',design:'function-combo-v1',
           symbol:'../../assets/brand/v0.9/manaty-symbol.svg',
           wordmark:'../../assets/brand/v0.9/manaty-wordmark.svg',
-          scope:modeLabel, scopeDetails,
-          condition:r=>r.ruleVersion==='pilot-1'
+          scopeNote:({
+            en:'Only the first 10 questions count. This certificate does not indicate mastery of every selected topic.',
+            'zh-CN':'仅评估所选范围内的前10题。本证书不代表已掌握全部所选内容。'
+          })[document.documentElement.lang],
+          scope:r=>window.fcText(modeLabel(r)),scopeDetails:r=>scopeDetails(r).map(c=>({label:window.fcText(c.label),entries:c.entries.map(window.fcText)})),
+          condition:r=>document.documentElement.lang==='en'?(r.ruleVersion==='pilot-1'?'Pilot criteria':r.tier==='GOLD'?'10 unaided first tries · No reveals or skips':'10 correct · Hints and retries allowed · No reveals or skips'):document.documentElement.lang==='zh-CN'?(r.ruleVersion==='pilot-1'?'试用版认证条件':r.tier==='GOLD'?'10题均首次独立答对，未查看答案或跳过':'10题全对，允许提示和重试，未查看答案或跳过'):r.ruleVersion==='pilot-1'
             ? '試験版の記録 ｜ 達成時に適用された認定条件'
             : (r.tier==='GOLD'?'全10問を初回自力正解（学習支援なし）':'全10問を最終的に正解（ヒント・再挑戦可）')+' ／ 解答閲覧・スキップなし',
-          results:resultLabel
+          results:r=>window.fcText(resultLabel(r))
         });
         const blob=await renderer.png(canvas);
         if(generation!==previewGeneration || !dialog.open)return;
@@ -190,22 +197,23 @@ const functionComboPilot = (() => {
     };
   }
   async function showRecords(container) {
+    if(teaching){container.hidden=true;return}
     const current=await award;
     const records=await store.list();
     if(!container.isConnected)return;
     const list=current?[current,...records.filter(r=>r.id!==current.id)]:records;
     const heading=document.createElement('h3');
-    heading.textContent='達成済みの認定書';
+    heading.textContent='達成済みの認定証';
     container.append(heading);
     if(!list.length)container.append('このブラウザに保存された達成記録はありません。');
     for(const record of list) {
       const button=document.createElement('button');
       button.type='button';
-      button.textContent=(record.tier==='GOLD'?'★ 金認定':'◆ 銀認定')+' · '+formatJst(record.achievedAt)+' · 認定書を発行';
+      button.textContent=(record.tier==='GOLD'?'★ 金認定':'◆ 銀認定')+' · '+formatJst(record.achievedAt)+' · 認定証を発行';
       button.onclick=()=>openCertificate(record);
       container.append(button);
     }
   }
   return Object.freeze({reset,begin,pause,consultSupport,snapshot,end,check,percentage,statusList,showRecords,conditionText,
-    clear:()=>store.clear(),get session(){return session;}});
+    clear:()=>store?.clear(),get session(){return session;}});
 })();
