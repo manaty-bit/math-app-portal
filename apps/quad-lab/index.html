@@ -277,7 +277,26 @@ function quadStorage(){
 <script src="../../tools/manaty-engine/practice-session-v1.js"></script>
 <script>
 'use strict';
-const $=id=>document.getElementById(id), T=s=>'\\('+s.replace(/\\frac\{-(\d+)\}\{(\d+)\}/g,'-\\frac{$1}{$2}').replace(/\\(?:leq|le)(?![a-z])/g,'\\leqq').replace(/\\(?:geq|ge)(?![a-z])/g,'\\geqq')+'\\)', gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a), ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[ri(0,a.length-1)], nz=n=>pick(Array.from({length:2*n},(_,i)=>i<n?i-n:i-n+1)), shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+function quadFormula(tex){
+ const labels={'解なし':['No real roots','无实数解'],'または':['or','或'],'かたまり':['group','整体']};
+ const i={en:0,'zh-CN':1}[document.documentElement.lang];
+ return tex.replace(/\\text\{(解なし|または|かたまり)\}/g,(all,key)=>i===undefined?all:'\\text{'+labels[key][i]+'}');
+}
+function localizedFormula(tex){
+ if(!/\\text\{(解なし|または|かたまり)\}/.test(tex))return tex;
+ return '<span data-quad-tex="'+encodeURIComponent(tex)+'">'+quadFormula(tex)+'</span>';
+}
+function refreshFormulaLabels(){
+ mathChain=mathChain.then(async()=>{
+  const nodes=Array.from(document.querySelectorAll('[data-quad-tex]'));
+  if(!nodes.length)return;
+  await MathJax.startup.promise;
+  MathJax.typesetClear(nodes);
+  for(const node of nodes)node.textContent=quadFormula(decodeURIComponent(node.dataset.quadTex));
+  await MathJax.typesetPromise(nodes);
+ }).catch(e=>console.warn(e));
+}
+const $=id=>document.getElementById(id), T=s=>localizedFormula('\\('+s.replace(/\\frac\{-(\d+)\}\{(\d+)\}/g,'-\\frac{$1}{$2}').replace(/\\(?:leq|le)(?![a-z])/g,'\\leqq').replace(/\\(?:geq|ge)(?![a-z])/g,'\\geqq')+'\\)'), gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a), ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[ri(0,a.length-1)], nz=n=>pick(Array.from({length:2*n},(_,i)=>i<n?i-n:i-n+1)), shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
 const stageNames=['平方根の準備','平方根の利用','かたまり・平方根の利用','因数分解','因数分解の利用','解の公式','解の公式・偶数版（発展）','さまざまな式変形','たすき掛けによる2次方程式','たすき掛けによる因数分解','因数分解の準備（積と和）'];
 const samples=['\\sqrt{48}','x^2=12','(x-3)^2=7','x^2-5x+6','x^2+3x-10=0','2x^2+3x-4=0','3x^2-4x-2=0','x(x+3)=2x+6','6x^2+5x-4=0'];
 const desc=['根号を簡単に・4択','2乗の形を見つける','かたまりを1つと見る','積の形をつくる','積が0ならどちらかが0','係数を公式に代入','xの係数の半分を使う','見たことのある形へ','高校数学への橋渡し'];
@@ -402,7 +421,7 @@ function judge(correct,choice=-1,skipped=false){
  const finalCorrect=correct;
  const firstTry=correct&&(attempt?!attempt.wrong:!state.guideMistake);
  const assisted=attempt?attempt.hint:state.hintUsed||state.guide.length>0||(state.guided&&state.Q.stage===8);state.answered=true;let Q=state.Q;state.records.push({stage:Q.stage,correct:finalCorrect,firstTry,assisted,skipped,steps:state.stepLog.slice()});if(!quadPractice){state.combo=firstTry?(state.hintUsed?state.combo:state.combo+1):0;state.best=Math.max(state.best,state.combo);}saveAttempt(Q,finalCorrect,firstTry,assisted);$('feedback').className='feedback '+(finalCorrect?'correct':'wrong');$('feedback').innerHTML=(finalCorrect?((state.guideMistake||attempt?.wrong)?'正解！ 考え直して解けたね。':assisted?'正解！（ヒントあり）':'正解！'):(skipped?'解き方を確認しよう。':'もう一歩。解き方を確認しよう。'))+'　'+(Q.kind==='method'?methods[Q.method]:Q.kind==='error'?(Q.bad+1)+'行目':T(answerTex(Q.ans,Q.kind)));$('answerArea').querySelectorAll('input,button').forEach(e=>e.disabled=true);if(state.mode==='method')$('answerArea').querySelectorAll('[data-choice]').forEach(e=>{let i=+e.dataset.choice;if(i===Q.method)e.classList.add('good');else if(i===choice)e.classList.add('bad')});if(Q.kind==='error')$('answerArea').querySelectorAll('[data-error]').forEach(e=>{if(+e.dataset.error===Q.bad)e.classList.add('good');else if(+e.dataset.error===choice)e.classList.add('bad')});if(isFourChoice())$('answerArea').querySelectorAll('[data-choice]').forEach(e=>{let i=+e.dataset.choice;if(answerKey(state.choices[i],Q.kind)===answerKey(Q.ans,Q.kind))e.classList.add('good');else if(i===choice)e.classList.add('bad')});$('submit').textContent='答え合わせ';$('submit').classList.add('hide');$('next').classList.remove('hide');$('next').textContent='次の問題へ';$('hint').disabled=true;$('skip').disabled=true;$('exampleBtn').classList.add('hide');$('moreStep').classList.add('hide');$('sideTitle').textContent='解答・解説';showSteps(Q.steps);updateScore();typeset()}
-function showHint(){if(state.answered)return;quadPractice?.hint(quadId());state.hintUsed=true;updateScore();$('sideTitle').textContent='ヒント 1 · 考え方';$('sideContent').innerHTML='<p>'+state.Q.hint+'</p>';$('exampleBtn').classList.remove('hide');$('moreStep').classList.add('hide');$('hint').disabled=true}
+function showHint(){if(state.answered)return;quadPractice?.hint(quadId());state.hintUsed=true;updateScore();$('sideTitle').textContent='ヒント 1 · 考え方';$('sideContent').innerHTML='<p>'+state.Q.hint.replace(' の '+T('a,\\;b,\\;c')+' を確認しよう。',' <span>で次の値を確認しよう</span> '+T('a,\\;b,\\;c'))+'</p>';$('exampleBtn').classList.remove('hide');$('moreStep').classList.add('hide');$('hint').disabled=true;typeset()}
 function example(){if(state.Q.kind==='error'){if(quadPractice){judge(false,-1,true);return;}showSteps(state.Q.steps);$('exampleBtn').classList.add('hide');return}if(state.Q.kind==='method'){let Q=state.Q,r=pick(methodBank.filter(r=>r[1]===Q.method&&r[2]!==Q.q));state.example={q:r[2],steps:[st(r[3],'\\text{'+methods[r[1]]+'}')]};state.step=1;$('sideTitle').textContent='ヒント 2 · 類題';renderExample();$('exampleBtn').classList.add('hide');$('moreStep').classList.add('hide');return}let Q=state.Q,e=equation(Q.stage,Q.l);for(let i=0;i<150&&(e.q===Q.q||(Q.extra?.form!==undefined&&e.extra?.form!==Q.extra.form));i++)e=equation(Q.stage,Q.l);if(quadPractice&&e.q===Q.q){$('exampleBtn').classList.add('hide');return;}
 state.example=e;state.step=1;$('sideTitle').textContent='ヒント 2 · 類題';renderExample();$('exampleBtn').classList.add('hide');$('moreStep').classList.toggle('hide',e.steps.length<=1)}
 function renderExample(){let e=state.example;$('sideContent').innerHTML='<p>別の問題で、解き方を確認しよう。</p><div class="math" style="font-size:22px;margin:8px 0">'+T(e.q)+'</div>'+e.steps.slice(0,state.step).map((s,i)=>`<div class="step"><b>STEP ${i+1}</b><p>${s.text}</p><div class="math">${T(s.math)}</div></div>`).join('');typeset()}
