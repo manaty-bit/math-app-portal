@@ -216,7 +216,7 @@
       "title": "TWIN CIPHER",
       "source": "https://github.com/manaty-bit/twin-cipher",
       "url": "https://manaty-bit.github.io/twin-cipher/",
-      "status": "実装中・先生モードと外観設定CI合格",
+      "status": "実装中・動的画面CI合格",
       "preflight": {
         "mainSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
         "sourceBlob": "e6f204c49c577d09900212e35c596a502a020a2b",
@@ -230,7 +230,7 @@
       },
       "startSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
       "branch": "phase6/twin-teacher-session",
-      "headSha": "b5b28d6891ae81a5c18f93bfb579c171f1f7f5b1",
+      "headSha": "e278620ed0f6990622d9c20be41d7709a4a70cb0",
       "pr": 10,
       "prUrl": "https://github.com/manaty-bit/twin-cipher/pull/10",
       "published": false,
@@ -240,15 +240,17 @@
         "既存の学習・演習・認定・タイマーの数学処理は変更なし。単体テストと先生タブのブラウザ回帰を追加。",
         "明暗（LIGHT/DARK）とSIMPLE/FUNの独立切替、初期LIGHT＋SIMPLE、既存FUN設定保持。日英中、外観キーは通常の保存停止と独立し先生タブでは一時記憶。",
         "PAPER & INKの明暗色、数式色、操作ボタン、ステージ区分、フィードバックと先生メニューの色を追加。画面再描画なし・通常記録を書き直さない。",
-        "先生モードの正式認定証ダイアログ・PNG発行を拒否（内部練習記録・通常版の認定条件は保持）。"
+        "先生モードの正式認定証ダイアログ・PNG発行を拒否（内部練習記録・通常版の認定条件は保持）。",
+        "演習範囲選択、入力、ヒント、途中式、ミニ演習、学習カルテ・プライバシー・賞状一覧の明暗スタイルを調整。分数線は現在の文字色、式番号は立体、モバイル途中式のスクロール領域と操作ボタン高を調整。",
+        "サクサク版文字ごとの正誤、ミニ演習の正誤、コンボ正解入力を色で区別。既存の採点、計算値、問題生成、認定条件と集計ロジックは変更していない。"
       ],
       "tests": {
         "node": "14キーの読書削除、共有アクセス0、再開始と通常、保存拒否の単体テスト合格。インラインJS全構文・ブラウザテスト構文合格。",
         "ci": {
-          "run": 50220113837,
-          "head": "b5b28d6891ae81a5c18f93bfb579c171f1f7f5b1",
+          "run": 50221114993,
+          "head": "e278620ed0f6990622d9c20be41d7709a4a70cb0",
           "conclusion": "success",
-          "job": 154885340950
+          "job": 154888643031
         },
         "browser": "既存browser.mjs・practice.mjs合格（演習バンク55,683問、認定境界）。先生タブ実操作：通常保存ON/OFF、別タブ、日本語・SIMPLE、4幅、設定変更、記録・認定・演習設定、保存停止/削除、再開始、終了、通常localStorage全項目不変、共有メソッド呼出0、外部HTTP要求0。",
         "appearance": {
@@ -260,10 +262,22 @@
           "finalRun": 50220113837,
           "finalHead": "b5b28d6891ae81a5c18f93bfb579c171f1f7f5b1",
           "artifact": 17192983335
+        },
+        "dynamic": {
+          "previousRun": 50220799922,
+          "previousHead": "302d8ed5bbcb6ed7c80d83aec7e07ada9b214aed",
+          "views": 90,
+          "contrast": 962,
+          "artifact": 17193064297,
+          "notes": "最終全6テスト成功。15画面×3幅×2明暗=90、文字コントラスト962件、3種の演習の正誤色を厳密確認。60画像出力、ヒント・学習カルテ・途中式・最終正誤画面を代表目視。",
+          "finalRun": 50221114993,
+          "finalHead": "e278620ed0f6990622d9c20be41d7709a4a70cb0",
+          "finalArtifact": 17193565502,
+          "conclusion": "success"
         }
       },
       "remaining": [
-        "演習・ヒント・帳票等の明暗詳細確認、数式配置・モバイル実機・全動的文言、共通認定証規定との照合。"
+        "狭幅320px・1366×768の縦収まり、スマホ実機、全動的文言、正答確定後の分母1表示（入力中は保持）、共通認定証規定との照合。"
       ]
     },
     {
@@ -288,6 +302,6 @@
       "status": "未着手"
     }
   ],
-  "next": "TWIN CIPHER：数式表示、動的画面・モバイルの明暗詳細を精査。Draft #10は公開せず。",
+  "next": "TWIN CIPHER：画面の縦収まり、正答確定後の分母1の正規化とスマホ文言、認定証規定を精査。Draft #10は公開しない。",
   "reportSent": false
 }
