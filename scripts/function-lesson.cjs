@@ -1,5 +1,6 @@
 const {chromium,webkit}=require('playwright');
 const assert=require('node:assert/strict');
+async function setting(p,fn){await p.locator('#fcSettingsLabel').click();try{return await fn()}finally{await p.locator('#fcSettingsLabel').click()}}
 async function verify(engine){
  const b=await engine.launch();
  try{
@@ -13,23 +14,23 @@ async function verify(engine){
   });
   const p=await c.newPage();
   await p.goto('http://127.0.0.1:8767/apps/function-combo/');
-  await p.waitForSelector('#fcOpen');
+  await p.waitForSelector('#fcSettingsLabel');
   const ten=page=>page.evaluate(()=>{
    for(let i=0;i<10;i++){answer(q.opts.indexOf(q.ans));if(i<9)selectProblem()}
    return [combo,attempts,getBest()];
   });
   await p.evaluate(()=>{window.savedQ=q;hint()});
   for(const [lang,label] of [['en','Hint'],['zh','提示'],['ja','ヒント']]){
-   await p.selectOption('#fcLanguage',lang);
+   await setting(p,()=>p.selectOption('#fcLanguage',lang));
    for(const tone of ['Light','Dark']){
-    await p.tap('#fc'+tone);
+    await setting(p,()=>p.tap('#fc'+tone));
     assert.equal(await p.textContent('#hint'),label);
     assert.ok(await p.evaluate(()=>savedQ===q&&hinted&&attempts===0));
     assert.equal(await p.getAttribute('html','data-tone'),tone.toLowerCase());
    }
   }
-  await p.selectOption('#fcLanguage','en');
-  await p.reload();await p.waitForSelector('#fcOpen');
+  await setting(p,()=>p.selectOption('#fcLanguage','en'));
+  await p.reload();await p.waitForSelector('#fcSettingsLabel');
   assert.equal(await p.inputValue('#fcLanguage'),'en');assert.equal(await p.getAttribute('html','data-tone'),'dark');
   console.log('initial',await p.evaluate(()=>document.body.innerText.split('\\n').filter(x=>/[ぁ-んァ-ヶ]/.test(x)).slice(0,12)));
   await p.screenshot({path:'lesson-'+engine.name()+'-dark.png',fullPage:true});
@@ -44,7 +45,7 @@ async function verify(engine){
    }
    return [...misses].slice(0,10)
   }),[]);
-  await p.tap('#style');
+  await setting(p,()=>p.tap('#style'));
   assert.deepEqual(await ten(p),[10,10,10]);
   await p.waitForSelector('#issueAchievement');
   const awardKey='manaty-function-combo-achievements-v1';
@@ -95,7 +96,7 @@ async function verify(engine){
   };
   for(const [lang,width,height,name] of [['ja',320,568,'数学・認定書の表示確認用サンプル'],['en',390,844,'Alex Taylor'],['zh',844,390,'测试姓名']]){
    await p.setViewportSize({width,height});
-   await p.selectOption('#fcLanguage',lang);await p.tap('#issueAchievement');
+   await setting(p,()=>p.selectOption('#fcLanguage',lang));await p.tap('#issueAchievement');
    await render(lang,'gold',name);
    assert.equal(await history(),original);
   }
@@ -109,29 +110,30 @@ async function verify(engine){
   assert.equal(promoted[0].tier,'SILVER');assert.deepEqual(promoted[1],JSON.parse(original)[0]);
   assert.notEqual(promoted[0].number,promoted[1].number);
   for(const lang of ['ja','en','zh']){
-   await p.selectOption('#fcLanguage',lang);await p.tap('#issueAchievement');
+   await setting(p,()=>p.selectOption('#fcLanguage',lang));await p.tap('#issueAchievement');
    await render(lang,'silver','Sample Student');
   }
   await p.setViewportSize({width:390,height:844});
-  await p.selectOption('#fcLanguage','en');
+  await setting(p,()=>p.selectOption('#fcLanguage','en'));
   const snapshot=()=>p.evaluate(()=>[JSON.stringify(localStorage),q.key,combo,fun]);
   const before=await snapshot();
-  const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#fcOpen')]);
+  const [t]=await Promise.all([c.waitForEvent('page'),setting(p,()=>p.tap('#fcOpen'))]);
   t.on('dialog',d=>d.accept());
   await t.waitForSelector('#fcEnd');
   const empty=()=>t.evaluate(()=>[combo,getBest(),attempts,fun,$('accuracy').textContent,accesses]);
   assert.deepEqual(await empty(),[0,0,0,false,'—',[]]);
   for(const width of [320,390,1366]){
    await t.setViewportSize({width,height:768});
-   assert.ok(await t.locator('#fcLesson button').evaluateAll(nodes=>nodes.length===4&&nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44)));
+   assert.ok(await t.locator('#fcLesson button').evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44)));
+   await setting(t,()=>t.locator('#fcSettingsPanel button').evaluateAll(nodes=>{if(nodes.length!==3||!nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44))throw Error('settings controls overflow')}));
    if(width===320)await t.screenshot({path:'lesson-'+engine.name()+'.png'});
   }
   assert.equal(await t.inputValue('#fcLanguage'),'ja');
   assert.equal(await t.getAttribute('html','data-tone'),'light');
-  await t.selectOption('#fcLanguage','zh');await t.tap('#fcDark');
+  await setting(t,()=>t.selectOption('#fcLanguage','zh'));await setting(t,()=>t.tap('#fcDark'));
   assert.ok(await t.locator('.answer').evaluateAll(nodes=>nodes.length===4&&nodes.every(n=>Number(getComputedStyle(n).backgroundColor.match(/\d+/)[0])<110)));
   await t.screenshot({path:'lesson-'+engine.name()+'-zh.png',fullPage:true});
-  await t.tap('#style');
+  await setting(t,()=>t.tap('#style'));
   assert.deepEqual(await ten(t),[10,10,10]);
   await t.tap('#finishPractice');
   assert.equal(await t.isVisible('#issueAchievement'),false);
