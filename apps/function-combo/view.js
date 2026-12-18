@@ -373,8 +373,19 @@ PNGを作成できませんでした。|Could not create the PNG file.|无法生
  const pattern=new RegExp([...table.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
  const bar=document.createElement('div');
  bar.id='fcView';
- bar.innerHTML='<select id="fcLanguage" aria-label="言語 / Language / 语言"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option></select><button id="fcLight"></button><button id="fcDark"></button>';
- $('fcLesson').prepend(bar);
+ const controls=document.querySelector('.shell>header .header-controls');
+ const settings=document.createElement('details');settings.id='fcSettings';
+ settings.innerHTML='<summary id="fcSettingsLabel">設定</summary><div id="fcSettingsPanel"></div>';
+ controls.prepend(settings);
+ const titleLink=document.querySelector('.brand div .fc-portal-link');titleLink.replaceChildren(document.querySelector('.brand h1'));
+ const panel=$('fcSettingsPanel');
+ bar.innerHTML='<div class="fc-setting-row"><span id="fcLanguageCaption"></span><select id="fcLanguage" aria-label="言語 / Language / 语言"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option></select></div><div class="fc-setting-row"><span id="fcThemeCaption"></span><button id="fcLight"></button><button id="fcDark"></button></div>';
+ panel.append(bar);
+ const effects=document.createElement('div');effects.className='fc-setting-row';effects.innerHTML='<span id="fcEffectsCaption"></span>';effects.append($('style'));panel.append(effects);
+ if(!fcTeaching){const teacher=document.createElement('div');teacher.className='fc-setting-row';teacher.append($('fcOpen'));panel.append(teacher);$('fcLesson').hidden=true;}
+ document.addEventListener('click',e=>{if(settings.open&&!e.composedPath().includes(settings))settings.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;$('fcSettingsLabel').focus();e.preventDefault()}});
+
  const lang=$('fcLanguage'),html=document.documentElement;
  lang.value=['en','zh'].includes(pref.lang)?pref.lang:'ja';
  let dark=pref.dark===true;
@@ -397,7 +408,7 @@ PNGを作成できませんでした。|Could not create the PNG file.|无法生
  }
  window.fcText=translate;
  function visit(n){
-  if(!n.parentElement||n.parentElement.closest('script,style,svg,#fcView,input,textarea'))return;
+  if(!n.parentElement||n.parentElement.closest('script,style,svg,#fcView,#fcSettingsLabel,#fcEffectsCaption,input,textarea'))return;
   const raw=source.get(n)??n.data;
   if(!/[ぁ-龥]/.test(raw))return;
   source.set(n,raw);
@@ -411,6 +422,8 @@ PNGを作成できませんでした。|Could not create the PNG file.|无法生
  }
  function paint(){
   const i=lang.selectedIndex;
+  $('fcSettingsLabel').textContent=(fcTeaching?['設定・授業中','Settings · Class','设置·授课中']:['設定','Settings','设置'])[i];
+  $('fcLanguageCaption').textContent=['言語','Language','语言'][i];$('fcThemeCaption').textContent=['外観','Appearance','外观'][i];$('fcEffectsCaption').textContent=['演出（切替）','Effects (toggle)','演出（切换）'][i];
   html.lang=['ja','en','zh-CN'][i];html.dataset.tone=dark?'dark':'light';
   $('fcLight').textContent=['ライト','Light','浅色'][i];$('fcDark').textContent=['ダーク','Dark','深色'][i];
   $('fcLight').setAttribute('aria-pressed',!dark);$('fcDark').setAttribute('aria-pressed',dark);
