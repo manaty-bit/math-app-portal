@@ -1,5 +1,107 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
+async function checkAwards(b,errors,mobile){
+ const awards=await b.newPage({hasTouch:true,isMobile:mobile,viewport:{width:320,height:mobile?568:780}});
+ awards.setDefaultTimeout(15000);
+ awards.on('pageerror',e=>errors.push(e.message));
+ const remote=[];
+ awards.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:8767/'))remote.push(r.url())});
+ await awards.goto('http://127.0.0.1:8767/apps/quad-lab/');await awards.tap('#quadDark');
+ const key='manaty.quad.awards.v1';
+ const records=()=>awards.evaluate(k=>JSON.parse(localStorage.getItem(k)||'[]'),key);
+ async function take(id,n,kind){
+  await awards.tap('[data-award="'+id+'"]');
+  const stages=await awards.evaluate(({n,kind})=>{
+   const seen=[];
+   for(let i=0;i<n;i++){
+    seen.push([state.Q.stage,state.Q.ans.length]);
+    if(i===0&&kind==='hint')showHint();
+    if(i===0&&kind==='retry')judge(false);
+    if(i===0&&kind==='reveal')judge(false,-1,true);
+    else {
+     const {stage,extra,ans}=state.Q;
+     if(stage===8||stage===9){state.cross=[extra.m,extra.p,extra.u,extra.t].map(String);submit()}
+     if(stage===3)state.factorPad=ans.map(v=>String(v[0]));
+     if(state.Q.kind==='roots'){
+      state.answerMode=ans.length;
+      state.pad=ans.map(([p,q,r,d])=>({...makePad(),form:(q?(p?'mix':'rad'):'int')+(d===1?'':'frac'),
+       sign:(p||q)<0?'-':'',p:String(Math.abs(p)),q:String(Math.abs(q)),op:q<0?'-':'+',r:String(r),d:String(d)}));
+     }
+     if(stage!==9)submit();
+     if(!state.answered)throw Error('Rejected '+JSON.stringify([state.Q,state.pad,$('feedback').textContent]));
+    }
+    $('next').click();
+   }
+   return seen;
+  },{n,kind});
+  assert.ok(await awards.isVisible('#results'));
+  return stages;
+ }
+ await awards.tap('[data-award="squares"]');await awards.tap('#finish');
+ assert.equal(await awards.locator('#awardShow').count(),0);
+ await awards.tap('#backMenu');await take('squares',6,'reveal');
+ assert.deepEqual(await records(),[]);await awards.tap('#backMenu');
+ let initial;
+ for(const [id,n,kind,lang] of [['squares',6,'hint','ja'],['factors',6,'retry','en'],['cross',6,'gold','zh'],['formula',8,'gold','en'],['final',14,'gold','ja']]){
+  if(mobile){
+   const [width,height]=({squares:[320,568],factors:[390,844],cross:[844,390],formula:[320,568],final:[390,844]})[id];
+   await awards.setViewportSize({width,height});
+  }
+  await awards.selectOption('#quadLang',lang);
+  const stages=await take(id,n,kind);
+  if(id==='final'){
+   assert.deepEqual(stages.map(x=>x[0]),[1,1,2,3,4,4,5,5,6,6,7,7,9,8]);
+   assert.deepEqual(stages.slice(0,3).map(x=>x[1]),[2,1,0]);
+  }
+  await awards.tap('#awardShow');
+  const r=(await records())[0];initial=r;
+  assert.equal(r.tier,kind==='gold'?'GOLD':'SILVER');assert.equal(r.scores.problems,n);
+  await awards.fill('#awardName',id==='squares'?'数学・学習記録（サンプル）長い名前の表示確認テスト':'Sample 123');
+  await awards.waitForSelector('#awardDialog a:visible');
+  await awards.locator('#awardDialog img').evaluate(el=>el.decode());
+  assert.deepEqual(await awards.locator('#awardDialog img').evaluate(el=>[el.naturalWidth,el.naturalHeight,el.src===el.nextElementSibling.href]),[2400,1600,true]);
+  assert.ok(await awards.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  if(mobile){
+   assert.ok(await awards.locator('#awardDialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().right<=innerWidth+1));
+   await awards.locator('#awardName').blur();
+   await awards.locator('#awardDialog img').scrollIntoViewIfNeeded();
+   await awards.screenshot({path:'quad-check/mobile-'+id+'.png'});
+  }
+  const [download]=await Promise.all([awards.waitForEvent('download'),awards.tap('#awardDialog a')]);
+  await download.saveAs('quad-check/award-'+id+'.png');
+  assert.ok(!download.suggestedFilename().includes('Sample'));
+  const png=require('node:fs').readFileSync('quad-check/award-'+id+'.png');
+  assert.equal(await awards.locator('#awardDialog img').evaluate(el=>el.src.split(',')[1]),png.toString('base64'));
+  await awards.tap('#awardDialog button');await awards.tap('#backMenu');
+ }
+ assert.equal((await records()).length,5);
+ assert.ok(await awards.evaluate(()=>!JSON.stringify(localStorage).includes('Sample 123')));
+ await awards.reload();await awards.tap('#awardHistory');await awards.locator('.award-list button').first().tap();
+ assert.equal(await awards.inputValue('#awardName'),'');
+ await awards.evaluate(()=>{Date.now=()=>1});
+ await awards.fill('#awardName','Second');
+ await awards.waitForSelector('#awardDialog a:visible');
+ assert.deepEqual((await records())[0],initial);await awards.reload();
+ await awards.evaluate(k=>{let rows=JSON.parse(localStorage.getItem(k));rows[0].scores.selfCorrect=0;localStorage.setItem(k,JSON.stringify(rows))},key);
+ await awards.tap('#awardHistory');await awards.waitForSelector('.award-list button');
+ assert.equal(await awards.locator('.award-list button').count(),4);
+ await awards.tap('#awardDialog button');
+ awards.on('dialog',d=>d.accept());
+ await awards.evaluate(()=>openTool('record'));await awards.tap('#recordDelete');
+ assert.deepEqual(await records(),[]);
+ await awards.tap('#recordToggle');await awards.tap('#home');
+ await take('squares',6,'gold');await awards.waitForSelector('#awardShow');assert.deepEqual(await records(),[]);
+ await awards.tap('#backMenu');await awards.evaluate(()=>openTool('record'));await awards.tap('#recordToggle');await awards.tap('#home');
+ await take('formula',8,'gold');await awards.waitForSelector('#awardShow');
+ assert.equal((await records()).length,1);assert.equal((await records())[0].challengeId,'formula');
+ assert.deepEqual(remote,[]);await awards.close();
+}
 (async()=>{
+ if(process.argv.includes('--webkit')){
+  const browser=await require('playwright').webkit.launch(),errors=[];
+  try{await checkAwards(browser,errors,true);assert.deepEqual(errors,[]);console.log('PASS QUAD WebKit awards')}
+  finally{await browser.close()}
+  return;
+ }
  const b=await chromium.launch();
  try{
  const c=await b.newContext(),errors=[];
@@ -62,90 +164,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   await file.saveAs('quad-check/result-'+lang+'.png');
  }
  await audit.close();
- const awards=await b.newPage({hasTouch:true,viewport:{width:320,height:780}});
- awards.setDefaultTimeout(8000);
- awards.on('pageerror',e=>errors.push(e.message));
- const remote=[];
- awards.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:8767/'))remote.push(r.url())});
- await awards.goto(p.url());await awards.tap('#quadDark');
- const key='manaty.quad.awards.v1';
- const records=()=>awards.evaluate(k=>JSON.parse(localStorage.getItem(k)||'[]'),key);
- async function take(id,n,kind){
-  await awards.tap('[data-award="'+id+'"]');
-  const stages=await awards.evaluate(({n,kind})=>{
-   const seen=[];
-   for(let i=0;i<n;i++){
-    seen.push([state.Q.stage,state.Q.ans.length]);
-    if(i===0&&kind==='hint')showHint();
-    if(i===0&&kind==='retry')judge(false);
-    if(i===0&&kind==='reveal')judge(false,-1,true);
-    else {
-     const {stage,extra,ans}=state.Q;
-     if(stage===8||stage===9){state.cross=[extra.m,extra.p,extra.u,extra.t].map(String);submit()}
-     if(stage===3)state.factorPad=ans.map(v=>String(v[0]));
-     if(state.Q.kind==='roots'){
-      state.answerMode=ans.length;
-      state.pad=ans.map(([p,q,r,d])=>({...makePad(),form:(q?(p?'mix':'rad'):'int')+(d===1?'':'frac'),
-       sign:(p||q)<0?'-':'',p:String(Math.abs(p)),q:String(Math.abs(q)),op:q<0?'-':'+',r:String(r),d:String(d)}));
-     }
-     if(stage!==9)submit();
-     if(!state.answered)throw Error('Rejected '+JSON.stringify([state.Q,state.pad,$('feedback').textContent]));
-    }
-    $('next').click();
-   }
-   return seen;
-  },{n,kind});
-  assert.ok(await awards.isVisible('#results'));
-  return stages;
- }
- await awards.tap('[data-award="squares"]');await awards.tap('#finish');
- assert.equal(await awards.locator('#awardShow').count(),0);
- await awards.tap('#backMenu');await take('squares',6,'reveal');
- assert.deepEqual(await records(),[]);await awards.tap('#backMenu');
- let initial;
- for(const [id,n,kind,lang] of [['squares',6,'hint','ja'],['factors',6,'retry','en'],['cross',6,'gold','zh'],['formula',8,'gold','en'],['final',14,'gold','ja']]){
-  await awards.selectOption('#quadLang',lang);
-  const stages=await take(id,n,kind);
-  if(id==='final'){
-   assert.deepEqual(stages.map(x=>x[0]),[1,1,2,3,4,4,5,5,6,6,7,7,9,8]);
-   assert.deepEqual(stages.slice(0,3).map(x=>x[1]),[2,1,0]);
-  }
-  await awards.tap('#awardShow');
-  const r=(await records())[0];initial=r;
-  assert.equal(r.tier,kind==='gold'?'GOLD':'SILVER');assert.equal(r.scores.problems,n);
-  await awards.fill('#awardName',id==='squares'?'数学・学習記録（サンプル）長い名前の表示確認テスト':'Sample 123');
-  await awards.waitForSelector('#awardDialog a:visible');
-  await awards.locator('#awardDialog img').evaluate(el=>el.decode());
-  assert.deepEqual(await awards.locator('#awardDialog img').evaluate(el=>[el.naturalWidth,el.naturalHeight,el.src===el.nextElementSibling.href]),[2400,1600,true]);
-  assert.ok(await awards.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  const [download]=await Promise.all([awards.waitForEvent('download'),awards.tap('#awardDialog a')]);
-  await download.saveAs('quad-check/award-'+id+'.png');
-  assert.ok(!download.suggestedFilename().includes('Sample'));
-  const png=require('node:fs').readFileSync('quad-check/award-'+id+'.png');
-  assert.equal(await awards.locator('#awardDialog img').evaluate(el=>el.src.split(',')[1]),png.toString('base64'));
-  await awards.tap('#awardDialog button');await awards.tap('#backMenu');
- }
- assert.equal((await records()).length,5);
- assert.ok(await awards.evaluate(()=>!JSON.stringify(localStorage).includes('Sample 123')));
- await awards.reload();await awards.tap('#awardHistory');await awards.locator('.award-list button').first().tap();
- assert.equal(await awards.inputValue('#awardName'),'');
- await awards.evaluate(()=>{Date.now=()=>1});
- await awards.fill('#awardName','Second');
- await awards.waitForSelector('#awardDialog a:visible');
- assert.deepEqual((await records())[0],initial);await awards.reload();
- await awards.evaluate(k=>{let rows=JSON.parse(localStorage.getItem(k));rows[0].scores.selfCorrect=0;localStorage.setItem(k,JSON.stringify(rows))},key);
- await awards.tap('#awardHistory');await awards.waitForSelector('.award-list button');
- assert.equal(await awards.locator('.award-list button').count(),4);
- await awards.tap('#awardDialog button');
- awards.on('dialog',d=>d.accept());
- await awards.evaluate(()=>openTool('record'));await awards.tap('#recordDelete');
- assert.deepEqual(await records(),[]);
- await awards.tap('#recordToggle');await awards.tap('#home');
- await take('squares',6,'gold');await awards.waitForSelector('#awardShow');assert.deepEqual(await records(),[]);
- await awards.tap('#backMenu');await awards.evaluate(()=>openTool('record'));await awards.tap('#recordToggle');await awards.tap('#home');
- await take('formula',8,'gold');await awards.waitForSelector('#awardShow');
- assert.equal((await records()).length,1);assert.equal((await records())[0].challengeId,'formula');
- assert.deepEqual(remote,[]);await awards.close();
+ await checkAwards(b,errors,false);
 
  await p.evaluate(()=>{state.session='practice';buildMenu();start(1);padPress('3');window.exercise=state.Q;window.entry=JSON.stringify(state.pad)});
  for(const lang of ['en','zh','ja']){
