@@ -147,20 +147,21 @@
       },
       "startSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
       "branch": "phase6/balance-teacher-session",
-      "headSha": "6d5aacefcc08321abdafd21b804c1ff4a698aefb",
+      "headSha": "293ab297990e2c689f4fa6c45272898389643320",
       "pr": 20,
       "prUrl": "https://github.com/manaty-bit/balance-rescue/pull/20",
       "published": false,
       "changes": [
-        "日英の先生モードを別タブで開始。学習と演習の保存6キーを分離。"
+        "日英の先生モードを別タブで開始。学習と演習の保存6キーを分離。",
+        "LIGHT/DARKの保存キーbalance-rescue-appearance-v1を追加。SIMPLE/FUNの既存保存を維持。初回LIGHT・SIMPLE。"
       ],
       "tests": {
         "node": "tests/teacher-session.cjs 合格、共有アクセス0。インラインJS・practice-v2.js構文合格。",
-        "browser": "50205737482 Chromium tests/browser.mjs 成功。390幅で別タブ、SIMPLE初期、言語、演出切替、再開始、終了、通常タブ保持。実機未確認。"
+        "browser": "50205737482 Chromium tests/browser.mjs 成功。390幅で別タブ、SIMPLE初期、言語、演出切替、再開始、終了、通常タブ保持。実機未確認。",
+        "appearance": "Actions 50207050477 成功。8幅×4切替で学習ボード内容、背景、横幅、外観・演出以外の保存内容を検査。通常再読込と先生タブ分離を確認。"
       },
       "remaining": [
-        "学習・演習中の途中式と保存内容、全端末幅の確認",
-        "明暗、演出、簡体中文、数学表記、実機検証"
+        "簡体中文、実機の視認性、解答途中の入力・履歴、数学表記の確認"
       ]
     },
     {
@@ -192,6 +193,6 @@
       "status": "未着手"
     }
   ],
-  "next": "BALANCE LAB PR #20で明暗・演出の独立設定、簡体中文、全端末幅検査。",
+  "next": "BALANCE LABの簡体中文対応、解答途中・実機表示検査",
   "reportSent": false
 }
