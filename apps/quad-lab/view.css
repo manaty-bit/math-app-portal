@@ -45,3 +45,15 @@ html[data-quad-tone=dark] #lessonBar button:not([aria-pressed=true]){background:
 html[lang=en] :is(.pad-keys button,.factor-keys button,.guide-choices button,.recordrow,.resultrow,.booknav button,.tools2 button){overflow-wrap:anywhere;white-space:normal;min-width:0}
 html[lang=en] .pad-keys button[data-pad="次の枠"],html[lang=en] .pad-keys button[data-pad="クリア"]{font:600 12px/1.2 system-ui}
 @media(max-width:600px){html[lang=en] .recordrow,html[lang=en] .resultrow{display:flex;flex-wrap:wrap;gap:6px}html[lang=en] .recordbar{flex:1 1 70px}}
+
+.quad-awards{margin:16px 0;line-height:1.55;overflow-wrap:anywhere}
+.quad-awards p{margin:8px 0}
+.award-grid,.award-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.award-list{grid-template-columns:1fr}
+.quad-awards button{white-space:normal;height:auto;min-height:44px}
+#awardDialog{box-sizing:border-box;margin:auto;width:min(94vw,790px);max-height:92dvh;padding:18px;background:#fffdf6;color:#153246;border:2px solid #659aab;border-radius:16px}
+#awardDialog::backdrop{background:#08192caa}
+#awardDialog img{width:100%;height:auto}
+#awardDialog input{display:block;width:100%;box-sizing:border-box;padding:10px;font-size:16px;background:inherit;color:inherit;border:1px solid currentColor;border-radius:8px}
+#awardDialog a:not([hidden]){display:inline-block;background:#225a87;color:white;border-radius:10px;padding:12px 24px}
+html[data-quad-tone=dark] #awardDialog{background:#222e3a;color:#f7fbff}
