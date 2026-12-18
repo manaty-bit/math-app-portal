@@ -29,7 +29,7 @@
       "title": "CONSTRUCT LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
-      "status": "自動検査合格・目視確認待ち",
+      "status": "新デザイン認定証・CI合格、公開承認待ち",
       "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
       "sourceBlob": "67ac4cab7011d39cd099dfd1cf355406354c6daa",
       "findings": [
@@ -80,7 +80,7 @@
       "branch": "phase6/construct-lab",
       "pr": 154,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/154",
-      "headSha": "03adfe5d325eb4a1092c0c02eaad22ce8acd7a52",
+      "headSha": "e5c03b40f9acb5c8c63fcdcf151a46e391438dc9",
       "implementationCommits": [
         "3d98c7001871b090c65f747de5648999cc6f7152",
         "550692e2e80524acb0dee26c92be6956f6507dcc",
@@ -120,13 +120,21 @@
         "内外分の比（全角/半角混在含む）、最短経路のAP+PB、直線ℓを明示したMathML断片に追加、cos後の空白を指定。",
         "新独立検算を既存ブラウザCIに接続。72教材の全初期表示を320/1366幅×3言語で測定し、画面横見切れ・点ラベル未解決・MathMLはみ出しをゲートに追加。",
         "検査の空白正規表現誤りを修正（期待日英中のMathML aria-label/mi/moを照合）。初期点ラベルの実測・全幅失敗収集・代表16画面保存を追加。QA06を再発防止へ記録。アプリソース/数学エンジンは変更なし。",
-        "明暗16画面の目視結果を反映：公式ロゴの暗色アートワークを淡い背景で保護、420px以下の点名文字サイズ拡大、FIG-LABEL再計測。簡体中文AC＝DE/BC＝FGをMathML断片に追加。暗背景の実色・320幅の最低10px相当・中国語2等式の回帰を追加。"
+        "明暗16画面の目視結果を反映：公式ロゴの暗色アートワークを淡い背景で保護、420px以下の点名文字サイズ拡大、FIG-LABEL再計測。簡体中文AC＝DE/BC＝FGをMathML断片に追加。暗背景の実色・320幅の最低10px相当・中国語2等式の回帰を追加。",
+        "共通規定案 #157。青緑のコンパスと垂直二等分線。新規発行の試行条件（未承認）は通常の判定付き課題でヒント・作図手順を開かず完成条件に合格した場合のみ。金銀は付けず、作図跡・過去の履歴・類題・先生モードは対象外。導入後の最初の該当記録を保存し同課題の再達成で同じ記録を使用。独立数学1479ケース・先生モード保存分離・Chromiumで3言語の画像と氏名非保存を確認。 CI 50253042750 成功。実機未確認。"
       ],
       "remaining": [
         "320幅の代表8画像でロゴ・点名改善を目視確認。学校PC・実機確認は残る。",
         "全解説・ヒント・一覧・図中ラベル、実フォント・根号バー/組版間隔、実機・授業モニター・外部通信/SVG出力・採点誤差境界等の残検査。"
       ],
-      "published": false
+      "published": false,
+      "certificateDesignChecks": [
+        {
+          "name": "Portal browser smoke test",
+          "id": 50253042750,
+          "conclusion": "success"
+        }
+      ]
     },
     {
       "id": "balance-rescue",
@@ -545,6 +553,6 @@
       ]
     }
   ],
-  "next": "CONSTRUCT LABの試行条件と発行画面を確認。",
+  "next": "6教材の認定証候補は個別Draftで検証済み。新規発行条件と実機表示の確認、本番公開の判断は未実施。",
   "reportSent": false
 }
