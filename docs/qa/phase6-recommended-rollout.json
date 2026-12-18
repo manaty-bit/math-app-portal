@@ -216,7 +216,7 @@
       "title": "TWIN CIPHER",
       "source": "https://github.com/manaty-bit/twin-cipher",
       "url": "https://manaty-bit.github.io/twin-cipher/",
-      "status": "実装中・先生モードCI待ち",
+      "status": "実装中・先生モード検査合格",
       "preflight": {
         "mainSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
         "sourceBlob": "e6f204c49c577d09900212e35c596a502a020a2b",
@@ -241,11 +241,16 @@
       ],
       "tests": {
         "node": "14キーの読書削除、共有アクセス0、再開始と通常、保存拒否の単体テスト合格。インラインJS全構文・ブラウザテスト構文合格。",
-        "ci": "実行待ち。"
+        "ci": {
+          "run": 50218982887,
+          "head": "c28b01ca590c9b8d982aada7798919c306ebc354",
+          "conclusion": "success",
+          "job": 154881629769
+        },
+        "browser": "既存browser.mjs・practice.mjs合格（演習バンク55,683問、認定境界）。先生タブ実操作：通常保存ON/OFF、別タブ、日本語・SIMPLE、4幅、設定変更、記録・認定・演習設定、保存停止/削除、再開始、終了、通常localStorage全項目不変、共有メソッド呼出0、外部HTTP要求0。"
       },
       "remaining": [
-        "既存CIおよび先生タブ4幅と保存ON/OFFのブラウザ検証。",
-        "外観独立化・数式配置・モバイル・全動的文言、学校端末実機。"
+        "独立LIGHT/DARK、初期表示、設定保持・分離、数式配置・モバイル・全動的文言、学校端末実機。"
       ]
     },
     {
@@ -270,6 +275,6 @@
       "status": "未着手"
     }
   ],
-  "next": "TWIN CIPHER 先生モードCIを確認し、不具合があれば修正。",
+  "next": "TWIN CIPHER：LIGHT/DARK とSIMPLE/FUNの独立化。先生モードと通常設定の分離を維持し、既存数式・学習画面を変えない。",
   "reportSent": false
 }
