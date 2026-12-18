@@ -1410,6 +1410,7 @@ for(const row of [
  ['数式表示：MathJax 3.2.1 — Apache License 2.0。上流プロジェクト：','Math rendering: MathJax 3.2.1 — Apache License 2.0. Project:','数学排版：MathJax 3.2.1 — Apache License 2.0。项目：'],
  ['この授業だけを最初からやり直しますか？','Restart this lesson only?','只重新开始本次授课？']
 ])copy.set(row[0],row);
+copy.set('で次の値を確認しよう',['で次の値を確認しよう',': identify', '，请找出']);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
 const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c)).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
@@ -1443,6 +1444,7 @@ function label(el){
 }
 function translate(node){
  if(!node.parentElement||node.parentElement.closest('script,style,mjx-container,svg,#quadSettings,textarea'))return;
+ if(node.parentElement.closest('[data-quad-tex]'))return;
  const raw=original.get(node)||node.data,k=raw.trim(),idx=['ja','en','zh'].indexOf(lang.value);
  let value=copy.get(k)?.[idx];
  if(value===undefined&&/^(学習|演習) \/ /.test(k))value=idx?k.replace(/^学習/,idx===1?'Learn':'学习').replace(/^演習/,idx===1?'Practice':'练习').replace('解法選択',idx===1?'Method':'解法').replace('サクサク版',idx===1?'Quick':'快速').replace('ランダム演習',idx===1?'Mixed':'随机').replace('準備',idx===1?'Prep':'准备').replace(/ベーシック|スタンダード|ハイレベル/g,m=>copy.get(m)[idx]):k;
@@ -1463,7 +1465,7 @@ function paint(){
  walk(document.body)
 }
 function save(){putLocal('manaty.quad.view.v1',JSON.stringify({mode:state.theme,lang:lang.value,dark}))}
-lang.onchange=()=>{paint();save()};
+lang.onchange=()=>{paint();refreshFormulaLabels();save()};
 $('quadLight').onclick=()=>{dark=false;paint();save()};
 $('quadDark').onclick=()=>{dark=true;paint();save()};
 $('theme').addEventListener('click',save);
