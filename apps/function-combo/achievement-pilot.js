@@ -1,9 +1,10 @@
 'use strict';
 const functionComboPilot = (() => {
+  const teaching=new URLSearchParams(location.search).get('teacher')==='1';
   const {createSession,createVisibleTimer}=ManatyPracticeV1;
   const {createRecordStore,formatJst,formatTime}=ManatyAchievementV1;
   const renderer=ManatyCertificateRendererV1;
-  const store=createRecordStore({
+  const store=teaching?null:createRecordStore({
     storage: {
       getItem:key=>localStorage.getItem(key),
       setItem:(key,value)=>localStorage.setItem(key,value),
@@ -17,7 +18,7 @@ const functionComboPilot = (() => {
     SILVER:Object.freeze({minProblems:target,minFinalRate:1,maxReveals:0,maxSkips:0}),
     GOLD:Object.freeze({minProblems:target,minSelfRate:1,maxHints:0,maxSupportViews:0,maxWrongAttempts:0,maxReveals:0,maxSkips:0})
   });
-  const conditionText='選択範囲の最初の10問が対象です。金：ヒント・公式一覧・誤答の復習を使わず、全問を初回自力正解。銀：ヒントや再挑戦を使っても、最終的に全問正解。どちらも解答閲覧・スキップなし。制限時間なし。';
+  const conditionText=teaching?'先生モードでは認定を行いません。':'選択範囲の最初の10問が対象です。金：ヒント・公式一覧・誤答の復習を使わず、全問を初回自力正解。銀：ヒントや再挑戦を使っても、最終的に全問正解。どちらも解答閲覧・スキップなし。制限時間なし。';
   const stats=[
     ['problems','演習問題数'],['selfCorrect','自力正解数'],['hintCorrect','ヒント利用正解数'],
     ['retryCorrect','再挑戦正解数'],['incorrect','不正解経験のある問題数'],
@@ -55,6 +56,7 @@ const functionComboPilot = (() => {
   function consultSupport() { if (active && !firstCheck) supportViews++; }
   function end() { active=false; syncClock(); return session.end(); }
   function check(mode,scope) {
+    if(teaching)return;
     const scores=snapshot();
     if (!sessionId || firstCheck || scores.problems!==target || !scores.questions.at(-1)?.terminal) return;
     firstCheck=true;
@@ -133,6 +135,7 @@ const functionComboPilot = (() => {
     node('certificateSave').removeAttribute('href');
   }
   function openCertificate(record) {
+    if(teaching)return;
     const dialog=node('certificateDialog'), input=node('certificateName'), button=node('certificateRender');
     clearPreview();
     input.value='';
@@ -190,6 +193,7 @@ const functionComboPilot = (() => {
     };
   }
   async function showRecords(container) {
+    if(teaching){container.hidden=true;return}
     const current=await award;
     const records=await store.list();
     if(!container.isConnected)return;
@@ -207,5 +211,5 @@ const functionComboPilot = (() => {
     }
   }
   return Object.freeze({reset,begin,pause,consultSupport,snapshot,end,check,percentage,statusList,showRecords,conditionText,
-    clear:()=>store.clear(),get session(){return session;}});
+    clear:()=>store?.clear(),get session(){return session;}});
 })();
