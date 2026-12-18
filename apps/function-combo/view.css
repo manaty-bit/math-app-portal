@@ -41,3 +41,10 @@ html[data-tone=dark] #stages button.active{background:#174c47;border-color:#62d5
 html[data-tone=dark] #practice.active,html[data-tone=dark] #challenge.active{background:#235c88;border-color:#8ad7ff}
 html[data-tone=dark] #answers button.correct{background:#154940;border-color:#6be5bb}
 html[data-tone=dark] #answers button.wrong{background:#592e3b;border-color:#ff99a8}
+
+#certificateDialog{overflow-wrap:anywhere}
+#certificateDialog header{flex-wrap:wrap}
+#certificateDialog header h2{min-width:0}
+@media (orientation:landscape) and (max-height:540px){
+ #certificatePreview:not([hidden]){width:auto;max-width:100%;max-height:60vh;max-height:60dvh;margin:8px auto}
+}
