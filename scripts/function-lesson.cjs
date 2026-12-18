@@ -33,6 +33,17 @@ async function verify(engine){
   assert.equal(await p.inputValue('#fcLanguage'),'en');assert.equal(await p.getAttribute('html','data-tone'),'dark');
   console.log('initial',await p.evaluate(()=>document.body.innerText.split('\\n').filter(x=>/[ぁ-んァ-ヶ]/.test(x)).slice(0,12)));
   await p.screenshot({path:'lesson-'+engine.name()+'-dark.png',fullPage:true});
+  assert.deepEqual(await p.evaluate(()=>{
+   const misses=new Set();
+   for(const [m,B] of Object.entries(banks))for(const list of B)for(const item of list){
+    for(const text of [item.prompt,item.domain,methodCue(item),item.tip]){
+     if(!text)continue;
+     const translated=window.fcText(text.replace(/<[^>]*>/g,''));
+     if(/[ぁ-龥]/.test(translated))misses.add(translated)
+    }
+   }
+   return [...misses].slice(0,10)
+  }),[]);
   await p.tap('#style');
   assert.deepEqual(await ten(p),[10,10,10]);
   await p.waitForSelector('#issueAchievement');
@@ -50,7 +61,7 @@ async function verify(engine){
   assert.deepEqual(await empty(),[0,0,0,false,'—',[]]);
   for(const width of [320,390,1366]){
    await t.setViewportSize({width,height:768});
-   assert.ok(await t.locator('#fcLesson button').evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44)));
+   assert.ok(await t.locator('#fcLesson button').evaluateAll(nodes=>nodes.length===4&&nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44)));
    if(width===320)await t.screenshot({path:'lesson-'+engine.name()+'.png'});
   }
   assert.equal(await t.inputValue('#fcLanguage'),'ja');
