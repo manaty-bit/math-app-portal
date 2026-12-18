@@ -19,23 +19,31 @@ const quadAwards=(()=>{
   const silver={minProblems:n,minFinalRate:1,maxReveals:0,maxSkips:0};
   return {enabled:true,version:'quad-1',SILVER:silver,GOLD:{...silver,minSelfRate:1,maxHints:0,maxWrongAttempts:0}};
  };
- let run=null, memory=null, saved=true;
+ let run=null, memory=null;
+ const temporary=new Set();
  const store=api.createRecordStore({key,storage:{
   getItem:k=>memory??getLocal(k),
-  setItem:(k,v)=>{saved=saveEnabled()&&putLocal(k,v);memory=saved?null:v},
-  removeItem:k=>{memory=null;quadStorage().removeItem(k)}
+  setItem:(k,v)=>{
+   const rows=JSON.parse(v);
+   const saved=saveEnabled()&&putLocal(k,JSON.stringify(rows.filter(r=>!temporary.has(r?.id))));
+   if(!saved)temporary.add(rows[0].id);
+   memory=temporary.size?v:null;
+  },
+  removeItem:k=>{memory=null;temporary.clear();quadStorage().removeItem(k)}
  }});
  function begin(mode){
   run=null;
   if(quadLesson||!mode.startsWith?.('award-'))return;
   const id=mode.slice(6),plan=plans[id];
   if(!plan)return;
-  state.session='practice';
+  state.session='practice';buildMenu();
+  const seen=new Set();
   const questions=plan.map((stage,i)=>{
    const count=id==='final'&&i<3?[2,1,0][i]:null;
    for(let j=0;j<100;j++){
     const q=equation(stage,1);
-    if(count===null||q.ans.length===count)return q;
+    if((count===null||q.ans.length===count)&&!seen.has(q.q)){seen.add(q.q);return q}
+    if(j===99&&count===null)return q;
    }
    // Bounded fallback for repeated random draws.
    const r=[4,0,-4][i],h=i===2?2:0;
@@ -90,7 +98,7 @@ const quadAwards=(()=>{
   result.replaceChildren();
   if(!r){el('p',tr('発行できませんでした。安全な接続で開いてください。','Could not issue certificate. Use a secure connection.','签发失败，请使用安全连接。'),result);return}
   button(result,grade(r)+' · '+heading(current.id),()=>preview(r),'primary').id='awardShow';
-  if(!saved)el('p',temp(),result);
+  if(temporary.has(r.id))el('p',temp(),result);
  }
  const dialog=document.createElement('dialog');dialog.className='quad-awards';dialog.id='awardDialog';
  function open(name){
