@@ -134,7 +134,7 @@
     if(columns){
       stageColumn(columns[0],82,635);
       stageColumn(columns[1],745,370);
-      line('認定は選択した範囲から出題された最初の10問が対象。全ステージの習得を示すものではありません。',600,609,13);
+      line(settings.scopeNote ?? '認定は選択した範囲から出題された最初の10問が対象。全ステージの習得を示すものではありません。',600,609,13);
     }
 
     const top=columns?623:550;
