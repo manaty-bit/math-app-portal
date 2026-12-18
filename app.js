@@ -252,7 +252,7 @@
     const designs = {
       "inequality-lab": [
         "#C6E6F4",
-        '<g stroke="#182E39" stroke-linejoin="round" stroke-linecap="round"><rect x="35" y="31" width="170" height="82" rx="15" fill="#FFF8E8" stroke-width="5"/><path d="M51 86H189M59 80V92M89 80V92M119 80V92M149 80V92M179 80V92" stroke-width="4"/><path d="M89 62H181M170 51L181 62L170 73" fill="none" stroke-width="8"/><path d="M89 74V81" stroke-width="2.5" stroke-dasharray="2 4"/><circle cx="89" cy="62" r="11" fill="#FFF8E8" stroke-width="5"/></g>'
+        '<g stroke="#182E39" stroke-linejoin="round" stroke-linecap="round"><rect x="35" y="40" width="170" height="77" rx="15" fill="#FFF8E8" stroke-width="5"/><path d="M58 96H183M84 90V102M112 90V102M140 90V102M168 90V102" stroke-width="4"/><path d="M112 74H171M161 64L171 74L161 84" fill="none" stroke-width="8"/><path d="M112 86V91" stroke-width="2.5" stroke-dasharray="2 4"/><circle cx="112" cy="74" r="11" fill="#FFF8E8" stroke-width="5"/></g>'
       ],
       "root-lab": ["#E7D9EF","<rect x=\"25\" y=\"22\" width=\"190\" height=\"91\" rx=\"9\" fill=\"#FCF6E9\" stroke=\"#182E39\" stroke-width=\"2.7\"/><g fill=\"none\" stroke=\"#182E39\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M41 69l7-4 7 16 11-32h43\"/><path d=\"M75 60l5-5v24M89 61q0-6 6-6t6 6q0 5-6 9l-6 9h13\"/><path d=\"M118 63h16m-16 10h16\"/></g><g fill=\"none\" stroke=\"#21695C\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M144 61q0-6 6-6t6 6q0 5-6 9l-6 9h13\"/><path d=\"M163 69l6-4 7 16 11-32h20\"/><path d=\"M191 57q9-5 11 1t-6 10q8 0 7 6t-12 4\"/></g><path d=\"M43 94H105M145 94H204\" stroke=\"#76558E\" stroke-width=\"2\" stroke-linecap=\"round\"/>"],
       "math-history": ["#F5E4C2","<rect x=\"24\" y=\"14\" width=\"192\" height=\"107\" rx=\"7\" fill=\"#FCF6E9\" stroke=\"#182E39\" stroke-width=\"2.5\"/><path d=\"M46 99H194\" fill=\"none\" stroke=\"#182E39\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><circle cx=\"51\" cy=\"99\" r=\"4\" fill=\"#B98637\" stroke=\"#B98637\" stroke-width=\"1\"/><circle cx=\"120\" cy=\"99\" r=\"4\" fill=\"#B98637\" stroke=\"#B98637\" stroke-width=\"1\"/><circle cx=\"189\" cy=\"99\" r=\"4\" fill=\"#B98637\" stroke=\"#B98637\" stroke-width=\"1\"/><path d=\"M34 80L51 40L68 80Z\" fill=\"#F2D698\" stroke=\"#B98637\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><path d=\"M92 80V46H148V80M91 46L120 26L149 46M86 82H154M105 49V78M120 49V78M135 49V78\" fill=\"none\" stroke=\"#21695C\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" /><text x=\"189\" y=\"79\" text-anchor=\"middle\" font-family=\"Arial Rounded MT Bold, Hiragino Maru Gothic ProN, Nunito, Trebuchet MS, Yu Gothic, system-ui, sans-serif\" font-size=\"52\" font-weight=\"600\" fill=\"#427b9c\">∫</text>"],
@@ -317,6 +317,7 @@
   function canLaunch(app) { return releaseTier(app) !== 'development' && Boolean(safeUrl(app.url)); }
   function launchLabel(app) { return text(releaseTier(app) === 'beta' ? 'betaLaunch' : 'launch'); }
   const cardSubtitles = {
+  "inequality-lab": {"ja":"一次不等式と数直線","en":"Linear inequalities","zh":"一元一次不等式与数轴"},
   "root-lab": {"ja":"平方根の意味・計算・有理化を学ぶ","en":"Learn square roots and rationalization","zh":"学习平方根、运算与有理化"},
   "math-history": {
     "ja": "数学史を物語で学ぶ",
