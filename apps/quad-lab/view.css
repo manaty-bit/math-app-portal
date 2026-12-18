@@ -61,3 +61,16 @@ html[data-quad-tone=dark] #awardDialog{background:#222e3a;color:#f7fbff}
 @media (orientation:landscape) and (max-height:540px){
  #awardDialog img:not([hidden]){display:block;width:auto;max-width:100%;max-height:55vh;max-height:55dvh;margin:8px auto}
 }
+
+#game .guide-choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+#game .guide-choices .choice{height:auto;min-width:0;line-height:1.5}
+/* Preserve the SVG viewBox when a full coefficient tuple exceeds the choice. */
+#game .guide-choices .choice.math mjx-container[jax="SVG"]{display:inline-block;max-width:100%}
+#game .guide-choices .choice.math mjx-container[jax="SVG"]>svg{max-width:100%;height:auto;vertical-align:middle!important}
+
+html[data-quad-tone=dark] header .brand>svg{background:transparent url("../../assets/brand/v0.9/manaty-symbol-dark.svg") center/contain no-repeat}
+html[data-quad-tone=dark] header .brand>svg>*{visibility:hidden}
+html[data-quad-tone=dark] header :is(.brand,#headerTitle){color:#fcf6e9}
+html[data-quad-tone=dark] header .brand b{color:#9adcc3}
+html[data-quad-tone=dark] header #headerTitle span{color:#cedfee}
+html[data-quad-tone=dark] #menu #appTitle{color:#fcf6e9}
