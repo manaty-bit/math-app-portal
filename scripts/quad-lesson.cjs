@@ -13,7 +13,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.goto('http://127.0.0.1:8767/apps/quad-lab/');
  const snapshot=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
  for(const flag of ['on','off']){
- await p.evaluate(v=>{localStorage.setItem('manaty.quad.v2.save',v);localStorage.setItem('other','keep');for(const k of [RECORD_KEY,PRACTICE_RECORD_KEY])localStorage.setItem(k,'[{"n":123}]')},flag);
+ await p.evaluate(v=>{localStorage.setItem('manaty.quad.v2.save',v);localStorage.setItem('other','keep');for(const k of [RECORD_KEY,PRACTICE_RECORD_KEY])localStorage.setItem(k,JSON.stringify([{day:dayKey(),stage:1,l:0,mode:'practice',n:123,c:101,u:99,best:8,first:101}]))},flag);
+ assert.deepEqual(await p.evaluate(()=>[readRecord()[0].n,readRecord(PRACTICE_RECORD_KEY)[0].best,saveEnabled()]),[123,8,flag==='on']);
  const before=await snapshot();
  const opening=c.waitForEvent('page',{timeout:8000});await p.click('#lessonOpen');
  const t=await opening;t.setDefaultTimeout(8000);t.on('dialog',d=>d.accept());
@@ -23,7 +24,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await t.setViewportSize({width,height:768});
  assert.ok(await t.locator('#lessonBar button').evaluateAll(a=>a.every(e=>e.getBoundingClientRect().right<=innerWidth+1)));
  }
- await t.evaluate(()=>{state.session='practice';buildMenu();start('rapid');saveAttempt(state.Q,true,true,false);openTool('record')});
+ await t.evaluate(()=>{state.session='practice';buildMenu();start('rapid');saveAttempt(state.Q,true,true,false);saveAttempt(state.Q,false,false,true);openTool('record')});
+ assert.deepEqual(await t.evaluate(()=>[readRecord(PRACTICE_RECORD_KEY)[0].n,readRecord(PRACTICE_RECORD_KEY)[0].u]),[2,1]);
  assert.equal(await t.locator('#recordDelete').isVisible(),false);
  assert.ok(await t.evaluate(()=>readRecord(PRACTICE_RECORD_KEY).length+readRecord().length>0));
  assert.deepEqual(await t.evaluate(()=>window.touches),[]);
