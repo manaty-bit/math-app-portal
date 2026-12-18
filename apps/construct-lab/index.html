@@ -446,22 +446,32 @@ $("teacherExit").onclick=()=>{if(!teacherMode||!confirm(teacherLabels[language][
 // Explicit, reviewed mathematical fragments only; do not interpret prose or identifiers as algebra.
 // MathML supplies radicals and superscripts; relation and binary spacing follow MATH-SPACING v1.
 const constructMathFragments=["AC² = 1² + 1² = 2","HP² = AH × HB = 3","x³ − 3x − 1 = 0","PA = PB = PC","AC = BC = AB","OA = OB = OC","AP:PB = 1:2","AP:PB = 2:3","AP:PB = 3:2","AC²=1²+1²=2","AC²＝1²＋1²＝2","HP²=AH×HB=3","HP²＝AH×HB＝3","x = 2cos20°","△APQ ≡ △BPQ","△OPR ≡ △OQR","∠POR = ∠QOR","△APQ ≌ △BPQ","△OPR ≌ △OQR","x³ − 2 = 0","AP:PB=1:2","AP：PB＝1：2","AP:PB=2:3","AP：PB＝2：3","AP:PB=3:2","AP：PB＝3：2","x=2cos20°","x＝2cos20°","x³−3x−1=0","x³−3x−1＝0","△APQ≡△BPQ","△OPR≡△OQR","∠POR=∠QOR","∠POR＝∠QOR","△APQ≌△BPQ","△OPR≌△OQR","PA=PB=PC","PA＝PB＝PC","PB = PB′","AC=BC=AB","AC＝BC＝AB","OA=OB=OC","OA＝OB＝OC","PA = PB","QA = QB","OP = OQ","PR = QR","OP ⊥ AP","OQ ⊥ AQ","OA = OB","OB = OC","PB=PB′","PB＝PB′","AH = 3","HB = 1","x³−2=0","x³−2＝0","PA=PB","PA＝PB","QA=QB","QA＝QB","OP=OQ","OP＝OQ","PR=QR","PR＝QR","OP⊥AP","OQ⊥AQ","OA=OB","OA＝OB","OB=OC","OB＝OC","22.5°","67.5°","AH=3","AH＝3","HB=1","HB＝1","∠AOB","∠BOC","△ACD","△ABE","105°","120°","135°","150°","180°","15°","20°","30°","45°","60°","75°","90°","√2","√3","√π","∛2","∠A","∠B","π"];
+// Explicit ratio and shortest-path expressions, including mixed CJK/ASCII punctuation.
+for(const [m,n] of [[1,2],[2,3],[3,2],[2,1]]){
+ for(const colon of [":","："]){
+  constructMathFragments.push(m+colon+n);
+  for(const equal of ["=","＝"])for(const rc of [":","："])
+   constructMathFragments.push("AP"+colon+"PB"+equal+m+rc+n);
+ }
+}
+constructMathFragments.push("AP＋PB","AP+PB","AP + PB","ℓ","∠AOB","∠BOC","∠ABC");
 const constructMathNS="http://www.w3.org/1998/Math/MathML";
 function constructMathNode(tag,value){const el=document.createElementNS(constructMathNS,tag);if(value!==undefined)el.textContent=value;return el}
 function constructInlineMath(fragment){
  const math=constructMathNode("math"),row=constructMathNode("mrow");
  math.classList.add("construct-inline-math");math.setAttribute("aria-label",fragment);math.append(row);
  const source=fragment.replace(/\s/g,"").replaceAll("＝","=").replaceAll("＋","+").replaceAll("：",":");
- const tokens=source.match(/cos|[A-Z]+[′″]?|\d+(?:\.\d+)?|[xπ]|[√∛²³=+−×⊥≡≌:∠△°]/g)||[];
+ const tokens=source.match(/cos|[A-Z]+[′″]?|\d+(?:\.\d+)?|[xπℓ]|[√∛²³=+−×⊥≡≌:∠△°]/g)||[];
  for(let i=0;i<tokens.length;i++){
   const t=tokens[i];let n;
   if(t==="√"||t==="∛"){const v=tokens[++i];n=constructMathNode(t==="√"?"msqrt":"mroot");const r=constructMathNode(/^\d/.test(v)?"mn":"mi",v);n.append(r);if(t==="∛")n.append(constructMathNode("mn","3"))}
   else if(/^\d/.test(t))n=constructMathNode("mn",t);
-  else if(/^[A-Z]/.test(t)||t==="cos"){n=constructMathNode("mi",t);n.setAttribute("mathvariant","normal");}
+  else if(/^[A-Z]/.test(t)||t==="cos"||t==="ℓ"){n=constructMathNode("mi",t);n.setAttribute("mathvariant","normal");}
   else if(t==="x"||t==="π")n=constructMathNode("mi",t);
   else{n=constructMathNode("mo",t);const relation="=⊥≡≌".includes(t),binary="+−×".includes(t),space=relation?"0.2777778em":binary?"0.2222222em":"0em";n.setAttribute("lspace",space);n.setAttribute("rspace",space)}
   if(tokens[i+1]==="²"||tokens[i+1]==="³"||tokens[i+1]==="°"){const s=tokens[++i],sup=constructMathNode("msup");sup.append(n,constructMathNode(s==="°"?"mo":"mn",s==="²"?"2":s==="³"?"3":"°"));n=sup}
   row.append(n);
+  if(t==="cos"){const gap=constructMathNode("mspace");gap.setAttribute("width","0.1666667em");row.append(gap)}
  }
  return math;
 }
