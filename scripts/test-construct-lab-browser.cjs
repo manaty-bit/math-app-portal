@@ -182,7 +182,13 @@ async function checkConstructLayout(browser){
    for(const theme of ['light','dark']){
     for(const lessonId of [10,15,20,61]){
      await page.evaluate(({theme,lessonId})=>{language='ja';applyLanguage();setAppearance('theme',theme);load(lessonId)},{theme,lessonId});
-     if(theme==='dark')assert.equal(await page.locator('.official-brand').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(245, 247, 250)','official dark logo background');
+     if(theme==='dark'){
+      // U09: the official light-on-dark mark must sit on a transparent header.
+      const brand=page.locator('.official-brand');
+      assert.equal(await brand.evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)','transparent dark logo background');
+      assert.ok((await brand.locator('.official-symbol').evaluate(e=>getComputedStyle(e).content)).includes('manaty-symbol-dark.svg'));
+      assert.equal(await brand.locator('.official-wordmark').evaluate(e=>getComputedStyle(e).filter),'brightness(0) invert(1)');
+     }
      await page.screenshot({path:path.join(dir,width+'-'+theme+'-lesson-'+lessonId+'.png'),fullPage:true});
     }
    }

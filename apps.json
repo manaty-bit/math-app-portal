@@ -2571,6 +2571,63 @@
       },
       "displayPriority": 35,
       "releaseTier": "beta"
+    },
+    {
+      "id": "inequality-lab",
+      "title": "INEQUALITY LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/previews/inequality-lab-v1-rc2/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/previews/inequality-lab-v1-rc2",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "numbers-and-algebra"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive",
+        "inquiry",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "description": {
+        "ja": "一次不等式を解き、解の範囲を数直線に表そう。負の数をかけると不等号の向きが変わる理由も確かめられます。",
+        "en": "Solve linear inequalities, graph their solutions and see why multiplying by a negative number reverses the inequality.",
+        "zh": "解一元一次不等式，在数轴上表示解集，观察为什么两边同乘负数时不等号要变向。"
+      },
+      "thumbnail": {
+        "accent": "sky",
+        "illustration": "numberline"
+      },
+      "details": {
+        "learning": {
+          "ja": "数の大小から始め、一次不等式の解き方と、数直線の白丸・黒丸の使い分けを学びます。",
+          "en": "Compare numbers, solve linear inequalities and choose open or closed endpoints on a number line.",
+          "zh": "从比较大小开始，学习解一元一次不等式，并区分数轴上的空心点和实心点。"
+        },
+        "stage": {
+          "ja": "基本学習、ランダム演習、発展・総合演習、探究・創造。",
+          "en": "Basic lessons, mixed practice, advanced exercises and exploration.",
+          "zh": "基础学习、随机练习、进阶综合练习和探究活动。"
+        }
+      },
+      "publishedAt": "2026-12-19",
+      "updatedAt": "2026-12-19",
+      "version": "1.0 RC2",
+      "history": [],
+      "variants": [],
+      "keywords": {
+        "ja": "1次不等式 １次不等式 数学Ⅰ 数学I 連立不等式 解集合 数直線",
+        "en": "linear inequalities number line solution set",
+        "zh": "一元一次不等式 不等式组 数轴 解集"
+      },
+      "displayPriority": 35,
+      "releaseTier": "beta"
     }
   ]
 }
