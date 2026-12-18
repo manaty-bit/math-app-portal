@@ -43,6 +43,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   }
  }
  console.log('QUAD audit',JSON.stringify([...issues]));
+ for(const lang of ['en','zh','ja']){
+  await audit.selectOption('#quadLang',lang);
+  await audit.setViewportSize({width:320,height:720});
+  await audit.evaluate(()=>{state.session='practice';start(1)});
+  await audit.tap('[data-pad="3"]');
+  assert.ok(await audit.evaluate(()=>JSON.stringify(state.pad).includes('3')));
+  await audit.evaluate(()=>start(0));
+  for(const right of [false,true]){
+   const index=await audit.evaluate(right=>state.choices.findIndex(a=>(answerKey(a,state.Q.kind)===answerKey(state.Q.ans,state.Q.kind))===right),right);
+   await audit.tap('[data-choice="'+index+'"]');
+   if(!right)await audit.evaluate(()=>{state.index++;newQ()});
+  }
+  assert.deepEqual(await audit.evaluate(()=>{finish();const {n,c}=summary();return [n,c]}),[2,1]);
+  const [file]=await Promise.all([audit.waitForEvent('download'),audit.tap('#saveResult')]);
+  assert.equal(file.suggestedFilename(),'quad-lab-result.png');
+  await file.saveAs('quad-check/result-'+lang+'.png');
+ }
  await audit.close();
  await p.evaluate(()=>{state.session='practice';buildMenu();start(1);padPress('3');window.exercise=state.Q;window.entry=JSON.stringify(state.pad)});
  for(const lang of ['en','zh','ja']){
