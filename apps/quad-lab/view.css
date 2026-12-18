@@ -1,0 +1,22 @@
+#lessonBar{max-width:1180px;margin:auto;padding:4px 16px 8px}
+#quadSettings{display:flex;align-items:center;gap:4px;margin-right:auto}
+#quadLang{min-height:44px;border:1px solid #8295aa;border-radius:9px;padding:4px;background:var(--white);color:var(--ink)}
+#lessonBar button[aria-pressed=true]{background:#285a91;color:white;border-color:#285a91}
+html[data-quad-tone] .head,html[data-quad-tone] .sections,html[data-quad-tone] .gamehead{flex-wrap:wrap}
+html[data-quad-tone] .stage strong,html[data-quad-tone] .small,html[data-quad-tone] .game-tools button{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:520px){#lessonBar{padding-inline:9px}#lessonBar button,#quadLang{padding-inline:6px;font-size:12px}.app-header span,.subtitle{white-space:normal!important}.headright{margin-left:auto}.levels{max-width:100%}}
+@media screen{
+html[data-quad-tone=light]{--paper:#f3f4f6;--ink:#25303c;--muted:#4e6071;--line:#bfcad6;--white:#fff}
+html[data-quad-tone=light] header{background:#fff}
+html[data-quad-tone=dark]{color-scheme:dark;--paper:#181d24;--ink:#e8edf5;--muted:#bcc9d8;--line:#465364;--green:#8de0b5;--mint:#203e33;--white:#252d38}
+html[data-quad-tone=dark] body{background:var(--paper)!important;color:var(--ink)!important}
+html[data-quad-tone=dark] body :is(header,.panel,.score,.stage,.hero,.session-switch button,.quiet,.choice,.pad-expr,.keys button,.pad-forms button,.pad-keys button,.tools2 button,.toggleline button,.levels button,input,select,.step,.note,.resultrow,.recordrow,.app-header,.gamehead,.actions button,.side,.level-guide,.mode-description){background:var(--white)!important;color:var(--ink)!important;border-color:#8295aa!important;box-shadow:none!important}
+html[data-quad-tone=dark] body :is(.hero,.question,.example,.pad-expr,.math,.sideContent){background:#172638!important;color:var(--ink)!important}
+html[data-quad-tone=dark] body :is(.muted,.small,.tag,.foot,.subtitle,.stage span,.session-switch span,.session-switch strong,.kicker){color:var(--muted)!important}
+html[data-quad-tone=dark] body :is(.primary,button.on,button[aria-pressed=true],.session-switch button.on,.levels button.on,.actions button.primary,.pad-expr.selected){background:#315f96!important;color:#fff!important;border-color:#a8d1ff!important}
+html[data-quad-tone=dark] .session-switch button.on :is(strong,span){color:#fff!important}
+html[data-quad-tone=dark] body :is(.choice.bad,.feedback.bad){background:#4b2c2b!important;color:#ffb4a9!important;border-color:#ffb4a9!important}
+html[data-quad-tone=dark] body :is(.choice.good,.feedback.good,.choice.correct){background:#203e33!important;color:#8de0b5!important;border-color:#8de0b5!important}
+html[data-quad-tone=dark] #lessonBar strong{color:#a8d1ff}
+html[data-quad-tone=dark] #lessonBar button:not([aria-pressed=true]){background:#252d38;color:#e8edf5;border-color:#8295aa}
+}
