@@ -44,7 +44,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../apps/quad-lab/index.html')).h
    const original=JSON.stringify([{day:dayKey(),stage:1,mode:'practice',l:0,n:4,c:3,u:3,first:3,best:3}]);
    localStorage.setItem(RECORD_KEY,original);return original;
   });
-  const click=selector=>page.locator(selector).click();
+  const click=async selector=>{if(['#home','#theme'].includes(selector)){await page.locator('#quadSettingsLabel').click();await page.locator(selector).click();await page.locator('#quadSettingsLabel').click()}else await page.locator(selector).click()};
   const snapshot=()=>page.evaluate(()=>quadPractice.snapshot());
   const isFit=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
   await click('[data-session=practice]');
