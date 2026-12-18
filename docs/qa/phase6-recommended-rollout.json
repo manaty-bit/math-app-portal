@@ -438,9 +438,26 @@
       "title": "LOG LAB",
       "source": "https://github.com/manaty-bit/test1/tree/main/log-lab",
       "url": "https://manaty-bit.github.io/test1/log-lab/",
-      "status": "未着手"
+      "status": "先生モード検証合格・Draft",
+      "headSha": "8cbdf0024a7afd0dc9fba18da05407677d665a52",
+      "pr": 13,
+      "changes": [
+        "先生モードの別タブ、日英の再開始・終了。60秒ベストを授業内に限定。Chromium/WebKitで通常タブの問題・ヒント・言語・既存ベスト37維持、先生タブ保存領域アクセス0、誤答後の再挑戦、60秒の1問正解後の終了処理と通常保存・再読込を確認。320/390/1366幅と320幅の日英画像確認。検査用のセレクタ参照失敗を標準DOM操作に修正。CI 50239306148 / 50239306144 成功。実機未確認。"
+      ],
+      "tests": [
+        {
+          "name": "LOG LAB lesson",
+          "id": 50239306148,
+          "conclusion": "success"
+        },
+        {
+          "name": "LOG LAB practice",
+          "id": 50239306144,
+          "conclusion": "success"
+        }
+      ]
     }
   ],
-  "next": "LOG LABの現行確認と先生モード。",
+  "next": "LOG LABの簡体字中国語・ダークモード対応。",
   "reportSent": false
 }
