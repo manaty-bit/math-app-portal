@@ -310,7 +310,60 @@ x 軸の正の部分を始線とする|Start on the positive x-axis|以 x 轴正
 全問正解に達していない|Some answers were incorrect|未全部答对
 ためです。このまま演習を続けるか、同じ範囲の新しい10問で再挑戦できます。|. Continue or try 10 new questions on the same topics.|。可继续练习或重新挑战相同范围的10题。
 正答 |Correct |答对 
-問　｜　|　｜　|题　｜　`.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
+問　｜　|　｜　|题　｜　
+式の形を確認し、対応する公式を選ぶ。|Match the expression to a formula.|观察式子，选择相应公式。
+180° = π rad を基準に、角度に π/180 を掛ける。|Use 180° = π rad and multiply by π/180.|根据 180° = π rad，乘 π/180。
+角度に 180/π を掛け、π を約分する。|Multiply by 180/π and cancel π.|乘 180/π 并约去 π。
+中心角がラジアンで表されていることを確認する。|Check that the central angle is in radians.|确认圆心角用弧度表示。
+まず左辺の形を見て、対応する公式の右辺を思い出す。|Look at the left side and recall the matching right side.|根据等式左边回忆公式右边。
+指定された角の範囲を確認し、公式で基本形に直してから、単位円上で条件を満たす角を求める。|Check the angle interval, simplify using identities and find the angles on the unit circle.|确认范围，用公式化简，在单位圆上找出符合条件的角。
+指数の部分を一つの文字に置き換える。その文字が正であることに注意する。|Substitute a positive variable for the exponential term.|用正变量替换指数项。
+両辺の底をそろえる。難しい場合は対数の定義を利用する。|Rewrite both sides with a common base or use logarithms.|统一两边底数，或利用对数定义。
+まず真数条件を確認し、対数の性質または定義を使って解く。|Check the domain and apply log rules or the definition.|先检查真数条件，再利用对数性质或定义求解。
+底が同じか確認する。積・商・累乗の性質または底の変換を使う。|Check the bases. Use product, quotient, power or change-of-base rules.|检查底数，利用积、商、幂的性质或换底公式。
+累乗根や分数指数を、同じ底の累乗として考える。|Rewrite roots and rational powers with a common base.|把根式和分数指数幂化为同底幂。
+与えられた角や象限を確認し、相互関係または角の公式を利用する。|Check angles and quadrants, then use trig identities.|检查角与象限，运用三角恒等式。
+角の範囲に解がすべて入っているか確認する。tan が定義されない角は除く。|Include all solutions in the interval and exclude angles where tan is undefined.|找全范围内的解，排除正切无定义的角。
+底が 0 より大きく 1 より小さい場合は不等号の向きを逆にする。|Reverse the inequality for a base between 0 and 1.|底数在0与1之间时不等号反向。
+置き換えた文字の値は正でなければならない。最後に x に戻す。|The substituted variable must be positive. Solve for x at the end.|新变量必须为正，最后还原求 x。
+得られた解が元の式の真数条件を満たすか確認する。|Check all solutions against the original log domain.|检验所有解是否满足原式的真数条件。
+平方根を取る場合は、半角の象限から符号を決める。|Use the half-angle quadrant to choose the square root sign.|根据半角的象限确定平方根的符号。
+変換の向きを取り違えていないか確認する。180° が π rad になるかを基準にする。|Check the conversion direction using 180° = π rad.|用 180° = π rad 检查换算方向。
+符号・指数・分子と分母の順番を正しい公式と見比べる。|Verify signs, exponents and the order of numerator and denominator.|核对符号、指数及分子分母的顺序。
+とおく。| (substitution).|（换元）。
+に戻して|→ substitute back and find|，还原求
+を求める。|.|。
+等号となる角：|Angles giving equality: |等号成立的角：
+単位円で不等号を満たす範囲を選ぶ。|Choose the interval satisfying the inequality on the unit circle.|在单位圆上选择满足不等式的区间。
+単位円で |On the unit circle, check |在单位圆上确认
+の値と角の範囲を確認。| and the angle interval.|的值与角的范围。
+に戻し、単位円で角の範囲を確認する。|→ substitute back and check the angle interval on the unit circle.|，还原后在单位圆上检查角的范围。
+に戻す|← substitute back|（还原）
+より、| ⇒ |，可得
+より | ⇒ |，可得
+置き換えた文字の範囲：|Substitution range: |新变量范围：
+頂点と両端の値を比較する。|Compare the vertex and both endpoints.|比较顶点与两个端点的函数值。
+元の角の象限を確認し、符号を決める。|Choose the sign from the original quadrant.|根据原角的象限定符号。
+象限から符号を決める。|Use the quadrant to choose the sign.|由象限定符号。
+sin の値の範囲は −1 以上 1 以下。|Sine ranges from −1 to 1.|正弦值在 −1 与 1 之间。
+sin の範囲は −1 以上 1 以下。|Sine ranges from −1 to 1.|正弦值在 −1 与 1 之间。
+最大値 |Maximum |最大值 
+最小値 |Minimum |最小值 
+半角の象限から符号を決める。|Check the quadrant of the half angle for the sign.|根据半角所在象限定符号。
+指数を比較すると|Comparing exponents gives|比较指数可得
+指数は |Exponents: |指数为
+の2乗| squared|的平方
+弧の長さ |Arc length |弧长 
+おうぎ形の面積 |Sector area |扇形面积 
+角の範囲を確認する。tan の定義されない角は除外。|Check the interval. Exclude angles where tan is undefined.|检查角的范围，排除正切无定义的角。
+偶数乗根の根号は非負の値。奇数乗根は負の数も扱える。|Even roots are nonnegative. Odd roots can have negative radicands.|偶次算术根非负，奇次根允许负被开方数。
+底が1未満では不等号の向きを逆にする。|Reverse the inequality for bases below 1.|底数小于1时不等号反向。
+真数条件 M > 0、底 a > 0、a ≠ 1。|Argument M > 0, base a > 0, a ≠ 1.|真数 M > 0，底数 a > 0，a ≠ 1。
+このブラウザに保存された達成記録はありません。|No achievements saved in this browser.|此浏览器暂无认证记录。
+このタブを閉じて通常の画面に戻ってください。|Close this tab to return.|关闭本标签页即可返回。
+記録を削除できませんでした。|Could not delete records.|无法删除记录。
+ブラウザに認定記録を保存できませんでした。|Could not save the certificate in this browser.|无法在浏览器中保存认证记录。
+選択した問題をすべて解きました。|All selected questions completed.|已完成所选全部题目。`.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
  const pattern=new RegExp([...table.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
  const bar=document.createElement('div');
  bar.id='fcView';
@@ -324,7 +377,9 @@ x 軸の正の部分を始線とする|Start on the positive x-axis|以 x 轴正
   const i=lang.selectedIndex;
   if(!i)return s;
   const en=i===1;
-  return s.replace(/第([1-4])象限の角 θ/g,en?'θ in quadrant $1':'第$1象限的角 θ')
+  return s.replace(/底 (\d+) を (\d+) 乗すると真数になる。/g,en?'The base $1 raised to $2 gives the argument.':'底数 $1 的 $2 次幂等于真数。')
+   .replace(/ほか (\d+) ステージ/g,en?'and $1 more':'另有$1个阶段')
+   .replace(/第([1-4])象限の角 θ/g,en?'θ in quadrant $1':'第$1象限的角 θ')
    .replace(/([αβ]) は第([1-4])象限(の角)?/g,en?'$1 in quadrant $2':'$1 在第$2象限')
    .replace(/^第([1-4])象限$/g,en?'Quadrant $1':'第$1象限')
    .replace(/(m，)?n は2以上の整数/g,(v,m)=>en?(m?'m and n are integers ≥ 2':'n is an integer ≥ 2'):v.replace('は2以上の整数','为不小于2的整数'))
