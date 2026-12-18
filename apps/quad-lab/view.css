@@ -57,3 +57,7 @@ html[lang=en] .pad-keys button[data-pad="次の枠"],html[lang=en] .pad-keys but
 #awardDialog input{display:block;width:100%;box-sizing:border-box;padding:10px;font-size:16px;background:inherit;color:inherit;border:1px solid currentColor;border-radius:8px}
 #awardDialog a:not([hidden]){display:inline-block;background:#225a87;color:white;border-radius:10px;padding:12px 24px}
 html[data-quad-tone=dark] #awardDialog{background:#222e3a;color:#f7fbff}
+
+@media (orientation:landscape) and (max-height:540px){
+ #awardDialog img:not([hidden]){display:block;width:auto;max-width:100%;max-height:55vh;max-height:55dvh;margin:8px auto}
+}
