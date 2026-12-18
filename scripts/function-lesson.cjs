@@ -36,7 +36,7 @@ async function verify(engine){
   assert.deepEqual(await p.evaluate(()=>{
    const misses=new Set();
    for(const [m,B] of Object.entries(banks))for(const list of B)for(const item of list){
-    for(const text of [item.prompt,item.domain,methodCue(item),item.tip]){
+    for(const text of [item.prompt,item.domain,methodCue(item),item.tip,...item.steps,item.ans]){
      if(!text)continue;
      const translated=window.fcText(text.replace(/<[^>]*>/g,''));
      if(/[ぁ-龥]/.test(translated))misses.add(translated)
@@ -67,6 +67,7 @@ async function verify(engine){
   assert.equal(await t.inputValue('#fcLanguage'),'ja');
   assert.equal(await t.getAttribute('html','data-tone'),'light');
   await t.selectOption('#fcLanguage','zh');await t.tap('#fcDark');
+  assert.ok(await t.locator('.answer').evaluateAll(nodes=>nodes.length===4&&nodes.every(n=>Number(getComputedStyle(n).backgroundColor.match(/\d+/)[0])<110)));
   await t.screenshot({path:'lesson-'+engine.name()+'-zh.png',fullPage:true});
   await t.tap('#style');
   assert.deepEqual(await ten(t),[10,10,10]);
