@@ -41,7 +41,7 @@ async function checkAwards(b,errors,mobile){
  await awards.tap('#backMenu');await take('squares',6,'reveal');
  assert.deepEqual(await records(),[]);await awards.tap('#backMenu');
  let initial;
- for(const [id,n,kind,lang] of [['squares',6,'hint','ja'],['factors',6,'retry','en'],['cross',6,'gold','zh'],['formula',8,'gold','en'],['final',14,'gold','ja']]){
+ for(const [id,n,kind,lang] of [['squares',6,'hint','ja'],['factors',6,'retry','en'],['cross',6,'gold','zh'],['formula',8,'gold','en'],['final',14,'hint','zh'],['final',14,'gold','ja']]){
   if(mobile){
    const [width,height]=({squares:[320,568],factors:[390,844],cross:[844,390],formula:[320,568],final:[390,844]})[id];
    await awards.setViewportSize({width,height});
@@ -55,9 +55,19 @@ async function checkAwards(b,errors,mobile){
   await awards.tap('#awardShow');
   const r=(await records())[0];initial=r;
   assert.equal(r.tier,kind==='gold'?'GOLD':'SILVER');assert.equal(r.scores.problems,n);
+  assert.ok((await awards.textContent('#awardDialog h2')).includes({ja:'認定証',en:'Certificate of Achievement',zh:'成就证书'}[lang]));
+  await awards.waitForSelector('#awardDialog a:visible');
+   const outside=()=>awards.locator('#awardDialog img').evaluate(async img=>{
+    await img.decode();const c=document.createElement('canvas');c.width=2400;c.height=1600;
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0);ctx.clearRect(700,660,1000,204);
+    return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',ctx.getImageData(0,0,2400,1600).data)));
+   });
+   const beforeName=await outside();
+
   await awards.fill('#awardName',id==='squares'?'数学・学習記録（サンプル）長い名前の表示確認テスト':'Sample 123');
   await awards.waitForSelector('#awardDialog a:visible');
   await awards.locator('#awardDialog img').evaluate(el=>el.decode());
+  assert.deepEqual(await outside(),beforeName);
   assert.deepEqual(await awards.locator('#awardDialog img').evaluate(el=>[el.naturalWidth,el.naturalHeight,el.src===el.nextElementSibling.href]),[2400,1600,true]);
   assert.ok(await awards.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   if(mobile){
@@ -69,6 +79,7 @@ async function checkAwards(b,errors,mobile){
   }
   const [download]=await Promise.all([awards.waitForEvent('download'),awards.tap('#awardDialog a')]);
   await download.saveAs('quad-check/award-'+id+'.png');
+  if(id==='final'&&kind==='hint')await download.saveAs('quad-check/award-silver-zh.png');
   assert.ok(!download.suggestedFilename().includes('Sample'));
   const png=require('node:fs').readFileSync('quad-check/award-'+id+'.png');
   assert.equal(await awards.locator('#awardDialog img').evaluate(el=>el.src.split(',')[1]),png.toString('base64'));
