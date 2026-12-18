@@ -106,3 +106,8 @@
   body:not(.focus) #tools #toolsContext:has(#quickUndo:not([hidden])) { flex-wrap: wrap; padding-right: 0; }
   body:not(.focus) #toolsContext #quickUndo { gap: 3px; padding-inline: 5px; }
 }
+
+.map-heading{flex-wrap:wrap;align-items:flex-start}
+.map-heading>div{flex:1 1 10rem;min-width:0;overflow-wrap:anywhere}
+#mapClose{flex:none;white-space:nowrap;min-height:44px}
+:root[data-theme=dark] #mapSearch::placeholder{color:#c3d1e2;opacity:1}
