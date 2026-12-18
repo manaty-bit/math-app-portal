@@ -6,6 +6,41 @@ const origin=process.env.QA_PORTAL_ORIGIN || 'http://127.0.0.1:8767';
 const url=origin+'/apps/function-combo/';
 const key='manaty-function-combo-achievements-v1';
 
+async function feedbackContrast(page) {
+  await page.goto(url);
+  await page.locator('#answers .answer').first().waitFor();
+  const choose=async ok=>page.locator('#answers [data-i="'+await page.evaluate(ok=>q.opts.findIndex(opt=>(opt===q.ans)===ok),ok)+'"]').click();
+  const check=async selector=>{
+    const cells=await page.locator(selector).evaluateAll(nodes=>nodes.map(el=>{
+      const rgb=c=>c.match(/[\d.]+/g).map(Number);
+      const lum=c=>rgb(c).slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+      const bg=getComputedStyle(el).backgroundColor;
+      return {bg,ratios:[...el.querySelectorAll('strong,span:first-child,.math')].filter(e=>e.getClientRects().length).map(e=>{const a=lum(getComputedStyle(e).color),b=lum(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)})};
+    }));
+    assert.ok(cells.length);
+    for(const cell of cells){
+      assert.match(cell.bg,/^rgb\(/,'answer panels must have opaque backgrounds');
+      assert.ok(cell.ratios.length&&cell.ratios.every(r=>r>=4.5),JSON.stringify(cell));
+    }
+  };
+  await page.locator('#fcDark').click();
+  await choose(true);
+  await check('.solution-result');
+  const before=await page.locator('#feedback').textContent();
+  await page.locator('#fcLight').click();
+  assert.equal(await page.locator('#feedback').textContent(),before);
+  await page.locator('#fcDark').click();
+  await check('.solution-result');
+  if(target)await page.locator('#feedback').screenshot({path:path.join(target,'dark-feedback-'+page.viewportSize().width+'.png')});
+  await page.locator('#solutionMore').click();
+  await check('.solution-compare>div');
+  await page.locator('#next').click();
+  await choose(false);
+  await page.locator('#reveal').click();
+  await check('.solution-compare>div');
+  console.log('FUNCTION COMBO dark feedback PASS',page.viewportSize().width);
+}
+
 async function exercise(page, grade, formula=false) {
   await page.locator('#achievementRules summary').click();
   assert.match(await page.locator('#achievementRulesText').textContent(),/最終的に全問正解/);
@@ -70,6 +105,10 @@ async function png(page,name,file){
   const isWebKit=process.env.QA_BROWSER==='webkit';
   const browser=await (isWebKit?webkit:chromium).launch();
   try{
+    for(const width of [320,390,1366]){
+      const page=await browser.newPage({viewport:{width,height:844}});
+      try{await feedbackContrast(page);}finally{await page.close();}
+    }
     for(const size of [{width:390,height:844},{width:820,height:900},{width:1366,height:768}]){
       const page=await browser.newPage({...(isWebKit&&size.width===390?devices['iPhone 13']:{}),viewport:size,acceptDownloads:true});
       const errors=[],requests=[];
