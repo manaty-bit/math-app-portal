@@ -39,9 +39,12 @@ async function checkDrawingCamera(browser,isWebKit=false){
    assert.deepEqual(originalGeometry(await state()),originalGeometry(initial),'defer single touch until release');
    await dispatch('touchStart',[touch(1,a),touch(2,b)]);
    await dispatch('touchMove',[touch(1,aa),touch(2,bb)]);
+   // CDP may acknowledge input before the coalesced pointermove reaches JS.
+   await page.waitForFunction(()=>Math.abs(boardView.zoom-460/260)<.06,{},{timeout:4000});
    const zoomed=await state();
    assert.ok(zoomed.zoom>1.5&&zoomed.zoom<2.1,JSON.stringify(zoomed));
    await dispatch('touchMove',[touch(1,{x:aa.x+20,y:aa.y}),touch(2,{x:bb.x+20,y:bb.y})]);
+   try{await page.waitForFunction(x=>boardView.x<x-1,zoomed.x,{timeout:4000});}catch(e){console.log('PAN STATE',JSON.stringify({zoomed,after:await state()}));throw e;}
    assert.ok((await state()).x<zoomed.x,'two-finger translation pans camera');
    await dispatch('touchEnd',[]);
    if(cdp)await cdp.detach();
