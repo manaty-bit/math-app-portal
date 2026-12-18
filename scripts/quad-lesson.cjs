@@ -11,6 +11,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  });
  const p=await c.newPage();p.setDefaultTimeout(7500);
  await p.goto('http://127.0.0.1:8767/apps/quad-lab/');
+ await p.waitForSelector('#quadLang');
+ await p.evaluate(()=>{state.session='practice';buildMenu();start(1);padPress('3');window.exercise=state.Q;window.entry=JSON.stringify(state.pad)});
+ for(const lang of ['en','zh','ja']){
+  await p.selectOption('#quadLang',lang);
+  for(const tone of ['Light','Dark']){
+   await p.click('#quad'+tone);
+   for(let n=0;n<2;n++){
+    await p.click('#theme');
+    assert.ok(await p.evaluate(()=>state.Q===exercise&&JSON.stringify(state.pad)===entry));
+    assert.equal(await p.locator('html').getAttribute('data-quad-tone'),tone.toLowerCase());
+    assert.equal(await p.locator('#hint').textContent(),{ja:'ヒント',en:'Hint',zh:'提示'}[lang]);
+   }
+  }
+ }
+ await p.selectOption('#quadLang','en');await p.reload();
+ await p.waitForSelector('#quadLang');assert.equal(await p.inputValue('#quadLang'),'en');
+ assert.equal(await p.locator('html').getAttribute('data-quad-tone'),'dark');
  const snapshot=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
  for(const flag of ['on','off']){
  await p.evaluate(v=>{localStorage.setItem('manaty.quad.v2.save',v);localStorage.setItem('other','keep');for(const k of [RECORD_KEY,PRACTICE_RECORD_KEY])localStorage.setItem(k,JSON.stringify([{day:dayKey(),stage:1,l:0,mode:'practice',n:123,c:101,u:99,best:8,first:101}]))},flag);
@@ -18,6 +35,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const before=await snapshot();
  const opening=c.waitForEvent('page',{timeout:8000});await p.click('#lessonOpen');
  const t=await opening;t.setDefaultTimeout(8000);t.on('dialog',d=>d.accept());
+ await t.waitForSelector('#quadLang');
+ assert.equal(await t.inputValue('#quadLang'),'ja');
+ assert.equal(await t.locator('html').getAttribute('data-quad-tone'),'light');
+ await t.selectOption('#quadLang','zh');await t.click('#quadDark');
  await t.waitForSelector('#lessonReset');
  assert.deepEqual(await t.evaluate(()=>[state.theme,saveEnabled(),readRecord().length,readRecord(PRACTICE_RECORD_KEY).length]),['SIMPLE',true,0,0]);
  for(const width of [320,390,1366]){
