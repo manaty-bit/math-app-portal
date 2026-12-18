@@ -1405,8 +1405,11 @@ for(const [ja,pair] of Object.entries({
  ]
 }))copy.set(ja,[ja,...pair]);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
+const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\function localize(k,idx=')).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
  if(!idx)return k;
+ if(k==='学習ツール')return idx===1?'Study tools':'学习工具';
+ if(k==='学習方法を選ぶ')return idx===1?'Select learning mode':'选择学习方式';
  if(copy.has(k))return copy.get(k)[idx];
  const en=idx===1;
  let out=k.replace(/両辺に(\d+)をかけ、分母をなくす。/g,en?'Multiply both sides by $1 to clear denominators.':'两边同乘$1，消去分母。')
@@ -1419,7 +1422,7 @@ function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
  .replace('入力する枠を選び、数字を押そう。',en?'Select a field, then enter digits.':'选择输入格后按数字键。')
  .replace('手順トレーニング',en?'Guided steps':'步骤练习').replace('紙とペンで解けるか確認しよう。標準範囲の8問（',en?'Solve eight problems on paper (':'用纸笔解八道题（')
  .replace('次の1手',en?'Next step':'下一步').replace('解答数 ',en?'Answered ':'答题数 ').replace('問　正答率',en?' · Accuracy':'题　正确率');
- if(en||out===k)for(const part of phrases)if(out.includes(part))out=out.split(part).join(copy.get(part)[idx]);
+ out=out.replace(matcher,part=>copy.get(part)[idx]);
  return out
 }
 window.quadText=localize;
