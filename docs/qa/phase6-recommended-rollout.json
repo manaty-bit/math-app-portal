@@ -147,23 +147,25 @@
       },
       "startSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
       "branch": "phase6/balance-teacher-session",
-      "headSha": "02ec5c1ed15e188222ac868e9cb76defa18a2a91",
+      "headSha": "25c2ee492e68c6b3778ed2df17b93c2958834790",
       "pr": 20,
       "prUrl": "https://github.com/manaty-bit/balance-rescue/pull/20",
       "published": false,
       "changes": [
         "日英の先生モードを別タブで開始。学習と演習の保存6キーを分離。",
         "LIGHT/DARKの保存キーbalance-rescue-appearance-v1を追加。SIMPLE/FUNの既存保存を維持。初回LIGHT・SIMPLE。",
-        "簡体中文を追加。学習107・演習36項目、Stage7、分数ガイド、先生モードを更新。"
+        "簡体中文を追加。学習107・演習36項目、Stage7、分数ガイド、先生モードを更新。",
+        "天秤の通常おもりを皿幅に応じて拡大。分数の高さを可変にし、長い符号付き入力と分数は操作カードの幅を広げる。低い横画面で天秤の固定を解除。中文の分母0警告を追加。"
       ],
       "tests": {
         "node": "tests/teacher-session.cjs 合格、共有アクセス0。インラインJS・practice-v2.js構文合格。",
         "browser": "50205737482 Chromium tests/browser.mjs 成功。390幅で別タブ、SIMPLE初期、言語、演出切替、再開始、終了、通常タブ保持。実機未確認。",
         "appearance": "Actions 50207050477 成功。8幅×4切替で学習ボード内容、背景、横幅、外観・演出以外の保存内容を検査。通常再読込と先生タブ分離を確認。",
-        "zh": "50208098183 成功。日→中文→Stage7見出し→ランダム演習問題文→日本語復帰。全動的表示・賞状画像は未確認。"
+        "zh": "50208098183 成功。日→中文→Stage7見出し→ランダム演習問題文→日本語復帰。全動的表示・賞状画像は未確認。",
+        "mobile": "CI 50209502504 合格。8画面でStage1の−4、−4/7の枠・分数線・天秤の数値、外観/演出変更時の入力と方程式の保持を検査。中文の分母0警告と適用無効を確認。"
       },
       "remaining": [
-        "3言語の全動的表示・実機・賞状画像、天秤と数式の視認性、解答途中の保持"
+        "実機、長い分数・全段階の視認性、賞状・全動的文言の確認"
       ]
     },
     {
@@ -195,6 +197,6 @@
       "status": "未着手"
     }
   ],
-  "next": "BALANCE LAB 天秤・数式・スマホ表示の確認と改善。",
+  "next": "BALANCE LAB の複雑な分数・Stage 7と賞状の表示を確認。",
   "reportSent": false
 }
