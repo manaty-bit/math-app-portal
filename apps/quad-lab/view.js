@@ -1404,6 +1404,12 @@ for(const [ja,pair] of Object.entries({
   "结束后可查看成绩。独立答对增加连击，使用提示后答对保持连击，答错重置。引导答题单独统计。"
  ]
 }))copy.set(ja,[ja,...pair]);
+for(const row of [
+ ['教材・ライセンス情報','About this material and licenses','教材与许可信息'],
+ ['独自教材：数学的な条件から問題を生成。固定の解法選択題は定型計算問題。第三者教材との照合は未実施。','Questions are generated from mathematical constraints. Method selection uses standard examples. No comparison with third-party materials has been made.','根据数学条件生成题目。解法选择采用典型计算题。尚未与第三方教材核对。'],
+ ['数式表示：MathJax 3.2.1 — Apache License 2.0。上流プロジェクト：','Math rendering: MathJax 3.2.1 — Apache License 2.0. Project:','数学排版：MathJax 3.2.1 — Apache License 2.0。项目：'],
+ ['この授業だけを最初からやり直しますか？','Restart this lesson only?','只重新开始本次授课？']
+])copy.set(row[0],row);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
 const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c)).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
@@ -1412,7 +1418,11 @@ function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
  if(k==='学習方法を選ぶ')return idx===1?'Select learning mode':'选择学习方式';
  if(copy.has(k))return copy.get(k)[idx];
  const en=idx===1;
- let out=k.replace(/両辺に(\d+)をかけ、分母をなくす。/g,en?'Multiply both sides by $1 to clear denominators.':'两边同乘$1，消去分母。')
+ if(k.startsWith('紙とペンで解けるか確認しよう。'))return (en?'Solve eight problems on paper (':'用纸笔解八道题（')+localize(k.split('（')[1].split('）')[0],idx)+(en?'). Answers print on page two.':'）。打印时答案在第二页。');
+ let out=k.replace(/かけて ([-−]?\d+) になる組から考えよう。次に、たして ([-−]?\d+) になるか確かめよう。/g,en?'Find pairs with product $1, then check whether their sum is $2.':'先找积为$1的数对，再检查和是否为$2。')
+ .replace(/かけて ([-−]?\d+) になる組から考えよう。/g,en?'Start with pairs whose product is $1.':'先找积为$1的数对。')
+ .replace(/そのあと、たして ([-−]?\d+) になるか確かめよう。/g,en?'Then check whether their sum is $1.':'再检查和是否为$1。')
+ .replace(/両辺に(\d+)をかけ、分母をなくす。/g,en?'Multiply both sides by $1 to clear denominators.':'两边同乘$1，消去分母。')
  .replace(/両辺に(\d+)をた(?:そう|す)。/g,en?'Add $1 to both sides.':'两边同加$1。')
  .replace(/両辺から(\d+)を引(?:こう|く)。/g,en?'Subtract $1 from both sides.':'两边同减$1。')
  .replace(/両辺を(\d+)でわり、係数を小さくする。/g,en?'Divide both sides by $1 to reduce the coefficients.':'两边同除以$1，简化系数。')
