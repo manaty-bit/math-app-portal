@@ -53,3 +53,8 @@ html[data-tone=dark] #answers button.wrong{background:#592e3b;border-color:#ff99
 html[data-tone="dark"] .shell>header .brand svg{background:url("../../assets/brand/v0.9/manaty-symbol-dark.svg") center/contain no-repeat}
 html[data-tone="dark"] .shell>header .brand svg>*{opacity:0}
 html[data-tone="dark"] .shell>header .brand :is(strong,h1){color:#f2f7ff!important}
+
+/* Dark feedback: opaque answer surfaces keep white mathematics readable. */
+html[data-tone=dark] :is(.solution-result,.solution-compare>div:last-child){background:#123831;color:#f2f7ff;border:1px solid #6be5bb}
+html[data-tone=dark] .solution-compare>div:first-child:not(:last-child){background:#482936;color:#f2f7ff;border:1px solid #ff99a8}
+html[data-tone=dark] :is(.solution-result>strong,.solution-compare>div>span:first-child){color:#e4f4ef}
