@@ -48,3 +48,17 @@ html[data-tone=dark] #answers button.wrong{background:#592e3b;border-color:#ff99
 @media (orientation:landscape) and (max-height:540px){
  #certificatePreview:not([hidden]){width:auto;max-width:100%;max-height:60vh;max-height:60dvh;margin:8px auto}
 }
+
+.brand h1{line-height:1.22}
+@media(max-width:480px){
+ .stats .stat{padding-inline:4px}
+ .stats .stat label{line-height:1.4;overflow-wrap:anywhere}
+ .stats .stat b{max-width:100%;font-size:clamp(18px,5.4vw,24px)}
+ .stats .stat:first-child b{font-size:clamp(20px,6vw,28px)}
+}
+html[data-tone=light] #comboBox label{color:#534721}
+
+html[data-tone=dark] header .brand>svg{background:transparent url("../../assets/brand/v0.9/manaty-symbol-dark.svg") center/contain no-repeat}
+html[data-tone=dark] header .brand>svg>*{visibility:hidden}
+html[data-tone=dark] header .brand strong{color:#9adcc3}
+html[data-tone=dark] header .brand h1{color:#fcf6e9}
