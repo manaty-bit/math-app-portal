@@ -133,6 +133,9 @@ const url=pathToFileURL(path.resolve(__dirname,'../apps/quad-lab/index.html')).h
   assert.equal((await snapshot()).hintCorrect,1);
   assert.equal((await snapshot()).combo,1);
   assert.ok(await isFit());
+  assert.equal(await page.locator('#theme').textContent(),'SIMPLE');
+  await click('#theme');
+  assert.equal(await page.locator('#theme').textContent(),'FUN');
   await click('#theme');
   assert.equal(await page.locator('#theme').textContent(),'SIMPLE');
   assert.deepEqual(errors,[]);
