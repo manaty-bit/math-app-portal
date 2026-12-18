@@ -106,3 +106,10 @@
   body:not(.focus) #tools #toolsContext:has(#quickUndo:not([hidden])) { flex-wrap: wrap; padding-right: 0; }
   body:not(.focus) #toolsContext #quickUndo { gap: 3px; padding-inline: 5px; }
 }
+
+/* Dark appearance: official v0.9 logo; title contrast. Light assets and certificate source unchanged. */
+html[data-theme="dark"] body header.app-header .official-brand{background:transparent;border-right-color:var(--line)}
+html[data-theme="dark"] header.app-header .official-symbol{content:url("../../assets/brand/v0.9/manaty-symbol-dark.svg")}
+html[data-theme="dark"] header.app-header .official-wordmark{filter:brightness(0) invert(1)}
+html[data-theme="dark"] header.app-header .app-title h1{color:#f2f7ff!important}
+html[data-theme="dark"] header.app-header .app-title small{color:var(--muted)}
