@@ -67,3 +67,23 @@ html[data-quad-tone="dark"] .head>.brand svg{background:url("../../assets/brand/
 html[data-quad-tone="dark"] .head>.brand svg>*{opacity:0}
 html[data-quad-tone="dark"] .head>.brand,html[data-quad-tone="dark"] .head>.brand b,html[data-quad-tone="dark"] #headerTitle{color:#f2f7ff!important}
 html[data-quad-tone="dark"] #headerTitle span{color:#bcc9d8!important}
+
+/* Phase 6 compact header; lesson actions remain accessible. */
+header>.head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}
+header>.head>.brand{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+header>.head>.brand>span,header>.head #headerTitle>span,header>.head .headright{display:none}
+header>.head>.brand svg{width:36px;height:36px}
+header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);line-height:1.1;min-width:0;padding:4px 0;white-space:nowrap}
+#quadSettingsMenu{position:relative;z-index:25}
+#quadSettingsMenu summary{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:6px 10px;font-weight:800;font-size:14px;list-style:none;cursor:pointer;background:var(--white);color:var(--ink);border:1px solid #8295aa;border-radius:10px;white-space:nowrap}
+#quadSettingsMenu summary::-webkit-details-marker{display:none}
+#quadSettingsMenu summary::after{content:'▾'}
+#quadSettingsMenu[open] summary::after{content:'▴'}
+#quadSettingsPanel{position:absolute;right:0;top:calc(100% + 6px);width:min(285px,calc(100vw - 24px));padding:12px;border:1px solid #8295aa;border-radius:12px;background:var(--white);color:var(--ink);box-shadow:0 8px 25px #0003}
+#quadSettings{display:grid;gap:6px;margin:0}
+.quad-setting-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:7px}
+.quad-setting-row>span{flex-basis:100%;font-size:12px;font-weight:800;color:var(--muted)}
+#quadSettingsPanel :is(button,select){min-height:44px;padding:6px 10px;font-size:14px;border:1px solid #8295aa;border-radius:9px;background:var(--white);color:var(--ink)}
+#quadSettingsPanel button[aria-pressed=true]{background:#285a91;color:white}
+#lessonBar[hidden]{display:none}
+@media print{#quadSettingsMenu{display:none}}
