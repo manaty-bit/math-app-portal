@@ -165,14 +165,14 @@ const functionComboPilot = (() => {
       node('certificateStatus').textContent='画像を準備しています…';
       try {
         const canvas=await renderer.render(record,input.value,{
-          lang:'ja',appTitle:'FUNCTION COMBO',
+          lang:document.documentElement.lang.split('-')[0],appTitle:'FUNCTION COMBO',
           symbol:'../../assets/brand/v0.9/manaty-symbol.svg',
           wordmark:'../../assets/brand/v0.9/manaty-wordmark.svg',
-          scope:modeLabel, scopeDetails,
-          condition:r=>r.ruleVersion==='pilot-1'
+          scope:r=>window.fcText(modeLabel(r)),scopeDetails:r=>scopeDetails(r).map(c=>({label:window.fcText(c.label),entries:c.entries.map(window.fcText)})),
+          condition:r=>document.documentElement.lang==='en'?(r.ruleVersion==='pilot-1'?'Pilot criteria':r.tier==='GOLD'?'10 unaided first tries · No reveals or skips':'10 correct · Hints and retries allowed · No reveals or skips'):document.documentElement.lang==='zh-CN'?(r.ruleVersion==='pilot-1'?'试用版认证条件':r.tier==='GOLD'?'10题均首次独立答对，未查看答案或跳过':'10题全对，允许提示和重试，未查看答案或跳过'):r.ruleVersion==='pilot-1'
             ? '試験版の記録 ｜ 達成時に適用された認定条件'
             : (r.tier==='GOLD'?'全10問を初回自力正解（学習支援なし）':'全10問を最終的に正解（ヒント・再挑戦可）')+' ／ 解答閲覧・スキップなし',
-          results:resultLabel
+          results:r=>window.fcText(resultLabel(r))
         });
         const blob=await renderer.png(canvas);
         if(generation!==previewGeneration || !dialog.open)return;
