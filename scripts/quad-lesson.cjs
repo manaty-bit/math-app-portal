@@ -64,6 +64,7 @@ async function checkAwards(b,errors,mobile){
    assert.ok(await awards.locator('#awardDialog').evaluate(e=>e.scrollWidth<=e.clientWidth+1&&e.getBoundingClientRect().right<=innerWidth+1));
    await awards.locator('#awardName').blur();
    await awards.locator('#awardDialog img').scrollIntoViewIfNeeded();
+   assert.ok(await awards.locator('#awardDialog img').evaluate(e=>e.offsetHeight<=innerHeight && e.offsetWidth<=e.parentElement.clientWidth));
    await awards.screenshot({path:'quad-check/mobile-'+id+'.png'});
   }
   const [download]=await Promise.all([awards.waitForEvent('download'),awards.tap('#awardDialog a')]);
