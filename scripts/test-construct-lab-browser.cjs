@@ -203,9 +203,13 @@ async function checkPhase6(browser){
   const snapshot=()=>page.evaluate(()=>JSON.stringify({index,shapes,history,future,variantInfo,judgeMode}));
   const header=()=>page.locator('header.app-header').boundingBox();
   const initialHeader=await header();
+  const boxes=await page.evaluate(()=>['.official-brand','.app-title','#appSettings'].map(s=>{const b=document.querySelector(s).getBoundingClientRect();return [b.left,b.right,b.top,b.bottom]}));
+  assert.ok(boxes[0][1]<=boxes[1][0]+1&&boxes[1][1]<=boxes[2][0]+1,'brand, title and settings do not overlap '+width);
+  assert.ok(boxes[0][2]<boxes[2][3]&&boxes[2][2]<boxes[0][3],'header first row '+width);
   await page.locator('#appSettingsLabel').click();
   assert.ok(await page.locator('#appSettings').evaluate(e=>e.open));
   const openHeader=await header();
+  assert.deepEqual(await page.locator('.app-settings-menu .settings-caption').allTextContents(),['言語','外観','演出']);
   assert.ok(Math.abs(openHeader.height-initialHeader.height)<2,'settings must not enlarge header '+width);
   const menu=await page.locator('.app-settings-menu').boundingBox();
   assert.ok(menu.x>=-1&&menu.x+menu.width<=width+1,'settings menu fits viewport '+width);
