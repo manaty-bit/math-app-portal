@@ -20,3 +20,28 @@ html[data-quad-tone=dark] body :is(.choice.good,.feedback.good,.choice.correct){
 html[data-quad-tone=dark] #lessonBar strong{color:#a8d1ff}
 html[data-quad-tone=dark] #lessonBar button:not([aria-pressed=true]){background:#252d38;color:#e8edf5;border-color:#8295aa}
 }
+@media screen{
+ html[data-quad-tone=dark] #game :is(.pad-slot,.cross-slot,.factor-slot,.coef-edit,.factor-keys button,.guide-choices button,.guide-prompt,.guide-top,.guide-toggle,.step,.pad-external,.factor-entry,.cross-board,.pad-answer),
+ html[data-quad-tone=dark] #extras :is(.bookstep,.bookvisual,.booknav button,table,td,th,.demo-cross),
+ html[data-quad-tone=dark] #results .resultrow{
+  background:#2d3948!important;color:#e8edf5!important;border-color:#8295aa!important;box-shadow:none!important
+ }
+ html[data-quad-tone=dark] #game :is(.pad-slot.active,.factor-slot.active,.cross-slot.active,.pad-forms button.active,.guide-choices button.on),
+ html[data-quad-tone=dark] #extras .booknav button.on{
+  background:#293d52!important;color:#fff!important;border-color:#a8d1ff!important;box-shadow:inset 0 0 0 2px #a8d1ff!important
+ }
+ html[data-quad-tone=dark] #game :is(.pad-expr.selected,.pad-frac,.pad-radicand,.pad-rad,.pad-root,.pad-num,.pad-den){color:#e8edf5!important;border-color:#a8d1ff!important}
+ html[data-quad-tone=dark] #game :is(.pad-caption,.pad-op,.pad-word,.guide-prompt,.step,.pad-x,.pad-comma){color:#e8edf5!important}
+ html[data-quad-tone=dark] #game :is(.cross-product.p1,.cross-total.sum,.prod){color:#ffd18d!important}
+ html[data-quad-tone=dark] #game :is(.cross-product.p2,.sum:not(.cross-total)){color:#8de0b5!important}
+ html[data-quad-tone=dark] #game :is(.correct,.choice.ok,.guide-choices button.good,.guide-choices button.correct){background:#203e33!important;color:#8de0b5!important;border-color:#8de0b5!important;opacity:1}
+ html[data-quad-tone=dark] #game :is(.wrong,.choice.bad,.guide-choices button.bad,.guide-choices button.wrong){background:#4b2c2b!important;color:#ffb4a9!important;border-color:#ffb4a9!important;opacity:1}
+ html[data-quad-tone=dark] #game :is(.correct,.wrong,.choice,.guide-choices button) .math{color:inherit!important;background:transparent!important}
+ html[data-quad-tone=dark] #game .pad-forms button.active .math{background:transparent!important}
+ html[data-quad-tone=dark] .recordbar{background:#465364}
+ html[data-quad-tone=dark] .recordbar i{background:#8de0b5}
+ html[data-quad-tone=dark] :is(button,input,select):focus-visible{outline:3px solid #ffd18d;outline-offset:2px}
+}
+html[lang=en] :is(.pad-keys button,.factor-keys button,.guide-choices button,.recordrow,.resultrow,.booknav button,.tools2 button){overflow-wrap:anywhere;white-space:normal;min-width:0}
+html[lang=en] .pad-keys button[data-pad="次の枠"],html[lang=en] .pad-keys button[data-pad="クリア"]{font:600 12px/1.2 system-ui}
+@media(max-width:600px){html[lang=en] .recordrow,html[lang=en] .resultrow{display:flex;flex-wrap:wrap;gap:6px}html[lang=en] .recordbar{flex:1 1 70px}}
