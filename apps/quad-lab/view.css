@@ -61,3 +61,6 @@ html[data-quad-tone=dark] #awardDialog{background:#222e3a;color:#f7fbff}
 @media (orientation:landscape) and (max-height:540px){
  #awardDialog img:not([hidden]){display:block;width:auto;max-width:100%;max-height:55vh;max-height:55dvh;margin:8px auto}
 }
+
+#game .guide-choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+#game .guide-choices .choice{height:auto;min-width:0;line-height:1.5}
