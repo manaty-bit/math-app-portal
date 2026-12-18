@@ -29,7 +29,7 @@
       "title": "CONSTRUCT LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
-      "status": "新デザイン認定証・CI合格、公開承認待ち",
+      "status": "新デザイン認定証・本番公開済み・実機未確認",
       "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
       "sourceBlob": "67ac4cab7011d39cd099dfd1cf355406354c6daa",
       "findings": [
@@ -80,7 +80,7 @@
       "branch": "phase6/construct-lab",
       "pr": 154,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/154",
-      "headSha": "e5c03b40f9acb5c8c63fcdcf151a46e391438dc9",
+      "headSha": "3c73ff5fd06eb05fc2edb786e41532ab2e8ef4fb",
       "implementationCommits": [
         "3d98c7001871b090c65f747de5648999cc6f7152",
         "550692e2e80524acb0dee26c92be6956f6507dcc",
@@ -134,14 +134,18 @@
           "id": 50253042750,
           "conclusion": "success"
         }
-      ]
+      ],
+      "release": {
+        "mergedSha": "29df2d8b8392913190d153f263518e4834f1f270",
+        "pagesRun": 50264677324
+      }
     },
     {
       "id": "balance-rescue",
       "title": "BALANCE LAB",
       "source": "https://github.com/manaty-bit/balance-rescue",
       "url": "https://manaty-bit.github.io/balance-rescue/",
-      "status": "新デザイン認定証・CI合格、公開承認待ち",
+      "status": "新デザイン認定証・本番公開済み・実機未確認",
       "preflight": {
         "status": "読み取り専用・改修は未着手",
         "mainSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
@@ -225,14 +229,18 @@
           "id": 50252214747,
           "conclusion": "success"
         }
-      ]
+      ],
+      "release": {
+        "mergedSha": "859365c7db103b2d1291ea6327f6a4a598f0de07",
+        "pagesRun": 50263834737
+      }
     },
     {
       "id": "twin-cipher",
       "title": "TWIN CIPHER",
       "source": "https://github.com/manaty-bit/twin-cipher",
       "url": "https://manaty-bit.github.io/twin-cipher/",
-      "status": "新デザイン認定証・CI合格、公開承認待ち",
+      "status": "新デザイン認定証・本番公開済み・実機未確認",
       "preflight": {
         "mainSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
         "sourceBlob": "e6f204c49c577d09900212e35c596a502a020a2b",
@@ -305,17 +313,21 @@
           "id": 50251795709,
           "conclusion": "success"
         }
-      ]
+      ],
+      "release": {
+        "mergedSha": "22c2bb19abf2edac384f652f218f2180b43af618",
+        "pagesRun": 50263889500
+      }
     },
     {
       "id": "quad-lab",
       "title": "QUAD LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
-      "status": "新デザイン認定証・CI合格、公開承認待ち",
+      "status": "新デザイン認定証・本番公開済み・実機未確認",
       "branch": "phase6/quad-teacher-session",
       "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
-      "headSha": "2a3495a12d46e0d8407c5080ba2aa79eaf7d8828",
+      "headSha": "54103cd525b1d243ca3c2cd8933ed949beb1f209",
       "pr": 155,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/155",
       "published": false,
@@ -413,14 +425,18 @@
           "id": 50250773345,
           "conclusion": "success"
         }
-      ]
+      ],
+      "release": {
+        "mergedSha": "00c50165fe268fd57610a9d5d4491ca640807ad4",
+        "pagesRun": 50263797913
+      }
     },
     {
       "id": "function-combo",
       "title": "FUNCTION COMBO",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/function-combo",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/function-combo/",
-      "status": "新デザイン認定証・CI合格、公開承認待ち",
+      "status": "新デザイン認定証・本番公開済み・実機未確認",
       "headSha": "cf0cb275b2487317092a9a8e9e43ae4034c40098",
       "pr": 156,
       "changes": [
@@ -486,14 +502,18 @@
           "id": 50252621785,
           "conclusion": "success"
         }
-      ]
+      ],
+      "release": {
+        "mergedSha": "357bf3e8c4d258cf3bb78290fe1a04090cf9c59b",
+        "pagesRun": 50263992043
+      }
     },
     {
       "id": "log-lab",
       "title": "LOG LAB",
       "source": "https://github.com/manaty-bit/test1/tree/main/log-lab",
       "url": "https://manaty-bit.github.io/test1/log-lab/",
-      "status": "新デザイン認定証・CI合格、公開承認待ち",
+      "status": "新デザイン認定証・本番公開済み・実機未確認",
       "headSha": "facc196742071b92577040209b2e0b1c8fac946c",
       "pr": 13,
       "changes": [
@@ -550,9 +570,17 @@
           "id": 50250302710,
           "conclusion": "success"
         }
-      ]
+      ],
+      "release": {
+        "mergedSha": "43e32d462eb88404a3a569642327752a48755931",
+        "pagesRun": 50262962210
+      }
     }
   ],
-  "next": "6教材の認定証候補は個別Draftで検証済み。新規発行条件と実機表示の確認、本番公開の判断は未実施。",
-  "reportSent": false
+  "next": "iPhone・Android実機で認定証の表示と画像保存を確認する。",
+  "reportSent": false,
+  "certificateStandard": {
+    "pr": 157,
+    "mergeSha": "0dbd35f1c8d86cfd06a2e3144d69b02577845132"
+  }
 }
