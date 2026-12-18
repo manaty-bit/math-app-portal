@@ -48,3 +48,8 @@ html[data-tone=dark] #answers button.wrong{background:#592e3b;border-color:#ff99
 @media (orientation:landscape) and (max-height:540px){
  #certificatePreview:not([hidden]){width:auto;max-width:100%;max-height:60vh;max-height:60dvh;margin:8px auto}
 }
+
+/* Dark appearance: official v0.9 logo; title contrast. Light assets and certificate source unchanged. */
+html[data-tone="dark"] .shell>header .brand svg{background:url("../../assets/brand/v0.9/manaty-symbol-dark.svg") center/contain no-repeat}
+html[data-tone="dark"] .shell>header .brand svg>*{opacity:0}
+html[data-tone="dark"] .shell>header .brand :is(strong,h1){color:#f2f7ff!important}

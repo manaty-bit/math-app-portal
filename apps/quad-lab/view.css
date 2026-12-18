@@ -61,3 +61,9 @@ html[data-quad-tone=dark] #awardDialog{background:#222e3a;color:#f7fbff}
 @media (orientation:landscape) and (max-height:540px){
  #awardDialog img:not([hidden]){display:block;width:auto;max-width:100%;max-height:55vh;max-height:55dvh;margin:8px auto}
 }
+
+/* Dark appearance: official v0.9 logo; title contrast. Light assets and certificate source unchanged. */
+html[data-quad-tone="dark"] .head>.brand svg{background:url("../../assets/brand/v0.9/manaty-symbol-dark.svg") center/contain no-repeat}
+html[data-quad-tone="dark"] .head>.brand svg>*{opacity:0}
+html[data-quad-tone="dark"] .head>.brand,html[data-quad-tone="dark"] .head>.brand b,html[data-quad-tone="dark"] #headerTitle{color:#f2f7ff!important}
+html[data-quad-tone="dark"] #headerTitle span{color:#bcc9d8!important}
