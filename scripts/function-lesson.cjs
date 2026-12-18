@@ -18,9 +18,29 @@ async function verify(engine){
    for(let i=0;i<10;i++){answer(q.opts.indexOf(q.ans));if(i<9)selectProblem()}
    return [combo,attempts,getBest()];
   });
+  await p.evaluate(()=>{window.savedQ=q;hint()});
+  for(const [lang,label] of [['en','Hint'],['zh','提示'],['ja','ヒント']]){
+   await p.selectOption('#fcLanguage',lang);
+   for(const tone of ['Light','Dark']){
+    await p.tap('#fc'+tone);
+    assert.equal(await p.textContent('#hint'),label);
+    assert.ok(await p.evaluate(()=>savedQ===q&&hinted&&attempts===0));
+    assert.equal(await p.getAttribute('html','data-tone'),tone.toLowerCase());
+   }
+  }
+  await p.selectOption('#fcLanguage','en');
+  await p.reload();await p.waitForSelector('#fcOpen');
+  assert.equal(await p.inputValue('#fcLanguage'),'en');assert.equal(await p.getAttribute('html','data-tone'),'dark');
+  console.log('initial',await p.evaluate(()=>document.body.innerText.split('\\n').filter(x=>/[ぁ-んァ-ヶ]/.test(x)).slice(0,12)));
+  await p.screenshot({path:'lesson-'+engine.name()+'-dark.png',fullPage:true});
   await p.tap('#style');
   assert.deepEqual(await ten(p),[10,10,10]);
   await p.waitForSelector('#issueAchievement');
+  await p.tap('#issueAchievement');
+  await p.fill('#certificateName','Sample');
+  await p.tap('#certificateRender');
+  await p.waitForSelector('#certificateSave',{timeout:8000});
+  await p.locator('#certificateDialog button').first().tap();
   const snapshot=()=>p.evaluate(()=>[JSON.stringify(localStorage),q.key,combo,fun]);
   const before=await snapshot();
   const [t]=await Promise.all([c.waitForEvent('page'),p.tap('#fcOpen')]);
@@ -33,6 +53,10 @@ async function verify(engine){
    assert.ok(await t.locator('#fcLesson button').evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44)));
    if(width===320)await t.screenshot({path:'lesson-'+engine.name()+'.png'});
   }
+  assert.equal(await t.inputValue('#fcLanguage'),'ja');
+  assert.equal(await t.getAttribute('html','data-tone'),'light');
+  await t.selectOption('#fcLanguage','zh');await t.tap('#fcDark');
+  await t.screenshot({path:'lesson-'+engine.name()+'-zh.png',fullPage:true});
   await t.tap('#style');
   assert.deepEqual(await ten(t),[10,10,10]);
   await t.tap('#finishPractice');
