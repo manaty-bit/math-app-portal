@@ -56,6 +56,11 @@ async function checkIndependentConstructMath(browser){
   // Compare the exact localized source string rather than a doubly escaped whitespace regex.
   const expectedPath=lang==='En'?'AP + PB':'AP＋PB';
   assert.ok(pathMath.some(e=>e.label===expectedPath&&e.terms.join('|')==='AP|PB'&&e.operator==='+'),'shortest path semantic MathML '+lang+' '+JSON.stringify(pathMath));
+  if(lang==='Zh'){
+   await page.locator('#lesson').selectOption('40');
+   const formulas=await page.locator('#prompt math').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')));
+   assert.ok(formulas.includes('AC＝DE')&&formulas.includes('BC＝FG'),'Chinese equal-length conditions '+JSON.stringify(formulas));
+  }
  }
  await page.close();
 }
@@ -80,6 +85,8 @@ async function checkConstructLayout(browser){
       stats.labels++;
       if(e.dataset.labelClearance!=='pass')findings.push({i,lang,kind:'label-clearance',label:e.textContent});
       // Independently measure the actual glyph rectangle to its corresponding point's visible disk.
+      const screenMatrix=e.getScreenCTM(),screenFont=parseFloat(getComputedStyle(e).fontSize)*Math.hypot(screenMatrix.a,screenMatrix.b);
+      if(innerWidth<=420&&screenFont<10)findings.push({i,lang,kind:'point-label-too-small',label:e.textContent,screenFont});
       const b=e.getBBox(),px=+e.dataset.pointX,py=+e.dataset.pointY;
       if(!Number.isFinite(px)||!Number.isFinite(py)||b.height<=0){findings.push({i,lang,kind:'label-invalid-bounds',label:e.textContent});continue}
       const disks=[...document.querySelectorAll('#drawing circle')].filter(c=>Math.hypot(+c.getAttribute('cx')-px,+c.getAttribute('cy')-py)<.01&&getComputedStyle(c).fill!=='none');
@@ -105,6 +112,7 @@ async function checkConstructLayout(browser){
    for(const theme of ['light','dark']){
     for(const lessonId of [10,15,20,61]){
      await page.evaluate(({theme,lessonId})=>{language='ja';applyLanguage();setAppearance('theme',theme);load(lessonId)},{theme,lessonId});
+     if(theme==='dark')assert.equal(await page.locator('.official-brand').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(245, 247, 250)','official dark logo background');
      await page.screenshot({path:path.join(dir,width+'-'+theme+'-lesson-'+lessonId+'.png'),fullPage:true});
     }
    }
