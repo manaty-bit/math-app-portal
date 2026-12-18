@@ -28,6 +28,19 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await p.selectOption('#quadLang','en');await p.reload();
  await p.waitForSelector('#quadLang');assert.equal(await p.inputValue('#quadLang'),'en');
  assert.equal(await p.locator('html').getAttribute('data-quad-tone'),'dark');
+ for(const lang of ['en','zh','ja']){
+  await p.selectOption('#quadLang',lang);
+  await p.evaluate(()=>{state.session='practice';start(1);showHint()});
+  assert.equal(await p.locator('#sideTitle').textContent(),{en:'Hint 1 · Strategy',zh:'提示1 · 思路',ja:'ヒント 1 · 考え方'}[lang]);
+  await p.locator('[data-form="mixfrac"]').first().click();
+  assert.equal(await p.locator('.pad-slot.active').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(41, 61, 82)');
+  assert.equal(await p.locator('[data-pad="クリア"]').first().textContent(),{en:'Clear',zh:'清空',ja:'クリア'}[lang]);
+  await p.evaluate(()=>openTool('record'));
+  assert.equal(await p.locator('#recordDelete').textContent(),{en:'Delete all records',zh:'删除全部记录',ja:'履歴を全削除'}[lang]);
+  await p.evaluate(()=>openTool('words'));
+  assert.equal(await p.locator('#extraBody th').first().textContent(),{en:'Symbol or expression',zh:'符号与式子',ja:'記号・数式'}[lang]);
+ }
+ await p.selectOption('#quadLang','en');await p.reload();await p.waitForSelector('#quadLang');
  const snapshot=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
  for(const flag of ['on','off']){
  await p.evaluate(v=>{localStorage.setItem('manaty.quad.v2.save',v);localStorage.setItem('other','keep');for(const k of [RECORD_KEY,PRACTICE_RECORD_KEY])localStorage.setItem(k,JSON.stringify([{day:dayKey(),stage:1,l:0,mode:'practice',n:123,c:101,u:99,best:8,first:101}]))},flag);
