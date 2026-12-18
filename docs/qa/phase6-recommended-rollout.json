@@ -36,32 +36,34 @@
         "index.htmlに4種類のlocalStorageキー: construct-lang, construct-done, construct-progress-v2, construct-judge。先生モードの分離対象。",
         "既存の作図判定・言語辞書を維持する。",
         "旧SHA d71df10 の Actions 50175998987: public/certificate-webkit成功、browser失敗。foundationのportalゲートのみ失敗、詳細assertionはartifactのportal.logが必要。作図面の高さや設定追加が原因という断定はしない。",
-        "ローカルChromiumラッパーは存在するが本体 /usr/lib/chromium/chromium がないため起動不能。独立数理はNodeで実行できたが新規視覚検査は未実施。"
+        "ローカルChromiumラッパーは存在するが本体 /usr/lib/chromium/chromium がないため起動不能。独立数理はNodeで実行できたが新規視覚検査は未実施。",
+        "翻訳辞書の明示数式残存監査：簡体中文『作三角形 ABC，使 AC＝DE、BC＝FG，C 可在 AB 任一侧。』の2等式は未登録。既知の作図単位=1の文章も要確認。点名・一覧・全解説の実書体検証は残る。"
       ],
       "tests": {
-        "static": "最新SHA相当のインラインJSとブラウザテスト構文検査成功。数式の登録リスト・cos後の空白を修正。",
+        "static": "最新修正ブラウザ検査構文成功。実レンダラーを小規模DOMスタブで実行し、日英中最短経路MathMLの3項構造・+の4mu、登録139断片の単一数学ノード化を確認。スタブは描画ではない。",
         "unit": "実ソースの保存ヘルパーをモックURLSearchParams/Storageで検査、初期日本語・通常読取0・書込0・保存拒否・他教材キー保持・通常復帰合格",
-        "nodeTestFile": "先生モード/設定保存回帰と新独立幾何検査をローカルNodeで実行し成功。",
+        "nodeTestFile": "現行の先生モード/設定保存回帰・独立幾何検査・修正ブラウザJS構文検査はローカル成功。",
         "ci": [
           {
-            "id": 50201815646,
+            "id": 50203402098,
             "name": "Portal browser smoke test",
             "status": "in_progress",
             "conclusion": null
           }
         ],
-        "browser": "旧SHA 6701131 の8画面×12設定・先生モード・既存回帰・78ケース・3言語MathML検査はCI成功。新SHAには320/1366×3言語×72教材の初期表示・点ラベル・数式見切れの計測テストを追加。ローカルChromium実行ファイル欠落により新テストはGitHub CI待ち。",
+        "browser": "50201815646のportal.logを直接確認。独立1479・78ケース、8画面12組合せ合格、最短経路の検査コードで失敗。新版は期待文字列・項・演算子を直接比較。初期レイアウトで点に対する実文字矩形の独立計測、全幅の結果収集、320/1366×LIGHT/DARK×代表4問の16画像保存を追加。CI 50203402098 実行中。",
         "physicalDevice": "未実施",
         "math": "元の66採点問題＋4種類×46問題の類題184パターンの期待解を与えられた図形だけから独立計算。正答・端点逆順・必要図形欠落・大きくずれた誤答の合計1479ケース全合格。旧SHAの78独立角度/根号ブラウザ検査もCI成功。許容誤差境界・すべての任意描画・採点不能6問題の教育的内容は別検証。",
         "previousCi": {
-          "head": "d71df10a351b91d1944b099e9271d02665158a7f",
-          "run": 50175998987,
+          "head": "1b6419c7946af9790bac2fa6376744834865e621",
+          "run": 50201815646,
           "public": "success",
           "certificate-webkit": "success",
           "browser": "failure",
           "gate": "portal",
-          "artifact": 17172927102,
-          "assertion": "未特定"
+          "artifact": 17184891309,
+          "assertion": "shortest path semantic MathML Ja (scripts/test-construct-lab-browser.cjs:55)",
+          "cause": "二重エスケープされた空白正規表現。前段の独立1479・78ケース、8画面×12組合せは成功。"
         },
         "lastPassedCi": {
           "head": "6701131337be8df74c57af6df7ff5859e4919c13",
@@ -77,7 +79,7 @@
       "branch": "phase6/construct-lab",
       "pr": 154,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/154",
-      "headSha": "1b6419c7946af9790bac2fa6376744834865e621",
+      "headSha": "ed244d8fc4caeb6c31dc92acddb34ace412eab7a",
       "implementationCommits": [
         "3d98c7001871b090c65f747de5648999cc6f7152",
         "550692e2e80524acb0dee26c92be6956f6507dcc",
@@ -93,7 +95,9 @@
         "6701131337be8df74c57af6df7ff5859e4919c13",
         "84c55cf5a106818041290428d8d53d9b40be91cc",
         "f00c602c5792e2389567679c558e554011344ece",
-        "1b6419c7946af9790bac2fa6376744834865e621"
+        "1b6419c7946af9790bac2fa6376744834865e621",
+        "4aeddb45c1e616095ea6c56dd8940cf0b949d81a",
+        "ed244d8fc4caeb6c31dc92acddb34ace412eab7a"
       ],
       "changes": [
         "先生モードを別タブで開始し、通常の4保存キーの9アクセスをメモリ分離",
@@ -111,12 +115,13 @@
         "独立角度11種類×6ケース、根号2種類×6ケースの正誤・逆順・ゼロ長・別方向（合計78ケース）をブラウザCIに追加。3言語の√2解説MathMLと演算子間隔の属性テストを追加。",
         "全採点対象66問の独立数理オラクルを追加（作図解答・デモステップを期待値に使用しない）。46類題×4種類も実ソースmakeVariationの与図から独立算出。",
         "内外分の比（全角/半角混在含む）、最短経路のAP+PB、直線ℓを明示したMathML断片に追加、cos後の空白を指定。",
-        "新独立検算を既存ブラウザCIに接続。72教材の全初期表示を320/1366幅×3言語で測定し、画面横見切れ・点ラベル未解決・MathMLはみ出しをゲートに追加。"
+        "新独立検算を既存ブラウザCIに接続。72教材の全初期表示を320/1366幅×3言語で測定し、画面横見切れ・点ラベル未解決・MathMLはみ出しをゲートに追加。",
+        "検査の空白正規表現誤りを修正（期待日英中のMathML aria-label/mi/moを照合）。初期点ラベルの実測・全幅失敗収集・代表16画面保存を追加。QA06を再発防止へ記録。アプリソース/数学エンジンは変更なし。"
       ],
       "remaining": [
-        "最新SHA 1b6419c のCI 50201815646 を照合し、追加初期表示検査の失敗を修正する。",
-        "MathMLの実フォント・根号バー・実描画の間隔、全解説・ヒント・一覧・図中ラベルを監査。未登録式あり得る。",
-        "解説最終ステップを含むFIG-LABEL実測、濃紺の視覚証拠、実機・授業モニター検査、外部通信・SVG出力の回帰、採点誤差境界検査。"
+        "最新SHA ed244d8 のCI 50203402098 を確認し、全初期点ラベル・数式レイアウトの合否とスクリーンショット検証。",
+        "上記未登録式、実フォント・根号バー・実描画間隔、全解説・ヒント・一覧・図中ラベルを監査・修正。",
+        "解説最終ステップのFIG-LABEL・濃紺の視覚証拠・実機・授業モニター・外部通信・SVG出力・採点誤差境界検査。"
       ],
       "published": false
     },
@@ -125,7 +130,18 @@
       "title": "BALANCE LAB",
       "source": "https://github.com/manaty-bit/balance-rescue",
       "url": "https://manaty-bit.github.io/balance-rescue/",
-      "status": "未着手"
+      "status": "未着手",
+      "preflight": {
+        "status": "読み取り専用・改修は未着手",
+        "mainSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
+        "sourceBlob": "bd22644de12522bfcfe20d102ba2440711e24189",
+        "notes": [
+          "現行mainのindex.htmlは日英切替。簡体中文・独立明暗/演出・先生モードはソース上で見当たらない。",
+          "保存キー3種 balance-rescue-record-v1 / balance-lab-stage-recent-v2 / balance-lab-stage7-recent-v1 を維持し、先生モードは分離する。",
+          "Stage 7 分数式・既存演習と学習/認定を維持。既存MathML部品を確認し、数学エンジン変更なしを原則とする。",
+          "README/AGENTS.mdはデフォルトブランチへの取得が成功しなかった。正式着手時再確認し、ポータル共通規定を適用する。"
+        ]
+      }
     },
     {
       "id": "twin-cipher",
@@ -156,6 +172,6 @@
       "status": "未着手"
     }
   ],
-  "next": "PR #154 最新CIを確認。新しいレイアウトゲートの失敗があれば修正して再試験。MathML実組版・図中ラベル等の残課題を完了して承認判断。その後BALANCE LAB。公開は承認まで行わない。",
+  "next": "PR #154 最新CI 50203402098 とスクリーンショットを確認、失敗があれば修正。未登録数式・実機等を確認して個別承認判断。その後BALANCE LAB（事前監査済み）へ。承認まで本番公開しない。",
   "reportSent": false
 }
