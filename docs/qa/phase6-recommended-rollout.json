@@ -35,23 +35,24 @@
       "findings": [
         "index.htmlに4種類のlocalStorageキー: construct-lang, construct-done, construct-progress-v2, construct-judge。先生モードの分離対象。",
         "既存の作図判定・言語辞書を維持する。",
-        "旧SHA d71df10 の Actions 50175998987: public/certificate-webkit成功、browser失敗。foundationのportalゲートのみ失敗、詳細assertionはartifactのportal.logが必要。作図面の高さや設定追加が原因という断定はしない。"
+        "旧SHA d71df10 の Actions 50175998987: public/certificate-webkit成功、browser失敗。foundationのportalゲートのみ失敗、詳細assertionはartifactのportal.logが必要。作図面の高さや設定追加が原因という断定はしない。",
+        "ローカルChromiumラッパーは存在するが本体 /usr/lib/chromium/chromium がないため起動不能。独立数理はNodeで実行できたが新規視覚検査は未実施。"
       ],
       "tests": {
-        "static": "色変更は表示用CSS/SVG属性に限定した候補。今回の実行検証はCI待ち。",
+        "static": "最新SHA相当のインラインJSとブラウザテスト構文検査成功。数式の登録リスト・cos後の空白を修正。",
         "unit": "実ソースの保存ヘルパーをモックURLSearchParams/Storageで検査、初期日本語・通常読取0・書込0・保存拒否・他教材キー保持・通常復帰合格",
-        "nodeTestFile": "CI既存CONSTRUCTテストから実行するよう接続。新SHA結果待ち",
+        "nodeTestFile": "先生モード/設定保存回帰と新独立幾何検査をローカルNodeで実行し成功。",
         "ci": [
           {
-            "id": 50180582077,
+            "id": 50201815646,
             "name": "Portal browser smoke test",
-            "status": "queued",
+            "status": "in_progress",
             "conclusion": null
           }
         ],
-        "browser": "濃紺作図面版32744c7のbrowser CI・portalゲート合格。新MathML版の結果未確認。",
+        "browser": "旧SHA 6701131 の8画面×12設定・先生モード・既存回帰・78ケース・3言語MathML検査はCI成功。新SHAには320/1366×3言語×72教材の初期表示・点ラベル・数式見切れの計測テストを追加。ローカルChromium実行ファイル欠落により新テストはGitHub CI待ち。",
         "physicalDevice": "未実施",
-        "math": "独立78ケース追加済み・結果未確認。既存作図全問題の独立検算とは区別。",
+        "math": "元の66採点問題＋4種類×46問題の類題184パターンの期待解を与えられた図形だけから独立計算。正答・端点逆順・必要図形欠落・大きくずれた誤答の合計1479ケース全合格。旧SHAの78独立角度/根号ブラウザ検査もCI成功。許容誤差境界・すべての任意描画・採点不能6問題の教育的内容は別検証。",
         "previousCi": {
           "head": "d71df10a351b91d1944b099e9271d02665158a7f",
           "run": 50175998987,
@@ -63,8 +64,8 @@
           "assertion": "未特定"
         },
         "lastPassedCi": {
-          "head": "32744c73d47da7a7fe76b3a4a0badcd19311767b",
-          "run": 50178315015,
+          "head": "6701131337be8df74c57af6df7ff5859e4919c13",
+          "run": 50180582077,
           "conclusion": "success",
           "jobs": {
             "browser": "success",
@@ -76,7 +77,7 @@
       "branch": "phase6/construct-lab",
       "pr": 154,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/154",
-      "headSha": "6701131337be8df74c57af6df7ff5859e4919c13",
+      "headSha": "1b6419c7946af9790bac2fa6376744834865e621",
       "implementationCommits": [
         "3d98c7001871b090c65f747de5648999cc6f7152",
         "550692e2e80524acb0dee26c92be6956f6507dcc",
@@ -89,7 +90,10 @@
         "88a097cbbf2626decfa973cd5189b30bfaad2b51",
         "32744c73d47da7a7fe76b3a4a0badcd19311767b",
         "4e4fe8289683c57cf914722d2d5f6f97167cfe7a",
-        "6701131337be8df74c57af6df7ff5859e4919c13"
+        "6701131337be8df74c57af6df7ff5859e4919c13",
+        "84c55cf5a106818041290428d8d53d9b40be91cc",
+        "f00c602c5792e2389567679c558e554011344ece",
+        "1b6419c7946af9790bac2fa6376744834865e621"
       ],
       "changes": [
         "先生モードを別タブで開始し、通常の4保存キーの9アクセスをメモリ分離",
@@ -104,11 +108,15 @@
         "2026-12-18教員指示：授業モニターでの視認性を優先し、DARKでは作図面も濃紺#172638、基本線・点・文字は白系#F2F5FA。数学的な対応色は明るい青・緑・赤・琥珀等に変換。方眼・文字の縁・道具の操作点・色見本も対応。元の作図・判定・SVG印刷用色は維持。",
         "8画面×12組合せの既存テストに作図面の computed fill、元SVG属性保持、円弧色、色変換確認を追加。",
         "本文・ヒント・解説の明示指定した数式断片をMathMLで組版。根号・指数・角度、関係記号5mu・二項演算子4muを指定。幾何の点・線分名は立体、代数のx・πは変数として区別。全文章を機械的に変換せず、未登録式・実フォント検証は残る。",
-        "独立角度11種類×6ケース、根号2種類×6ケースの正誤・逆順・ゼロ長・別方向（合計78ケース）をブラウザCIに追加。3言語の√2解説MathMLと演算子間隔の属性テストを追加。"
+        "独立角度11種類×6ケース、根号2種類×6ケースの正誤・逆順・ゼロ長・別方向（合計78ケース）をブラウザCIに追加。3言語の√2解説MathMLと演算子間隔の属性テストを追加。",
+        "全採点対象66問の独立数理オラクルを追加（作図解答・デモステップを期待値に使用しない）。46類題×4種類も実ソースmakeVariationの与図から独立算出。",
+        "内外分の比（全角/半角混在含む）、最短経路のAP+PB、直線ℓを明示したMathML断片に追加、cos後の空白を指定。",
+        "新独立検算を既存ブラウザCIに接続。72教材の全初期表示を320/1366幅×3言語で測定し、画面横見切れ・点ラベル未解決・MathMLはみ出しをゲートに追加。"
       ],
       "remaining": [
-        "最新SHAのCI結果・MathMLの実際のフォント/根号バー/間隔/小画面での折返しと翻訳全経路を検証。未登録の数学断片・図中ラベルを監査。",
-        "濃紺の視覚証拠、FIG-LABEL実測、実機・授業モニター、独立数学検算の残り、保存/外部通信・SVG出力の最終回帰"
+        "最新SHA 1b6419c のCI 50201815646 を照合し、追加初期表示検査の失敗を修正する。",
+        "MathMLの実フォント・根号バー・実描画の間隔、全解説・ヒント・一覧・図中ラベルを監査。未登録式あり得る。",
+        "解説最終ステップを含むFIG-LABEL実測、濃紺の視覚証拠、実機・授業モニター検査、外部通信・SVG出力の回帰、採点誤差境界検査。"
       ],
       "published": false
     },
@@ -148,6 +156,6 @@
       "status": "未着手"
     }
   ],
-  "next": "最新PR #154のCIを照合、MathMLの組版・独立数学検算の結果を確認し、必要なら修正。残る実測・実機・翻訳・数学検査を進める。未確認のまま公開しない。",
+  "next": "PR #154 最新CIを確認。新しいレイアウトゲートの失敗があれば修正して再試験。MathML実組版・図中ラベル等の残課題を完了して承認判断。その後BALANCE LAB。公開は承認まで行わない。",
   "reportSent": false
 }
