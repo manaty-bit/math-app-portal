@@ -268,5 +268,15 @@
     "languages": [
       "ja"
     ]
+  },
+  {
+    "id": "inequality-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/previews/inequality-lab-v1-rc2/",
+    "releaseTier": "beta",
+    "displayPriority": 35,
+    "languages": [
+      "ja"
+    ]
   }
 ]
