@@ -1,0 +1,28 @@
+#fcView{display:flex;align-items:center;gap:5px;margin-right:auto;flex-wrap:wrap}
+#fcView select,#fcView button{min-height:44px;border:1px solid #849ba7;border-radius:10px;background:#fff;color:#153344;padding:6px 10px}
+#fcLesson #fcView button[aria-pressed=true]{background:#205884;color:#fff;border-color:#65bfea}
+#fcLesson.active #fcView{flex-basis:100%}
+html:not(:lang(ja)) :is(.stats,.bottom,.controls,.header-controls,.scope-footer,.tag){flex-wrap:wrap}
+html:not(:lang(ja)) :is(.stage,.feedback,.stat,.scope-items button,.achievement-rules,.prompt,.header-controls button,.bottom button,.controls button){white-space:normal;overflow-wrap:anywhere;height:auto}
+html:not(:lang(ja)) .stat label{letter-spacing:0;font-size:11px}
+@media(max-width:600px){
+ #fcLesson:not(.active){justify-content:space-between}
+ html:lang(en) .header-controls button{max-width:110px}
+ html:lang(en) .stage .n{display:none}
+ html:lang(en) .stage span:nth-child(2){text-align:center}
+ html:lang(en) .scope-footer{flex-wrap:wrap}
+}
+html[data-tone=dark]{color-scheme:dark;--ink:#f2f7ff;--muted:#bdd0df;--cream:#121b26;--paper:#1e2b39;--mint:#205352;--green:#79ddc8;--red:#ffb8b8;--line:#526a80;--yellow:#f7cd70}
+html[data-tone=dark] :is(.main,.side,.modal,dialog,.scope-footer,.question,.review-item,.achievement-rules,.achievement-notice,.solution-block,.solution-compare>div,.result-grid>div,.certificate-records){background:#1e2b39;color:var(--ink);border-color:var(--line)}
+html[data-tone=dark] :is(button,input,select,.stat,.feedback,.bottom button,.stage,.scope-items b,.range button,.header-controls button,#fcView select,#fcView button){background:#27394b;color:var(--ink);border-color:#6b869d}
+html[data-tone=dark] :is(button.primary,button.active,button[aria-pressed=true],.side .stage.active,.mode button.active,.stat:first-child,button:hover:not(:disabled)){background:#235576;color:#fff;border-color:#7ec9ff}
+html[data-tone=dark] :is(.stage .n,.stage.active .n,.answer .key,.step-num){background:#122232;color:#cde9ff}
+html[data-tone=dark] :is(.stat b,.stat label,.stat small,.tag,.prompt,.formula,.math,.stage .rec,.scope-note,.point,.method-cue,.feedback h3,.feedback p,.solution-lines,.solution-result,.answer .math,.brand strong,.domain,.achievement-rules summary){color:var(--ink)}
+html[data-tone=dark] :is(.answer.correct,.feedback.good){background:#154940;color:#e4fff2;border-color:#6be5bb;opacity:1}
+html[data-tone=dark] :is(.answer.wrong,.feedback.bad){background:#592e3b;color:#fff0f2;border-color:#ff99a8;opacity:1}
+html[data-tone=dark] :is(.answer.correct,.feedback.good) h3{color:#9cf5d1}
+html[data-tone=dark] :is(.answer.wrong,.feedback.bad) h3{color:#ffc6c6}
+html[data-tone=dark] :is(button,select,input):focus-visible{outline:3px solid #ffd46f}
+html[data-tone=dark] a{color:#99d8ff}
+html[data-tone=dark] .track{background:#425365}
+html[data-tone=dark] .track div{background:#74dfc0}
