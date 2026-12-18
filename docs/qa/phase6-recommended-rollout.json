@@ -216,7 +216,7 @@
       "title": "TWIN CIPHER",
       "source": "https://github.com/manaty-bit/twin-cipher",
       "url": "https://manaty-bit.github.io/twin-cipher/",
-      "status": "公開前自動検査合格・公開承認待ち",
+      "status": "新デザイン認定証・CI合格、公開承認待ち",
       "preflight": {
         "mainSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
         "sourceBlob": "e6f204c49c577d09900212e35c596a502a020a2b",
@@ -230,7 +230,7 @@
       },
       "startSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
       "branch": "phase6/twin-teacher-session",
-      "headSha": "467241cc8b0d0afbb22c28d694ba48f5c7291a13",
+      "headSha": "112deb24e4b4cb1e1596da2c0c13ecd820b91e34",
       "pr": 10,
       "prUrl": "https://github.com/manaty-bit/twin-cipher/pull/10",
       "published": false,
@@ -244,7 +244,8 @@
         "演習範囲選択、入力、ヒント、途中式、ミニ演習、学習カルテ・プライバシー・賞状一覧の明暗スタイルを調整。分数線は現在の文字色、式番号は立体、モバイル途中式のスクロール領域と操作ボタン高を調整。",
         "サクサク版文字ごとの正誤、ミニ演習の正誤、コンボ正解入力を色で区別。既存の採点、計算値、問題生成、認定条件と集計ロジックは変更していない。",
         "確定後のみ整数になる分数を整数表示。入力中の分数と採点用の値は保持。スマホの方向指定を削除。日英中×320/1366幅×加減法・コンボ・サクサクの18条件で横あふれなし。1366×768の主要操作下端は518〜565px。320幅は縦スクロールあり。CI 50222603489 全6テスト成功。",
-        "新規達成は等級ごとの初回日時・成績・番号・照合コードを固定。卒業時の8等級を保持。旧卒業日時は不明と明記。名前を保存せず同じPNGをプレビュー・保存。2400×1600。CI 50223281934 全6テスト成功。金・銀・卒業PNGを目視。実機Safari未検証。"
+        "新規達成は等級ごとの初回日時・成績・番号・照合コードを固定。卒業時の8等級を保持。旧卒業日時は不明と明記。名前を保存せず同じPNGをプレビュー・保存。2400×1600。CI 50223281934 全6テスト成功。金・銀・卒業PNGを目視。実機Safari未検証。",
+        "共通規定案 #157。交わる2直線と解の組を紫の額縁に配置。全8ステージは等級一覧付きの総合認定証。内部の旧ID・認定番号・照合・初回記録を維持し、旧記録は不明項目を明記。3言語の操作とPNGを検証。 CI 50251795709 成功。実機未確認。"
       ],
       "tests": {
         "node": "14キーの読書削除、共有アクセス0、再開始と通常、保存拒否の単体テスト合格。インラインJS全構文・ブラウザテスト構文合格。",
@@ -281,6 +282,13 @@
       },
       "remaining": [
         "学校端末・Safari実機、全動的文言、旧記録は照合情報なし"
+      ],
+      "certificateDesignChecks": [
+        {
+          "name": "Browser test",
+          "id": 50251795709,
+          "conclusion": "success"
+        }
       ]
     },
     {
@@ -511,6 +519,6 @@
       ]
     }
   ],
-  "next": "BALANCE LABのWebKit保存テスト、TWIN CIPHER、FUNCTION COMBO、CONSTRUCT LAB。",
+  "next": "BALANCE LABのWebKit検証、FUNCTION COMBOの範囲表示、CONSTRUCT LABの達成記録確認。",
   "reportSent": false
 }
