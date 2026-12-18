@@ -168,6 +168,10 @@ const functionComboPilot = (() => {
           lang:document.documentElement.lang.split('-')[0],appTitle:'FUNCTION COMBO',
           symbol:'../../assets/brand/v0.9/manaty-symbol.svg',
           wordmark:'../../assets/brand/v0.9/manaty-wordmark.svg',
+          scopeNote:({
+            en:'Only the first 10 questions count. This certificate does not indicate mastery of every selected topic.',
+            'zh-CN':'仅评估所选范围内的前10题。本证书不代表已掌握全部所选内容。'
+          })[document.documentElement.lang],
           scope:r=>window.fcText(modeLabel(r)),scopeDetails:r=>scopeDetails(r).map(c=>({label:window.fcText(c.label),entries:c.entries.map(window.fcText)})),
           condition:r=>document.documentElement.lang==='en'?(r.ruleVersion==='pilot-1'?'Pilot criteria':r.tier==='GOLD'?'10 unaided first tries · No reveals or skips':'10 correct · Hints and retries allowed · No reveals or skips'):document.documentElement.lang==='zh-CN'?(r.ruleVersion==='pilot-1'?'试用版认证条件':r.tier==='GOLD'?'10题均首次独立答对，未查看答案或跳过':'10题全对，允许提示和重试，未查看答案或跳过'):r.ruleVersion==='pilot-1'
             ? '試験版の記録 ｜ 達成時に適用された認定条件'
