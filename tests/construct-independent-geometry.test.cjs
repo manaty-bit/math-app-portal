@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const html=fs.readFileSync(path.join(__dirname,'../apps/construct-lab/index.html'),'utf8');
 const section=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert.ok(i>=0&&j>i,'source boundary');return html.slice(i,j)};
 const definitions=section('const W=1000,H=600,','// Retain existing lesson IDs');
-const judgement=section('const POS_EPS=3,','$("check").onclick=');
+const judgement=section('const POS_EPS=3,','const constructionAwards=');
 const ctx=vm.createContext({tr:s=>s});
 const variation=section('function makeVariation(i,serial)','function mapRender()');
 const {lessons,judge,makeVariant}=vm.runInContext(definitions+'\nconst originals=L.slice();const demoPlan=()=>[];\n'+variation+'\n'+judgement+'\n({lessons:L,judge:resultFor,makeVariant:makeVariation})',ctx);
