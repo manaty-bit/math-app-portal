@@ -64,3 +64,6 @@ html[data-quad-tone=dark] #awardDialog{background:#222e3a;color:#f7fbff}
 
 #game .guide-choices{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
 #game .guide-choices .choice{height:auto;min-width:0;line-height:1.5}
+/* Preserve the SVG viewBox when a full coefficient tuple exceeds the choice. */
+#game .guide-choices .choice.math mjx-container[jax="SVG"]{display:inline-block;max-width:100%}
+#game .guide-choices .choice.math mjx-container[jax="SVG"]>svg{max-width:100%;height:auto;vertical-align:middle!important}
