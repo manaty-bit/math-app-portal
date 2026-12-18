@@ -52,6 +52,16 @@ async function verify(engine){
   const original=await history();
   assert.equal(JSON.parse(original)[0].tier,'GOLD');
   const render=async(lang,tier,name)=>{
+   await p.evaluate(()=>{
+    window.drawnText=[];
+    if(window.traceInstalled)return;
+    const draw=CanvasRenderingContext2D.prototype.fillText;
+    CanvasRenderingContext2D.prototype.fillText=function(...args){
+     if(this.canvas.width===2400)window.drawnText.push(String(args[0]));
+     return draw.apply(this,args);
+    };
+    window.traceInstalled=true;
+   });
    await p.tap('#certificateRender');
    await p.waitForFunction(()=>document.querySelector('#certificateStatus').textContent.includes('64'));
    const message=await p.textContent('#certificateStatus');
@@ -59,6 +69,9 @@ async function verify(engine){
    await p.fill('#certificateName',name);
    await p.tap('#certificateRender');
    await p.waitForSelector('#certificateSave',{timeout:9000});
+   const words=await p.evaluate(()=>drawnText.join(' '));
+   assert.ok(words.includes({ja:'全ステージの習得',en:'Only the first 10 questions',zh:'仅评估所选范围内的前10题'}[lang]));
+   if(lang!=='ja')assert.doesNotMatch(words,lang==='en'?/[ぁ-龥]/:/[ぁ-んァ-ヶ]/);
    const info=await p.evaluate(async()=>{
     const img=$('certificatePreview');await img.decode();
     const d=$('certificateDialog');
