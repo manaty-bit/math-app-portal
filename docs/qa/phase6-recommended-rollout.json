@@ -29,7 +29,7 @@
       "title": "CONSTRUCT LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/construct-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/construct-lab/",
-      "status": "実装中",
+      "status": "自動検査合格・目視確認待ち",
       "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
       "sourceBlob": "67ac4cab7011d39cd099dfd1cf355406354c6daa",
       "findings": [
@@ -46,9 +46,9 @@
         "ci": [
           {
             "id": 50204294983,
-            "name": "Portal browser smoke test",
-            "status": "in_progress",
-            "conclusion": null
+            "status": "completed",
+            "conclusion": "success",
+            "name": "Portal browser smoke test"
           }
         ],
         "browser": "修正版4aeddb4のCI 50203321123全3ジョブ成功。artifact 17184807907 の portal.log: 432初期状態（各320/1366幅216）、1182点名、298MathML実表示、findings0。全8画面12設定、既存CONSTRUCT操作回帰、独立1479+78ケース成功。ed244d8のCI 50203402098も全成功。新SHA 03adfe5の新検査は実行中。",
@@ -66,8 +66,8 @@
           "cause": "二重エスケープされた空白正規表現。前段の独立1479・78ケース、8画面×12組合せは成功。"
         },
         "lastPassedCi": {
-          "head": "ed244d8fc4caeb6c31dc92acddb34ace412eab7a",
-          "run": 50203402098,
+          "head": "03adfe5d325eb4a1092c0c02eaad22ce8acd7a52",
+          "run": 50204294983,
           "conclusion": "success",
           "jobs": {
             "browser": "success",
@@ -123,7 +123,7 @@
         "明暗16画面の目視結果を反映：公式ロゴの暗色アートワークを淡い背景で保護、420px以下の点名文字サイズ拡大、FIG-LABEL再計測。簡体中文AC＝DE/BC＝FGをMathML断片に追加。暗背景の実色・320幅の最低10px相当・中国語2等式の回帰を追加。"
       ],
       "remaining": [
-        "最新03adfe5のCI 50204294983を確認。新しい点名実測で衝突・狭幅10px不足がないか、DARKロゴと新スクリーンショットを確認。",
+        "03adfe5 CI全成功。修正後画像の目視と実機確認が残る。",
         "全解説・ヒント・一覧・図中ラベル、実フォント・根号バー/組版間隔、実機・授業モニター・外部通信/SVG出力・採点誤差境界等の残検査。"
       ],
       "published": false
@@ -133,7 +133,7 @@
       "title": "BALANCE LAB",
       "source": "https://github.com/manaty-bit/balance-rescue",
       "url": "https://manaty-bit.github.io/balance-rescue/",
-      "status": "未着手",
+      "status": "実装中",
       "preflight": {
         "status": "読み取り専用・改修は未着手",
         "mainSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
@@ -144,7 +144,24 @@
           "Stage 7 分数式・既存演習と学習/認定を維持。既存MathML部品を確認し、数学エンジン変更なしを原則とする。",
           "README/AGENTS.mdはデフォルトブランチへの取得が成功しなかった。正式着手時再確認し、ポータル共通規定を適用する。"
         ]
-      }
+      },
+      "startSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
+      "branch": "phase6/balance-teacher-session",
+      "headSha": "44907fa4bd41f5b08b2078cd51ff8f5ddb89bf0c",
+      "pr": 20,
+      "prUrl": "https://github.com/manaty-bit/balance-rescue/pull/20",
+      "published": false,
+      "changes": [
+        "日英の先生モードを別タブで開始。学習と演習の保存6キーを分離。"
+      ],
+      "tests": {
+        "node": "tests/teacher-session.cjs 合格、共有アクセス0。インラインJS・practice-v2.js構文合格。",
+        "browser": "未確認"
+      },
+      "remaining": [
+        "別タブ操作、途中式と記録の保持、端末幅、再開始・終了のブラウザ確認",
+        "明暗、演出、簡体中文、数学表記、実機検証"
+      ]
     },
     {
       "id": "twin-cipher",
@@ -175,6 +192,6 @@
       "status": "未着手"
     }
   ],
-  "next": "最新CI 50204294983と代表16画面の再確認。追加修正後の点名実測を通し、残る検査の適合/例外を整理してCONSTRUCT LABの個別承認を判断。BALANCE LABは事前監査済・改修未開始。",
+  "next": "BALANCE LAB PR #20のブラウザ検証と明暗・演出設定。CONSTRUCT LABの追加目視検証・公開判断は別途。",
   "reportSent": false
 }
