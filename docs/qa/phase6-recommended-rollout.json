@@ -288,15 +288,16 @@
       "title": "QUAD LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
-      "status": "実装中・先生モード検査合格",
+      "status": "外観・主要UIの3言語化、CI合格",
       "branch": "phase6/quad-teacher-session",
       "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
-      "headSha": "bca59c232dd2be4250edd892e7e7a0fac15b7c26",
+      "headSha": "53ad846f1b68207a2c80e332b1a9ca2744dc3a7b",
       "pr": 155,
       "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/155",
       "published": false,
       "changes": [
-        "QUAD LAB先生モードの別タブ・一時記録・最初から・終了。MathJax設定も分離。Chromium 320/390/1366幅の操作ボタン、通常保存ON/OFF・既存記録・共有保存拒否・正誤集計・再開始・終了を確認。授業用テストとポータル3ジョブ成功。実機未確認。"
+        "QUAD LAB先生モードの別タブ・一時記録・最初から・終了。MathJax設定も分離。Chromium 320/390/1366幅の操作ボタン、通常保存ON/OFF・既存記録・共有保存拒否・正誤集計・再開始・終了を確認。授業用テストとポータル3ジョブ成功。実機未確認。",
+        "LIGHT/DARKとSIMPLE/FUN独立設定、初期SIMPLE/LIGHT。ホーム・主要操作・基本出題文の3言語切替。3言語×4表示の問題・入力保持と先生設定分離を確認。旧FUN前提の検査失敗を受け初期SIMPLE・FUN往復を追加。最終CI 50225770686、50225770502 合格。解説・カルテ等の翻訳、ダークの各状態の目視、実機は未完。"
       ],
       "tests": [
         {
@@ -310,6 +311,18 @@
           "id": 50224228043,
           "conclusion": "success",
           "status": "completed"
+        }
+      ],
+      "viewTests": [
+        {
+          "name": "QUAD teaching isolation",
+          "id": 50225770686,
+          "conclusion": "success"
+        },
+        {
+          "name": "Portal browser smoke test",
+          "id": 50225770502,
+          "conclusion": "success"
         }
       ]
     },
@@ -328,6 +341,6 @@
       "status": "未着手"
     }
   ],
-  "next": "QUAD LABの明暗・演出の独立切替と多言語対応。",
+  "next": "QUAD LABの動的解説・カルテ等の翻訳と各画面の視認性確認。",
   "reportSent": false
 }
