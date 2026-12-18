@@ -133,7 +133,7 @@
       "title": "BALANCE LAB",
       "source": "https://github.com/manaty-bit/balance-rescue",
       "url": "https://manaty-bit.github.io/balance-rescue/",
-      "status": "候補の自動検査・代表目視合格／公開承認待ち",
+      "status": "新デザイン認定証・CI合格、公開承認待ち",
       "preflight": {
         "status": "読み取り専用・改修は未着手",
         "mainSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
@@ -147,7 +147,7 @@
       },
       "startSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
       "branch": "phase6/balance-teacher-session",
-      "headSha": "45066270e9350f88424b0ebe73087779b8fb41b6",
+      "headSha": "4003acc4130b441bd5eee4eee622150282065c6f",
       "pr": 20,
       "prUrl": "https://github.com/manaty-bit/balance-rescue/pull/20",
       "published": false,
@@ -159,7 +159,8 @@
         "Stage 7と演習の誤答メッセージを言語切替時に再翻訳。認定条件・旧記録を維持し、既存賞状のPNGを2400×1600化、既存日時をJSTミリ秒表示、金★・銀◆を追加。演習結果PNGの旧集計を明示。",
         "長いMathML数式を要素内で横スクロール可能にし、先頭の欠落を防ぐ。生成150問および第6パターンの両符号60問を8画面・明暗で検査するテスト、実操作代表8画面の画像保存をCIに追加。",
         "代表画面の目視でDARK誘導クイズ・解説・選択中ステージ・結果表示の低コントラストを検出し修正。解説式は等号位置で折返す。対象コントラスト4.5:1のゲート追加。",
-        "WebKit実行ジョブを独立追加し、HTTPで216通りのステージ/ヒント、符号付き分数入力と3言語金銀PNGを検証。実画像でDARKのnative selectに白背景・白文字を発見し、ネイティブ外観を解除して暗背景・明文字と矢印を指定。"
+        "WebKit実行ジョブを独立追加し、HTTPで216通りのステージ/ヒント、符号付き分数入力と3言語金銀PNGを検証。実画像でDARKのnative selectに白背景・白文字を発見し、ネイティブ外観を解除して暗背景・明文字と矢印を指定。",
+        "#157。青の天秤と一次方程式。総合は各単元の自己ベストとその最新日時を示し、60秒は別枠。既存の等級・成績を維持。WebKitで英語等級名が幅を超えたため、メダルは短い記号、詳細は下部に分離。Chromium/WebKitで日英中の金銀PNGダウンロードと履歴維持を確認。 CI 50252214747 成功。実機未確認。"
       ],
       "tests": {
         "node": "tests/teacher-session.cjs 合格、共有アクセス0。インラインJS・practice-v2.js構文合格。",
@@ -209,7 +210,14 @@
       "review": {
         "recognition": "旧ステージのgrade/初回正解数/最高記録維持、旧PNG 2400×1600・3言語・ミリ秒JST達成日時と氏名非保存は確認。認定番号・照合コード・固定経過時間・版付き条件・同一プレビューは未適合。卒業証明は表示時にstamp生成するため固定達成日時の新仕様とは異なる。旧データから失われた時間等を推定・再生成しない。既存条件を維持し新規達成のみ共通記録を追加する案は別承認。",
         "decision": "現行Draftは既存仕様を保つ外観・操作改善候補。共通認定仕様の完全適合を主張しない。教員の公開承認待ち。"
-      }
+      },
+      "certificateDesignChecks": [
+        {
+          "name": "Browser test",
+          "id": 50252214747,
+          "conclusion": "success"
+        }
+      ]
     },
     {
       "id": "twin-cipher",
@@ -519,6 +527,6 @@
       ]
     }
   ],
-  "next": "BALANCE LABのWebKit検証、FUNCTION COMBOの範囲表示、CONSTRUCT LABの達成記録確認。",
+  "next": "FUNCTION COMBOとCONSTRUCT LABの認定証の検証。",
   "reportSent": false
 }
