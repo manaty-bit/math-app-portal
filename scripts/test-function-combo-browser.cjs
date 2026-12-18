@@ -23,7 +23,22 @@ async function feedbackContrast(page) {
       assert.ok(cell.ratios.length&&cell.ratios.every(r=>r>=4.5),JSON.stringify(cell));
     }
   };
-  await page.locator('#fcDark').click();
+  // Both the logo symbol and the MANATY LAB wordmark open the portal in a new tab.
+  for(const theme of ['#fcLight','#fcDark']){
+    await page.locator(theme).click();
+    const links=page.locator('.brand .fc-portal-link');
+    assert.equal(await links.count(),2);
+    const original=await page.locator('#formula').textContent();
+    for(const link of await links.all()){
+      assert.equal(await link.getAttribute('target'),'_blank');
+      assert.equal(await link.evaluate(a=>a.href),origin+'/');
+      const [popup]=await Promise.all([page.waitForEvent('popup'),link.click()]);
+      await popup.waitForURL(origin+'/');
+      await popup.close();
+      assert.equal(page.url(),url);
+      assert.equal(await page.locator('#formula').textContent(),original);
+    }
+  }
   await choose(true);
   await check('.solution-result');
   const before=await page.locator('#feedback').textContent();
