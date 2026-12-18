@@ -26,3 +26,22 @@ jobs:
         with:
           name: quad-check
           path: quad-check/*.png
+
+  mobile-awards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright && npx playwright install --with-deps webkit
+      - run: |
+          python3 -m http.server 8767 --bind 127.0.0.1 &
+          sleep 1
+          node scripts/quad-lesson.cjs --webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quad-mobile
+          path: quad-check/*.png
