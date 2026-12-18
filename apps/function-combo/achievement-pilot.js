@@ -165,7 +165,7 @@ const functionComboPilot = (() => {
       node('certificateStatus').textContent='画像を準備しています…';
       try {
         const canvas=await renderer.render(record,input.value,{
-          lang:document.documentElement.lang.split('-')[0],appTitle:'FUNCTION COMBO',
+          lang:document.documentElement.lang.split('-')[0],appTitle:'FUNCTION COMBO',design:'function-combo-v1',
           symbol:'../../assets/brand/v0.9/manaty-symbol.svg',
           wordmark:'../../assets/brand/v0.9/manaty-wordmark.svg',
           scopeNote:({
@@ -203,13 +203,13 @@ const functionComboPilot = (() => {
     if(!container.isConnected)return;
     const list=current?[current,...records.filter(r=>r.id!==current.id)]:records;
     const heading=document.createElement('h3');
-    heading.textContent='達成済みの認定書';
+    heading.textContent='達成済みの認定証';
     container.append(heading);
     if(!list.length)container.append('このブラウザに保存された達成記録はありません。');
     for(const record of list) {
       const button=document.createElement('button');
       button.type='button';
-      button.textContent=(record.tier==='GOLD'?'★ 金認定':'◆ 銀認定')+' · '+formatJst(record.achievedAt)+' · 認定書を発行';
+      button.textContent=(record.tier==='GOLD'?'★ 金認定':'◆ 銀認定')+' · '+formatJst(record.achievedAt)+' · 認定証を発行';
       button.onclick=()=>openCertificate(record);
       container.append(button);
     }

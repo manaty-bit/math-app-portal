@@ -30,10 +30,10 @@ UNIT / 出題単元|Units|单元
 先生モード|Teaching mode|教师模式
 最初から|Restart|重新开始
 授業を終了|End lesson|结束授课
-このタブだけの一時記録です。通常の成績には反映されず、認定書も発行されません。|This tab is temporary. Personal scores are unchanged and no certificates are issued.|此标签页只保留临时记录，不影响个人成绩，不签发证书。
+このタブだけの一時記録です。通常の成績には反映されず、認定証も発行されません。|This tab is temporary. Personal scores are unchanged and no certificates are issued.|此标签页只保留临时记录，不影响个人成绩，不签发证书。
 先生モードでは認定を行いません。|Certificates are disabled during lessons.|教师模式不签发证书。
 先生モードの学習記録|Lesson records|授课记录
-このタブの成績は一時的な記録です。通常の記録は読み込まず、認定書も発行しません。再読み込みや授業終了で消えます。|Lesson scores disappear on reload or exit. Personal records are not read and certificates are disabled.|刷新或结束授课后临时成绩消失。不读取个人记录，不签发证书。
+このタブの成績は一時的な記録です。通常の記録は読み込まず、認定証も発行しません。再読み込みや授業終了で消えます。|Lesson scores disappear on reload or exit. Personal records are not read and certificates are disabled.|刷新或结束授课后临时成绩消失。不读取个人记录，不签发证书。
 この授業の記録をリセットして最初から始めますか？|Restart and clear this lesson only?|清空本次授课记录并重新开始吗？
 出題範囲・モードを変えると、今回のコンボはリセットされます。最高記録は残ります。|Changing topics or mode resets your streak. Your best is kept. Continue?|更改范围或模式会重置连击，最高纪录保留。继续吗？
 このブラウザの最高記録と達成記録を削除しますか？ 保存済みのPNGは消えません。|Delete best scores and achievements in this browser? Saved PNGs will remain.|删除此浏览器的最高纪录和认证记录吗？已保存的 PNG 不受影响。
@@ -174,12 +174,12 @@ t = logₐ x とおく。t の解を求めた後に x に戻し、真数条件�
 選択範囲から出た最初の10問のみを評価します。FAQや認定条件の確認は金の判定に影響しません。|Only the first 10 questions count. Reading the FAQ or criteria does not affect gold eligibility.|仅评估前10题。查看常见问题或认证条件不影响金奖。
 選択範囲の最初の10問が対象です。金：ヒント・公式一覧・誤答の復習を使わず、全問を初回自力正解。銀：ヒントや再挑戦を使っても、最終的に全問正解。どちらも解答閲覧・スキップなし。制限時間なし。|First 10 questions. Gold requires all correct on the first try without hints, formulas or mistake review. Silver allows hints and retries. No reveals or skips. No time limit.|以所选范围前10题为准。金奖要求全部首次独立答对，不使用提示、公式表或错题回顾。银奖允许提示和重试，最终须全部答对。均不得查看答案或跳过，不限时。
 同じ範囲で認定に再挑戦|Retry the same topics|重新挑战相同范围
-認定書を発行|Create certificate|生成证书
-課題達成認定書|Certificate of achievement|学习达成证书
+認定証を発行|Create certificate|生成证书
+認定証|Certificate of Achievement|成就证书
 閉じる|Close|关闭
 認定範囲を確認|Certificate scope|认证范围
 選択した全ステージの習得を示すものではありません。|This does not certify mastery of every selected topic.|不代表已掌握全部所选内容。
-認定書に表示する氏名（この画面内のみ）|Name for the image only|证书姓名（仅限本页面）
+認定証に表示する氏名（この画面内のみ）|Name for the image only|证书姓名（仅限本页面）
 プレビューを作る|Preview|预览
 PNGを保存|Save PNG|保存 PNG
 画像を準備しています…|Preparing image…|正在生成图片…
@@ -191,11 +191,11 @@ PNGを保存できます。保存が難しい場合は、画像を長押しし�
 選択した範囲|Selected topics|所选范围
 最初の10問に出題された範囲|First 10 questions|前10题范围
 旧記録のため未記録|Not recorded|旧记录无此信息
-達成済みの認定書|Certificates earned|已获证书
+達成済みの認定証|Certificates earned|已获证书
 保存された達成記録はありません。|No certificates saved.|暂无证书。
 利用条件・学習記録|Terms and records|使用条款与记录
 最高記録・達成記録を削除|Delete best scores and awards|删除最高纪录与认证记录
-氏名は認定書の画像にのみ記載し、アプリは保存・送信しません。達成記録はブラウザ内に最大20件保存します。照合コードは同一達成の使い回しを見つける手がかりで、本人確認や改ざん防止の署名ではありません。|Names appear only on the certificate image and are never stored or sent by the app. This browser keeps up to 20 records. Codes help detect reused records but cannot verify identity or prevent tampering.|姓名仅用于证书图片，应用不会保存或发送。浏览器最多保存20条记录。核对码可帮助发现重复记录，不能验证身份或防止篡改。
+氏名は認定証の画像にのみ記載し、アプリは保存・送信しません。達成記録はブラウザ内に最大20件保存します。照合コードは同一達成の使い回しを見つける手がかりで、本人確認や改ざん防止の署名ではありません。|Names appear only on the certificate image and are never stored or sent by the app. This browser keeps up to 20 records. Codes help detect reused records but cannot verify identity or prevent tampering.|姓名仅用于证书图片，应用不会保存或发送。浏览器最多保存20条记录。核对码可帮助发现重复记录，不能验证身份或防止篡改。
 時間制限なし。初回自力正解でコンボ＋1、誤答で0。ヒント、解答閲覧、再挑戦正解では加算しません。|No time limit. An unaided first try adds one to your streak. A mistake resets it. Hints, reveals and retries add nothing. |不限时。首次独立答对连击加1，答错归零。提示、查看答案和重试不增加连击。
 範囲・モード別に最高コンボを保存します。|Best streaks are saved by topics and mode.|按范围和模式保存最高连击。
 授業中の最高コンボはこのタブだけに表示します。|Lesson streaks stay in this tab.|授课纪录仅在本标签页显示。
@@ -365,9 +365,9 @@ sin の範囲は −1 以上 1 以下。|Sine ranges from −1 to 1.|正弦值�
 ブラウザに認定記録を保存できませんでした。|Could not save the certificate in this browser.|无法在浏览器中保存认证记录。
 選択した問題をすべて解きました。|All selected questions completed.|已完成所选全部题目。
 氏名は1〜64文字で入力してください。制御文字は使えません。|Enter 1–64 characters. Control characters are not allowed.|请输入1至64个字符，不可使用控制字符。
-認定書ロゴは同一サイトの素材を指定してください。|The certificate logo must be hosted on this site.|证书标志必须来自同一网站。
+認定証ロゴは同一サイトの素材を指定してください。|The certificate logo must be hosted on this site.|证书标志必须来自同一网站。
 画像を生成できませんでした。|Could not create the image.|无法生成图片。
-認定書に収まらない項目があります。|Some text does not fit on the certificate.|部分文字超出证书范围。
+認定証に収まらない項目があります。|Some text does not fit on the certificate.|部分文字超出证书范围。
 認定範囲を画像内に収められませんでした。|The topic list does not fit on the certificate.|认证范围超出图片边界。
 PNGを作成できませんでした。|Could not create the PNG file.|无法生成 PNG 文件。`.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
  const pattern=new RegExp([...table.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
@@ -416,7 +416,7 @@ PNGを作成できませんでした。|Could not create the PNG file.|无法生
   $('fcLight').setAttribute('aria-pressed',!dark);$('fcDark').setAttribute('aria-pressed',dark);
   $('fcLesson').setAttribute('aria-label',['表示と授業','Display and teaching','显示与授课'][i]);
   $('close').setAttribute('aria-label',translate('閉じる'));
-  $('certificatePreview').alt=translate('課題達成認定書');
+  $('certificatePreview').alt=translate('認定証');
   walk(document.body);fitMath();
  }
  function save(){paint();if(!fcTeaching)try{localStorage.setItem(key,JSON.stringify({lang:lang.value,dark}))}catch{}}

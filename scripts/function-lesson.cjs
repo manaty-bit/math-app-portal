@@ -70,6 +70,7 @@ async function verify(engine){
    await p.tap('#certificateRender');
    await p.waitForSelector('#certificateSave',{timeout:9000});
    const words=await p.evaluate(()=>drawnText.join(' '));
+   assert.ok(words.includes({ja:'認定証',en:'Certificate of Achievement',zh:'成就证书'}[lang]));
    assert.ok(words.includes({ja:'全ステージの習得',en:'Only the first 10 questions',zh:'仅评估所选范围内的前10题'}[lang]));
    if(lang!=='ja')assert.doesNotMatch(words,lang==='en'?/[ぁ-龥]/:/[ぁ-んァ-ヶ]/);
    const info=await p.evaluate(async()=>{
