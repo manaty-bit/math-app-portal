@@ -1,0 +1,63 @@
+#lessonBar{max-width:1180px;margin:auto;padding:4px 16px 8px}
+#quadSettings{display:flex;align-items:center;gap:4px;margin-right:auto}
+#quadLang{min-height:44px;border:1px solid #8295aa;border-radius:9px;padding:4px;background:var(--white);color:var(--ink)}
+#lessonBar button[aria-pressed=true]{background:#285a91;color:white;border-color:#285a91}
+html[data-quad-tone] .head,html[data-quad-tone] .sections,html[data-quad-tone] .gamehead{flex-wrap:wrap}
+html[data-quad-tone] .stage strong,html[data-quad-tone] .small,html[data-quad-tone] .game-tools button{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:520px){#lessonBar{padding-inline:9px}#lessonBar button,#quadLang{padding-inline:6px;font-size:12px}.app-header span,.subtitle{white-space:normal!important}.headright{margin-left:auto}.levels{max-width:100%}}
+@media screen{
+html[data-quad-tone=light]{--paper:#f3f4f6;--ink:#25303c;--muted:#4e6071;--line:#bfcad6;--white:#fff}
+html[data-quad-tone=light] header{background:#fff}
+html[data-quad-tone=dark]{color-scheme:dark;--paper:#181d24;--ink:#e8edf5;--muted:#bcc9d8;--line:#465364;--green:#8de0b5;--mint:#203e33;--white:#252d38}
+html[data-quad-tone=dark] body{background:var(--paper)!important;color:var(--ink)!important}
+html[data-quad-tone=dark] body :is(header,.panel,.score,.stage,.hero,.session-switch button,.quiet,.choice,.pad-expr,.keys button,.pad-forms button,.pad-keys button,.tools2 button,.toggleline button,.levels button,input,select,.step,.note,.resultrow,.recordrow,.app-header,.gamehead,.actions button,.side,.level-guide,.mode-description){background:var(--white)!important;color:var(--ink)!important;border-color:#8295aa!important;box-shadow:none!important}
+html[data-quad-tone=dark] body :is(.hero,.question,.example,.pad-expr,.math,.sideContent){background:#172638!important;color:var(--ink)!important}
+html[data-quad-tone=dark] body :is(.muted,.small,.tag,.foot,.subtitle,.stage span,.session-switch span,.session-switch strong,.kicker){color:var(--muted)!important}
+html[data-quad-tone=dark] body :is(.primary,button.on,button[aria-pressed=true],.session-switch button.on,.levels button.on,.actions button.primary,.pad-expr.selected){background:#315f96!important;color:#fff!important;border-color:#a8d1ff!important}
+html[data-quad-tone=dark] .session-switch button.on :is(strong,span){color:#fff!important}
+html[data-quad-tone=dark] body :is(.choice.bad,.feedback.bad){background:#4b2c2b!important;color:#ffb4a9!important;border-color:#ffb4a9!important}
+html[data-quad-tone=dark] body :is(.choice.good,.feedback.good,.choice.correct){background:#203e33!important;color:#8de0b5!important;border-color:#8de0b5!important}
+html[data-quad-tone=dark] #lessonBar strong{color:#a8d1ff}
+html[data-quad-tone=dark] #lessonBar button:not([aria-pressed=true]){background:#252d38;color:#e8edf5;border-color:#8295aa}
+}
+@media screen{
+ html[data-quad-tone=dark] #game :is(.pad-slot,.cross-slot,.factor-slot,.coef-edit,.factor-keys button,.guide-choices button,.guide-prompt,.guide-top,.guide-toggle,.step,.pad-external,.factor-entry,.cross-board,.pad-answer),
+ html[data-quad-tone=dark] #extras :is(.bookstep,.bookvisual,.booknav button,table,td,th,.demo-cross),
+ html[data-quad-tone=dark] #results .resultrow{
+  background:#2d3948!important;color:#e8edf5!important;border-color:#8295aa!important;box-shadow:none!important
+ }
+ html[data-quad-tone=dark] #game :is(.pad-slot.active,.factor-slot.active,.cross-slot.active,.pad-forms button.active,.guide-choices button.on),
+ html[data-quad-tone=dark] #extras .booknav button.on{
+  background:#293d52!important;color:#fff!important;border-color:#a8d1ff!important;box-shadow:inset 0 0 0 2px #a8d1ff!important
+ }
+ html[data-quad-tone=dark] #game :is(.pad-expr.selected,.pad-frac,.pad-radicand,.pad-rad,.pad-root,.pad-num,.pad-den){color:#e8edf5!important;border-color:#a8d1ff!important}
+ html[data-quad-tone=dark] #game :is(.pad-caption,.pad-op,.pad-word,.guide-prompt,.step,.pad-x,.pad-comma){color:#e8edf5!important}
+ html[data-quad-tone=dark] #game :is(.cross-product.p1,.cross-total.sum,.prod){color:#ffd18d!important}
+ html[data-quad-tone=dark] #game :is(.cross-product.p2,.sum:not(.cross-total)){color:#8de0b5!important}
+ html[data-quad-tone=dark] #game :is(.correct,.choice.ok,.guide-choices button.good,.guide-choices button.correct){background:#203e33!important;color:#8de0b5!important;border-color:#8de0b5!important;opacity:1}
+ html[data-quad-tone=dark] #game :is(.wrong,.choice.bad,.guide-choices button.bad,.guide-choices button.wrong){background:#4b2c2b!important;color:#ffb4a9!important;border-color:#ffb4a9!important;opacity:1}
+ html[data-quad-tone=dark] #game :is(.correct,.wrong,.choice,.guide-choices button) .math{color:inherit!important;background:transparent!important}
+ html[data-quad-tone=dark] #game .pad-forms button.active .math{background:transparent!important}
+ html[data-quad-tone=dark] .recordbar{background:#465364}
+ html[data-quad-tone=dark] .recordbar i{background:#8de0b5}
+ html[data-quad-tone=dark] :is(button,input,select):focus-visible{outline:3px solid #ffd18d;outline-offset:2px}
+}
+html[lang=en] :is(.pad-keys button,.factor-keys button,.guide-choices button,.recordrow,.resultrow,.booknav button,.tools2 button){overflow-wrap:anywhere;white-space:normal;min-width:0}
+html[lang=en] .pad-keys button[data-pad="次の枠"],html[lang=en] .pad-keys button[data-pad="クリア"]{font:600 12px/1.2 system-ui}
+@media(max-width:600px){html[lang=en] .recordrow,html[lang=en] .resultrow{display:flex;flex-wrap:wrap;gap:6px}html[lang=en] .recordbar{flex:1 1 70px}}
+
+.quad-awards{margin:16px 0;line-height:1.55;overflow-wrap:anywhere}
+.quad-awards p{margin:8px 0}
+.award-grid,.award-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+.award-list{grid-template-columns:1fr}
+.quad-awards button{white-space:normal;height:auto;min-height:44px}
+#awardDialog{box-sizing:border-box;margin:auto;width:min(94vw,790px);max-height:92dvh;padding:18px;background:#fffdf6;color:#153246;border:2px solid #659aab;border-radius:16px}
+#awardDialog::backdrop{background:#08192caa}
+#awardDialog img{width:100%;height:auto}
+#awardDialog input{display:block;width:100%;box-sizing:border-box;padding:10px;font-size:16px;background:inherit;color:inherit;border:1px solid currentColor;border-radius:8px}
+#awardDialog a:not([hidden]){display:inline-block;background:#225a87;color:white;border-radius:10px;padding:12px 24px}
+html[data-quad-tone=dark] #awardDialog{background:#222e3a;color:#f7fbff}
+
+@media (orientation:landscape) and (max-height:540px){
+ #awardDialog img:not([hidden]){display:block;width:auto;max-width:100%;max-height:55vh;max-height:55dvh;margin:8px auto}
+}
