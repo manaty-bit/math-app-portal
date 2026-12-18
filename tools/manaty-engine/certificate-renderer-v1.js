@@ -60,7 +60,7 @@ function txt(s,x,y,z,f=N,font=S,space=0,weight=700,max=1960){
    return;
   }
  }
- throw Error('width');
+ throw Error('認定証に収まらない項目があります。');
 }
 function star(x,y,r,f,n=4,k=.32){path(Array.from({length:n*2},(_,i)=>[x+Math.sin(i*Math.PI/n)*r*(i%2?k:1),y-Math.cos(i*Math.PI/n)*r*(i%2?k:1)]),f)}
 rect(0,0,2400,1600,N)
@@ -178,7 +178,7 @@ star(1200,880,19,G)
     if (!context) throw new Error('画像を生成できませんでした。');
     if(settings.design==='function-combo-v1' && settings.scopeDetails){
       const title=({ja:'認定証',en:'Certificate of Achievement',zh:'成就证书'})[settings.lang]||'認定証';
-      paintCertificate(canvas,symbol,record,name,{title,grade:(record.tier==='GOLD'?'★ ':'◆ ')+copy[record.tier],scope:'FIRST 10',copy,time,settings,formatJst});
+      paintCertificate(canvas,symbol,record,name,{title,grade:(record.tier==='GOLD'?'★ ':'◆ ')+(settings.lang==='en'?'':copy[record.tier]),scope:'FIRST 10',copy,time,settings,formatJst});
       return canvas;
     }
     context.scale(2,2);
