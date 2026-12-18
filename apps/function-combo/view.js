@@ -363,7 +363,13 @@ sin の範囲は −1 以上 1 以下。|Sine ranges from −1 to 1.|正弦值�
 このタブを閉じて通常の画面に戻ってください。|Close this tab to return.|关闭本标签页即可返回。
 記録を削除できませんでした。|Could not delete records.|无法删除记录。
 ブラウザに認定記録を保存できませんでした。|Could not save the certificate in this browser.|无法在浏览器中保存认证记录。
-選択した問題をすべて解きました。|All selected questions completed.|已完成所选全部题目。`.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
+選択した問題をすべて解きました。|All selected questions completed.|已完成所选全部题目。
+氏名は1〜64文字で入力してください。制御文字は使えません。|Enter 1–64 characters. Control characters are not allowed.|请输入1至64个字符，不可使用控制字符。
+認定書ロゴは同一サイトの素材を指定してください。|The certificate logo must be hosted on this site.|证书标志必须来自同一网站。
+画像を生成できませんでした。|Could not create the image.|无法生成图片。
+認定書に収まらない項目があります。|Some text does not fit on the certificate.|部分文字超出证书范围。
+認定範囲を画像内に収められませんでした。|The topic list does not fit on the certificate.|认证范围超出图片边界。
+PNGを作成できませんでした。|Could not create the PNG file.|无法生成 PNG 文件。`.split('\n').map(line=>{const row=line.split('|');return [row[0],row]}));
  const pattern=new RegExp([...table.keys()].sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
  const bar=document.createElement('div');
  bar.id='fcView';
