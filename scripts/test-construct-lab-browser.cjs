@@ -52,7 +52,10 @@ async function checkIndependentConstructMath(browser){
   await page.locator('#lesson').selectOption('61');
   assert.ok(await page.locator('#prompt math').evaluateAll(es=>es.some(e=>/^1[：:]2$/.test(e.getAttribute('aria-label')))),'ratio semantic MathML '+lang);
   await page.locator('#lesson').selectOption('18');
-  assert.ok(await page.locator('#prompt math').evaluateAll(es=>es.some(e=>/^AP\\s*[＋+]\\s*PB$/.test(e.getAttribute('aria-label')))),'shortest path semantic MathML '+lang);
+  const pathMath=await page.locator('#prompt math').evaluateAll(es=>es.map(e=>({label:e.getAttribute('aria-label'),terms:[...e.querySelectorAll('mi')].map(x=>x.textContent),operator:e.querySelector('mo')?.textContent})));
+  // Compare the exact localized source string rather than a doubly escaped whitespace regex.
+  const expectedPath=lang==='En'?'AP + PB':'AP＋PB';
+  assert.ok(pathMath.some(e=>e.label===expectedPath&&e.terms.join('|')==='AP|PB'&&e.operator==='+'),'shortest path semantic MathML '+lang+' '+JSON.stringify(pathMath));
  }
  await page.close();
 }
@@ -60,6 +63,7 @@ async function checkIndependentConstructMath(browser){
 // Report measured results for every initial lesson, every language, both narrow and desktop widths.
 // Any unresolved initial label or clipped math is a regression, not a screenshot-only judgment.
 async function checkConstructLayout(browser){
+ const allFindings=[];
  for(const width of [320,1366]){
   const page=await browser.newPage({viewport:{width,height:width===320?640:768}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -75,6 +79,13 @@ async function checkConstructLayout(browser){
      for(const e of document.querySelectorAll('#drawing text[data-label-kind="point"]')){
       stats.labels++;
       if(e.dataset.labelClearance!=='pass')findings.push({i,lang,kind:'label-clearance',label:e.textContent});
+      // Independently measure the actual glyph rectangle to its corresponding point's visible disk.
+      const b=e.getBBox(),px=+e.dataset.pointX,py=+e.dataset.pointY;
+      if(!Number.isFinite(px)||!Number.isFinite(py)||b.height<=0){findings.push({i,lang,kind:'label-invalid-bounds',label:e.textContent});continue}
+      const disks=[...document.querySelectorAll('#drawing circle')].filter(c=>Math.hypot(+c.getAttribute('cx')-px,+c.getAttribute('cy')-py)<.01&&getComputedStyle(c).fill!=='none');
+      const radius=Math.max(0,...disks.map(c=>+c.getAttribute('r')+(getComputedStyle(c).stroke!=='none'?parseFloat(getComputedStyle(c).strokeWidth)/2:0)));
+      const gap=Math.hypot(Math.max(b.x-px,0,px-b.x-b.width),Math.max(b.y-py,0,py-b.y-b.height))-radius;
+      if(gap+0.1<.5*b.height)findings.push({i,lang,kind:'label-own-point-gap',label:e.textContent,gap,required:.5*b.height});
      }
      for(const e of document.querySelectorAll('math.construct-inline-math')){
       const b=e.getBoundingClientRect();if(b.width<=0||b.height<=0)continue;stats.math++;
@@ -86,9 +97,21 @@ async function checkConstructLayout(browser){
   });
   console.log('CONSTRUCT measured layout',width,JSON.stringify(checks));
   assert.deepEqual(errors,[]);
-  assert.deepEqual(checks.findings,[],'initial rendered layout '+width);
+  allFindings.push(...checks.findings.map(f=>({...f,width})));
+  // Representative actual-render evidence for light and dark, retained by the existing QA artifact.
+  if(process.env.QA_ARTIFACTS){
+   const path=require('node:path'),fs=require('node:fs'),dir=path.join(process.env.QA_ARTIFACTS,'construct-phase6');
+   fs.mkdirSync(dir,{recursive:true});
+   for(const theme of ['light','dark']){
+    for(const lessonId of [10,15,20,61]){
+     await page.evaluate(({theme,lessonId})=>{language='ja';applyLanguage();setAppearance('theme',theme);load(lessonId)},{theme,lessonId});
+     await page.screenshot({path:path.join(dir,width+'-'+theme+'-lesson-'+lessonId+'.png'),fullPage:true});
+    }
+   }
+  }
   await page.close();
  }
+ assert.deepEqual(allFindings,[],'initial rendered layout (all widths)');
 }
 
 async function checkPhase6(browser){
