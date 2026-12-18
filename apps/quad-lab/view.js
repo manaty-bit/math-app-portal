@@ -96,7 +96,16 @@ EX 1 / 発展|EX 1|EX 1 / 进阶
 EX 2 / 発展|EX 2|EX 2 / 进阶`.split('\n').map(s=>{const a=s.split('|');return [a[0],a]}));
 const bar=$('lessonBar'),host=document.createElement('div');
 host.id='quadSettings';host.innerHTML='<select id="quadLang" aria-label="言語 / Language / 语言"><option value="ja">日本語</option><option value="en">English</option><option value="zh">简体中文</option></select><button id="quadLight">ライト</button><button id="quadDark">ダーク</button>';
-bar.prepend(host);
+const menu=document.createElement('details');menu.id='quadSettingsMenu';menu.innerHTML='<summary id="quadSettingsLabel">設定</summary><div id="quadSettingsPanel"></div>';
+document.querySelector('header .head').append(menu);
+const panel=$('quadSettingsPanel');panel.append(host);
+const row=(id,children)=>{const r=document.createElement('div');r.className='quad-setting-row';if(id){const caption=document.createElement('span');caption.id=id;r.append(caption)}r.append(...children);return r};
+host.replaceChildren(row('quadLangCaption',[$('quadLang')]),row('quadToneCaption',[$('quadLight'),$('quadDark')]));
+panel.append(row('quadEffectsCaption',[$('theme')]));
+if(!quadLesson){panel.append(row(null,[$('lessonOpen')]));bar.hidden=true}
+panel.append(row(null,[$('home')]));
+document.addEventListener('click',e=>{if(menu.open&&!e.composedPath().includes(menu))menu.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;$('quadSettingsLabel').focus();e.preventDefault()}});
 const lang=$('quadLang'),original=new WeakMap();
 let prefs={};try{prefs=JSON.parse(getLocal('manaty.quad.view.v1'))||{}}catch{}
 lang.value=['en','zh'].includes(prefs.lang)?prefs.lang:'ja';
@@ -1443,7 +1452,7 @@ function label(el){
  el.setAttribute('aria-label',localize(labels.get(el)))
 }
 function translate(node){
- if(!node.parentElement||node.parentElement.closest('script,style,mjx-container,svg,#quadSettings,.quad-awards,textarea'))return;
+ if(!node.parentElement||node.parentElement.closest('script,style,mjx-container,svg,#quadSettingsMenu,.quad-awards,textarea'))return;
  if(node.parentElement.closest('[data-quad-tex]'))return;
  const raw=original.get(node)||node.data,k=raw.trim(),idx=['ja','en','zh'].indexOf(lang.value);
  let value=copy.get(k)?.[idx];
@@ -1452,11 +1461,14 @@ function translate(node){
  original.set(node,raw);
  const out=raw.replace(k,value);if(node.data!==out)node.data=out;
 }
-function walk(el){if(el.nodeType===3)return translate(el);if(el.nodeType!==1||el.closest('mjx-container,svg,script,style,.quad-awards'))return;if(el.matches('[aria-label]')&&!el.closest('#quadSettings'))label(el);
- for(const e of el.querySelectorAll('button[aria-label],input[aria-label],div[aria-label],nav[aria-label]'))if(!e.closest('mjx-container,svg,#quadSettings')&&!['home','headerTitle'].includes(e.id))label(e);
+function walk(el){if(el.nodeType===3)return translate(el);if(el.nodeType!==1||el.closest('mjx-container,svg,script,style,.quad-awards'))return;if(el.matches('[aria-label]')&&!el.closest('#quadSettingsMenu'))label(el);
+ for(const e of el.querySelectorAll('button[aria-label],input[aria-label],div[aria-label],nav[aria-label]'))if(!e.closest('mjx-container,svg,#quadSettingsMenu')&&!['home','headerTitle'].includes(e.id))label(e);
  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())translate(w.currentNode)}
 function paint(){
  const i=['ja','en','zh'].indexOf(lang.value);
+ $('quadSettingsLabel').textContent=(quadLesson?['設定・授業中','Settings · Class','设置·授课中']:['設定','Settings','设置'])[i];
+ $('quadLangCaption').textContent=['言語','Language','语言'][i];$('quadToneCaption').textContent=['外観','Appearance','外观'][i];$('quadEffectsCaption').textContent=['演出（切替）','Effects (toggle)','演出（切换）'][i];
+ $('lessonOpen')&&($('lessonOpen').textContent=['先生モード','Teaching mode','教师模式'][i]);$('home').textContent=['ホーム','Home','首页'][i];
  document.documentElement.lang=['ja','en','zh-CN'][i];
  document.documentElement.dataset.quadTone=dark?'dark':'light';
  $('quadLight').textContent=['ライト','Light','浅色'][i];$('quadDark').textContent=['ダーク','Dark','深色'][i];

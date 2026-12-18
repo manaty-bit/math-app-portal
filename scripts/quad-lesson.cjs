@@ -1,3 +1,4 @@
+async function setting(p,fn){await p.locator('#quadSettingsLabel').click();try{return await fn()}finally{await p.locator('#quadSettingsLabel').click()}}
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 async function checkAwards(b,errors,mobile){
  const awards=await b.newPage({hasTouch:true,isMobile:mobile,viewport:{width:320,height:mobile?568:780}});
@@ -5,7 +6,7 @@ async function checkAwards(b,errors,mobile){
  awards.on('pageerror',e=>errors.push(e.message));
  const remote=[];
  awards.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith('http://127.0.0.1:8767/'))remote.push(r.url())});
- await awards.goto('http://127.0.0.1:8767/apps/quad-lab/');await awards.tap('#quadDark');
+ await awards.goto('http://127.0.0.1:8767/apps/quad-lab/');await setting(awards,()=>awards.tap('#quadDark'));
  const key='manaty.quad.awards.v1';
  const records=()=>awards.evaluate(k=>JSON.parse(localStorage.getItem(k)||'[]'),key);
  async function take(id,n,kind){
@@ -46,7 +47,7 @@ async function checkAwards(b,errors,mobile){
    const [width,height]=({squares:[320,568],factors:[390,844],cross:[844,390],formula:[320,568],final:[390,844]})[id];
    await awards.setViewportSize({width,height});
   }
-  await awards.selectOption('#quadLang',lang);
+  await setting(awards,()=>awards.selectOption('#quadLang',lang));
   const stages=await take(id,n,kind);
   if(id==='final'){
    assert.deepEqual(stages.map(x=>x[0]),[1,1,2,3,4,4,5,5,6,6,7,7,9,8]);
@@ -100,9 +101,9 @@ async function checkAwards(b,errors,mobile){
  awards.on('dialog',d=>d.accept());
  await awards.evaluate(()=>openTool('record'));await awards.tap('#recordDelete');
  assert.deepEqual(await records(),[]);
- await awards.tap('#recordToggle');await awards.tap('#home');
+ await awards.tap('#recordToggle');await setting(awards,()=>awards.tap('#home'));
  await take('squares',6,'gold');await awards.waitForSelector('#awardShow');assert.deepEqual(await records(),[]);
- await awards.tap('#backMenu');await awards.evaluate(()=>openTool('record'));await awards.tap('#recordToggle');await awards.tap('#home');
+ await awards.tap('#backMenu');await awards.evaluate(()=>openTool('record'));await awards.tap('#recordToggle');await setting(awards,()=>awards.tap('#home'));
  await take('formula',8,'gold');await awards.waitForSelector('#awardShow');
  assert.equal((await records()).length,1);assert.equal((await records())[0].challengeId,'formula');
  assert.deepEqual(remote,[]);await awards.close();
@@ -125,20 +126,20 @@ async function checkAwards(b,errors,mobile){
  });
  const p=await c.newPage();p.setDefaultTimeout(7500);
  await p.goto('http://127.0.0.1:8767/apps/quad-lab/');
- await p.waitForSelector('#quadLang');
+ await p.waitForSelector('#quadSettingsLabel');
  const audit=await b.newPage({viewport:{width:320,height:720},hasTouch:true});
  audit.on("pageerror",e=>errors.push(e.message));
- await audit.goto(p.url());await audit.selectOption('#quadLang','en');await audit.tap('#quadDark');
+ await audit.goto(p.url());await setting(audit,()=>audit.selectOption('#quadLang','en'));await setting(audit,()=>audit.tap('#quadDark'));
  await audit.evaluate(()=>{state.session='learn';start(2)});
  for(const [lang,label] of [['en','group'],['zh','整体'],['ja','かたまり'],['en','group']]){
-  await audit.selectOption('#quadLang',lang);
+  await setting(audit,()=>audit.selectOption('#quadLang',lang));
   await audit.evaluate(()=>mathChain);
   assert.ok(await audit.evaluate(label=>Array.from(MathJax.startup.document.math).some(m=>m.math.includes(label)),label),label);
  }
  const issues=new Set();
  for(const width of [320,390,1366]){
   await audit.setViewportSize({width,height:780});
-  await audit.selectOption('#quadLang',width===390?'zh':width===1366?'ja':'en');
+  await setting(audit,()=>audit.selectOption('#quadLang',width===390?'zh':width===1366?'ja':'en'));
   for(const mode of ['menu','book','words','print','record','method','error',0,1,2,3,4,5,6,7,8,9,10,'results']){
    const findings=await audit.evaluate(async mode=>{
     state.session='practice';state.level=2;
@@ -159,7 +160,7 @@ async function checkAwards(b,errors,mobile){
  }
  console.log('QUAD audit',JSON.stringify([...issues]));
  for(const lang of ['en','zh','ja']){
-  await audit.selectOption('#quadLang',lang);
+  await setting(audit,()=>audit.selectOption('#quadLang',lang));
   await audit.setViewportSize({width:320,height:720});
   await audit.evaluate(()=>{state.session='practice';start(1)});
   await audit.tap('[data-pad="3"]');
@@ -180,22 +181,22 @@ async function checkAwards(b,errors,mobile){
 
  await p.evaluate(()=>{state.session='practice';buildMenu();start(1);padPress('3');window.exercise=state.Q;window.entry=JSON.stringify(state.pad)});
  for(const lang of ['en','zh','ja']){
-  await p.selectOption('#quadLang',lang);
+  await setting(p,()=>p.selectOption('#quadLang',lang));
   for(const tone of ['Light','Dark']){
-   await p.click('#quad'+tone);
+   await setting(p,()=>p.click('#quad'+tone));
    for(let n=0;n<2;n++){
-    await p.click('#theme');
+    await setting(p,()=>p.click('#theme'));
     assert.ok(await p.evaluate(()=>state.Q===exercise&&JSON.stringify(state.pad)===entry));
     assert.equal(await p.locator('html').getAttribute('data-quad-tone'),tone.toLowerCase());
     assert.equal(await p.locator('#hint').textContent(),{ja:'ヒント',en:'Hint',zh:'提示'}[lang]);
    }
   }
  }
- await p.selectOption('#quadLang','en');await p.reload();
- await p.waitForSelector('#quadLang');assert.equal(await p.inputValue('#quadLang'),'en');
+ await setting(p,()=>p.selectOption('#quadLang','en'));await p.reload();
+ await p.waitForSelector('#quadSettingsLabel');assert.equal(await p.inputValue('#quadLang'),'en');
  assert.equal(await p.locator('html').getAttribute('data-quad-tone'),'dark');
  for(const lang of ['en','zh','ja']){
-  await p.selectOption('#quadLang',lang);
+  await setting(p,()=>p.selectOption('#quadLang',lang));
   await p.evaluate(()=>{state.session='practice';start(1);showHint()});
   assert.equal(await p.locator('#sideTitle').textContent(),{en:'Hint 1 · Strategy',zh:'提示1 · 思路',ja:'ヒント 1 · 考え方'}[lang]);
   await p.locator('[data-form="mixfrac"]').first().click();
@@ -210,18 +211,18 @@ async function checkAwards(b,errors,mobile){
   await p.evaluate(()=>openTool('words'));
   assert.equal(await p.locator('#extraBody th').first().textContent(),{en:'Symbol or expression',zh:'符号与式子',ja:'記号・数式'}[lang]);
  }
- await p.selectOption('#quadLang','en');await p.reload();await p.waitForSelector('#quadLang');
+ await setting(p,()=>p.selectOption('#quadLang','en'));await p.reload();await p.waitForSelector('#quadSettingsLabel');
  const snapshot=()=>p.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
  for(const flag of ['on','off']){
  await p.evaluate(v=>{localStorage.setItem('manaty.quad.v2.save',v);localStorage.setItem('other','keep');for(const k of [RECORD_KEY,PRACTICE_RECORD_KEY])localStorage.setItem(k,JSON.stringify([{day:dayKey(),stage:1,l:0,mode:'practice',n:123,c:101,u:99,best:8,first:101}]))},flag);
  assert.deepEqual(await p.evaluate(()=>[readRecord()[0].n,readRecord(PRACTICE_RECORD_KEY)[0].best,saveEnabled()]),[123,8,flag==='on']);
  const before=await snapshot();
- const opening=c.waitForEvent('page',{timeout:8000});await p.click('#lessonOpen');
+ const opening=c.waitForEvent('page',{timeout:8000});await setting(p,()=>p.click('#lessonOpen'));
  const t=await opening;t.setDefaultTimeout(8000);t.on('dialog',d=>d.accept());
- await t.waitForSelector('#quadLang');
+ await t.waitForSelector('#quadSettingsLabel');
  assert.equal(await t.inputValue('#quadLang'),'ja');
  assert.equal(await t.locator('html').getAttribute('data-quad-tone'),'light');
- await t.selectOption('#quadLang','zh');await t.click('#quadDark');
+ await setting(t,()=>t.selectOption('#quadLang','zh'));await setting(t,()=>t.click('#quadDark'));
  await t.waitForSelector('#lessonReset');assert.equal(await t.locator('#awardMenu,#awardDialog').count(),0);
  assert.deepEqual(await t.evaluate(()=>[state.theme,saveEnabled(),readRecord().length,readRecord(PRACTICE_RECORD_KEY).length]),['SIMPLE',true,0,0]);
  for(const width of [320,390,1366]){
