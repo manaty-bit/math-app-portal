@@ -12,7 +12,8 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const p=await c.newPage();p.setDefaultTimeout(7500);
  await p.goto('http://127.0.0.1:8767/apps/quad-lab/');
  await p.waitForSelector('#quadLang');
- const audit=await c.newPage({viewport:{width:320,height:720},hasTouch:true});
+ const audit=await b.newPage({viewport:{width:320,height:720},hasTouch:true});
+ audit.on("pageerror",e=>errors.push(e.message));
  await audit.goto(p.url());await audit.selectOption('#quadLang','en');await audit.tap('#quadDark');
  await audit.evaluate(()=>{state.session='learn';start(2)});
  for(const [lang,label] of [['en','group'],['zh','整体'],['ja','かたまり'],['en','group']]){
@@ -53,7 +54,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
   for(const right of [false,true]){
    const index=await audit.evaluate(right=>state.choices.findIndex(a=>(answerKey(a,state.Q.kind)===answerKey(state.Q.ans,state.Q.kind))===right),right);
    await audit.tap('[data-choice="'+index+'"]');
-   if(!right)await audit.evaluate(()=>{state.index++;newQ()});
+   if(!right)await audit.evaluate(()=>{judge(false,-1,true);state.index++;newQ()});
   }
   assert.deepEqual(await audit.evaluate(()=>{finish();const {n,c}=summary();return [n,c]}),[2,1]);
   const [file]=await Promise.all([audit.waitForEvent('download'),audit.tap('#saveResult')]);
