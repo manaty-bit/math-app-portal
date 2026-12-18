@@ -75,7 +75,7 @@
             "certificate-webkit": "success"
           }
         },
-        "visual": "CI artifact 17184807907の320/1366幅×LIGHT/DARK×代表4問題の16枚を目視確認。DARKの作図面・点・線のコントラストは良好、DARKのロゴ文字が背景に沈む、320幅の点名が小さく読みにくい。新SHAで公式ロゴ色維持の淡色背景・狭幅点名36 SVG単位へ変更し再計測。変更後画像・解説最終状態と実機は未確認。"
+        "visual": "CI artifact 17184807907の320/1366幅×LIGHT/DARK×代表4問題の16枚を目視確認。DARKの作図面・点・線のコントラストは良好、DARKのロゴ文字が背景に沈む、320幅の点名が小さく読みにくい。新SHAで公式ロゴ色維持の淡色背景・狭幅点名36 SVG単位へ変更し再計測。変更後画像・解説最終状態と実機は未確認。 03adfe5 再計測で432状態、1182点、302数式、検出事項0。320幅8画像のロゴ・点名を確認。"
       },
       "branch": "phase6/construct-lab",
       "pr": 154,
@@ -123,7 +123,7 @@
         "明暗16画面の目視結果を反映：公式ロゴの暗色アートワークを淡い背景で保護、420px以下の点名文字サイズ拡大、FIG-LABEL再計測。簡体中文AC＝DE/BC＝FGをMathML断片に追加。暗背景の実色・320幅の最低10px相当・中国語2等式の回帰を追加。"
       ],
       "remaining": [
-        "03adfe5 CI全成功。修正後画像の目視と実機確認が残る。",
+        "320幅の代表8画像でロゴ・点名改善を目視確認。学校PC・実機確認は残る。",
         "全解説・ヒント・一覧・図中ラベル、実フォント・根号バー/組版間隔、実機・授業モニター・外部通信/SVG出力・採点誤差境界等の残検査。"
       ],
       "published": false
@@ -147,7 +147,7 @@
       },
       "startSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
       "branch": "phase6/balance-teacher-session",
-      "headSha": "44907fa4bd41f5b08b2078cd51ff8f5ddb89bf0c",
+      "headSha": "6d5aacefcc08321abdafd21b804c1ff4a698aefb",
       "pr": 20,
       "prUrl": "https://github.com/manaty-bit/balance-rescue/pull/20",
       "published": false,
@@ -156,10 +156,10 @@
       ],
       "tests": {
         "node": "tests/teacher-session.cjs 合格、共有アクセス0。インラインJS・practice-v2.js構文合格。",
-        "browser": "未確認"
+        "browser": "50205737482 Chromium tests/browser.mjs 成功。390幅で別タブ、SIMPLE初期、言語、演出切替、再開始、終了、通常タブ保持。実機未確認。"
       },
       "remaining": [
-        "別タブ操作、途中式と記録の保持、端末幅、再開始・終了のブラウザ確認",
+        "学習・演習中の途中式と保存内容、全端末幅の確認",
         "明暗、演出、簡体中文、数学表記、実機検証"
       ]
     },
@@ -192,6 +192,6 @@
       "status": "未着手"
     }
   ],
-  "next": "BALANCE LAB PR #20のブラウザ検証と明暗・演出設定。CONSTRUCT LABの追加目視検証・公開判断は別途。",
+  "next": "BALANCE LAB PR #20で明暗・演出の独立設定、簡体中文、全端末幅検査。",
   "reportSent": false
 }
