@@ -25,7 +25,9 @@ async function feedbackContrast(page) {
   };
   // Both the logo symbol and the MANATY LAB wordmark open the portal in a new tab.
   for(const theme of ['#fcLight','#fcDark']){
+    await page.locator('#fcSettingsLabel').click();
     await page.locator(theme).click();
+    await page.locator('#fcSettingsLabel').click();
     const links=page.locator('.brand .fc-portal-link');
     assert.equal(await links.count(),2);
     const original=await page.locator('#formula').textContent();
@@ -42,9 +44,11 @@ async function feedbackContrast(page) {
   await choose(true);
   await check('.solution-result');
   const before=await page.locator('#feedback').textContent();
+  await page.locator('#fcSettingsLabel').click();
   await page.locator('#fcLight').click();
   assert.equal(await page.locator('#feedback').textContent(),before);
   await page.locator('#fcDark').click();
+  await page.locator('#fcSettingsLabel').click();
   await check('.solution-result');
   if(target)await page.locator('#feedback').screenshot({path:path.join(target,'dark-feedback-'+page.viewportSize().width+'.png')});
   await page.locator('#solutionMore').click();
@@ -148,8 +152,10 @@ async function png(page,name,file){
       assert.deepEqual(reference,['0','π','2π','−π']);
       const latex=await page.evaluate(()=>getComputedStyle(document.querySelector('#formula .math')).fontFamily);
       assert.match(latex,/LC TeX Main|Computer Modern|Latin Modern/);
+      await page.locator('#fcSettingsLabel').click();
       await page.locator('#style').click();assert.equal(await page.locator('#style').textContent(),'FUN');
       await page.locator('#style').click();
+      await page.locator('#fcSettingsLabel').click();
       await exercise(page,grade,size.width===1366);
       const saved=await page.evaluate(key=>localStorage.getItem(key),key);
       const [record]=JSON.parse(saved);
