@@ -1027,9 +1027,9 @@ for(const [ja,pair] of Object.entries({
   "Temporary lesson records. Reloading or closing this tab clears them.",
   "仅在本授课标签页临时记录，刷新或关闭后清除。"
  ],
- "このブラウザに保存された直近30日間の集計。名前・個別解答・IDは保存しません。共有端末では保存を停止できます。": [
-  "Last 30 days in this browser. Names, individual answers and IDs are not stored. You can disable saving on shared devices.",
-  "本浏览器最近30天的汇总，不保存姓名、单题答案或ID。共用设备可关闭保存。"
+ "このブラウザに保存された直近30日間の集計。名前・個別解答は保存しません。賞状は認定番号付きで別に記録します。共有端末では保存を停止できます。": [
+  "Last 30 days in this browser. Names and individual answers are not stored. Awards have separate certificate IDs. You can disable saving on shared devices.",
+  "本浏览器最近30天的汇总，不保存姓名或单题答案。证书另存编号。共用设备可关闭保存。"
  ],
  "演習の自力正答率": [
   "Unaided practice accuracy",
@@ -1395,7 +1395,7 @@ for(const [ja,pair] of Object.entries({
   "Close this teaching tab. Regular records are unchanged.",
   "请关闭授课标签页。普通记录不会改变。"
  ],
- "『中学3年間の方程式』第7〜10節に対応する演習。名前入力なし。学習記録はこのブラウザ内のみ（停止・削除可能）。アプリは機械学習を行わず、ブラウザ内で問題生成・判定を行います。": [
+ "『中学3年間の方程式』第7〜10節に対応する演習。名前は賞状画像にのみ任意で入力できます。学習記録はこのブラウザ内のみ（停止・削除可能）。アプリは機械学習を行わず、ブラウザ内で問題生成・判定を行います。": [
   "Practice for sections 7–10. No name needed. Records stay in this browser and can be disabled or deleted. Questions and grading run locally without machine learning.",
   "对应第7至10节。无需姓名，记录仅保存在本浏览器，可停用或删除。出题与判分在本地进行，不使用机器学习。"
  ],
@@ -1443,7 +1443,7 @@ function label(el){
  el.setAttribute('aria-label',localize(labels.get(el)))
 }
 function translate(node){
- if(!node.parentElement||node.parentElement.closest('script,style,mjx-container,svg,#quadSettings,textarea'))return;
+ if(!node.parentElement||node.parentElement.closest('script,style,mjx-container,svg,#quadSettings,.quad-awards,textarea'))return;
  if(node.parentElement.closest('[data-quad-tex]'))return;
  const raw=original.get(node)||node.data,k=raw.trim(),idx=['ja','en','zh'].indexOf(lang.value);
  let value=copy.get(k)?.[idx];
@@ -1452,7 +1452,7 @@ function translate(node){
  original.set(node,raw);
  const out=raw.replace(k,value);if(node.data!==out)node.data=out;
 }
-function walk(el){if(el.nodeType===3)return translate(el);if(el.nodeType!==1||el.closest('mjx-container,svg,script,style'))return;if(el.matches('[aria-label]')&&!el.closest('#quadSettings'))label(el);
+function walk(el){if(el.nodeType===3)return translate(el);if(el.nodeType!==1||el.closest('mjx-container,svg,script,style,.quad-awards'))return;if(el.matches('[aria-label]')&&!el.closest('#quadSettings'))label(el);
  for(const e of el.querySelectorAll('button[aria-label],input[aria-label],div[aria-label],nav[aria-label]'))if(!e.closest('mjx-container,svg,#quadSettings')&&!['home','headerTitle'].includes(e.id))label(e);
  const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);while(w.nextNode())translate(w.currentNode)}
 function paint(){
