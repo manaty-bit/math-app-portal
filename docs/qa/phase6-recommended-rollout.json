@@ -216,7 +216,7 @@
       "title": "TWIN CIPHER",
       "source": "https://github.com/manaty-bit/twin-cipher",
       "url": "https://manaty-bit.github.io/twin-cipher/",
-      "status": "実装中・先生モード検査合格",
+      "status": "実装中・先生モードと外観設定CI合格",
       "preflight": {
         "mainSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
         "sourceBlob": "e6f204c49c577d09900212e35c596a502a020a2b",
@@ -230,27 +230,40 @@
       },
       "startSha": "a2dccecc48191fcfc7524e4c53d0a0018d9990c9",
       "branch": "phase6/twin-teacher-session",
-      "headSha": "c28b01ca590c9b8d982aada7798919c306ebc354",
+      "headSha": "b5b28d6891ae81a5c18f93bfb579c171f1f7f5b1",
       "pr": 10,
       "prUrl": "https://github.com/manaty-bit/twin-cipher/pull/10",
       "published": false,
       "changes": [
         "先生モードを別タブで起動。初期日本語・SIMPLE、一時メモリの記録と設定、日英中の再開始・終了。",
         "14キーを遅延Storageへ分離。既存v2Storageと保存停止、直接削除、通常の保存挙動を維持。授業中のプライバシー画面は一時記録を説明し通常保存停止・削除ボタンを出さない。",
-        "既存の学習・演習・認定・タイマーの数学処理は変更なし。単体テストと先生タブのブラウザ回帰を追加。"
+        "既存の学習・演習・認定・タイマーの数学処理は変更なし。単体テストと先生タブのブラウザ回帰を追加。",
+        "明暗（LIGHT/DARK）とSIMPLE/FUNの独立切替、初期LIGHT＋SIMPLE、既存FUN設定保持。日英中、外観キーは通常の保存停止と独立し先生タブでは一時記憶。",
+        "PAPER & INKの明暗色、数式色、操作ボタン、ステージ区分、フィードバックと先生メニューの色を追加。画面再描画なし・通常記録を書き直さない。",
+        "先生モードの正式認定証ダイアログ・PNG発行を拒否（内部練習記録・通常版の認定条件は保持）。"
       ],
       "tests": {
         "node": "14キーの読書削除、共有アクセス0、再開始と通常、保存拒否の単体テスト合格。インラインJS全構文・ブラウザテスト構文合格。",
         "ci": {
-          "run": 50218982887,
-          "head": "c28b01ca590c9b8d982aada7798919c306ebc354",
+          "run": 50220113837,
+          "head": "b5b28d6891ae81a5c18f93bfb579c171f1f7f5b1",
           "conclusion": "success",
-          "job": 154881629769
+          "job": 154885340950
         },
-        "browser": "既存browser.mjs・practice.mjs合格（演習バンク55,683問、認定境界）。先生タブ実操作：通常保存ON/OFF、別タブ、日本語・SIMPLE、4幅、設定変更、記録・認定・演習設定、保存停止/削除、再開始、終了、通常localStorage全項目不変、共有メソッド呼出0、外部HTTP要求0。"
+        "browser": "既存browser.mjs・practice.mjs合格（演習バンク55,683問、認定境界）。先生タブ実操作：通常保存ON/OFF、別タブ、日本語・SIMPLE、4幅、設定変更、記録・認定・演習設定、保存停止/削除、再開始、終了、通常localStorage全項目不変、共有メソッド呼出0、外部HTTP要求0。",
+        "appearance": {
+          "previousRun": 50220044137,
+          "previousHead": "64029ad96b2092d665064b54958cbb0efce7357e",
+          "conclusion": "success",
+          "checks": 136,
+          "notes": "全5テスト成功。4幅・136組合せ（320はホーム、390/844/1366は全10内部IDとホーム）、設定保持・不正値・3言語・保存停止・15キー先生分離・認定証発行拒否。最終24画像出力、代表スマホホーム・加減法・PC三元の最終画像を目視。",
+          "finalRun": 50220113837,
+          "finalHead": "b5b28d6891ae81a5c18f93bfb579c171f1f7f5b1",
+          "artifact": 17192983335
+        }
       },
       "remaining": [
-        "独立LIGHT/DARK、初期表示、設定保持・分離、数式配置・モバイル・全動的文言、学校端末実機。"
+        "演習・ヒント・帳票等の明暗詳細確認、数式配置・モバイル実機・全動的文言、共通認定証規定との照合。"
       ]
     },
     {
@@ -275,6 +288,6 @@
       "status": "未着手"
     }
   ],
-  "next": "TWIN CIPHER：LIGHT/DARK とSIMPLE/FUNの独立化。先生モードと通常設定の分離を維持し、既存数式・学習画面を変えない。",
+  "next": "TWIN CIPHER：数式表示、動的画面・モバイルの明暗詳細を精査。Draft #10は公開せず。",
   "reportSent": false
 }
