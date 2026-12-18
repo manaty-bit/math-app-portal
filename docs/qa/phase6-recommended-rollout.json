@@ -288,7 +288,30 @@
       "title": "QUAD LAB",
       "source": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/quad-lab",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/quad-lab/",
-      "status": "未着手"
+      "status": "実装中・先生モード検査合格",
+      "branch": "phase6/quad-teacher-session",
+      "startSha": "012358e1222ecec2c4f3d6e43d0b5bc46514ab0d",
+      "headSha": "bca59c232dd2be4250edd892e7e7a0fac15b7c26",
+      "pr": 155,
+      "prUrl": "https://github.com/manaty-bit/math-app-portal/pull/155",
+      "published": false,
+      "changes": [
+        "QUAD LAB先生モードの別タブ・一時記録・最初から・終了。MathJax設定も分離。Chromium 320/390/1366幅の操作ボタン、通常保存ON/OFF・既存記録・共有保存拒否・正誤集計・再開始・終了を確認。授業用テストとポータル3ジョブ成功。実機未確認。"
+      ],
+      "tests": [
+        {
+          "name": "Portal browser smoke test",
+          "id": 50224228012,
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "name": "QUAD teaching isolation",
+          "id": 50224228043,
+          "conclusion": "success",
+          "status": "completed"
+        }
+      ]
     },
     {
       "id": "function-combo",
@@ -305,6 +328,6 @@
       "status": "未着手"
     }
   ],
-  "next": "TWIN CIPHERは公開承認待ち。次の教材はQUAD LAB。",
+  "next": "QUAD LABの明暗・演出の独立切替と多言語対応。",
   "reportSent": false
 }
