@@ -138,20 +138,21 @@ star(1200,880,19,G)
  txt(settings.condition(r),1200,988,34,N,J,0,600,1270);
  txt(settings.results(r),1200,1033,32,N,J,0,600,1400);
  const columns=settings.scopeDetails(r);
+ // The selected range can contain the entire bank; the presented range has at most ten topics.
  for(const [i,col] of columns.entries()){
-  const cx=i?1660:740;
-  txt(col.label,cx,1082,29,N,J,0,700,850);
+  const cx=i?1770:830, w=i?714:1110;
+  txt(col.label,cx,1069,28,N,J,0,700,w);
   const str=col.entries.join(' ／ ');
   let fit=false;
   for(let size=30;size>=18;size--){
    g.font='600 '+size+'px '+J;
    const rows=[''];
    for(const ch of Array.from(str)){
-    if(g.measureText(rows.at(-1)+ch).width>842)rows.push('');
+    if(g.measureText(rows.at(-1)+ch).width>w)rows.push('');
     rows[rows.length-1]+=ch;
    }
-   if(rows.length*(size+6)>129)continue;
-   rows.forEach((v,j)=>txt(v,cx,1088+(j+1)*(size+6),size,N,J,0,600,844));
+   if(rows.length*(size+3)>159)continue;
+   rows.forEach((v,j)=>txt(v,cx,1072+(j+1)*(size+3),size,N,J,0,600,w+2));
    fit=true;break;
   }
   if(!fit)throw Error('認定証に収まらない項目があります。');

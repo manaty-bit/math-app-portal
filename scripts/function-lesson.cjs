@@ -68,7 +68,7 @@ async function verify(engine){
    assert.ok(message.includes({ja:'氏名',en:'Enter',zh:'请输入'}[lang]));
    await p.fill('#certificateName',name);
    await p.tap('#certificateRender');
-   await p.waitForSelector('#certificateSave',{timeout:9000});
+   try{await p.waitForSelector('#certificateSave',{timeout:9000})}catch(e){console.log('Certificate status',lang,tier,await p.textContent('#certificateStatus'));throw e}
    const words=await p.evaluate(()=>drawnText.join(' '));
    assert.ok(words.includes({ja:'認定証',en:'Certificate of Achievement',zh:'成就证书'}[lang]));
    assert.ok(words.includes({ja:'全ステージの習得',en:'Only the first 10 questions',zh:'仅评估所选范围内的前10题'}[lang]));

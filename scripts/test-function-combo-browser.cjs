@@ -60,7 +60,7 @@ async function png(page,name,file){
     const canvas=document.createElement('canvas');canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
     const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
     // Leave out only the recipient-name band.
-    ctx.clearRect(0,520,2400,154);
+    ctx.clearRect(700,660,1000,204);
     return canvas.toDataURL();
   });
 }
