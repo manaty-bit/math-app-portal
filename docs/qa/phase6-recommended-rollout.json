@@ -133,7 +133,7 @@
       "title": "BALANCE LAB",
       "source": "https://github.com/manaty-bit/balance-rescue",
       "url": "https://manaty-bit.github.io/balance-rescue/",
-      "status": "自動検査合格・残最終確認待ち",
+      "status": "候補の自動検査・代表目視合格／公開承認待ち",
       "preflight": {
         "status": "読み取り専用・改修は未着手",
         "mainSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
@@ -147,7 +147,7 @@
       },
       "startSha": "c725249c112d9f17a0f50a2303f1c14117f72f2b",
       "branch": "phase6/balance-teacher-session",
-      "headSha": "f10a4c6ce16f374be9acf1c8acc8dc6f975087bb",
+      "headSha": "45066270e9350f88424b0ebe73087779b8fb41b6",
       "pr": 20,
       "prUrl": "https://github.com/manaty-bit/balance-rescue/pull/20",
       "published": false,
@@ -170,10 +170,14 @@
         "stage7": "Actions 50212280675 (1e9d1b3) 全成功。6パターンの学習操作、150問の構造変形、1014問の演習バンク検算、3幅のStage7分数と誤答言語切替、日英中の金銀PNG6枚・2400×1600・旧記録保持を確認。",
         "visual": "Actions 50214727898 全成功。210初期状態×8画面×明暗=3360状態、11040おもり、横見切れ/分数順序の検出0。対象コントラスト4.5:1以上。artifact 17190012758 8画像生成、320幅DARK学習・解説を目視確認。",
         "latest": {
-          "head": "0ca42f562e9decfe5f3d3fb0e26d1de02373c8f7",
-          "run": 50214727898,
+          "head": "45066270e9350f88424b0ebe73087779b8fb41b6",
+          "run": 50217601876,
           "conclusion": "success",
-          "artifact": 17190012758
+          "jobs": {
+            "browser": "success",
+            "webkit": "success"
+          },
+          "artifact": 17192450399
         },
         "webkit": {
           "run": 50217042722,
@@ -184,11 +188,23 @@
           "pngs": 6,
           "externalRequests": 0,
           "artifact": 17191952079,
-          "findings": "320幅中文DARKの解説画像で選択メニューのみ低コントラスト。f10a4c6で修正・再検査中。実機Safariではない。"
+          "findings": "320幅中文DARKの解説画像で選択メニューのみ低コントラスト。f10a4c6で修正・再検査中。実機Safariではない。",
+          "final": {
+            "run": 50217601876,
+            "head": "45066270e9350f88424b0ebe73087779b8fb41b6",
+            "conclusion": "success",
+            "artifact": 17192450399,
+            "visual": "320幅中文DARKの解説・選択欄の最終画像目視。選択欄の文字と矢印を確認。",
+            "failedRun": {
+              "run": 50217352316,
+              "head": "f10a4c6ce16f374be9acf1c8acc8dc6f975087bb",
+              "assertion": "WebKit select backgroundImage=none。既存高詳細度background指定が上書き。4506627の背景各プロパティ優先指定で修正。"
+            }
+          }
         }
       },
       "remaining": [
-        "学校端末・Safari等の実機、全段階と全動的文言の目視、認定書共通規定の照合コード・認定番号・固定時間（旧データにない情報は生成しない）の対応判断。"
+        "教員の公開承認、実機Safari/学校端末、全動的画面の目視。共通認定書の未適合（認定番号・照合コード・固定時間・プレビュー等）は別承認とする。"
       ],
       "review": {
         "recognition": "旧ステージのgrade/初回正解数/最高記録維持、旧PNG 2400×1600・3言語・ミリ秒JST達成日時と氏名非保存は確認。認定番号・照合コード・固定経過時間・版付き条件・同一プレビューは未適合。卒業証明は表示時にstamp生成するため固定達成日時の新仕様とは異なる。旧データから失われた時間等を推定・再生成しない。既存条件を維持し新規達成のみ共通記録を追加する案は別承認。",
@@ -235,6 +251,6 @@
       "status": "未着手"
     }
   ],
-  "next": "BALANCE LAB Dark select修正CI再検査・公開レビュー。次のTWIN CIPHERは読み取り専用準備済み。",
+  "next": "TWIN CIPHER：既存記録・設定・保存停止と分離した先生モードのDraft実装。BALANCE LABは候補のまま教員承認待ち。",
   "reportSent": false
 }
