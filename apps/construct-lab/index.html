@@ -57,8 +57,11 @@ header.app-header .official-brand,.toolgroup,.line-role,.map-group{border-color:
 header.app-header .app-title small,small,footer,.study-head span,.study-options span,.map-task span:last-child{color:var(--muted)}
 .panel,#mapDialog,.comp-dock,.stylebar,.toolbar .stylebar,#tools .stylebar{background:var(--surface);color:var(--ink);border-color:var(--line);border-radius:10px}
 .canvas{border-color:var(--control-border);border-radius:10px;background:#fffef9}
-/* The official mark is dark-on-light artwork; preserve its colors and geometry in DARK. */
-:root[data-theme="dark"] header.app-header .official-brand{background:#F5F7FA;border-radius:5px;border-right-color:transparent}
+:root[data-theme="dark"] header.app-header .official-brand{background:transparent;border-right-color:#586b7e}
+:root[data-theme="dark"] header.app-header .official-symbol{content:url("../../assets/brand/v0.9/manaty-symbol-dark.svg")}
+:root[data-theme="dark"] header.app-header .official-wordmark{filter:brightness(0) invert(97%)}
+:root[data-theme="dark"] header.app-header .app-title h1{color:#fcf6e9}
+:root[data-theme="dark"] header.app-header .app-title :is(small,#subtitle){color:#c6d8e9}
 /* On narrow phones the 1000-unit board scales down substantially; enlarge point glyphs before FIG-LABEL measures them. */
 @media(max-width:420px){#board text[data-label-kind="point"]{font-size:36px;stroke-width:3px}}
 :root[data-theme="dark"] .canvas{background:#172638}
