@@ -85,7 +85,7 @@ async function checkAwards(b,errors,mobile){
   assert.equal(await awards.locator('#awardDialog img').evaluate(el=>el.src.split(',')[1]),png.toString('base64'));
   await awards.tap('#awardDialog button');await awards.tap('#backMenu');
  }
- assert.equal((await records()).length,5);
+ assert.equal((await records()).length,6);
  assert.ok(await awards.evaluate(()=>!JSON.stringify(localStorage).includes('Sample 123')));
  await awards.reload();await awards.tap('#awardHistory');await awards.locator('.award-list button').first().tap();
  assert.equal(await awards.inputValue('#awardName'),'');
@@ -95,7 +95,7 @@ async function checkAwards(b,errors,mobile){
  assert.deepEqual((await records())[0],initial);await awards.reload();
  await awards.evaluate(k=>{let rows=JSON.parse(localStorage.getItem(k));rows[0].scores.selfCorrect=0;localStorage.setItem(k,JSON.stringify(rows))},key);
  await awards.tap('#awardHistory');await awards.waitForSelector('.award-list button');
- assert.equal(await awards.locator('.award-list button').count(),4);
+ assert.equal(await awards.locator('.award-list button').count(),5);
  await awards.tap('#awardDialog button');
  awards.on('dialog',d=>d.accept());
  await awards.evaluate(()=>openTool('record'));await awards.tap('#recordDelete');
