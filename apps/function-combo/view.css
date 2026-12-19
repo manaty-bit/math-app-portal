@@ -86,3 +86,36 @@ html[data-tone=dark] .fc-portal-link:focus-visible{outline-color:#ffd46f}
 #fcRules,#rules{grid-column:1/-1;justify-self:end;min-height:36px;padding:5px 8px}
 #fcLesson[hidden]{display:none}
 @media(max-width:600px){.shell>header .brand svg{width:38px}.shell>header .brand h1{font-size:clamp(14px,4.1vw,19px)}}
+
+@media screen and (min-width:360px) and (max-width:600px){
+ .shell>header{grid-template-columns:minmax(0,1fr) auto auto;gap:4px}
+ .shell>header .brand{gap:4px}
+ .shell>header .brand svg{width:32px}
+ .shell>header .brand h1{font-size:clamp(13px,3.7vw,17px)}
+ .shell>header #fcSettings{grid-column:3}
+ .shell>header #fcSettings summary{padding-inline:6px}
+ .shell>header #rules{grid-column:2;grid-row:1;min-height:44px;padding:4px;font-size:12px;max-width:24vw;white-space:normal;line-height:1.2}
+}
+@media screen and (max-width:600px){
+ .shell{padding:5px 8px}
+ .shell>header{margin-bottom:5px}
+ .shell #focusBar{margin:0 0 5px}
+ .shell .main{padding:7px}
+ .main .stats,.main .track{margin-bottom:5px}
+ .main .stat{padding:3px 5px}
+ .main .stat b,.main .stat:first-child b{font-size:19px}
+ #play .question{min-height:0;height:auto;gap:3px;padding:6px 8px}
+ #play .formula{min-height:44px;padding-block:3px}
+ #play .answers{margin:6px 0;gap:5px}
+ #play .answers .answer{min-height:48px;height:auto;padding-block:5px}
+ #play .feedback{min-height:0;height:auto;max-height:none;padding:7px 9px}
+ #play .feedback :is(h3,p){margin:2px 0}
+ #play .actions{gap:5px;margin-top:5px;flex-wrap:wrap}
+ #play .actions button{min-height:44px;padding:4px 7px;font-size:12px}
+ #play .actions .left{flex:1;gap:4px;flex-wrap:wrap}
+ #play:has(#next:enabled){display:flex;flex-direction:column}
+ #play:has(#next:enabled) .actions{order:1;margin:0 0 5px}
+ #play:has(#next:enabled) .feedback{order:2}
+ #play:has(#next:enabled) .actions .left button:disabled{display:none}
+ #play #next:enabled{flex:1;font-size:14px}
+}
