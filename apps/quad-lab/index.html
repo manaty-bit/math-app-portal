@@ -513,4 +513,37 @@ if(quadLesson){
  $('lessonReset').onclick=()=>{if(confirm(window.quadText('この授業だけを最初からやり直しますか？')))location.reload()};
  $('lessonEnd').onclick=()=>{window.close();setTimeout(()=>alert(window.quadText('この授業用タブを閉じてください。通常の記録は変わりません。')),150)};
 }else $('lessonOpen').onclick=()=>{const u=new URL(location.href);u.searchParams.set('teacher','1');u.hash='';window.open(u.href,'_blank','noopener')};
-</script><link rel="stylesheet" href="./view.css"><script src="./view.js"></script><script src="../../tools/manaty-engine/achievement-v1.js"></script><script src="./awards.js"></script></body></html>
+</script><link rel="stylesheet" href="./view.css"><script src="./view.js"></script><script src="../../tools/manaty-engine/achievement-v1.js"></script><script src="./awards.js"></script><script>(() => {
+'use strict';
+const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
+const header=q("body>header");
+if(!header)return;
+const words=()=>document.documentElement.lang.startsWith('ja')?['学習メニュー','閉じる','ヘッダーを表示','ヘッダーを隠す','難易度'] : document.documentElement.lang.startsWith('zh')?['学习菜单','关闭','显示标题栏','隐藏标题栏','难度']:['Learning menu','Close','Show header','Hide header','Difficulty'];
+const icon=p=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
+const button=(i)=>{const b=document.createElement('button');b.type='button';b.id=i;return b};
+const bar=document.createElement('div');bar.id='focusBar';header.after(bar);
+const toggle=button('focusHeader');header.id=header.id||'focusAppHeader';toggle.setAttribute('aria-controls',header.id);bar.append(toggle);
+const st=document.createElement('style');st.textContent=`
+#focusAppHeader[hidden]{display:none!important}
+#focusBar{display:flex;align-items:center;gap:6px;min-width:0;margin:4px 0 8px}
+#focusBar button,#focusClose,#focusLevel{min-width:44px;min-height:44px;border-radius:9px;box-shadow:none}
+#focusMenu{display:flex;align-items:center;gap:8px;text-align:left;flex:1;min-width:0;padding:6px 10px;font-size:.82rem}
+#focusMenu span{min-width:0;overflow-wrap:anywhere}
+#focusMenu svg,#focusHeader svg,#focusClose svg{flex:none}
+#focusHeader,#focusClose{display:grid;place-items:center;margin-left:auto;padding:8px}
+#focusDrawer{box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(350px,90vw);max-width:none;height:100dvh;max-height:100dvh;padding:12px;border:0;border-right:1px solid #8093a8;border-radius:0;background:#fbfaf6;color:#182e39;overflow:auto;overscroll-behavior:contain}
+#focusDrawer::backdrop{background:rgba(5,15,27,.55)}
+#focusDrawerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+html:is([data-tone=dark],[data-appearance=dark],[data-theme=dark],[data-mode=dark]) #focusDrawer,body:is(.dark,[data-theme=dark],[data-tone=dark],[data-appearance=dark]) #focusDrawer{background:#202d3d;color:#eef4fb}
+`+"#focusBar{max-width:1180px;margin:4px auto 8px;padding:0 12px}#focusBar button{font-weight:700}#focusLevel{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:5px 10px}#gameLevels[hidden],#focusLevel[hidden]{display:none!important}#focusBar #lessonBar{display:flex;align-items:center;gap:6px}#focusBar #lessonBar:empty{display:none}";
+document.head.append(st);
+let hidden=false;
+try{if(new URLSearchParams(location.search).get('teacher')!=='1') hidden=localStorage.getItem('ml-focus-header-v1')==='1'}catch{}
+function paintHeader(){header.hidden=hidden;toggle.setAttribute('aria-expanded',String(!hidden));toggle.title=words()[hidden?2:3];toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=icon(hidden?'M6 9l6 6 6-6':'M6 15l6-6 6 6');if(hidden)header.querySelectorAll('details[open]').forEach(d=>d.open=false)}
+toggle.onclick=()=>{hidden=!hidden;paintHeader();try{if(new URLSearchParams(location.search).get('teacher')!=='1')localStorage.setItem('ml-focus-header-v1',hidden?'1':'0')}catch{}};
+paintHeader();
+new MutationObserver(paintHeader).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const game=id('game'),levels=id('gameLevels'),lev=button('focusLevel');levels.before(lev);lev.setAttribute('aria-controls','gameLevels');const lesson=id('lessonBar');if(lesson)bar.prepend(lesson);
+let open=false;function paint(){levels.hidden=!open;lev.setAttribute('aria-expanded',String(open));lev.hidden=levels.classList.contains('hide');const active=levels.querySelector('.on,.active,[aria-pressed=true]');lev.replaceChildren(document.createTextNode(words()[4]+(active?' · '+active.textContent.trim():'')+' '+(open?'▴':'▾')))}
+lev.onclick=()=>{open=!open;paint()};levels.addEventListener('click',e=>{if(e.target.closest('button[data-game-l]')&&matchMedia('(max-width:1099px)').matches){open=false;paint();lev.focus({preventScroll:true})}});new MutationObserver(paint).observe(levels,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-pressed']});new MutationObserver(()=>{open=false;paint()}).observe(game,{attributes:true,attributeFilter:['class']});new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint();
+})();</script></body></html>
