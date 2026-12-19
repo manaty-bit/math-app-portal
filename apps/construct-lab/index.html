@@ -1142,7 +1142,7 @@ if(!header)return;
 const words=()=>document.documentElement.lang.startsWith('ja')?['学習メニュー','閉じる','ヘッダーを表示','ヘッダーを隠す','難易度'] : document.documentElement.lang.startsWith('zh')?['学习菜单','关闭','显示标题栏','隐藏标题栏','难度']:['Learning menu','Close','Show header','Hide header','Difficulty'];
 const icon=p=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
 const button=(i)=>{const b=document.createElement('button');b.type='button';b.id=i;return b};
-const bar=document.createElement('div');bar.id='focusBar';header.after(bar);
+const bar=document.createElement('div');bar.id='focusBar';header.after(bar);const top=document.createElement('div');top.id='focusTop';header.before(top);top.append(header,bar);
 const toggle=button('focusHeader');header.id=header.id||'focusAppHeader';toggle.setAttribute('aria-controls',header.id);bar.append(toggle);
 const st=document.createElement('style');st.textContent=`
 #focusAppHeader[hidden]{display:none!important}
@@ -1157,7 +1157,7 @@ const st=document.createElement('style');st.textContent=`
 #focusDrawerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 html:is([data-tone=dark],[data-appearance=dark],[data-theme=dark],[data-mode=dark]) #focusDrawer,body:is(.dark,[data-theme=dark],[data-tone=dark],[data-appearance=dark]) #focusDrawer{background:#202d3d;color:#eef4fb}
 `+"body[data-header] header.app-header,body.focus header.app-header{grid-template-columns:44px minmax(0,1fr) auto}\nheader.app-header #appSettings{grid-column:3;grid-row:1}\n#focusBar{flex:none;margin:0;padding:4px 8px;flex-wrap:wrap}\n#focusBar .header-actions{display:flex;align-items:center;gap:4px;min-width:0}\n#focusBar .header-actions button{font-size:12px;padding:4px 6px;white-space:nowrap}\n#focusBar #focusMenu{min-width:84px}\n@media(max-width:400px){#focusBar{gap:4px;padding:3px 6px}#focusBar .header-actions{gap:3px}#focusBar #focusMenu{padding:4px 6px}#focusBar .header-actions button{padding:4px}}\n";
-document.head.append(st);
+st.textContent+=`\n@media(orientation:landscape) and (max-height:540px) and (max-width:1100px){#focusTop{display:flex;align-items:center;flex:none;min-width:0}#focusTop header.app-header{flex:0 1 44%;min-width:0;grid-template-columns:40px minmax(0,1fr) auto;gap:4px;padding:2px 4px}#focusTop header.app-header .app-title h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#focusTop #focusBar{flex:1;flex-wrap:nowrap;min-width:0;padding:2px 4px;gap:3px}#focusTop #focusBar #focusMenu{min-width:44px;padding:3px 4px}#focusTop #focusBar #focusMenu span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#focusTop #focusBar .header-actions button{padding:3px 4px}#focusTop #teacherLabel:not([hidden]){font-size:10px;max-width:55px;overflow:hidden;text-overflow:ellipsis}}`;document.head.append(st);
 let hidden=false;
 try{if(new URLSearchParams(location.search).get('teacher')!=='1') hidden=localStorage.getItem('ml-focus-header-v1')==='1'}catch{}
 function paintHeader(){header.hidden=hidden;toggle.setAttribute('aria-expanded',String(!hidden));toggle.title=words()[hidden?2:3];toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=icon(hidden?'M6 9l6 6 6-6':'M6 15l6-6 6 6');if(hidden)header.querySelectorAll('details[open]').forEach(d=>d.open=false)}
