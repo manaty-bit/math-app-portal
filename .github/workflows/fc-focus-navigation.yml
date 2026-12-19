@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'apps/function-combo/index.html'
+      - 'apps/function-combo/view.css'
       - '.github/workflows/fc-focus-navigation.yml'
   workflow_dispatch:
 jobs:
@@ -34,6 +35,23 @@ jobs:
                 await page.locator('#focusHeader').click();
                 await header.waitFor({state:'visible'});
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'horizontal overflow');
+                if(width===390){
+                  await page.setViewportSize({width,height:660});
+                  await page.reload();
+                  await page.locator('#answers button').first().waitFor();
+                  await page.evaluate(()=>{window.scrollTo(0,0);return document.fonts.ready});
+                  const box=async s=>page.locator(s).boundingBox();
+                  const rules=await box('#rules'), settings=await box('#fcSettings');
+                  assert.ok(Math.abs(rules.y-settings.y)<5 && rules.x+rules.width<=settings.x);
+                  const bottom=async s=>{const r=await box(s);console.log(engine.name(),s,r);assert.ok(r.y+r.height<=660)};
+                  await bottom('#answers');
+                  await page.locator('#answers button').first().click();
+                  if(await page.locator('#next').isDisabled())await page.locator('#skip').click();
+                  await bottom('#next');
+                  assert.equal(await page.evaluate(()=>scrollY),0);
+                  await page.locator('#next').click();
+                  await bottom('#answers');
+                }
                 await page.close();
               }
             } finally {await browser.close()}
