@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'apps/quad-lab/index.html'
+      - 'apps/quad-lab/view.css'
+      - 'scripts/test-quad-practice.cjs'
       - '.github/workflows/quad-focus-navigation.yml'
   workflow_dispatch:
 jobs:
@@ -23,6 +25,30 @@ jobs:
           for (const engine of [chromium,webkit]) {
             const browser=await engine.launch();
             try {
+              const phone=await browser.newPage({viewport:{width:390,height:660},isMobile:true,hasTouch:true});
+              await phone.goto('http://127.0.0.1:8765/apps/quad-lab/index.html');
+              await phone.locator('#stages [data-stage="1"]').tap();
+              await phone.evaluate(()=>document.fonts.ready);
+              for(const k of ['±','6','√','2']){
+                await phone.locator('[data-pad="'+k+'"]').tap();
+              }
+              assert.deepEqual(await phone.evaluate(()=>inputAnswer().map(key).sort()),['0,-6,2,1','0,6,2,1']);
+              const fit=async selector=>{
+                const rect=await phone.locator(selector).boundingBox();
+                console.log(engine.name(),selector,rect,await phone.evaluate(()=>scrollY));
+                assert.ok(rect.y+rect.height<=660 && await phone.evaluate(()=>scrollY===0));
+              };
+              await fit('#submit');
+              await phone.evaluate(()=>{state.Q.ans=roots(1,0,-72);state.Q.q='x^2=72'});
+              await phone.locator('#submit').tap();
+              await fit('#next');
+              await phone.locator('#next').tap();
+              await phone.reload();
+              await phone.locator('#stages [data-stage="5"]').tap();
+              await phone.waitForFunction(()=>document.querySelector('[data-guide] mjx-container'));
+              await fit('[data-guide="3"]');
+              assert.ok(await phone.locator('[data-guide]').evaluateAll(list=>list.every(el=>el.scrollWidth<=el.clientWidth+1)));
+              await phone.close();
               for (const width of [390,1366]) {
                 const page=await browser.newPage({viewport:{width,height:width===390?844:768}});
                 await page.goto('http://127.0.0.1:8765/apps/quad-lab/index.html');
@@ -39,3 +65,5 @@ jobs:
             } finally {await browser.close()}
           }
           JS
+
+      - run: node scripts/test-quad-practice.cjs

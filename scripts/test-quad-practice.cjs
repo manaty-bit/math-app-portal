@@ -75,7 +75,23 @@ const url=pathToFileURL(path.resolve(__dirname,'../apps/quad-lab/index.html')).h
    $('question').innerHTML=T(state.Q.q);typeset();
   });
   await click('[data-am="1"]');
-  await click('[data-form="rad"]');
+  assert.equal(await page.locator('[data-coef],.pad-forms').count(),0);
+  if(width===390)await page.setViewportSize({width,height:660});
+  const enter=async keys=>{
+   for(const k of keys)await click('[data-pad="'+k+'"]');
+   if(width===390){
+    const rect=await page.locator('#submit').boundingBox();
+    console.log('Phone submit bottom',rect.y+rect.height);
+    assert.ok(rect.y+rect.height<=660 && await page.evaluate(()=>scrollY===0));
+   }
+   return page.evaluate(()=>inputAnswer().map(key).sort());
+  };
+  assert.deepEqual(await enter(['2','√','3']),['0,2,3,1']);
+  assert.deepEqual(await enter(['クリア','3','±','2','√','5','分数','7']),['3,-2,5,7','3,2,5,7']);
+  assert.deepEqual(await enter(['クリア','分数','−','2','+','√','3','次の枠','5']),['-2,1,3,5']);
+  if(width===390)await page.setViewportSize({width,height});
+  await click('[data-pad="クリア"]');
+  await click('[data-pad="√"]');
   await click('[data-pad="±"]');
   await click('[data-pad="8"]');
   await click('#submit');
