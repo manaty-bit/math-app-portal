@@ -1134,4 +1134,39 @@ syncWorkspace();
 compactWorkspace.addEventListener("change",syncWorkspace);
 new MutationObserver(syncWorkspace).observe(document.body,{attributes:true,attributeFilter:["class"]});
 
-</script></body></html>
+</script><script>(() => {
+'use strict';
+const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
+const header=q("header.app-header");
+if(!header)return;
+const words=()=>document.documentElement.lang.startsWith('ja')?['学習メニュー','閉じる','ヘッダーを表示','ヘッダーを隠す','難易度'] : document.documentElement.lang.startsWith('zh')?['学习菜单','关闭','显示标题栏','隐藏标题栏','难度']:['Learning menu','Close','Show header','Hide header','Difficulty'];
+const icon=p=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
+const button=(i)=>{const b=document.createElement('button');b.type='button';b.id=i;return b};
+const bar=document.createElement('div');bar.id='focusBar';header.after(bar);
+const toggle=button('focusHeader');header.id=header.id||'focusAppHeader';toggle.setAttribute('aria-controls',header.id);bar.append(toggle);
+const st=document.createElement('style');st.textContent=`
+#focusAppHeader[hidden]{display:none!important}
+#focusBar{display:flex;align-items:center;gap:6px;min-width:0;margin:4px 0 8px}
+#focusBar button,#focusClose,#focusLevel{min-width:44px;min-height:44px;border-radius:9px;box-shadow:none}
+#focusMenu{display:flex;align-items:center;gap:8px;text-align:left;flex:1;min-width:0;padding:6px 10px;font-size:.82rem}
+#focusMenu span{min-width:0;overflow-wrap:anywhere}
+#focusMenu svg,#focusHeader svg,#focusClose svg{flex:none}
+#focusHeader,#focusClose{display:grid;place-items:center;margin-left:auto;padding:8px}
+#focusDrawer{box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(350px,90vw);max-width:none;height:100dvh;max-height:100dvh;padding:12px;border:0;border-right:1px solid #8093a8;border-radius:0;background:#fbfaf6;color:#182e39;overflow:auto;overscroll-behavior:contain}
+#focusDrawer::backdrop{background:rgba(5,15,27,.55)}
+#focusDrawerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+html:is([data-tone=dark],[data-appearance=dark],[data-theme=dark],[data-mode=dark]) #focusDrawer,body:is(.dark,[data-theme=dark],[data-tone=dark],[data-appearance=dark]) #focusDrawer{background:#202d3d;color:#eef4fb}
+`+"body[data-header] header.app-header,body.focus header.app-header{grid-template-columns:44px minmax(0,1fr) auto}\nheader.app-header #appSettings{grid-column:3;grid-row:1}\n#focusBar{flex:none;margin:0;padding:4px 8px;flex-wrap:wrap}\n#focusBar .header-actions{display:flex;align-items:center;gap:4px;min-width:0}\n#focusBar .header-actions button{font-size:12px;padding:4px 6px;white-space:nowrap}\n#focusBar #focusMenu{min-width:84px}\n@media(max-width:400px){#focusBar{gap:4px;padding:3px 6px}#focusBar .header-actions{gap:3px}#focusBar #focusMenu{padding:4px 6px}#focusBar .header-actions button{padding:4px}}\n";
+document.head.append(st);
+let hidden=false;
+try{if(new URLSearchParams(location.search).get('teacher')!=='1') hidden=localStorage.getItem('ml-focus-header-v1')==='1'}catch{}
+function paintHeader(){header.hidden=hidden;toggle.setAttribute('aria-expanded',String(!hidden));toggle.title=words()[hidden?2:3];toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=icon(hidden?'M6 9l6 6 6-6':'M6 15l6-6 6 6');if(hidden)header.querySelectorAll('details[open]').forEach(d=>d.open=false)}
+toggle.onclick=()=>{hidden=!hidden;paintHeader();try{if(new URLSearchParams(location.search).get('teacher')!=='1')localStorage.setItem('ml-focus-header-v1',hidden?'1':'0')}catch{}};
+paintHeader();
+new MutationObserver(paintHeader).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+const actions=q('.header-actions'), map=button('focusMenu');bar.prepend(map);bar.insertBefore(actions,toggle);map.setAttribute('aria-haspopup','dialog');
+map.innerHTML=icon('M3 5h18M3 12h18M3 19h18')+'<span></span>';
+map.onclick=()=>id('mapOpen').click();
+const paint=()=>{const label=id('title').textContent.trim()||words()[0];map.querySelector('span').textContent=label;map.setAttribute('aria-label',words()[0]+': '+label)};
+new MutationObserver(paint).observe(id('title'),{childList:true,subtree:true,characterData:true});paint();
+})();</script></body></html>
