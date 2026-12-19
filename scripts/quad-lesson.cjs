@@ -199,7 +199,9 @@ async function checkAwards(b,errors,mobile){
   await setting(p,()=>p.selectOption('#quadLang',lang));
   await p.evaluate(()=>{state.session='practice';start(1);showHint()});
   assert.equal(await p.locator('#sideTitle').textContent(),{en:'Hint 1 · Strategy',zh:'提示1 · 思路',ja:'ヒント 1 · 考え方'}[lang]);
-  await p.locator('[data-form="mixfrac"]').first().click();
+  for(const k of ['3','±','2','√','5','分数','7'])await p.locator('[data-pad="'+k+'"]').click();
+  assert.deepEqual(await p.evaluate(()=>inputAnswer().map(key).sort()),['3,-2,5,7','3,2,5,7']);
+  assert.equal(await p.locator('.pad-frac .pad-root').count(),1);
   assert.equal(await p.locator('.pad-slot.active').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(41, 61, 82)');
   assert.equal(await p.locator('[data-pad="クリア"]').first().textContent(),{en:'Clear',zh:'清空',ja:'クリア'}[lang]);
   await p.setViewportSize({width:lang==='en'?390:1366,height:844});
