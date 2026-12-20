@@ -158,9 +158,50 @@ body:has(.scorebar) #prefs{padding-inline:6px}
 body:has(.scorebar) header{gap:3px}
 body:has(.scorebar) #home{font-size:13px}
 }
+.compare-tools{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+.compare-tools button{font-size:14px;flex:1;padding:4px}
+#compare:not(:empty){background:var(--subtle);padding:6px;text-align:center;border-radius:9px;font-size:18px}
+#compare strong{display:block;color:var(--green)}
+.before{color:var(--muted);font-size:15px}
+#history,#records button{width:100%;margin-top:8px}
+#records{font-size:13px;margin-top:12px}
+#records button{font-size:13px;text-align:left}
+#certDialog{width:min(740px,96vw);max-height:92svh;overflow:auto}
+#certDialog p,.pq-award,.pq-rules{font-size:14px}
+#certDialog form{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+#certDialog form label{display:grid;flex:1;min-width:155px;margin:0}
+#certDialog button,#certDialog form button{width:auto;margin:0}
+#certDialog #certClose{float:right}
+#certDialog #certImage{width:100%;display:block;margin:12px auto}
+#certSave{display:inline-block;color:white;background:var(--primary);padding:10px 18px;border-radius:9px}
+#certStatus{color:var(--error)}
+.pq-award{margin:12px auto;display:grid;justify-items:center}
+.pq-award button{font-size:18px;font-weight:750}
+@media(max-width:720px){.compare-tools button{font-size:12px;min-height:38px}.compare-tools{margin-top:2px}}
+@media print{.pq-award,dialog[open]{display:none}}
+.controls td.previous{background:var(--subtle);outline:1.5px dashed var(--muted);outline-offset:-3px}
+.controls td[data-x=example]{cursor:default}
+#compare .before{display:inline-block;padding:4px 0;border-bottom:1.5px dashed var(--muted)}
+#compare .example{display:block;color:var(--gold);font-size:13px}
+@media(max-width:720px){
+.controls:has(#compare:not(:empty)) .readout{display:none}
+#labgraph{max-width:clamp(205px,32svh,320px)}
+}
 </style></head><body><main class="shell"><header><a class="brand" href="../../"><img alt="" src="../../assets/brand/v0.9/manaty-symbol.svg"><img alt="MANATY LAB" src="../../assets/brand/v0.9/manaty-wordmark.svg"></a><button id="home">PROPORTION QUEST</button><button id="prefs" aria-haspopup="dialog">設定 ▾</button></header>
-<dialog id="settings" aria-labelledby="prefsTitle"><h2 id="prefsTitle"></h2><label><span id="languageLabel"></span><select id="lang"><option value="0">日本語</option><option value="1">English</option><option value="2">简体中文</option></select></label><div class="row"><span id="appearanceLabel"></span><button id="appearance" aria-describedby="appearanceLabel"></button></div><div class="row"><span id="toneLabel"></span><button id="tone" aria-describedby="toneLabel">SIMPLE</button></div><form method="dialog"><button id="done" class="primary"></button></form></dialog>
-<nav class="tabs" id="tabs"></nav><div id="content"></div><footer id="footer"></footer><noscript>JavaScript is required.</noscript></main><script src="../../tools/manaty-engine/practice-session-v1.js"></script><script>(function app(M){
+<dialog id="settings" aria-labelledby="prefsTitle"><h2 id="prefsTitle"></h2><label><span id="languageLabel"></span><select id="lang"><option value="0">日本語</option><option value="1">English</option><option value="2">简体中文</option></select></label><div class="row"><span id="appearanceLabel"></span><button id="appearance" aria-describedby="appearanceLabel"></button></div><div class="row"><span id="toneLabel"></span><button id="tone" aria-describedby="toneLabel">SIMPLE</button></div><button id="history"></button><div hidden id="records"></div><form method="dialog"><button id="done" class="primary"></button></form></dialog>
+<nav class="tabs" id="tabs"></nav><div id="content"></div><footer id="footer"></footer><noscript>JavaScript is required.</noscript></main>
+<dialog id="certDialog" aria-labelledby="certHeading">
+<button id="certClose"></button><h2 id="certHeading"></h2>
+<p id="certDetails"></p><p id="certPrivacy"></p>
+<form id="certForm" autocomplete="off">
+<label><span id="certNameLabel"></span><input id="certName" autocomplete="off" spellcheck="false" required></label>
+<button class="primary" id="certMake"></button></form>
+<div role="status" id="certStatus"></div>
+<div hidden id="certOutput"><img id="certImage" alt=""><a id="certSave" download></a><p id="certTip"></p></div>
+</dialog>
+<script src="../../tools/manaty-engine/achievement-v1.js"></script>
+<script src="../../tools/manaty-engine/certificate-renderer-v1.js"></script>
+<script src="../../tools/manaty-engine/practice-session-v1.js"></script><script>(function app(M){
  const $=id=>document.getElementById(id),t=a=>a[lang],T=(ja,en,zh)=>t([ja,en,zh]),safe=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;"),neg=s=>String(s).replaceAll("-","−");
  let lang=0,dark=false,fun=false,mode="lab",stage=0,level=0,range=11,length=10,session=null,lab={kind:"p",a:2,x:2,y:3,sym:"x"}, q=null,chosen=null,locked=false,plots=[],stats={attempts:0,hits:0,combo:0,best:0,weak:{}},seen=new Set();
  try{const saved=JSON.parse(localStorage.getItem("manaty-proportion-v1")||"null");if(saved&&typeof saved==="object"){lang=[0,1,2].includes(saved.lang)?saved.lang:0;dark=saved.dark===true;fun=!!saved.fun;stats.best=Number(saved.best)||0}}catch{}
@@ -195,26 +236,27 @@ body:has(.scorebar) #home{font-size:13px}
  function shell(){
  document.documentElement.lang=["ja","en","zh-Hans"][lang];settings();$("lang").value=lang;$("tone").textContent=fun?"FUN":"SIMPLE";
  $("tabs").innerHTML=[["lab",T("実験","Lab","实验")],["guide",T("学習","Guide","学习")],["train",T("演習","Training","练习")],["challenge",T("チャレンジ","Challenge","挑战")]].map(([m,l])=>button(l,"mode:"+m,mode===m?"active":"")).join("");
- $("footer").textContent=T("登録不要・個人情報の送信なし・設定と最高コンボは端末内に保存","No account, no personal data transmission. Settings and best streak are saved on this device.","无需注册、不发送个人信息，设置与最高连对保存在本机。");
+ $("footer").textContent=T("登録不要・個人情報の送信なし・設定・最高コンボ・認定記録は端末内に保存","No account, no personal data transmission. Settings, best streak and certificates are saved on this device.","无需注册、不发送个人信息，设置、最高连对和证书记录保存在本机。");
  }
  function labView(){
+   stopTrace();
  let e=M.eq(lab.kind,M.R(lab.a)),p=[lab.x,lab.y],b=M.transform(p,lab.sym),isSym=lab.kind==="sym",isCoord=lab.kind==="coord",isGraph=!isSym&&!isCoord, xs=lab.kind==="p"?[-3,-2,-1,0,1,2,3]:[-3,-2,-1,1,2,3];
  $("content").innerHTML=`<div class="panel lab-head"><div><div class="kicker">DISCOVER / LAB</div><h2>${T("動かして、関係を見つけよう","Move it. Discover the relationship.","动手操作，发现关系")}</h2></div><div class="buttons">${[["coord",T("座標","Coordinates","坐标")],["sym",T("対称移動","Symmetry","对称")],["p",T("比例","Direct","正比例")],["i",T("反比例","Inverse","反比例")]].map(([k,l])=>button(l,"lab:"+k,k===lab.kind?"active":"")).join("")}</div></div><div class="split"><section class="panel plotbox">${graph("labgraph",isGraph?[e]:[],isSym?[{p,label:"A",color:"#176c74"},{p:b,label:"B"}]:isCoord?[{p,label:"A"}]:lab.kind==="i"&&lab.x===0?[]:Math.abs(M.val(M.f(e,lab.x)))<=6?[{p:[lab.x,M.val(M.f(e,lab.x))],label:"A"}]:[],false,isSym)}</section><section class="panel controls">${isGraph?`<div class="formula">${formula(e)}</div><label class="field">${T("比例定数 a","Constant a","比例系数 a")} <select id="coefficient">${[-6,-5,-4,-3,-2,-1,1,2,3,4,5,6].map(n=>`<option ${n===lab.a?"selected":""}>${n}</option>`).join("")}</select></label>${slider("labx","x",lab.x,-6,6)}${lab.kind==="i"&&lab.x===0?`<p class="notice">${T("x=0 のとき y は定義されない。","y is undefined at x=0.","x=0 时 y 无定义。")}</p>`:`<div class="readout">${math(`<mi>x</mi><mo>=</mo><mn>${neg(lab.x)}</mn><mo>,</mo><mi>y</mi><mo>=</mo>${frac(M.f(e,lab.x))}`)}</div>`}<div id="outside" role="status"></div>${table(xs,xs.map(x=>M.f(e,x)),true)}<p>${rich(t(M.guide[lab.kind==="p"?5:8]))}</p>`:`<div class="formula">A ${point(p)} ${isSym?` → B ${point(b)}`:""}</div>${slider("labx","x",lab.x,-6,6)}${slider("laby","y",lab.y,-6,6)}${isSym?`<div class="buttons">${[["x","x"],["y","y"],["o",T("原点","Origin","原点")]].map(([v,l])=>button(v==="o"?l:T(`${l}軸`,`${l}-axis`,`${l} 轴`),"sym:"+v,lab.sym===v?"active":"")).join("")}</div><p>${rich(t(M.guide[1]))}</p>`:`<p>${rich(t(M.guide[0]))}</p>`}`}</section></div>`;
- ["labx","laby"].forEach(id=>{let el=$(id);if(el){el.oninput=()=>{lab[id==="labx"?"x":"y"]=Number(el.value);el.parentElement.querySelector("b").textContent=neg(el.value);const oldPlot=$("labgraph");const p=[lab.x,lab.y],b=M.transform(p,lab.sym),e=M.eq(lab.kind,M.R(lab.a));let isG=lab.kind==="p"||lab.kind==="i", pts=lab.kind==="sym"?[{p,label:"A",color:"#176c74"},{p:b,label:"B"}]:lab.kind==="coord"?[{p,label:"A"}]:lab.kind==="i"&&lab.x===0?[]:Math.abs(M.val(M.f(e,lab.x)))<=6?[{p:[lab.x,M.val(M.f(e,lab.x))],label:"A"}]:[];syncLab();oldPlot.outerHTML=graph("labgraph",isG?[e]:[],pts,false,lab.kind==="sym");if(!isG){document.querySelector(".controls .formula").innerHTML=`A ${point(p)} ${lab.kind==="sym"?` → B ${point(b)}`:""}`}else{const read=document.querySelector(".controls .readout,.controls .notice");if(read){read.outerHTML=lab.kind==="i"&&lab.x===0?`<p class="notice">${T("x=0 のとき y は定義されない。","y is undefined at x=0.","x=0 时 y 无定义。")}</p>`:`<div class="readout">${math(`<mi>x</mi><mo>=</mo><mn>${neg(lab.x)}</mn><mo>,</mo><mi>y</mi><mo>=</mo>${frac(M.f(e,lab.x))}`)}</div>`}}}}});
+ ["labx","laby"].forEach(id=>{let el=$(id);if(el){el.oninput=()=>{const previous=lab.x;lab[id==="labx"?"x":"y"]=Number(el.value);el.parentElement.querySelector("b").textContent=neg(el.value);const oldPlot=$("labgraph");compareColumns(undefined,lab.x);const p=[lab.x,lab.y],b=M.transform(p,lab.sym),e=M.eq(lab.kind,M.R(lab.a));let isG=lab.kind==="p"||lab.kind==="i", pts=lab.kind==="sym"?[{p,label:"A",color:"#176c74"},{p:b,label:"B"}]:lab.kind==="coord"?[{p,label:"A"}]:lab.kind==="i"&&lab.x===0?[]:Math.abs(M.val(M.f(e,lab.x)))<=6?[{p:[lab.x,M.val(M.f(e,lab.x))],label:"A"}]:[];syncLab();oldPlot.outerHTML=graph("labgraph",isG?[e]:[],pts,false,lab.kind==="sym");if(isG)trace(previous,lab.x);if(!isG){document.querySelector(".controls .formula").innerHTML=`A ${point(p)} ${lab.kind==="sym"?` → B ${point(b)}`:""}`}else{const read=document.querySelector(".controls .readout,.controls .notice");if(read){read.outerHTML=lab.kind==="i"&&lab.x===0?`<p class="notice">${T("x=0 のとき y は定義されない。","y is undefined at x=0.","x=0 时 y 无定义。")}</p>`:`<div class="readout">${math(`<mi>x</mi><mo>=</mo><mn>${neg(lab.x)}</mn><mo>,</mo><mi>y</mi><mo>=</mo>${frac(M.f(e,lab.x))}`)}</div>`}}}}});
  if(isGraph){
-   syncLab();
+   comparisons();compareColumns(undefined,lab.x);syncLab();
    document.querySelector(".controls table").onclick=ev=>{
      const cell=ev.target.closest("td");
-     if(cell){$("labx").value=cell.dataset.x;$("labx").dispatchEvent(new Event("input"))}
+     if(cell&&cell.dataset.x!=="example"){$("labx").value=cell.dataset.x;$("labx").dispatchEvent(new Event("input"))}
    };
  }
  if($("coefficient"))$("coefficient").onchange=e=>{lab.a=Number(e.target.value);labView()};
  }
  function guideView(){let e=stage>=7&&stage<=9?M.eq("i",M.R(6)):M.eq("p",M.R(2));$("content").innerHTML=`<div class="split"><aside class="panel stage-list">${M.stages.map((a,i)=>button(`${String(i).padStart(2,"0")} · ${t(a)}`,"stage:"+i,stage===i?"active":"")).join("")}</aside><section class="panel"><div class="kicker">GUIDE / ${String(stage).padStart(2,"0")}</div><h2>${t(M.stages[stage])}</h2><p class="lead">${rich(t(M.guide[stage]))}</p>${stage===0?graph("guide",[],[{p:[2,3],label:"A"}]):stage===1?graph("guide",[],[{p:[2,3],label:"A"},{p:[2,-3],label:"B"}],false,true):stage>=4&&stage<=9?`<div class="guide-example"><div>${graph("guide",[e])}</div><div><div class="formula">${formula(e)}</div>${table([-2,-1,1,2],[-2,-1,1,2].map(x=>M.f(e,x)))}</div></div>`:""}<div class="buttons">${button(T("このステージを練習","Practise this stage","练习本关"),"practice","primary")}${stage<11?button(T("次の学習","Next topic","下一节"),"stage:"+(stage+1)):""}</div></section></div>`}
- function setup(){session=null;$("content").innerHTML=`<div class="panel"><div class="kicker">${mode==="challenge"?"CHALLENGE / MIX":"TRAINING / STAGE"}</div><h2>${mode==="challenge"?T("ランダム総合演習","Mixed challenge","随机综合挑战"):T("ステージ別演習","Stage practice","分关练习")}</h2><div class="setup"><label class="field">${mode==="challenge"?T("出題範囲：Stage 0 から","Include stages 0 through","范围：第 0 关至"):T("ステージ","Stage","关卡")}<select id="stage-select">${M.stages.map((a,i)=>`<option value="${i}" ${i===(mode==="challenge"?range:stage)?"selected":""}>${i} · ${t(a)}</option>`).join("")}</select></label><label class="field">${T("難易度","Difficulty","难度")}<select id="level-select">${["BASIC","STANDARD","HIGH LEVEL"].map((x,i)=>`<option value="${i}" ${i===level?"selected":""}>${x}</option>`).join("")}</select></label><label class="field">${T("問題数","Questions","题数")}<select id="length-select">${[5,10,20].map(n=>`<option ${n===length?"selected":""}>${n}</option>`).join("")}</select></label></div><p>${T("最初の解答のみ採点。正答率と連続正解を記録します。時間制限はありません。","Only the first submitted answer counts. Track accuracy and streaks. No time limit.","仅首次提交计分，记录正确率和连续答对数，不限时。")}</p>${button(T("スタート","Start","开始"),"start","primary")}</div>`}
+ function setup(){session=null;$("content").innerHTML=`<div class="panel"><div class="kicker">${mode==="challenge"?"CHALLENGE / MIX":"TRAINING / STAGE"}</div><h2>${mode==="challenge"?T("ランダム総合演習","Mixed challenge","随机综合挑战"):T("ステージ別演習","Stage practice","分关练习")}</h2><div class="setup"><label class="field">${mode==="challenge"?T("出題範囲：Stage 0 から","Include stages 0 through","范围：第 0 关至"):T("ステージ","Stage","关卡")}<select id="stage-select">${M.stages.map((a,i)=>`<option value="${i}" ${i===(mode==="challenge"?range:stage)?"selected":""}>${i} · ${t(a)}</option>`).join("")}</select></label><label class="field">${T("難易度","Difficulty","难度")}<select id="level-select">${["BASIC","STANDARD","HIGH LEVEL"].map((x,i)=>`<option value="${i}" ${i===level?"selected":""}>${x}</option>`).join("")}</select></label><label class="field">${T("問題数","Questions","题数")}<select id="length-select">${[5,10,20].map(n=>`<option ${n===length?"selected":""}>${n}</option>`).join("")}</select></label></div><p>${T("最初の解答のみ採点。正答率と連続正解を記録します。時間制限はありません。","Only the first submitted answer counts. Track accuracy and streaks. No time limit.","仅首次提交计分，记录正确率和连续答对数，不限时。")}</p>${button(T("スタート","Start","开始"),"start","primary")}</div>`;$("content").querySelector(".panel").insertAdjacentHTML("beforeend",'<p class="pq-rules">'+rulesText()+'</p>')}
  let practice=null,questionSeq=0,legacySubmitted=false;
  const percent=rate=>rate===null?'—':Math.round(rate*100)+'%';
- function next(){let s=session.pool&&session.pool.length?M.pick(session.pool):mode==="challenge"?M.rand(0,range):stage;if(session.pool&&session.pool.length===0)s=stage;for(let i=0;i<30;i++){q=M.make(s,level);let sig=JSON.stringify({...q,choices:q.choices?.slice().sort((a,b)=>a.id.localeCompare(b.id))});if(!seen.has(sig)){seen.add(sig);break}}locked=false;plots=[];chosen=null;legacySubmitted=false;practice?.begin(String(++questionSeq),q.s);trackTime();quiz()}
+ function next(){let s=session.pool&&session.pool.length?M.pick(session.pool):mode==="challenge"?M.rand(0,range):stage;if(session.pool&&session.pool.length===0)s=stage;for(let i=0;i<30;i++){q=M.make(s,level);let sig=JSON.stringify({...q,choices:q.choices?.slice().sort((a,b)=>a.id.localeCompare(b.id))});if(!seen.has(sig)){seen.add(sig);break}}locked=false;plots=[];chosen=null;legacySubmitted=false;session.evidence.begin(String(++questionSeq),q.s);trackTime();quiz()}
  const answerText=()=>q.kind==="number"?num(q.answer):q.kind==="coord"?point(q.answer):q.kind==="plot"?q.answer.map(point).join("　"):q.choices.find(c=>c.id===q.answer).e?formula(q.choices.find(c=>c.id===q.answer).e):safe(t(q.choices.find(c=>c.id===q.answer).t));
  function quiz(){
   let visual=q.kind==="plot"||q.graph||q.points, gs=q.graph?[q.graph,...(q.graph2?[q.graph2]:[])]:[],shown=(q.points||[]).concat(plots.map(p=>({p,label:"",color:"#087f72"})));
@@ -245,7 +287,7 @@ body:has(.scorebar) #home{font-size:13px}
  function read(id){let e=$(id);return !e||e.value.trim()===""?NaN:Number(e.value)}
  function submit(){if(locked)return;let a;if(q.kind==="choice"){if(chosen===null)return bad();a=chosen}else if(q.kind==="number"){a=[read("n"),read("d")];if(!a.every(Number.isSafeInteger)||a[1]===0)return bad()}else if(q.kind==="coord"){a=[read("ax"),read("ay")];if(!a.every(Number.isSafeInteger))return bad()}else{a=plots.slice();if(a.length!==q.answer.length)return bad()}
   let hit=M.score(q,a);
-  practice?.answer(String(questionSeq),hit);
+  session.evidence.answer(String(questionSeq),hit);
   if(practice&&!hit){
    if(!legacySubmitted)recordFirst(false);
    $("practiceCombo").textContent=practice.snapshot().combo;
@@ -254,16 +296,16 @@ body:has(.scorebar) #home{font-size:13px}
   }
   completeQuestion(hit);
  }
- function completeQuestion(hit){locked=true;trackTime();session.last=hit;if(!legacySubmitted)recordFirst(hit);quiz()}
+ function completeQuestion(hit){locked=true;trackTime();session.last=hit;if(!legacySubmitted)recordFirst(hit);finishSet();quiz()}
  function recordFirst(hit){legacySubmitted=true;stats.attempts++;if(hit){stats.hits++;stats.combo++;stats.best=Math.max(stats.best,stats.combo)}else{stats.combo=0;stats.weak[q.s]=(stats.weak[q.s]||0)+1}save();
  }
  function bad(){$("notice").dataset.state="bad";$("notice").textContent=T("解答を入力・選択してください。分母は0にできません。","Enter or select a complete answer. The denominator cannot be zero.","请输入或选择完整答案，分母不能为0。")}
- function start(pool=null){practice?.end();practice=mode==="train"?ManatyPracticeV1.createSession():null;clock=practice?ManatyPracticeV1.createVisibleTimer(()=>performance.now(),practice.addVisibleTime,false):null;questionSeq=0;stats={attempts:0,hits:0,combo:0,best:stats.best,weak:{}};session={length,pool};seen=new Set();next()}
- function result(){const summary=practice?.end();let acc=Math.round(stats.hits/stats.attempts*100),weak=Object.keys(stats.weak).map(Number);$("content").innerHTML=`<section class="panel result"><div class="kicker">MISSION REPORT</div><h2>${fun?T("クエスト完了！","Quest complete!","任务完成！"):T("演習結果","Practice results","练习结果")}</h2>${summary?`<p id="practiceSummary">${T("最終正答率","Final accuracy","最终正确率")} ${percent(summary.rate)} · ${T("自力正答率","Independent accuracy","独立正确率")} ${percent(summary.selfRate)} · COMBO ${summary.bestCombo} · ${T("解答時間","Answer time","答题时间")} ${(summary.elapsedMs/1000).toFixed(1)} ${T("秒","s","秒")}</p><p>${T("自力／ヒント／再挑戦／解答閲覧","Independent / Assisted / Retry / Revealed","独立／提示／重试／查看答案")} ${[summary.selfCorrect,summary.hintCorrect,summary.retryCorrect,summary.answersViewed].join(" / ")}</p>`:""}<div class="bigstats"><div><b>${acc}%</b><span>${summary?T("認定用の初回正答率","Certificate first-pass accuracy","证书首次正确率"):T("正答率","Accuracy","正确率")}</span></div><div><b>${stats.hits}/${stats.attempts}</b><span>${T("正解数","Correct","答对")}</span></div><div><b>${stats.best}</b><span>${T("端末最高コンボ","Device best streak","设备最高连对")}</span></div></div><p>${weak.length?T("復習する単元：","Review: ","复习：")+weak.map(i=>t(M.stages[i])).join(" / "):T("全問正解！","All correct!","全部正确！")}</p><div class="buttons">${button(T("もう一度","Try again","再试一次"),"exit","primary")}${weak.length?button(T("弱点復習","Review missed topics","错题主题复习"),"review"):""}${acc>=90?button(T("認定証を印刷","Print certificate","打印证书"),"print"):""}</div></section>`}
- function render(){shell();if(mode==="lab")labView();else if(mode==="guide")guideView();else if(session)quiz();else setup()}
- document.addEventListener("click",ev=>{let b=ev.target.closest("button[data-action]");if(!b||b.disabled)return;let [a,v]=b.dataset.action.split(":");if(a==="mode"){if(!confirmExit())return;clock=null;practice?.end();practice=null;mode=v;session=null;render()}else if(a==="lab"){lab.kind=v;labView()}else if(a==="sym"){lab.sym=v;labView()}else if(a==="stage"){stage=Number(v);guideView()}else if(a==="practice"){mode="train";session=null;render()}else if(a==="start"){if(mode==="challenge")range=Number($("stage-select").value);else stage=Number($("stage-select").value);level=Number($("level-select").value);length=Number($("length-select").value);start()}else if(a==="choose"){if(locked)return;chosen=q.choices[Number(v)].id;document.querySelectorAll(".option").forEach((el,i)=>{el.classList.toggle("selected",i===Number(v));el.setAttribute("aria-pressed",i===Number(v))})}else if(a==="add")addPlot(read("px"),read("py"));else if(a==="clear"){if(!locked){plots=[];quiz()}}else if(a==="submit")submit();else if(a==="hint"&&practice&&!locked){
+ function start(pool=null){practice?.end();practice=mode==="train"?ManatyPracticeV1.createSession():null;questionSeq=0;stats={attempts:0,hits:0,combo:0,best:stats.best,weak:{}};session={length,pool};beginSet(pool);seen=new Set();next()}
+ function result(){session.clock.setRunning(false);const summary=practice?.end();let acc=Math.round(stats.hits/stats.attempts*100),weak=Object.keys(stats.weak).map(Number);$("content").innerHTML=`<section class="panel result"><div class="kicker">MISSION REPORT</div><h2>${fun?T("クエスト完了！","Quest complete!","任务完成！"):T("演習結果","Practice results","练习结果")}</h2>${summary?`<p id="practiceSummary">${T("最終正答率","Final accuracy","最终正确率")} ${percent(summary.rate)} · ${T("自力正答率","Independent accuracy","独立正确率")} ${percent(summary.selfRate)} · COMBO ${summary.bestCombo} · ${T("解答時間","Answer time","答题时间")} ${(summary.elapsedMs/1000).toFixed(1)} ${T("秒","s","秒")}</p><p>${T("自力／ヒント／再挑戦／解答閲覧","Independent / Assisted / Retry / Revealed","独立／提示／重试／查看答案")} ${[summary.selfCorrect,summary.hintCorrect,summary.retryCorrect,summary.answersViewed].join(" / ")}</p>`:""}<div class="bigstats"><div><b>${acc}%</b><span>${summary?T("認定用の初回正答率","Certificate first-pass accuracy","证书首次正确率"):T("正答率","Accuracy","正确率")}</span></div><div><b>${stats.hits}/${stats.attempts}</b><span>${T("正解数","Correct","答对")}</span></div><div><b>${stats.best}</b><span>${T("端末最高コンボ","Device best streak","设备最高连对")}</span></div></div><p>${weak.length?T("復習する単元：","Review: ","复习：")+weak.map(i=>t(M.stages[i])).join(" / "):T("全問正解！","All correct!","全部正确！")}</p><div class="buttons">${button(T("同じ範囲でもう一度","Retry this set","同范围重试"),"repeat","primary")}${button(T("範囲を選ぶ","Choose topics","选择范围"),"exit")}${weak.length?button(T("弱点復習","Review missed topics","错题主题复习"),"review"):""}${acc>=90?button(T("認定証を印刷","Print certificate","打印证书"),"print"):""}</div></section>`;mountAward()}
+ function render(){stopTrace();shell();if(mode==="lab")labView();else if(mode==="guide")guideView();else if(session)quiz();else setup()}
+ document.addEventListener("click",ev=>{let b=ev.target.closest("button[data-action]");if(!b||b.disabled)return;let [a,v]=b.dataset.action.split(":");if(a==="mode"){if(!confirmExit())return;practice?.end();practice=null;mode=v;session=null;render()}else if(a==="lab"){lab.kind=v;labView()}else if(a==="sym"){lab.sym=v;labView()}else if(a==="stage"){stage=Number(v);guideView()}else if(a==="practice"){mode="train";session=null;render()}else if(a==="start"){if(mode==="challenge")range=Number($("stage-select").value);else stage=Number($("stage-select").value);level=Number($("level-select").value);length=Number($("length-select").value);start()}else if(a==="choose"){if(locked)return;chosen=q.choices[Number(v)].id;document.querySelectorAll(".option").forEach((el,i)=>{el.classList.toggle("selected",i===Number(v));el.setAttribute("aria-pressed",i===Number(v))})}else if(a==="add")addPlot(read("px"),read("py"));else if(a==="clear"){if(!locked){plots=[];quiz()}}else if(a==="submit")submit();else if(a==="hint"&&practice&&!locked){
  practice.hint(String(questionSeq));showHint();
- }else if(a==="reveal"&&practice&&!locked){practice.reveal(String(questionSeq));completeQuestion(false)}else if(a==="next"){if(!locked)return;stats.attempts>=session.length?result():next()}else if(a==="review")start(Object.keys(stats.weak).map(Number));else if(a==="exit"){clock=null;practice?.end();practice=null;session=null;setup()}else if(a==="print")window.print()});
+ }else if(a==="reveal"&&practice&&!locked){practice.reveal(String(questionSeq));completeQuestion(false)}else if(a==="next"){if(!locked)return;stats.attempts>=session.length?result():next()}else if(a==="repeat")start(session.pool);else if(a==="review")start(Object.keys(stats.weak).map(Number));else if(a==="exit"){practice?.end();practice=null;session=null;setup()}else if(a==="print")window.print()});
  function retry(){$("notice").dataset.state="wrong";$("notice").textContent=T("条件を確かめ、もう一度解答しましょう。","Check the conditions and try again.","请检查条件后重试。");}
  function showHint(){$("notice").dataset.state="hint";$("notice").textContent=q.s<3?T("横が x、縦が y です。問題文の条件を一つずつ確認しましょう。","Read x horizontally and y vertically. Check the given conditions one at a time.","横向读 x，纵向读 y。逐条检查题目条件。"):T("対応する x と y を選び、比例なら y÷x、反比例なら x×y が一定か確認しましょう。x≠0 の組を使います。","Choose a corresponding x and y. Compare y ÷ x for direct proportion, or x × y for inverse proportion, using a pair with x ≠ 0.","选取一组 x ≠ 0 的对应值。正比例检查 y÷x，反比例检查 x×y。");}
   // Resolve point names against actual glyphs after fonts and SVG are ready.
@@ -299,11 +341,16 @@ body:has(.scorebar) #home{font-size:13px}
  let frame;
  new MutationObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fitGraphs)}).observe($("content"),{childList:true,subtree:true});
  document.fonts?.addEventListener("loadingdone",fitGraphs);
- let clock;
- function trackTime(){clock?.setRunning(!document.hidden&&!$("settings").open&&!locked)}
+ 
+ function trackTime(){
+   session?.clock?.setRunning(!session.finished&&!document.hidden&&!$("settings").open);
+ }
+
  document.addEventListener("visibilitychange",trackTime);
  $("settings").addEventListener("close",trackTime);
  function settings(){
+   $("history").textContent=certTitle()+T("の記録"," history","记录");
+   $("records").hidden=true;
    document.documentElement.dataset.dark=dark;
    document.documentElement.dataset.fun=fun;
    document.querySelector('.brand img').src="../../assets/brand/v0.9/manaty-symbol"+(dark?"-dark":"")+".svg";
@@ -333,7 +380,7 @@ body:has(.scorebar) #home{font-size:13px}
  function confirmExit(){
    return !$("content").querySelector(".scorebar")||confirm(T("演習を終了しますか？ 途中の解答は保存されません。","Leave practice? Your current answers will be lost.","退出练习吗？当前答案不会保存。"));
  }
- $("home").onclick=()=>{if(confirmExit()){clock=null;practice?.end();practice=null;session=null;mode="lab";render()}};
+ $("home").onclick=()=>{if(confirmExit()){practice?.end();practice=null;session=null;mode="lab";render()}};
  document.querySelector(".brand").onclick=e=>{if(!confirmExit())e.preventDefault()};
  $("prefs").onclick=()=>{$("settings").showModal();trackTime()};
  $("appearance").onclick=()=>{dark=!dark;save();settings()};
@@ -352,6 +399,278 @@ body:has(.scorebar) #home{font-size:13px}
    }
  };
 
+ // The established first-attempt threshold applies to the full selected set.
+ const lightSymbol=document.querySelector(".brand img").src;
+ const awards=ManatyAchievementV1, painter=ManatyCertificateRendererV1;
+ const recordKey="manaty-proportion-v1.certificates.v1";
+ let volatile=null, revision=0;
+ const archive=awards.createRecordStore({key:recordKey,storage:{
+   getItem(k){if(volatile!==null)return volatile;try{return localStorage.getItem(k)}catch{return null}},
+   setItem(k,v){try{localStorage.setItem(k,v);volatile=null}catch{volatile=v}},
+   removeItem(k){localStorage.removeItem(k);volatile=null}
+ }});
+ const certTitle=()=>T("認定証","Certificate of Achievement","成就证书");
+ const tierLabel=r=>r.tier==="GOLD"?T("★ 金","★ Gold","★ 金奖"):T("◆ 銀","◆ Silver","◆ 银奖");
+ const rulesText=()=>T("初回正答率90％以上で銀、全問をヒントなしで初回正解すると金です。","Silver for at least 90% correct on first attempts. Gold for every answer correct on the first try without hints.","首次正确率达到90%获银奖。全部首次答对且未用提示获金奖。");
+ const hitCount=s=>s.selfCorrect+s.hintCorrect;
+ const scopeName=r=>[r.mode==="review"?T("弱点復習","Review","错题复习"):r.mode==="challenge"?T("総合","Mixed","综合"):T("単元","Topic","单元"),
+   ["BASIC","STANDARD","HIGH LEVEL"][Number(r.challengeId.slice(-1))],
+   r.scores.problems+T("問"," questions","题")].join("  ·  ");
+ const stageText=id=>id+" "+t(M.stages[Number(id)]);
+ function certOptions(r){
+   const s=r.scores;
+   return {
+     symbol:lightSymbol,
+     wordmark:document.querySelector(".brand img:last-child").src,
+     lang:["ja","en","zh"][lang],appTitle:"PROPORTION QUEST",
+     labels:{title:certTitle(),GOLD:T("金","Gold","金奖"),SILVER:T("銀","Silver","银奖"),
+       note:T("条件版 ","Rule ","条件版本 ")+r.ruleVersion+"   ·   "+T("再発行しても番号と照合コードは変わりません。","Reissues retain the same number and code.","补发时编号与核对码保持不变。")},
+     scope:()=>scopeName(r),
+     condition:()=>r.tier==="GOLD"?T("全問をヒントなしで初回正解","All correct on the first attempt without hints","全部首次答对且未用提示"):T("初回正答率90％以上","At least 90% correct on first attempts","首次正确率达到90%以上"),
+     results:()=>T("初回正解","First try","首次答对")+" "+hitCount(s)+"/"+s.problems+"   ·   "+T("自力正解","Independent","独立答对")+" "+s.selfCorrect+"   ·   "+T("ヒント利用","Hints","提示")+" "+s.hintsUsed+"   ·   "+T("解答閲覧","Revealed","查看答案")+" "+s.answersViewed,
+     scopeDetails:()=>[{label:T("選択範囲","Selected topics","选择范围"),entries:r.stages.map(stageText)},
+       {label:T("出題ステージ","Stages tested","实际出题关卡"),entries:r.presentedStages.map(id=>"S"+id)}],
+     scopeNote:T("今回の出題に対する達成を認定します。","This certificate recognizes the questions completed in this set.","本证书仅认证本组实际完成的题目。")
+   };
+ }
+ const stageId=id=>/^(?:[0-9]|1[01])$/.test(id);
+ function validPQ(r){
+   return r?.appId==="proportion-quest"&&r.ruleVersion==="PQ-1"&&/^level-[012]$/.test(r.challengeId)
+     &&["review","train","challenge"].includes(r.mode)&&r.stages.length<=12&&r.stages.every(stageId)
+     &&r.presentedStages?.length&&[5,10,20].includes(r.scores.problems)&&!r.scores.unfinished
+     &&hitCount(r.scores)*10>=9*r.scores.problems&&((r.tier==="GOLD")===(r.scores.selfCorrect===r.scores.problems));
+ }
+ function beginSet(pool){
+   const stages=pool|| (mode==="challenge"?Array.from({length:range+1},(_,i)=>i):[stage]);
+   session.scope={appId:"proportion-quest",appVersion:"1.1",challengeId:"level-"+level,
+     mode:pool?"review":mode,stages:stages.map(String)};
+   session.evidence=practice||ManatyPracticeV1.createSession();
+   session.clock=ManatyPracticeV1.createVisibleTimer(()=>performance.now(),session.evidence.addVisibleTime,false);
+ }
+ function finishSet(){
+   if(stats.attempts!==session.length||session.finished)return;
+   session.finished=true;
+   session.clock.setRunning(false);
+   const s=session.evidence.snapshot();
+   if(s.problems!==session.length||s.unfinished||hitCount(s)*10<9*s.problems)return;
+   const config={enabled:true,version:"PQ-1",GOLD:{minProblems:session.length,minSelfRate:1,maxHints:0},SILVER:{minProblems:session.length,minFinalRate:.9}};
+   const context={...session.scope,presentedStages:[...new Set(s.questions.map(q=>String(q.stage)))]};
+   session.award= (async()=>archive.capture({...context,sessionId:crypto.randomUUID()},config,s))().catch(()=>null);
+ }
+ function mountAward(){
+   const el=document.createElement("div");
+   el.className="pq-award";
+   document.querySelector(".result .buttons").before(el);
+   if(!session.award){el.textContent=rulesText();return}
+   const token=revision;
+   session.award.then(record=>{
+     if(!el.isConnected||token!==revision)return;
+     if(!validPQ(record)){el.textContent=T("認定記録を作成できません。結果を印刷できます。","Record unavailable. You can print the results.","无法建立记录，可打印结果。");return}
+     const b=document.createElement("button");
+     b.className="primary";b.id="openCert";
+     b.textContent=tierLabel(record)+"　"+certTitle()+" · PNG";
+     b.onclick=()=>openCert(record);
+     el.append(b);
+     if(volatile!==null)el.append(T(" この画面を閉じる前に保存してください。"," Save before leaving this page."," 请在离开前保存。"));
+   });
+ }
+ let previewUrl,request=0;
+ function clearImage(){
+   request++;
+   if(previewUrl)URL.revokeObjectURL(previewUrl);
+   previewUrl=null;
+   $("certImage").removeAttribute("src");$("certSave").removeAttribute("href");
+   $("certOutput").hidden=true;$("certStatus").textContent="";
+ }
+ const dialog=$("certDialog");
+ dialog.addEventListener("close",()=>{clearImage();$("certName").value=""});
+ function openCert(record){
+   clearImage();
+   $("certName").value="";
+   $("certHeading").textContent=certTitle()+"　"+tierLabel(record);
+   $("certDetails").textContent=scopeName(record)+" · "+awards.formatJst(record.achievedAt);
+   $("certNameLabel").textContent=T("認定証に入れる名前","Name on certificate","证书姓名");
+   $("certPrivacy").textContent=T("名前は画像だけに使用し、記録や外部送信はしません。","Your name is used only in the image. It is never stored or sent.","姓名仅用于图片，不保存、不发送。");
+   $("certMake").textContent=T("プレビュー","Preview","预览");
+   $("certClose").textContent=T("閉じる","Close","关闭");
+   $("certSave").textContent=T("PNGで保存","Save PNG","保存 PNG");
+   $("certTip").textContent=T("スマホでは画像を長押しして保存できます。","On mobile, touch and hold the image to save.","手机上可长按图片保存。");
+   $("certImage").alt=certTitle();
+   $("certName").oninput=clearImage;
+   $("certForm").onsubmit=async ev=>{
+     ev.preventDefault();clearImage();
+     const id=request;
+     $("certStatus").textContent=T("作成中…","Preparing…","生成中…");
+     try{
+       const canvas=await painter.render(record,$("certName").value,certOptions(record));
+       graphEmblems(canvas);
+       const blob=await painter.png(canvas);
+       if(id!==request||!dialog.open)return;
+       previewUrl=URL.createObjectURL(blob);
+       $("certImage").src=previewUrl;$("certSave").href=previewUrl;
+       $("certSave").download="PROPORTION-QUEST-"+certTitle()+"-"+record.tier+"-"+record.number+".png";
+       $("certOutput").hidden=false;$("certStatus").textContent="";$("certName").blur();
+     }catch{if(id===request)$("certStatus").textContent=T("名前を1〜64文字で確認し、もう一度お試しください。","Check the name (1–64 characters) and try again.","请检查姓名（1至64个字符）后重试。")}
+   };
+   dialog.showModal();
+ }
+ $("certClose").onclick=()=>dialog.close();
+ $("history").onclick=async()=>{
+   const list=$("records");list.hidden=!list.hidden;
+   if(list.hidden)return;
+   list.replaceChildren();
+   const rows=(await archive.list()).filter(validPQ);
+   if(!rows.length){list.textContent=T("記録はありません。","No records yet.","暂无记录。");return}
+   list.append(T("端末内に最新20件まで保存。選ぶと再発行できます。","Up to 20 records on this device. Select to reissue.","本机保留最近20条记录，点击补发。"));
+   for(const row of rows){
+     const b=document.createElement("button");
+     b.textContent=tierLabel(row)+" · "+scopeName(row)+" · "+awards.formatJst(row.achievedAt)+" · "+row.number.slice(0,8);
+     b.onclick=()=>openCert(row);list.append(b);
+   }
+   const clear=document.createElement("button");
+   clear.textContent=T("認定記録をすべて消す","Clear certificate records","清空证书记录");
+   clear.onclick=()=>{
+     if(!confirm(T("この端末の認定記録をすべて消しますか？","Delete all certificate records on this device?","清空本机证书记录？")))return;
+     try{archive.clear();revision++;if(session)session.award=null;$("openCert")?.remove();list.replaceChildren();list.hidden=true}
+     catch{list.textContent=T("削除できませんでした。","Unable to clear.","无法清空。")}
+   };
+   list.append(clear);
+ };
+ // Add two small mathematical motifs in the free space beside the common heading.
+ function graphEmblems(canvas){
+   const ctx=canvas.getContext("2d");
+   for(const [x,inverse] of [[165,false],[1035,true]]){
+     ctx.save();ctx.setTransform(2,0,0,2,x*2,194*2);
+     const stroke=(points,color,width)=>{
+       ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+       points.forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.stroke();
+     };
+     for(let n=-60;n<=60;n+=20){
+       stroke([[n,-60],[n,60]],n?"#d8e3df":"#7b969a",n?1:1.6);
+       stroke([[-60,n],[60,n]],n?"#d8e3df":"#7b969a",n?1:1.6);
+     }
+     if(inverse){
+       for(const sign of [-1,1])stroke(Array.from({length:61},(_,i)=>{
+         const v=sign*(15+i*.75);return [v,-900/v];
+       }),"#176c74",3.5);
+     }else stroke([[-60,45],[60,-45]],"#176c74",3.5);
+     for(const sign of [-1,1]){
+       ctx.fillStyle="#a25e1b";ctx.beginPath();ctx.arc(sign*(inverse?30:40),-30*sign,5,0,2*Math.PI);ctx.fill();
+     }
+     ctx.restore();
+   }
+ }
+ // The orange point is the destination. The ring traces y=f(x), never a chord.
+ let motionFrame=0;
+ function stopTrace(){
+   cancelAnimationFrame(motionFrame);
+   $("pqTrace")?.remove();
+   if($("compare"))$("compare").replaceChildren();
+   document.querySelectorAll(".previous").forEach(cell=>cell.classList.remove("previous"));
+ }
+ function trace(from,to,factor=0,example=false){
+   stopTrace();
+   const svg=$("labgraph"), note=$("compare");
+   if(!svg||!note||from===to)return;
+   const inverse=lab.kind==="i",a=lab.a;
+   const y=x=>inverse?a/x:a*x;
+   if(inverse&&from*to<=0){
+     if(to!==0&&from!==0)note.textContent=T("原点を通らず、別の枝に移ります。","The branches do not meet at the origin.","两支曲线不经过原点。");
+     return;
+   }
+   if(Math.max(Math.abs(y(from)),Math.abs(y(to)))>6)return;
+   compareColumns(from,to,factor);syncLab();
+   const svgEl=(tag,attrs,parent)=>{
+     const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+     Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,value));
+     parent.append(el);return el;
+   };
+   const g=svgEl("g",{id:"pqTrace","pointer-events":"none","aria-hidden":true},svg);
+   const pos=x=>[180+24*x,180-24*y(x)];
+   const [cx,cy]=pos(from);
+   svgEl("circle",{cx,cy,r:8,fill:"none",stroke:"var(--muted)","stroke-width":2.4,"stroke-dasharray":"4 3"},g);
+   const trail=svgEl("path",{stroke:"var(--gold)","stroke-width":3,fill:"none","stroke-dasharray":"5 4"},g);
+   const ring=svgEl("circle",{r:9,fill:"none",stroke:"var(--green)","stroke-width":3},g);
+   const ratio=x=>Number.isInteger(x)?M.R(x):M.rat(Math.sign(x),factor);
+   const pair=x=>{
+     const [n,d]=ratio(x);
+     return math("<mo>(</mo>"+frac([n,d])+"<mo>,</mo>"+frac(inverse?M.rat(a*d,n):M.rat(a*n,d))+"<mo>)</mo>");
+   };
+   note.innerHTML='<span class="before">'+T("変更前","Before","变化前")+" "+pair(from)+'</span> → '+pair(to);
+   if(example)note.insertAdjacentHTML("afterbegin",'<span class="example">'+T("表示範囲に収まる例","Example within the grid","图示范围内的例子")+'</span>');
+   if(factor){
+     note.insertAdjacentHTML("beforeend","<strong>"+math("<mi>x</mi><mo>×</mo><mn>"+factor+"</mn>")+
+       "　→　"+math("<mi>y</mi><mo>"+(inverse?"÷":"×")+"</mo><mn>"+factor+"</mn>")+"</strong>");
+   }
+   const points=Array.from({length:81},(_,i)=>pos(from+(to-from)*i/80));
+   const duration=factor?1250:520;
+   const begin=performance.now();
+   function paint(now){
+     if(!g.isConnected)return;
+     const u=Math.min(1,Math.max(0,(now-begin)/duration));
+     const i=Math.round(80*u*u*(3-2*u));
+     trail.setAttribute("d","M"+points.slice(0,i+1).join(" L"));
+     ring.setAttribute("cx",points[i][0]);ring.setAttribute("cy",points[i][1]);
+     if(u<1)motionFrame=requestAnimationFrame(paint);else ring.remove();
+   }
+   paint(matchMedia("(prefers-reduced-motion: reduce)").matches?begin+duration:begin);
+ }
+ function comparisons(){
+   const controls=document.createElement("div");controls.className="compare-tools";
+   for(const factor of [2,3]){
+     const b=document.createElement("button");b.dataset.factor=factor;
+     b.textContent=T("x を"+factor+"倍","Multiply x by "+factor,"x 变为"+factor+"倍");
+     b.onclick=()=>{
+       const sign=lab.x<0?-1:1;
+       const fits=x=>x!==0&&Math.abs(x)<=6&&Math.abs(lab.kind==="i"?lab.a/x:lab.a*x)<=6;
+       const start=fits(lab.x)&&fits(lab.x*factor)?lab.x:fits(sign*factor)?sign:sign/factor;
+       const end=Math.round(start*factor),example=start!==lab.x;
+       $("labx").value=end;$("labx").dispatchEvent(new Event("input"));
+       trace(start,end,factor,example);
+     };
+     controls.append(b);
+   }
+   const clear=document.createElement("button");
+   clear.textContent=T("比較を消す","Clear comparison","清除对比");
+   clear.onclick=()=>{stopTrace();compareColumns(undefined,lab.x);syncLab()};controls.append(clear);
+   const note=document.createElement("div");note.id="compare";note.setAttribute("aria-live","polite");
+   document.querySelector(".controls .table-wrap").after(controls,note);
+ }
+ function compareColumns(from,to,factor){
+   const grid=document.querySelector(".controls table");
+   if(!grid)return;
+   const xs=lab.kind==="i"?[-3,-2,-1,1,2,3]:[-3,-2,-1,0,1,2,3];
+   for(const v of [to,from]){
+     if(v===undefined||xs.includes(v)||(lab.kind==="i"&&!v))continue;
+     const remove=xs.filter(x=>x!==to&&x!==from&&x!==0).sort((a,b)=>Math.abs(b-to)-Math.abs(a-to))[0];
+     xs.splice(xs.indexOf(remove),1,v);xs.sort((a,b)=>a-b);
+   }
+   const key=xs.join(",");
+   if(grid.dataset.columns!==key){
+     grid.dataset.columns=key;
+     const e=M.eq(lab.kind,M.R(lab.a));
+     xs.forEach((x,i)=>{
+       const top=grid.rows[0].cells[i+1],bottom=grid.rows[1].cells[i+1];
+       const b=top.querySelector("button");
+       if(!Number.isInteger(x)){
+         const n=Math.sign(x);
+         top.innerHTML=num(M.rat(n,factor));
+         bottom.innerHTML=num(M.rat(lab.a*n,factor));
+         top.dataset.x=bottom.dataset.x="example";
+       }else{
+         if(!b||Number(top.dataset.x)!==x){
+           top.innerHTML='<button aria-label="x = '+neg(x)+'">'+num(M.R(x))+'</button>';
+           bottom.innerHTML=num(M.f(e,x));
+         }
+         top.dataset.x=bottom.dataset.x=x;
+       }
+     });
+   }
+   for(const td of grid.querySelectorAll("td")){
+     const old=td.dataset.x==="example"||Number(td.dataset.x)===from;
+     td.classList.toggle("previous",old);
+   }
+ }
  render();
 })((function mathCore(){
  const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[rand(0,a.length-1)], nz=(a,b)=>{let v;do{v=rand(a,b)}while(!v);return v},gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),rat=(n,d=1)=>{if(!d)throw Error("zero denominator");if(d<0){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]}, val=r=>r[0]/r[1], fmt=r=>r[1]===1?String(r[0]):r.join("/"), R=(v)=>rat(v), trip=(ja,en,zh)=>[ja,en,zh],coord=p=>`(${p[0]}, ${p[1]})`, eq=(k,a)=>({k,a}), same=(a,b)=>JSON.stringify(a)===JSON.stringify(b), shuffle=a=>{let b=a.slice();for(let i=b.length-1;i>0;i--){let j=rand(0,i);[b[i],b[j]]=[b[j],b[i]]}return b};
