@@ -278,5 +278,15 @@
     "languages": [
       "ja"
     ]
+  },
+  {
+    "id": "number-calc",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/number-calc/",
+    "releaseTier": "beta",
+    "displayPriority": 34,
+    "languages": [
+      "ja"
+    ]
   }
 ]
