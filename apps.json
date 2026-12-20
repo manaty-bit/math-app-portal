@@ -2815,6 +2815,67 @@
         "en": "algebra polynomials like terms addition subtraction quadratics",
         "zh": "多项式 合并同类项 加减 去括号 系数 二次式"
       }
+    },
+    {
+      "id": "calc-paper",
+      "title": "CALC PAPER",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "0.3 β",
+      "displayPriority": 31,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calc-paper/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calc-paper",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "数学Ⅱ・Ⅲの微分と積分から出題範囲と問題数を選び、問題用紙と解答を別々のPDFに保存できます。",
+        "en": "Create printable calculus quizzes and separate answer keys in Japanese.",
+        "zh": "按范围和题量生成日语微积分小测，题目和答案可分别保存为 PDF。"
+      },
+      "details": {
+        "learning": {
+          "ja": "微分だけ、積分だけ、両方を混ぜた小テストが作れます。",
+          "en": "Choose differentiation, integration, or both.",
+          "zh": "可单选微分、积分，或混合出题。"
+        },
+        "stage": {
+          "ja": "出題範囲ごとに問題数を指定し、合計1〜20問で作成します。",
+          "en": "Set the number of questions per topic, up to 20 in total.",
+          "zh": "按考点设置题量，共 1 至 20 题。"
+        },
+        "game": {
+          "ja": "A3・A4、縦横、1段・2段を選べます。タイトルや手書き用の名前欄も設定できます。",
+          "en": "Choose A3 or A4, orientation, one or two columns, a title and an optional blank name field.",
+          "zh": "可设置 A3 或 A4、横竖版、单栏或双栏、标题及手写姓名栏。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "微積分 小テスト プリント 印刷 PDF 先生 教員 数学Ⅱ 数学Ⅲ 数2 数3 微分 積分 解答 用紙",
+        "en": "calculus quiz worksheet print PDF teacher",
+        "zh": "微积分 测验 打印 教师 试卷 PDF"
+      }
     }
   ]
 }
