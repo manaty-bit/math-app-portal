@@ -39,7 +39,111 @@ html,body{max-width:100%;overflow-x:clip}
 .diagram .selectedline{display:none}
 .diagram .label-bg{opacity:0}
 @media(max-width:760px){.diagram text:not(.note){font-size:27px;stroke-width:1.8px}.diagram .targtext{font-size:29px;font-weight:400;font-style:normal}.diagram .ptlabel{font-size:20px;stroke-width:1.5px}.figure svg{max-height:42dvh;aspect-ratio:640/430}}
-</style></head><body><header><div class="brand"><a class="portal-logo" href="../../" aria-label="MANATY LAB ホーム"><img src="../../assets/brand/v0.9/manaty-symbol.svg" alt="" width="58" height="34"><img src="../../assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="109" height="19"></a><div><div class="wordmark">GEOMETRY / 角度</div><h1>ANGLE LAB</h1><p>角度のしくみを、見抜く力へ。</p></div></div><nav class="modes"><button class="mode active" data-mode="learn">学習</button><button class="mode" data-mode="practice">演習</button><button class="mode" data-mode="mixed">ランダム演習</button><button class="mode" data-mode="review">弱点復習</button><button class="mode" data-mode="results">学習結果</button></nav></header><div class="wrap"><aside><div class="eyebrow">CURRICULUM</div><h2>学習ステージ</h2><div id="stageList"></div></aside><main class="workspace"><select id="mobileStage" class="mobile-stage" aria-label="ステージ"></select><section class="panel topline"><div><div class="eyebrow" id="modeTag"></div><h2 id="stageTitle"></h2><div class="scope hidden" id="scope"><select id="from" aria-label="範囲開始"></select>〜<select id="to" aria-label="範囲終了"></select><button id="scopeGo">適用</button></div></div><div class="stats"><div class="stat"><small>正答率</small><strong id="accuracy">—</strong></div><div class="stat"><small>COMBO</small><strong id="combo">0</strong></div><div class="stat"><small>° 忘れ</small><strong id="units">0</strong></div></div><div><button id="fun">SIMPLE</button> <button id="full">⛶ 全画面</button></div></section><div class="grid" id="workGrid"><section class="panel figure"><h3 id="question"></h3><svg id="diagram" class="diagram" viewBox="0 0 640 365" role="img" aria-label="角度問題"></svg><div class="legend"><span><i class="dot"></i>与えられた角</span><span><i class="dot orange"></i>求める角</span><span id="auxLegend">破線：補助線</span></div><div class="actions" id="variantTools"><button id="another">別の数値で試す</button><button id="toPractice">この単元を演習</button></div></section><section class="panel control"><div id="construction" class="toolbox"><h3>補助線を試そう</h3><div class="tools" id="tools"></div><div class="args" id="args"></div><div class="actions"><button id="drawAux" class="primary">引く</button><button id="undo">1手戻す</button><button id="clearAux">全消去</button></div><div id="constructMsg" class="muted" aria-live="polite"></div></div><div id="answerBox"><div class="eyebrow">ANSWER</div><div class="answer-row"><input id="answer" type="text" inputmode="none" autocomplete="off" maxlength="10" placeholder="角度を入力" aria-label="角度の答え（度記号も入力）"></div><div class="pad" id="pad"></div><div class="actions"><button id="hint">ヒント</button><button id="submit" class="primary">答え合わせ</button></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div class="actions"><button id="showSolution">解き方を見る</button><button id="nextQuestion" class="primary hidden">次の問題</button></div></div><section id="solutionBox" class="solutionbox hidden"><div class="eyebrow">SOLUTION / 解き方</div><div id="methodTabs" class="methodtabs"></div><div id="stepCount" class="muted"></div><p id="stepText" aria-live="polite"></p><div id="stepFormula" class="formula"></div><div class="actions"><button id="stepPrev">前へ</button><button id="stepNext" class="primary">次へ</button></div><div class="actions"><button id="backWork">問題に戻る</button><button id="solutionNext">次の問題</button></div></section></section></div><section class="panel control hidden" id="results"><h2>分野別学習結果</h2><p class="muted">初回採点の正答率を集計。数値が合っていて ° だけ忘れた場合は付け直せます。° 忘れは1問につき1回記録。学習記録は端末内のみ。</p><div id="summary"></div><p id="practiceSummary" hidden></p><div style="overflow:auto"><table class="resulttable"><thead><tr><th>分野</th><th>問題数</th><th>正答率</th><th>° 忘れ</th></tr></thead><tbody id="resultRows"></tbody></table></div><div class="actions"><button id="saveResult">画像保存</button><button id="resetResult">記録を消す</button><button id="resume" class="primary">演習する</button></div></section></main></div><footer>MANATY LAB · ANGLE LAB <span class="vtag">v2.0.1 β</span> ／ 学習記録は端末内保存。氏名入力・学習記録の外部送信なし。</footer><script src="../../tools/manaty-engine/practice-session-v1.js"></script><script>
+:root{--blue:#166599;--amber:#994e08;--board:#f6faf8}
+#variantTools button{padding:8px 3px}
+#explore{background:var(--mint);color:var(--ink);border-color:var(--green)}
+#angleLab{padding:16px;width:min(480px,94vw);max-height:94dvh;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:20px;color:var(--ink)}
+#angleLab::backdrop{background:#0b2226aa}
+.labRow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#angleLab h2{font-size:19px;margin:0}
+#angleLab button,#angleLab select{padding:7px 10px;min-height:40px}
+#angleLab select{width:100%;margin:8px 0;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px}
+#angleLab svg{width:100%;max-height:36dvh;background:var(--board);border-radius:12px;display:block}
+#angleLab p{font-size:14px;margin:6px 0}
+#angleLab input{width:100%;margin:0;accent-color:var(--green);height:32px;cursor:pointer}
+#angleLab output{font: bold 19px "ML Latin Modern Math",serif}
+#moveAngle{flex:1}
+#angleLab .key{color:var(--blue);font-weight:bold}
+#angleLab .dest{color:var(--amber);font-weight:bold}
+#angleLab .labRow:first-child{margin-bottom:3px}
+#appearance{padding:6px 10px}
+:root[data-night]{color-scheme:dark;--bg:#0f1c21;--paper:#182a30;--ink:#ecf6f4;--muted:#b4cecb;--mint:#214a43;--line:#486568;--green:#78e3bf;--gold:#ffca81;--red:#ffa9ac;--blue:#84cdff;--amber:#ffc679;--board:#102127}
+[data-night] button,[data-night] select,[data-night] .answer-row input,[data-night] .steps li{background:#223940;color:var(--ink);border-color:var(--line)}
+[data-night] button:hover,[data-night] .rule,[data-night] .proof-formula,[data-night] .proof-history span,[data-night] .feedback.ok,[data-night] .proof-history button.current,[data-night] .proof-timeline button.current,[data-night] .pad button[data-key="°"]{background:var(--mint);color:var(--ink)}
+[data-night] button:is(.primary,.active,.selected),[data-night] #proofPresent,[data-night] .stage.active .check{background:#196852;color:white;border-color:#5fc7a5}
+[data-night] .toolbox,[data-night] .solutionbox,[data-night] #proofView.presenting{background:var(--bg);border-color:var(--line)}
+[data-night] .fun .topline{background:linear-gradient(110deg,#183d39,#393427)}
+[data-night] .fun .stat strong,[data-night] .vtag{color:var(--gold)}
+[data-night] .feedback.bad{background:#502932;color:#ffd3d4}
+[data-night] .portal-logo img:last-child{filter:brightness(0) invert(1)}
+[data-night] .figure svg{background:var(--board);border-color:var(--line)}
+[data-night] .diagram :is(.geo,.mark){stroke:var(--ink)}
+[data-night] .diagram .arc{stroke:var(--green)}
+[data-night] .diagram :is(.target,.aux,.target-leader){stroke:var(--gold)}
+[data-night] .diagram .label-bg{fill:var(--board)}
+[data-night] .diagram text{fill:var(--green);stroke:var(--board)}
+[data-night] .diagram :is(.targtext,.newpoint,.newlabel){fill:var(--gold)}
+[data-night] .diagram :is(.ptlabel,.point,.note){fill:var(--ink)}
+[data-night] .diagram .solangle,[data-night] .proof-detail{fill:var(--blue);color:var(--blue)}
+[data-night] .diagram :is(.highlight,.selectedline){stroke:var(--blue)}
+[data-night] .dot{background:var(--green)}
+[data-night] .dot.orange{background:var(--gold)}
+@media(max-height:460px) and (orientation:landscape){#angleLab{width:94vw}#angleLab[open]{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}#angleLab svg{grid-column:1;grid-row:1/6;max-height:78dvh;align-self:center}#angleLab>*:not(svg){grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[data-night] .proof-figure svg{background:var(--board);border-color:var(--line)}
+[data-night] #proofSvg text{stroke:var(--board)}
+[data-night] #proofSvg polygon:not([fill="none"]){fill-opacity:.16}
+.stat small{white-space:nowrap}
+@media(max-width:760px){
+ .stats .stat{padding:0 4px}
+ .topline>div:last-child{display:flex;gap:4px;flex-wrap:wrap}
+ .topline button,#appearance{font-size:13px;padding:6px 9px}
+ .topline .stats{margin-left:auto}
+ .topline h2{font-size:15px}
+ #answerBox .eyebrow{display:none}
+ #answerBox .actions{margin-top:4px}
+ #answerBox .actions button{min-height:38px;padding:5px}
+ .feedback{margin-top:4px;padding:5px}
+ .fullscreen .wrap{padding:4px}
+ .fullscreen .mobile-stage,.fullscreen .topline>div:first-child:has(#scope.hidden),.fullscreen #fun,.fullscreen #appearance{display:none}
+ .fullscreen .topline .stats{margin:0}
+ .fullscreen .stat{display:flex;gap:4px;align-items:center}
+ .fullscreen .stat strong{font-size:15px}
+ .fullscreen .figure h3{font-size:15px;margin:0 0 3px}
+ .fullscreen .figure,.fullscreen .control,.fullscreen .topline{padding:4px}
+ .fullscreen .figure svg{max-height:clamp(145px,calc(100dvh - 464px),36dvh)}
+ .fullscreen .legend{font-size:11px;margin:2px;gap:4px}
+ .fullscreen .workspace,.fullscreen .grid{gap:4px}
+ .fullscreen .pad button{min-height:36px;padding:2px;line-height:1.15}
+ .fullscreen #answer{height:38px;padding:2px 6px}
+}
+@media(max-width:760px) and (orientation:landscape){.fullscreen .figure svg{max-height:64dvh}}
+[data-night] #proofSvg [stroke="#263c3c"]{stroke:#ecf6f4}
+[data-night] #proofSvg [fill="#263c3c"]{fill:#ecf6f4}
+[data-night] #proofSvg [stroke="#167b65"]{stroke:#78e3bf}
+[data-night] #proofSvg [fill="#167b65"]{fill:#78e3bf}
+[data-night] #proofSvg [stroke="#b46114"]{stroke:#ffca81}
+[data-night] #proofSvg [fill="#b46114"]{fill:#ffca81}
+[data-night] #proofSvg [stroke="#3575a4"]{stroke:#84cdff}
+[data-night] #proofSvg [fill="#3575a4"]{fill:#84cdff}
+[data-night] #proofSvg [stroke="#7952a0"]{stroke:#e1baff}
+[data-night] #proofSvg [fill="#7952a0"]{fill:#e1baff}
+[data-night] #proofSvg [stroke="#879e98"]{stroke:#b4cecb}
+[data-night] #proofSvg [fill="#879e98"]{fill:#b4cecb}
+[data-night] #answer::placeholder{color:var(--muted);opacity:1}
+@media(max-width:360px){
+ .fullscreen .legend{font-size:10px}
+ .fullscreen .stat small{font-size:10px}
+ .fullscreen .stat{padding:0 2px}
+ .fullscreen #full{padding:4px}
+ .fullscreen #answerBox .actions button{min-height:34px}
+ .fullscreen .feedback{padding:2px;font-size:13px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .fullscreen .wrap{padding:3px}
+ .fullscreen .mobile-stage,.fullscreen #answerBox .eyebrow,.fullscreen #fun,.fullscreen #appearance,.fullscreen .topline>div:first-child:has(#scope.hidden){display:none}
+ .fullscreen .topline,.fullscreen .control,.fullscreen .figure{padding:4px}
+ .fullscreen .stat{display:flex;gap:6px;align-items:center}
+ .fullscreen .stat strong{font-size:16px}
+ .fullscreen #full,.fullscreen #answerBox button{padding:3px;min-height:31px;line-height:1.15}
+ .fullscreen #answer{padding:2px 6px;height:35px;font-size:22px}
+ .fullscreen .answer-row{margin:0 0 4px}
+ .fullscreen #answerBox .actions,.fullscreen .feedback{margin-top:4px}
+ .fullscreen .feedback{padding:3px}
+ .fullscreen .figure h3{font-size:16px;margin:0}
+ .fullscreen .figure svg{max-height:61dvh}
+}
+</style></head><body><header><div class="brand"><a class="portal-logo" href="../../" target="_blank" rel="noopener noreferrer" aria-label="MANATY LAB ホーム"><img data-dark="../../assets/brand/v0.9/manaty-symbol-dark.svg" src="../../assets/brand/v0.9/manaty-symbol.svg" alt="" width="58" height="34"><img src="../../assets/brand/v0.9/manaty-wordmark.svg" alt="MANATY LAB" width="109" height="19"></a><div><div class="wordmark">GEOMETRY / 角度</div><h1>ANGLE LAB</h1><p>角度のしくみを、見抜く力へ。</p></div></div><nav class="modes"><button class="mode active" data-mode="learn">学習</button><button class="mode" data-mode="practice">演習</button><button class="mode" data-mode="mixed">ランダム演習</button><button class="mode" data-mode="review">弱点復習</button><button class="mode" data-mode="results">学習結果</button></nav></header><div class="wrap"><aside><div class="eyebrow">CURRICULUM</div><h2>学習ステージ</h2><div id="stageList"></div></aside><main class="workspace"><select id="mobileStage" class="mobile-stage" aria-label="ステージ"></select><section class="panel topline"><div><div class="eyebrow" id="modeTag"></div><h2 id="stageTitle"></h2><div class="scope hidden" id="scope"><select id="from" aria-label="範囲開始"></select>〜<select id="to" aria-label="範囲終了"></select><button id="scopeGo">適用</button></div></div><div class="stats"><div class="stat"><small>正答率</small><strong id="accuracy">—</strong></div><div class="stat"><small>COMBO</small><strong id="combo">0</strong></div><div class="stat"><small>° 忘れ</small><strong id="units">0</strong></div></div><div><button id="appearance" aria-label="ダークモード">ライト</button> <button id="fun">SIMPLE</button> <button id="full">⛶ 全画面</button></div></section><div class="grid" id="workGrid"><section class="panel figure"><h3 id="question"></h3><svg id="diagram" class="diagram" viewBox="0 0 640 365" role="img" aria-label="角度問題"></svg><div class="legend"><span><i class="dot"></i>与えられた角</span><span><i class="dot orange"></i>求める角</span><span id="auxLegend">破線：補助線</span></div><div class="actions" id="variantTools"><button id="explore">角の実験</button><button id="another">別の数値で試す</button><button id="toPractice">この単元を演習</button></div></section><section class="panel control"><div id="construction" class="toolbox"><h3>補助線を試そう</h3><div class="tools" id="tools"></div><div class="args" id="args"></div><div class="actions"><button id="drawAux" class="primary">引く</button><button id="undo">1手戻す</button><button id="clearAux">全消去</button></div><div id="constructMsg" class="muted" aria-live="polite"></div></div><div id="answerBox"><div class="eyebrow">ANSWER</div><div class="answer-row"><input id="answer" type="text" inputmode="none" autocomplete="off" maxlength="10" placeholder="角度を入力" aria-label="角度の答え（度記号も入力）"></div><div class="pad" id="pad"></div><div class="actions"><button id="hint">ヒント</button><button id="submit" class="primary">答え合わせ</button></div><div id="feedback" class="feedback hidden" aria-live="polite"></div><div class="actions"><button id="showSolution">解き方を見る</button><button id="nextQuestion" class="primary hidden">次の問題</button></div></div><section id="solutionBox" class="solutionbox hidden"><div class="eyebrow">SOLUTION / 解き方</div><div id="methodTabs" class="methodtabs"></div><div id="stepCount" class="muted"></div><p id="stepText" aria-live="polite"></p><div id="stepFormula" class="formula"></div><div class="actions"><button id="stepPrev">前へ</button><button id="stepNext" class="primary">次へ</button></div><div class="actions"><button id="backWork">問題に戻る</button><button id="solutionNext">次の問題</button></div></section></section></div><section class="panel control hidden" id="results"><h2>分野別学習結果</h2><p class="muted">初回採点の正答率を集計。数値が合っていて ° だけ忘れた場合は付け直せます。° 忘れは1問につき1回記録。学習記録は端末内のみ。</p><div id="summary"></div><p id="practiceSummary" hidden></p><div style="overflow:auto"><table class="resulttable"><thead><tr><th>分野</th><th>問題数</th><th>正答率</th><th>° 忘れ</th></tr></thead><tbody id="resultRows"></tbody></table></div><div class="actions"><button id="saveResult">画像保存</button><button id="resetResult">記録を消す</button><button id="resume" class="primary">演習する</button></div></section></main></div><footer>MANATY LAB · ANGLE LAB <span class="vtag">v2.0.1 β</span> ／ 学習記録は端末内保存。氏名入力・学習記録の外部送信なし。</footer><script src="../../tools/manaty-engine/practice-session-v1.js"></script><script>
 'use strict';const $=id=>document.getElementById(id), rad=d=>d*Math.PI/180, v=(p,d,l)=>[p[0]+l*Math.cos(rad(d)),p[1]+l*Math.sin(rad(d))], deg=(a,b)=>Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI, mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2], dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);const f=n=>Number(n.toFixed(2));
 const rules={straight:'一直線上の角の和は180°',right:'直角は90°',round:'1点のまわりの角の和は360°',vertical:'対頂角の大きさは等しい',correspond:'平行な2直線の同位角は等しい',alternate:'平行な2直線の錯角は等しい',inside:'平行な2直線の同じ側の内側の角の和は180°',tri:'三角形の内角の和は180°',exterior:'三角形の外角は、それと隣り合わない2つの内角の和に等しい',iso:'二等辺三角形の2つの底角は等しい',bisect:'角の二等分線は角を2等分する',poly:'n角形の内角の和は180°×(n−2)',regular:'正多角形のすべての内角は等しい',extpoly:'凸多角形の外角の和は360°',aux:'補助線を引き、平行線の錯角を利用する',star:'五芒星の5つの先端の角の和は180°',parallelogram:'平行四辺形の隣り合う角の和は180°',dart:'凹四角形の内角の和は360°',cross:'対頂角と三角形の内角の和を組み合わせる',incenter:'角の二等分線と三角形の内角の和を組み合わせる'};
 const short={straight:'一直線の角',right:'直角',round:'1点のまわり',vertical:'対頂角',correspond:'同位角',alternate:'錯角',inside:'同じ側の内側の角',tri:'三角形の内角の和',exterior:'三角形の外角',iso:'二等辺三角形の底角',bisect:'角の二等分線',poly:'多角形の内角の和',regular:'正多角形の性質',extpoly:'多角形の外角の和',aux:'補助線と錯角',star:'五芒星の角の和',parallelogram:'平行四辺形の性質',dart:'四角形の内角の和',cross:'対頂角と三角形の内角',incenter:'角の二等分線と内角の和'};
@@ -172,7 +276,7 @@ function engine(){
  if(!show&&mode==='learn'){html+=geo.lines.filter(l=>l.kind!=='base').map(l=>line(l.a,l.b)).join('');let op=current();for(let p of geo.points)html+=`<circle class="point ${p.newPoint?'newpoint':''}" cx="${p.p[0]}" cy="${p.p[1]}" r="${[op.p,op.q,op.r].includes(p.id)?4.5:3}"/>`+txt([p.p[0]+13,p.p[1]-17],p.id,'ptlabel '+(p.newPoint?'newlabel':''))}
  if(st)html+=st.overlay||'';svg.innerHTML=html;let box=fixed;
  if(st?.overlay&&index===15&&method===2){let R=RNG(seed);R(27,49);let b=R(29,57),j=400+125/Math.tan(rad(b));if(j+65>box[0]+box[2]){let w=j+65-box[0],h=w*365/640;box=[box[0],box[1]-(h-box[3])/2,w,h]}}
- svg.dataset.fixed=box.join(' ');svg.setAttribute('viewBox',svg.dataset.fixed);if(st?.highlight)svg.querySelectorAll(st.highlight==='target'?'.target,.targtext':'.arc,.given').forEach(el=>{if(el.tagName==='path')el.style.strokeWidth='4';else el.style.fill='#23789e'});if(svg.getClientRects().length)layoutDiagram(svg)}
+ svg.dataset.fixed=box.join(' ');svg.setAttribute('viewBox',svg.dataset.fixed);if(st?.highlight)svg.querySelectorAll(st.highlight==='target'?'.target,.targtext':'.arc,.given').forEach(el=>{if(el.tagName==='path')el.style.strokeWidth='4';else el.style.fill='var(--blue)'});if(svg.getClientRects().length)layoutDiagram(svg)}
  function render(){let learn=mode==='learn';$('construction').classList.toggle('hidden',!learn||show);$('variantTools').classList.toggle('hidden',!learn);$('auxLegend').classList.toggle('hidden',!learn&&!show);$('answerBox').classList.toggle('hidden',show);$('solutionBox').classList.toggle('hidden',!show);if(show){let s=solutions[method],step=s.steps[phase];$('methodTabs').innerHTML=solutions.map((m,i)=>`<button data-method="${i}" class="${i===method?'selected':''}">${m.name}</button>`).join('');$('stepCount').textContent=`STEP ${phase+1} / ${s.steps.length}`;$('stepText').textContent=step.s;$('stepFormula').textContent=step.formula||'';$('stepPrev').disabled=phase===0;$('stepNext').textContent=phase===s.steps.length-1?'もう一度':'次へ'}draw()}
  function setProblem(s){seed=s;problem=make(index,seed);
  if(practiceRun&&isScored(mode))practiceRun.begin(String(++questionSeq),index);
@@ -187,7 +291,7 @@ let edges=edgesOf(problem.svg(false,null));fixed=bounds(edges);geo=G.init(edges,
  function feedback(msg,cl=''){let e=$('feedback');e.className='feedback '+cl;e.textContent=msg}
  function norm(v){return v.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[º˚]/g,'°').replace(/．/g,'.').replace(/\s/g,'')}
  function submit(){if(locked)return;let raw=norm($('answer').value);if(!/^\d{1,5}(?:\.\d{1,3})?°?$/.test(raw)){feedback('数字と ° を入力しよう。');return}let ok=Number(raw.replace('°',''))===problem.x,practice=mode!=='learn';
- if(!raw.endsWith('°')){if(practice&&!unitMarked){unitMarked=true;units++;let r=rec(index);r.u++;records[index]=r;save();stats()}if(ok){feedback('数値は正解！ ° を付けよう。');return}feedback('数値を見直そう。° も忘れずに。','bad')}
+ if(!raw.endsWith('°')){if(practice&&!unitMarked){unitMarked=true;units++;let r=rec(index);r.u++;records[index]=r;save();stats()}if(ok){feedback('数値は正解！ ° を付けよう。');return}feedback('数値を見直そう。° も忘れずに。','bad');return}
  if(practiceRun&&raw.endsWith('°'))practiceRun.answer(String(questionSeq),ok);
  if(practice&&!attempted){attempted=true;total++;let r=rec(index);r.n++;if(ok&&!hinted){correct++;combo++;r.c++}else combo=0;records[index]=r;save();stats();renderStages()}
  if(practiceRun)stats();
@@ -205,7 +309,7 @@ let edges=edgesOf(problem.svg(false,null));fixed=bounds(edges);geo=G.init(edges,
  $('saveResult').onclick=saveImage;$('resetResult').onclick=()=>{if(confirm('この端末の学習記録を消しますか？')){records={};lastPractice=null;total=correct=combo=units=0;save();stats();results();renderStages()}};$('resume').onclick=()=>switchMode('practice');
  function off(){document.body.classList.remove('fullscreen');$('full').textContent='⛶ 全画面';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(mode!=='results')draw()}
  $('full').onclick=()=>{if(document.body.classList.contains('fullscreen')){off();return}document.body.classList.add('fullscreen');$('full').textContent='全画面を終了';document.documentElement.requestFullscreen?.().catch(()=>{});if(mode!=='results')draw()};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fullscreen'))off()});
- $('fun').onclick=()=>{$('fun').textContent=document.body.classList.toggle('fun')?'FUN':'SIMPLE'};document.addEventListener('keydown',e=>{if(e.target.matches('input,select,textarea')||document.querySelector('.wrap').classList.contains('hidden'))return;if(e.key==='Escape'&&document.body.classList.contains('fullscreen'))off();if(show&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();$(e.key==='ArrowRight'?'stepNext':'stepPrev').click()}});
+ $('fun').onclick=()=>{$('fun').textContent=document.body.classList.toggle('fun')?'FUN':'SIMPLE'};document.addEventListener('keydown',e=>{if($('angleLab')?.open||e.target.matches('input,select,textarea')||document.querySelector('.wrap').classList.contains('hidden'))return;if(e.key==='Escape'&&document.body.classList.contains('fullscreen'))off();if(show&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();$(e.key==='ArrowRight'?'stepNext':'stepPrev').click()}});
  let resize;window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{if(problem&&mode!=='results'&&!document.querySelector('.wrap').classList.contains('hidden'))draw()},120)});
  let query=new URLSearchParams(location.search),i=+query.get('stage');if(i>=1&&i<=stages.length&&Number.isInteger(i))index=i-1;switchMode(query.get('mode')==='practice'?'practice':'learn');
 })();</script><script>(()=>{
@@ -280,4 +384,72 @@ function choose(i){stop();topic=i;step=0;render()}function go(i){stop();step=i;r
 // Existing mode handlers already registered. Remove the proof view before their next render.
 tab.onclick=()=>{original.classList.add('hidden');host.classList.remove('hidden');nav.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===tab));render()};nav.querySelectorAll('.mode:not(#proofTab)').forEach(b=>b.addEventListener('click',()=>{stop();host.classList.add('hidden');original.classList.remove('hidden');document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b))}));render();
 })();
-</script></body></html>
+</script><dialog id="angleLab" aria-labelledby="labTitle">
+<div class="labRow"><h2 id="labTitle">角を重ねてみよう</h2><button id="labClose">閉じる</button></div>
+<select id="relation" aria-label="調べる角"><option>対頂角</option><option>平行な2直線の同位角</option><option>平行な2直線の錯角</option></select>
+<svg id="sample" viewBox="0 0 360 224" role="img"></svg>
+<div><p><span class="key">青の角（実線）</span> を <span class="dest">オレンジの角（破線）</span> に重ねます。</p>
+<label class="labRow" for="slope">青の角の大きさ<output id="degrees" for="slope"></output></label>
+<input type="range" min="42" max="85" value="58" id="slope">
+<div class="labRow"><button class="primary" id="moveAngle">重ねる</button><button id="restoreAngle">元に戻す</button></div>
+<p id="explain" aria-live="polite"></p></div>
+</dialog>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id), dialog=el('angleLab'), menu=el('relation'), range=el('slope'), board=el('sample'), motion=el('moveAngle');
+ const key='angle-lab-night-v1',theme=el('appearance');
+ document.querySelector(".portal-logo img").dataset.light=document.querySelector(".portal-logo img").src;
+ function night(on){
+  document.documentElement.toggleAttribute('data-night',on);
+  const logo=document.querySelector(".portal-logo img");logo.src=on?logo.dataset.dark:logo.dataset.light;
+  theme.setAttribute('aria-pressed',String(on));
+  theme.textContent=on?'☾ ダーク':'☀ ライト';
+ }
+ let dark=false;
+ try{dark=localStorage.getItem(key)==='1'}catch{}
+ night(dark);
+ theme.onclick=()=>{night(!document.documentElement.hasAttribute('data-night'));try{localStorage.setItem(key,theme.getAttribute('aria-pressed')==='true'?'1':'0')}catch{}};
+ let frame;
+ const descriptions=['交点を中心に180°回転すると、対頂角が重なります。','交点からもう一方の交点まで平行移動すると、同位角が重なります。','2つの交点の中点を中心に180°回転すると、錯角が重なります。'];
+ function draw(t){
+  const type=menu.selectedIndex, a=Number(range.value), rad=a*Math.PI/180;
+  const h=type?49:0, dx=h/Math.tan(rad), x=180-dx,y=112-h, r=type?41:72;
+  const wedge='M0 0 H'+r+' A'+r+' '+r+' 0 0 1 '+r*Math.cos(rad)+' '+r*Math.sin(rad)+' Z';
+  const lines=(type?[63,161]:[112]).map(Y=>`<path d="M14 ${Y}H346${type?' M39 '+(Y-6)+'l8 6 -8 6':''}"/>`).join('');
+  const d=98/Math.tan(rad);
+  const transform=type===1?`translate(${2*dx*t} ${2*h*t})`:`rotate(${180*t} 180 112)`;
+  board.innerHTML=`<g stroke="currentColor" stroke-width="2.2" fill="none">${lines}<path d="M${180-d} 14 L${180+d} 210"/></g>
+  <path transform="translate(${x} ${y})" d="${wedge}" fill="var(--blue)" opacity=".18"/>
+  <g transform="${transform}"><path transform="translate(${x} ${y})" d="${wedge}" stroke="var(--blue)" stroke-width="3" fill="var(--blue)" fill-opacity=".32"/></g>
+  <path transform="translate(${360-x} ${224-y}) rotate(${type===1?0:180})" d="${wedge}" stroke="var(--amber)" stroke-width="3" stroke-dasharray="6 4" fill="var(--amber)" fill-opacity=".15"/>
+  ${type===1?'':'<circle cx="180" cy="112" r="4" fill="currentColor"/>'}`;
+ }
+ function reset(){
+  cancelAnimationFrame(frame);draw(0);
+  el('degrees').textContent=range.value+'°';
+  board.setAttribute('aria-label',menu.value+'。青の角は'+range.value+'°。'+descriptions[menu.selectedIndex]);
+  el('explain').textContent=descriptions[menu.selectedIndex];
+  motion.textContent='重ねる';motion.disabled=false;
+ }
+ motion.onclick=()=>{
+  motion.disabled=true;
+  const start=performance.now(), duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1150;
+  function step(now){
+   const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1;
+   draw(t*t*(3-2*t));
+   if(t<1)frame=requestAnimationFrame(step);
+   else{motion.disabled=false;motion.textContent='もう一度';el('explain').textContent=menu.value+'は等しく、どちらも '+range.value+'° です。'}
+  }
+  step(start);
+ };
+ el('explore').onclick=()=>{
+  const stage=Number(el('mobileStage').value);
+  menu.selectedIndex=stage===5?1:stage===6?2:0;
+  dialog.showModal();reset();
+ };
+ menu.onchange=range.oninput=el('restoreAngle').onclick=reset;
+ el('labClose').onclick=()=>dialog.close();
+ dialog.onclose=()=>cancelAnimationFrame(frame);
+})();
+</script>
+</body></html>
