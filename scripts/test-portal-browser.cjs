@@ -57,6 +57,7 @@ const {chromium}=require('playwright');
     await page.locator('#level-select').selectOption('1');
     await page.locator('#length-select').selectOption('5');
     await click('start');
+    if(lang==='1')await click('hint');
     for(let i=0;i<5;i++){
      if(await page.locator('#ax').count()){
       const c=page.locator('#quizgraph circle').first();
@@ -76,11 +77,36 @@ const {chromium}=require('playwright');
     }
     assert.ok(await page.locator('.result').isVisible());
     assert.ok(await page.locator('[data-action="print"]').isVisible());
+    await page.locator('#openCert').click();
+    const key='manaty-proportion-v1.certificates.v1';
+    const getRecords=()=>page.evaluate(k=>localStorage.getItem(k),key);
+    const records=await getRecords();
+    const latest=JSON.parse(records)[0];
+    assert.equal(latest.tier,lang==='1'?'SILVER':'GOLD');
+    assert.equal(latest.scores.problems,5);
+    await page.locator('#certName').fill('PQ-TEST-NAME');
+    await page.locator('#certMake').click();
+    await page.locator('#certSave').waitFor();
+    assert.deepEqual(await page.locator('#certImage').evaluate(async img=>{
+      await img.decode();return [img.naturalWidth,img.naturalHeight];
+    }),[2400,1600]);
+    assert.equal(await getRecords(),records);
+    assert.ok(!records.includes('PQ-TEST-NAME'));
+    await page.locator('#certClose').click();
     await click('mode:challenge');
     await page.locator('#stage-select').selectOption('8');
     await click('start');await fit();await click('exit');
    }
    await click('mode:lab');
+   await click('lab:i');
+   await page.locator('#labx').evaluate(e=>{e.value=2;e.dispatchEvent(new Event('input'))});
+   await page.locator('[data-factor="2"]').click();
+   assert.equal(await page.locator('#labx').inputValue(),'4');
+   assert.equal(await page.locator('td.current[data-x="4"]').count(),2);
+   assert.equal(await page.locator('td.previous[data-x="2"]').count(),2);
+   assert.equal(await page.locator('#pqTrace path').count(),1);
+   await page.locator('#labx').evaluate(e=>{e.value=-1;e.dispatchEvent(new Event('input'))});
+   assert.equal(await page.locator('#pqTrace').count(),0);
    await click('lab:p');
    await page.locator('.controls td[data-x="-2"] button').click();
    assert.equal(await page.locator('#labx').inputValue(),'-2');
