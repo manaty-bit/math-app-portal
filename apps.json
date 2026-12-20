@@ -2750,6 +2750,71 @@
         "en": "algebra expressions monomials powers exponents fractions",
         "zh": "字母式 单项式 系数 指数 约分"
       }
+    },
+    {
+      "id": "poly-calc",
+      "title": "POLY CALC",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "1.1 β",
+      "displayPriority": 32,
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/poly-calc/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/poly-calc",
+      "grades": [
+        "j1",
+        "j2"
+      ],
+      "units": [
+        "j1-letters-expressions",
+        "j2-algebra"
+      ],
+      "languages": [
+        "ja",
+        "en",
+        "zh"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "かっこを外し、同類項を符号ごと集めて多項式を整理しよう。",
+        "en": "Expand brackets and collect like terms to add and subtract polynomials.",
+        "zh": "去括号，带着符号合并同类项，练习多项式的加减。"
+      },
+      "details": {
+        "learning": {
+          "ja": "引く式の各項の符号を変え、文字と次数が同じ項の係数を足します。",
+          "en": "Reverse every sign in the polynomial you subtract, then add the coefficients of like terms.",
+          "zh": "将减去的多项式中各项变号，再把同类项的系数相加。"
+        },
+        "stage": {
+          "ja": "同類項、加法、減法、2次式の4段階。ランダム演習と12問の認定に挑戦。",
+          "en": "Four stages from like terms to quadratics, with random practice and a 12-question challenge.",
+          "zh": "从合并同类项到二次式，共四个阶段，另有随机练习和12题认证。"
+        },
+        "game": {
+          "ja": "自力正解でコンボを伸ばそう。間違えた問題はまとめて解き直せます。",
+          "en": "Build a combo with unaided answers and retry missed questions.",
+          "zh": "独立答对可增加连击，错题可以集中重练。"
+        },
+        "certificate": true,
+        "nameInput": true
+      },
+      "keywords": {
+        "ja": "文字計算 多項式 文字式 同類項 加法 減法 かっこ 括弧 係数 二次式",
+        "en": "algebra polynomials like terms addition subtraction quadratics",
+        "zh": "多项式 合并同类项 加减 去括号 系数 二次式"
+      }
     }
   ]
 }
