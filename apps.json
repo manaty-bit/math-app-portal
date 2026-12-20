@@ -2691,10 +2691,10 @@
       "title": "LETTER CALC",
       "status": "available",
       "releaseTier": "beta",
-      "version": "1.3 β",
+      "version": "1.4 β",
       "displayPriority": 33,
       "publishedAt": "2026-12-20",
-      "updatedAt": "2026-12-20",
+      "updatedAt": "2026-12-21",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/letter-calc/",
       "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/letter-calc",
       "grades": [
@@ -2733,9 +2733,9 @@
           "zh": "确定系数的符号与绝对值，再约去相同的字母，化简代数式。"
         },
         "stage": {
-          "ja": "ステップ学習、ランダム演習、サクサク、12問の認定、指数の付録。",
-          "en": "Guided steps, random practice, quick choices, a 12-question challenge and exponent rules.",
-          "zh": "分步学习、随机练习、快速选择、12题认证和指数法则。"
+          "ja": "符号、係数の大きさ、x、yを一つずつ整理する全7ステージ。各3問で達成。ランダム演習と12問の認定も。",
+          "en": "Seven stages from signs to coefficients, x and y. Solve three problems per stage, then try random practice or the 12-question challenge.",
+          "zh": "从符号、系数的绝对值到 x 和 y，共7关。每关答对3题即可完成，另有随机练习和12题认证。"
         },
         "game": {
           "ja": "係数の1を省くアドバイスが同じコンボ中に3回出ると、コンボは0に戻ります。正答率には影響しません。",
@@ -2756,10 +2756,10 @@
       "title": "POLY CALC",
       "status": "available",
       "releaseTier": "beta",
-      "version": "1.1 β",
+      "version": "1.2 β",
       "displayPriority": 32,
       "publishedAt": "2026-12-20",
-      "updatedAt": "2026-12-20",
+      "updatedAt": "2026-12-21",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/poly-calc/",
       "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/poly-calc",
       "grades": [
@@ -2814,6 +2814,250 @@
         "ja": "文字計算 多項式 文字式 同類項 加法 減法 かっこ 括弧 係数 二次式",
         "en": "algebra polynomials like terms addition subtraction quadratics",
         "zh": "多项式 合并同类项 加减 去括号 系数 二次式"
+      }
+    },
+    {
+      "id": "calc-paper",
+      "title": "CALC PAPER",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "0.3 β",
+      "displayPriority": 31,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calc-paper/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calc-paper",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "数学Ⅱ・Ⅲの微分と積分から出題範囲と問題数を選び、問題用紙と解答を別々のPDFに保存できます。",
+        "en": "Create printable calculus quizzes and separate answer keys in Japanese.",
+        "zh": "按范围和题量生成日语微积分小测，题目和答案可分别保存为 PDF。"
+      },
+      "details": {
+        "learning": {
+          "ja": "微分だけ、積分だけ、両方を混ぜた小テストが作れます。",
+          "en": "Choose differentiation, integration, or both.",
+          "zh": "可单选微分、积分，或混合出题。"
+        },
+        "stage": {
+          "ja": "出題範囲ごとに問題数を指定し、合計1〜20問で作成します。",
+          "en": "Set the number of questions per topic, up to 20 in total.",
+          "zh": "按考点设置题量，共 1 至 20 题。"
+        },
+        "game": {
+          "ja": "A3・A4、縦横、1段・2段を選べます。タイトルや手書き用の名前欄も設定できます。",
+          "en": "Choose A3 or A4, orientation, one or two columns, a title and an optional blank name field.",
+          "zh": "可设置 A3 或 A4、横竖版、单栏或双栏、标题及手写姓名栏。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "微積分 小テスト プリント 印刷 PDF 先生 教員 数学Ⅱ 数学Ⅲ 数2 数3 微分 積分 解答 用紙",
+        "en": "calculus quiz worksheet print PDF teacher",
+        "zh": "微积分 测验 打印 教师 试卷 PDF"
+      }
+    },
+    {
+      "id": "diff-drill",
+      "title": "DIFF DRILL",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "β",
+      "displayPriority": 30,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/diff.html",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calculus-beta",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "微分50ジャンルから選んで、係数を変えながら導関数を求めます。",
+        "en": "Practise derivatives with changing coefficients across 50 topics.",
+        "zh": "从50个微分专题中选择，变换系数反复求导。"
+      },
+      "details": {
+        "learning": {
+          "ja": "微分50ジャンルから選んで、係数を変えながら導関数を求めます。",
+          "en": "Practise derivatives with changing coefficients across 50 topics.",
+          "zh": "从50个微分专题中选择，变换系数反复求导。"
+        },
+        "stage": {
+          "ja": "数学Ⅱ・Ⅲの分野別レッスンと、同じ型を5問または10問ずつ解く類題連打があります。",
+          "en": "Choose a topic lesson or a set of 5 or 10 similar problems.",
+          "zh": "可按专题学习，或每组练习5题或10题同类题。"
+        },
+        "game": {
+          "ja": "式入力と4択に対応。係数を自動生成し、順番どおりでもランダムでも練習できます。",
+          "en": "Enter a formula or pick from four choices. Try generated coefficients in order or at random.",
+          "zh": "支持公式输入与四选一。自动生成系数，可按顺序或随机练习。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "微分の類題連打 微積分 数学Ⅱ 数学Ⅲ 数2 数3 類題連打 係数 自動生成 式入力 4択 大学受験 導関数 陰関数 媒介変数",
+        "en": "Derivative drills calculus practice formula quiz",
+        "zh": "微分速练 高中 数学 练习"
+      }
+    },
+    {
+      "id": "integral-drill",
+      "title": "INTEGRAL",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "β",
+      "displayPriority": 29,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/integral.html",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calculus-beta",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "積分50ジャンルから選んで、不定積分や定積分を繰り返し計算します。",
+        "en": "Practise indefinite and definite integrals across 50 topics.",
+        "zh": "从50个积分专题中选择，反复练习不定积分与定积分。"
+      },
+      "details": {
+        "learning": {
+          "ja": "積分50ジャンルから選んで、不定積分や定積分を繰り返し計算します。",
+          "en": "Practise indefinite and definite integrals across 50 topics.",
+          "zh": "从50个积分专题中选择，反复练习不定积分与定积分。"
+        },
+        "stage": {
+          "ja": "数学Ⅱ・Ⅲの分野別レッスンと、同じ型を5問または10問ずつ解く類題連打があります。",
+          "en": "Choose a topic lesson or a set of 5 or 10 similar problems.",
+          "zh": "可按专题学习，或每组练习5题或10题同类题。"
+        },
+        "game": {
+          "ja": "式入力と4択に対応。係数を自動生成し、順番どおりでもランダムでも練習できます。",
+          "en": "Enter a formula or pick from four choices. Try generated coefficients in order or at random.",
+          "zh": "支持公式输入与四选一。自动生成系数，可按顺序或随机练习。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "積分の類題連打 微積分 数学Ⅱ 数学Ⅲ 数2 数3 類題連打 係数 自動生成 式入力 4択 大学受験 定積分 不定積分 置換積分 部分積分",
+        "en": "Integration drills calculus practice formula quiz",
+        "zh": "积分速练 高中 数学 练习"
+      }
+    },
+    {
+      "id": "calc-duo",
+      "title": "CALC DUO",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "β",
+      "displayPriority": 28,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calculus-beta",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "微分と積分を切り替えて、各50ジャンル、合計100ジャンルを練習できます。",
+        "en": "Switch between 50 differentiation and 50 integration topics.",
+        "zh": "在微分与积分之间切换，各50个专题，共100个。"
+      },
+      "details": {
+        "learning": {
+          "ja": "微分と積分を切り替えて、各50ジャンル、合計100ジャンルを練習できます。",
+          "en": "Switch between 50 differentiation and 50 integration topics.",
+          "zh": "在微分与积分之间切换，各50个专题，共100个。"
+        },
+        "stage": {
+          "ja": "数学Ⅱ・Ⅲの分野別レッスンと、同じ型を5問または10問ずつ解く類題連打があります。",
+          "en": "Choose a topic lesson or a set of 5 or 10 similar problems.",
+          "zh": "可按专题学习，或每组练习5题或10题同类题。"
+        },
+        "game": {
+          "ja": "式入力と4択に対応。係数を自動生成し、順番どおりでもランダムでも練習できます。",
+          "en": "Enter a formula or pick from four choices. Try generated coefficients in order or at random.",
+          "zh": "支持公式输入与四选一。自动生成系数，可按顺序或随机练习。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "微分・積分の類題連打 微積分 数学Ⅱ 数学Ⅲ 数2 数3 類題連打 係数 自動生成 式入力 4択 大学受験 統合版 導関数 定積分 不定積分",
+        "en": "Calculus drills calculus practice formula quiz",
+        "zh": "微积分速练 高中 数学 练习"
       }
     }
   ]
