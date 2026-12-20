@@ -423,6 +423,8 @@ function buildFoundation(){
 
 
 
+// Keep rapid ratio products small enough for mental arithmetic (5² = 25).
+const rapidTriples=[[3,4,5]];
 function buildTrigWorksheetRapid(){
  const m='rapid', audit=[], mark=(stage,fn)=>{let b=banks[m][stage],start=b.length;fn();for(let i=start;i<b.length;i++)b[i].worksheet=true;return b.length-start};
  const P=(v,s)=>({v,s:String(s)}), R=(a,b=1)=>P(a/b,rational(a,b));
@@ -451,7 +453,7 @@ function buildTrigWorksheetRapid(){
   value(stage,F(fn,u),expected,actual,tip,work,[lookup(-actual),lookup(Math.abs(actual)),lookup(1/actual)]);
  }
  // sin, cos and tan from a Pythagorean triple and the quadrant; double/half-angle values.
- for(const [a,b,d] of [[3,4,5],[5,12,13],[8,15,17]])for(let q=1;q<=4;q++){
+ for(const [a,b,d] of rapidTriples)for(let q=1;q<=4;q++){
   let sn=q<=2?a:-a,cs=q===1||q===4?b:-b,s=sn/d,t=cs/d;
   let domain=qn[q]+'の角 '+TH+'，'+cmp(trig('sin',TH),'=',rational(sn,d));
   value(0,trig('cos',TH),R(cs,d),t,'相互関係 sin²θ + cos²θ = 1 と象限による符号を利用する。',[trigSq('cos',TH)+' = 1 − '+pow(par(rational(sn,d)),2)],[R(-cs,d),R(sn,d),R(cs,sn)],domain);
@@ -722,24 +724,35 @@ function curateRapid(){
   }
  }
  // Ratios, double angles, and half angles from supplied values.
- for(const [a,b,d] of [[3,4,5],[5,12,13],[8,15,17]])for(let q=0;q<4;q++)for(const sw of [false,true]){
-  let s=(q<2?1:-1)*(sw?b:a),k=(q===0||q===3?1:-1)*(sw?a:b),v={sin:R(s,d),cos:R(k,d),tan:R(s,k)};
+ // Work with squared side lengths so signs and simplified roots stay exact.
+ function rootRatio(sign,rad,den){
+  let coeff=sign*Math.sign(den);
+  den=Math.abs(den);
+  for(let f=2;f*f<=rad;f++)while(rad%(f*f)===0){rad/=f*f;coeff*=f}
+  if(rad===1)return R(coeff,den);
+  if(rad>9)throw Error('Rapid ratio requires a single-digit radicand');
+  const divisor=gcd(Math.abs(coeff),den);
+  coeff/=divisor;den/=divisor;
+  const top=(Math.abs(coeff)===1?'':Math.abs(coeff))+sqrt(rad);
+  return [coeff*Math.sqrt(rad)/den,(coeff<0?'−':'')+(den===1?top:frac(top,den))];
+ }
+ const squaredSides=[[9,16,25],[1,3,4],[1,8,9],[4,5,9],[9,7,16]];
+ for(const [a,b,d2] of squaredSides)for(let q=0;q<4;q++)for(const sw of [false,true]){
+  const s2=sw?b:a,k2=sw?a:b,d=Math.sqrt(d2),ss=q<2?1:-1,cs=q===0||q===3?1:-1;
+  const ratio=(fn,sign=1)=>fn==='sin'?rootRatio(sign*ss,s2,d):fn==='cos'?rootRatio(sign*cs,k2,d):rootRatio(sign*ss*cs,s2*k2,k2);
+  const v={sin:ratio('sin'),cos:ratio('cos'),tan:ratio('tan')};
   for(const g of ['sin','cos','tan'])for(const f of ['sin','cos','tan'])if(g!==f){
    let steps=g==='sin'?[trigSq('cos',TH)+' = 1 − '+pow(par(v.sin[1]),2),th('cos')+' = '+v.cos[1]]:g==='cos'?[trigSq('sin',TH)+' = 1 − '+pow(par(v.cos[1]),2),th('sin')+' = '+v.sin[1]]:['1 + '+trigSq('tan',TH)+' = '+frac(1,trigSq('cos',TH)),trigSq('cos',TH)+' = '+frac(1,'1 + '+pow(par(v.tan[1]),2)),th('cos')+' = '+v.cos[1],th('sin')+' = '+th('tan')+' '+th('cos')+' = '+v.sin[1]];
    if(f==='tan')steps.push(th('tan')+' = '+frac(v.sin[1],v.cos[1]));
-   val(0,'相互関係','三角関数の相互関係を用いよ。',th(f),v[f],[v[g],[-v[f][0], '−'+par(v[f][1])]],'相互関係から絶対値を求め、象限から符号を決める。',steps,qs[q]+'の角 '+TH+'，'+cmp(th(g),'=',v[g][1]));
+   const opposite=ratio(f,-1);
+   val(0,'相互関係','三角関数の相互関係を用いよ。',th(f),v[f],[v[g],opposite],'相互関係から絶対値を求め、象限から符号を決める。',steps,qs[q]+'の角 '+TH+'，'+cmp(th(g),'=',v[g][1]));
   }
   for(const fn of ['sin','cos','tan']){
-   let a=fn==='sin'?R(2*s*k,d*d):fn==='cos'?R(k*k-s*s,d*d):R(2*s*k,k*k-s*s),g=fn==='tan'?'tan':'sin';
+   const doubled=sign=>fn==='cos'?R(sign*(k2-s2),d2):rootRatio(sign*2*ss*cs,s2*k2,fn==='tan'?k2-s2:d2);
+   const a=doubled(1),g=fn==='tan'?'tan':'sin';
    let steps=fn==='sin'?[th('cos')+' = '+v.cos[1],trig('sin','2'+TH)+' = 2'+th('sin')+' '+th('cos'),'2 × '+par(v.sin[1])+' × '+par(v.cos[1])]:fn==='cos'?[trig('cos','2'+TH)+' = 1 − 2'+trigSq('sin',TH),'1 − 2 × '+pow(par(v.sin[1]),2)]:[trig('tan','2'+TH)+' = '+frac('2'+th('tan'),'1 − '+trigSq('tan',TH)),frac('2 × '+par(v.tan[1]),'1 − '+pow(par(v.tan[1]),2))];
-   val(2,'2倍角・値','2倍角の公式を用いて求めよ。',trig(fn,'2'+TH),a,[[-a[0],'−'+par(a[1])],v[fn]],'2倍角の公式に既知の値を代入する。',steps,qs[q]+'の角 '+TH+'，'+cmp(th(g),'=',v[g][1]));
+   val(2,'2倍角・値','2倍角の公式を用いて求めよ。',trig(fn,'2'+TH),a,[doubled(-1),v[fn]],'2倍角の公式に既知の値を代入する。',steps,qs[q]+'の角 '+TH+'，'+cmp(th(g),'=',v[g][1]));
   }
- }
- // Non-Pythagorean ratios (radical answers).
- for(const [a,d] of [[1,3],[2,3],[2,5],[3,7],[4,7],[2,7],[5,6]])for(let q=0;q<4;q++)for(const g of ['sin','cos']){
-  let s=q<2?1:-1,k=q===0||q===3?1:-1,f=g==='sin'?'cos':'sin',h=d*d-a*a,sg=g==='sin'?s:k,fg=g==='sin'?k:s;
-  let v=R(sg*a,d),w=[fg*Math.sqrt(h)/d,(fg<0?'−':'')+frac(sqrt(h),d)];
-  val(0,'相互関係・根号','三角関数の相互関係を用いよ。',th(f),w,[[-w[0],(fg>0?'−':'')+frac(sqrt(h),d)],v],'2乗の値を求め、象限から符号を決める。',[trigSq(f,TH)+' = 1 − '+pow(par(v[1]),2),rational(h,d*d),th(f)+' = '+w[1]],qs[q]+'の角 '+TH+'，'+cmp(th(g),'=',v[1]));
  }
  for(const [a,b] of [[1,2],[1,3],[2,3],[3,4],[4,5],[-1,2],[-2,3]])for(const s of [1,-1]){
   const f=th('sin')+(s>0?' + ':' − ')+th('cos'),ans=R(s*(a*a-b*b),2*b*b);
@@ -753,7 +766,7 @@ function curateRapid(){
  }
  // Addition theorem: only angles requiring the formula, plus ratio substitution.
  for(const p of old[1])if(p.prompt===calcPrompt&&p.worksheet&&!p.domain&&p.tip.includes('既知の角の和や差'))keep(1,'加法定理・特別角','加法定理を用いて求めよ。',p);
- for(const [a,b,d] of [[3,4,5],[5,12,13]])for(const [e,f,g] of [[3,4,5],[5,12,13]])for(let qa=0;qa<4;qa++)for(let qb=0;qb<4;qb++){
+ for(const [a,b,d] of rapidTriples)for(const [e,f,g] of rapidTriples)for(let qa=0;qa<4;qa++)for(let qb=0;qb<4;qb++){
   let sa=(qa<2?1:-1)*a,ca=(qa===0||qa===3?1:-1)*b,sb=(qb<2?1:-1)*e,cb=(qb===0||qb===3?1:-1)*f,B='<i>β</i>';
   let domain=A+' は'+qs[qa]+'，'+B+' は'+qs[qb]+'の角，'+cmp(trig('sin',A),'=',rational(sa,d))+'，'+cmp(trig('cos',B),'=',rational(cb,g));
   for(const s of [1,-1])for(const fn of ['sin','cos']){
