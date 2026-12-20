@@ -2685,6 +2685,71 @@
         "en": "arithmetic fractions powers prime factorization cancellation",
         "zh": "数的运算 分数 乘方 质因数分解 约分"
       }
+    },
+    {
+      "id": "letter-calc",
+      "title": "LETTER CALC",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "1.3 β",
+      "displayPriority": 33,
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/letter-calc/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/letter-calc",
+      "grades": [
+        "j1",
+        "j2"
+      ],
+      "units": [
+        "j1-letters-expressions",
+        "j2-algebra"
+      ],
+      "languages": [
+        "ja",
+        "en",
+        "zh"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "単項式の乗除と累乗を、係数と文字に分けて計算しよう。",
+        "en": "Practise multiplying, dividing and raising monomials to powers by working with coefficients and variables separately.",
+        "zh": "分别处理系数和字母，练习单项式的乘法、除法和乘方。"
+      },
+      "details": {
+        "learning": {
+          "ja": "符号と係数の絶対値を決め、同じ文字を約分して式を簡単にします。",
+          "en": "Find the sign and magnitude of the coefficient, then cancel matching variables to simplify.",
+          "zh": "确定系数的符号与绝对值，再约去相同的字母，化简代数式。"
+        },
+        "stage": {
+          "ja": "ステップ学習、ランダム演習、サクサク、12問の認定、指数の付録。",
+          "en": "Guided steps, random practice, quick choices, a 12-question challenge and exponent rules.",
+          "zh": "分步学习、随机练习、快速选择、12题认证和指数法则。"
+        },
+        "game": {
+          "ja": "係数の1を省くアドバイスが同じコンボ中に3回出ると、コンボは0に戻ります。正答率には影響しません。",
+          "en": "Three reminders to omit the coefficient 1 reset your combo without affecting accuracy.",
+          "zh": "同一连击中累计出现3次省略系数1的提示后，连击归零，不影响正确率。"
+        },
+        "certificate": true,
+        "nameInput": true
+      },
+      "keywords": {
+        "ja": "文字計算 文字式 文字の計算 単項式 乗法 除法 累乗 指数 分数 係数 約分",
+        "en": "algebra expressions monomials powers exponents fractions",
+        "zh": "字母式 单项式 系数 指数 约分"
+      }
     }
   ]
 }
