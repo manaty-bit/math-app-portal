@@ -250,6 +250,7 @@
   // Approved beta library illustrations. Individual silhouettes, shared 16:9 canvas.
   function libraryThumbnail(app) {
     const designs = {
+      "letter-calc": ["#E7D9EF", '<g transform="translate(23 20) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="47" y="28" width="130" height="82" rx="14" fill="#FFFAF0"/><rect x="142" y="14" width="47" height="46" rx="11" fill="#D8ECDD"/><g stroke="none" fill="#182E39" text-anchor="middle" font-weight="600"><text x="85" y="88" font-size="54">3</text><text x="122" y="88" font-size="54" font-style="italic">x</text><text x="165.5" y="48" font-size="31">2</text></g></g>'],
       "number-calc": ["#DAE8F3", '<g stroke="#182E39" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"><rect x="56" y="18" width="128" height="99" rx="15" fill="#FFFAF0"/><path d="M75 68H165"/><g stroke-width="3"><rect x="79" y="28" width="34" height="31" rx="8" fill="#D8ECDD"/><rect x="127" y="28" width="34" height="31" rx="8" fill="#F9E6BB"/><rect x="103" y="77" width="34" height="31" rx="8" fill="#F9E6BB"/></g><g fill="#182E39" stroke="none" font-size="24" text-anchor="middle"><text x="96" y="52">2</text><text x="144" y="52">3</text><text x="120" y="101">3</text></g><path d="M129 57L159 29M105 106L135 78" stroke="#B8667C" stroke-width="3"/></g>'],
       "inequality-lab": [
         "#C6E6F4",
@@ -318,6 +319,7 @@
   function canLaunch(app) { return releaseTier(app) !== 'development' && Boolean(safeUrl(app.url)); }
   function launchLabel(app) { return text(releaseTier(app) === 'beta' ? 'betaLaunch' : 'launch'); }
   const cardSubtitles = {
+  "letter-calc": {"ja":"単項式の乗除と累乗","en":"Monomials and powers","zh":"单项式的乘除与乘方"},
   "number-calc": {"ja":"正負の数・分数・累乗の計算","en":"Signs, fractions and powers","zh":"正负数、分数与乘方"},
   "inequality-lab": {"ja":"一次不等式と数直線","en":"Linear inequalities","zh":"一元一次不等式与数轴"},
   "root-lab": {"ja":"平方根の意味・計算・有理化を学ぶ","en":"Learn square roots and rationalization","zh":"学习平方根、运算与有理化"},

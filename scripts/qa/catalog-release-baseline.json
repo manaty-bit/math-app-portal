@@ -288,5 +288,17 @@
     "languages": [
       "ja"
     ]
+  },
+  {
+    "id": "letter-calc",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/letter-calc/",
+    "releaseTier": "beta",
+    "displayPriority": 33,
+    "languages": [
+      "ja",
+      "en",
+      "zh"
+    ]
   }
 ]
