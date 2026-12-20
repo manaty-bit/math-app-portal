@@ -2756,10 +2756,10 @@
       "title": "POLY CALC",
       "status": "available",
       "releaseTier": "beta",
-      "version": "1.1 β",
+      "version": "1.2 β",
       "displayPriority": 32,
       "publishedAt": "2026-12-20",
-      "updatedAt": "2026-12-20",
+      "updatedAt": "2026-12-21",
       "url": "https://manaty-bit.github.io/math-app-portal/apps/poly-calc/",
       "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/poly-calc",
       "grades": [
