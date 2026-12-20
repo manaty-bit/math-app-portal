@@ -122,6 +122,42 @@ select{font-family:Arial,"Noto Sans CJK JP",sans-serif;font-size:16px}
 .answer-input:has(#px) input{width:43px;font-size:16px}
 .answer-input:has(#px) button{padding:3px;font-size:13px}
 }
+@media(min-width:721px) and (min-height:501px){
+.graph-options .graph{max-width:min(220px,25svh)}
+.question:has(.graph-options) h2,.question:has(.graph-options) .formula{margin-block:3px}
+}
+@media(max-width:360px){
+.question .formula,.question p{margin:1px 0}
+.question:has(.plot-coords){padding-block:3px}
+.question:has(.plot-coords) p{font-size:13px}
+.question .option{min-height:48px}
+.split:has(.plot-coords) #quizgraph{max-width:33svh}
+}
+@media(orientation:landscape) and (max-height:500px){
+body:has(.scorebar) .shell{padding:3px 8px}
+body:has(.scorebar) header{width:43%;margin:0 0 4px}
+body:has(.scorebar) .brand img:last-child{display:none}
+body:has(.scorebar) #home{font-size:15px}
+body:has(.scorebar) #prefs{padding-inline:6px}
+.scorebar{position:absolute;top:4px;right:8px;width:54%;font-size:12px;gap:5px;padding:2px 5px}
+.scorebar button{min-height:36px;padding:3px 6px}
+.scorebar b{font-size:14px}
+.question h2,.question .formula,.question p,.question .options,.answer-input{margin:3px 0}
+.question h2,.question p{font-size:15px}
+.question .formula{font-size:24px}
+.question .option{min-height:44px}
+.question th,.question td{padding:2px}
+.question:has(.graph-options) .graph-options{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}
+.graph-options .graph{max-width:43svh}
+.question:has(.graph-options) .kicker{display:none}
+.question:has(.graph-options) h2,.question:has(.graph-options) .formula{display:inline-block;margin:0 8px 0 0}
+#quizgraph{max-width:72svh}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:720px){
+.scorebar span:nth-child(4){display:none}
+body:has(.scorebar) header{gap:3px}
+body:has(.scorebar) #home{font-size:13px}
+}
 </style></head><body><main class="shell"><header><a class="brand" href="../../"><img alt="" src="../../assets/brand/v0.9/manaty-symbol.svg"><img alt="MANATY LAB" src="../../assets/brand/v0.9/manaty-wordmark.svg"></a><button id="home">PROPORTION QUEST</button><button id="prefs" aria-haspopup="dialog">設定 ▾</button></header>
 <dialog id="settings" aria-labelledby="prefsTitle"><h2 id="prefsTitle"></h2><label><span id="languageLabel"></span><select id="lang"><option value="0">日本語</option><option value="1">English</option><option value="2">简体中文</option></select></label><div class="row"><span id="appearanceLabel"></span><button id="appearance" aria-describedby="appearanceLabel"></button></div><div class="row"><span id="toneLabel"></span><button id="tone" aria-describedby="toneLabel">SIMPLE</button></div><form method="dialog"><button id="done" class="primary"></button></form></dialog>
 <nav class="tabs" id="tabs"></nav><div id="content"></div><footer id="footer"></footer><noscript>JavaScript is required.</noscript></main><script src="../../tools/manaty-engine/practice-session-v1.js"></script><script>(function app(M){
