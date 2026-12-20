@@ -250,6 +250,9 @@
   // Approved beta library illustrations. Individual silhouettes, shared 16:9 canvas.
   function libraryThumbnail(app) {
     const designs = {
+      "diff-drill": ["#FFE5B9", '<g transform="translate(42 32) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14V100H187" fill="none"/><path d="M39 94Q100 95 137 14" fill="none"/><path d="M55 111L155 18" stroke="#B74B37"/><circle cx="99" cy="70" r="8" fill="#FFE28A"/></g>'],
+      "integral-drill": ["#CFEAFB", '<g transform="translate(42 32) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14V100H187" fill="none"/><path d="M65 99V69.61Q115 8.39 165 69.61V99Z" fill="#77CDB4"/><path d="M85 50V99M105 40V99M125 40V99M145 50V99" stroke-width="3"/><path d="M45 99Q115 -21 185 99" fill="none"/></g>'],
+      "calc-duo": ["#E6DDFF", '<g transform="translate(42 32) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14V100H187" fill="none"/><g transform="translate(19 17) scale(.72)"><path d="M39 94Q100 95 137 14" fill="none"/><path d="M55 111L155 18" stroke="#B74B37"/><circle cx="99" cy="70" r="8" fill="#FFE28A"/></g><path d="M135 86C177 110 144 1 188 25" stroke-width="9" fill="none"/></g>'],
       "calc-paper": ["#D2EDE7", '<g transform="translate(21 39) scale(.84)" stroke="#182E39" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path fill="#FFF9EB" d="M64 35V3h105v32"/><rect x="35" y="29" width="164" height="62" rx="14" fill="#88ACDC"/><circle cx="178" cy="46" r="4" fill="#FFCF66" stroke-width="3"/><path d="M54 62h126"/><path fill="#FFFBF2" d="M71 62h92l9 47H62Z"/><path d="M85 78h37m-40 15h63" stroke-width="4"/></g>'],
       "poly-calc": ["#FFE6A3", '<g transform="translate(21 39) scale(.84)" stroke="#182E39" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="51" y="40" width="57" height="61" rx="12" fill="#FFFEF9"/><rect x="144" y="40" width="57" height="61" rx="12" fill="#C8EBE0"/><path d="M116 70h20m-10 -10v20"/><g stroke="none" fill="#182E39" text-anchor="middle" font-size="37" font-weight="600"><text x="79" y="83">3<tspan font-style="italic">x</tspan></text><text x="172" y="83">2<tspan font-style="italic">x</tspan></text></g></g>'],
       "letter-calc": ["#E7D9EF", '<g transform="translate(23 20) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="47" y="28" width="130" height="82" rx="14" fill="#FFFAF0"/><rect x="142" y="14" width="47" height="46" rx="11" fill="#D8ECDD"/><g stroke="none" fill="#182E39" text-anchor="middle" font-weight="600"><text x="85" y="88" font-size="54">3</text><text x="122" y="88" font-size="54" font-style="italic">x</text><text x="165.5" y="48" font-size="31">2</text></g></g>'],
@@ -321,6 +324,9 @@
   function canLaunch(app) { return releaseTier(app) !== 'development' && Boolean(safeUrl(app.url)); }
   function launchLabel(app) { return text(releaseTier(app) === 'beta' ? 'betaLaunch' : 'launch'); }
   const cardSubtitles = {
+  "diff-drill": {"ja":"微分の類題連打","en":"Derivative drills","zh":"微分速练"},
+  "integral-drill": {"ja":"積分の類題連打","en":"Integration drills","zh":"积分速练"},
+  "calc-duo": {"ja":"微分・積分の類題連打","en":"Calculus drills","zh":"微积分速练"},
   "calc-paper": {"ja":"微積分の小テスト作成","en":"Printable calculus quizzes","zh":"微积分试卷生成与打印"},
   "poly-calc": {"ja":"多項式の加減と同類項","en":"Polynomials and like terms","zh":"多项式加减与合并同类项"},
   "letter-calc": {"ja":"単項式の乗除と累乗","en":"Monomials and powers","zh":"单项式的乘除与乘方"},

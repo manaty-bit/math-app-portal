@@ -322,5 +322,35 @@
     "languages": [
       "ja"
     ]
+  },
+  {
+    "id": "diff-drill",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/diff.html",
+    "releaseTier": "beta",
+    "displayPriority": 30,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "integral-drill",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/integral.html",
+    "releaseTier": "beta",
+    "displayPriority": 29,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
+    "id": "calc-duo",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/",
+    "releaseTier": "beta",
+    "displayPriority": 28,
+    "languages": [
+      "ja"
+    ]
   }
 ]

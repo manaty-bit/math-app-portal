@@ -2876,6 +2876,189 @@
         "en": "calculus quiz worksheet print PDF teacher",
         "zh": "微积分 测验 打印 教师 试卷 PDF"
       }
+    },
+    {
+      "id": "diff-drill",
+      "title": "DIFF DRILL",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "β",
+      "displayPriority": 30,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/diff.html",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calculus-beta",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "微分50ジャンルから選んで、係数を変えながら導関数を求めます。",
+        "en": "Practise derivatives with changing coefficients across 50 topics.",
+        "zh": "从50个微分专题中选择，变换系数反复求导。"
+      },
+      "details": {
+        "learning": {
+          "ja": "微分50ジャンルから選んで、係数を変えながら導関数を求めます。",
+          "en": "Practise derivatives with changing coefficients across 50 topics.",
+          "zh": "从50个微分专题中选择，变换系数反复求导。"
+        },
+        "stage": {
+          "ja": "数学Ⅱ・Ⅲの分野別レッスンと、同じ型を5問または10問ずつ解く類題連打があります。",
+          "en": "Choose a topic lesson or a set of 5 or 10 similar problems.",
+          "zh": "可按专题学习，或每组练习5题或10题同类题。"
+        },
+        "game": {
+          "ja": "式入力と4択に対応。係数を自動生成し、順番どおりでもランダムでも練習できます。",
+          "en": "Enter a formula or pick from four choices. Try generated coefficients in order or at random.",
+          "zh": "支持公式输入与四选一。自动生成系数，可按顺序或随机练习。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "微分の類題連打 微積分 数学Ⅱ 数学Ⅲ 数2 数3 類題連打 係数 自動生成 式入力 4択 大学受験 導関数 陰関数 媒介変数",
+        "en": "Derivative drills calculus practice formula quiz",
+        "zh": "微分速练 高中 数学 练习"
+      }
+    },
+    {
+      "id": "integral-drill",
+      "title": "INTEGRAL",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "β",
+      "displayPriority": 29,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/integral.html",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calculus-beta",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "積分50ジャンルから選んで、不定積分や定積分を繰り返し計算します。",
+        "en": "Practise indefinite and definite integrals across 50 topics.",
+        "zh": "从50个积分专题中选择，反复练习不定积分与定积分。"
+      },
+      "details": {
+        "learning": {
+          "ja": "積分50ジャンルから選んで、不定積分や定積分を繰り返し計算します。",
+          "en": "Practise indefinite and definite integrals across 50 topics.",
+          "zh": "从50个积分专题中选择，反复练习不定积分与定积分。"
+        },
+        "stage": {
+          "ja": "数学Ⅱ・Ⅲの分野別レッスンと、同じ型を5問または10問ずつ解く類題連打があります。",
+          "en": "Choose a topic lesson or a set of 5 or 10 similar problems.",
+          "zh": "可按专题学习，或每组练习5题或10题同类题。"
+        },
+        "game": {
+          "ja": "式入力と4択に対応。係数を自動生成し、順番どおりでもランダムでも練習できます。",
+          "en": "Enter a formula or pick from four choices. Try generated coefficients in order or at random.",
+          "zh": "支持公式输入与四选一。自动生成系数，可按顺序或随机练习。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "積分の類題連打 微積分 数学Ⅱ 数学Ⅲ 数2 数3 類題連打 係数 自動生成 式入力 4択 大学受験 定積分 不定積分 置換積分 部分積分",
+        "en": "Integration drills calculus practice formula quiz",
+        "zh": "积分速练 高中 数学 练习"
+      }
+    },
+    {
+      "id": "calc-duo",
+      "title": "CALC DUO",
+      "status": "available",
+      "releaseTier": "beta",
+      "version": "β",
+      "displayPriority": 28,
+      "publishedAt": "2026-12-21",
+      "updatedAt": "2026-12-21",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/calculus-beta/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/calculus-beta",
+      "grades": [
+        "high"
+      ],
+      "units": [
+        "calculus"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "thumbnail": {
+        "accent": "violet",
+        "illustration": "blocks"
+      },
+      "history": [],
+      "variants": [],
+      "description": {
+        "ja": "微分と積分を切り替えて、各50ジャンル、合計100ジャンルを練習できます。",
+        "en": "Switch between 50 differentiation and 50 integration topics.",
+        "zh": "在微分与积分之间切换，各50个专题，共100个。"
+      },
+      "details": {
+        "learning": {
+          "ja": "微分と積分を切り替えて、各50ジャンル、合計100ジャンルを練習できます。",
+          "en": "Switch between 50 differentiation and 50 integration topics.",
+          "zh": "在微分与积分之间切换，各50个专题，共100个。"
+        },
+        "stage": {
+          "ja": "数学Ⅱ・Ⅲの分野別レッスンと、同じ型を5問または10問ずつ解く類題連打があります。",
+          "en": "Choose a topic lesson or a set of 5 or 10 similar problems.",
+          "zh": "可按专题学习，或每组练习5题或10题同类题。"
+        },
+        "game": {
+          "ja": "式入力と4択に対応。係数を自動生成し、順番どおりでもランダムでも練習できます。",
+          "en": "Enter a formula or pick from four choices. Try generated coefficients in order or at random.",
+          "zh": "支持公式输入与四选一。自动生成系数，可按顺序或随机练习。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "keywords": {
+        "ja": "微分・積分の類題連打 微積分 数学Ⅱ 数学Ⅲ 数2 数3 類題連打 係数 自動生成 式入力 4択 大学受験 統合版 導関数 定積分 不定積分",
+        "en": "Calculus drills calculus practice formula quiz",
+        "zh": "微积分速练 高中 数学 练习"
+      }
     }
   ]
 }
