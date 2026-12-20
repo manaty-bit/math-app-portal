@@ -312,5 +312,15 @@
       "en",
       "zh"
     ]
+  },
+  {
+    "id": "calc-paper",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/calc-paper/",
+    "releaseTier": "beta",
+    "displayPriority": 31,
+    "languages": [
+      "ja"
+    ]
   }
 ]
