@@ -19,6 +19,15 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  for(const [width,height] of [[1366,768],[1920,1080],[1024,768],[768,1024],[390,844],[320,568],[844,390]]){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
  await page.addInitScript(s=>{Date.now=()=>s;let r=s;Math.random=()=>{r=(Math.imul(r,1664525)+1013904223)>>>0;return r/4294967296}},qaSeed);
+ async function openControls(){
+  const menu=page.locator("#quizMenu");
+  if(await menu.isVisible() && await menu.getAttribute("aria-expanded")==="false"){
+   await menu.click();
+   assert.equal(await menu.getAttribute("aria-expanded"),"true");
+  }
+  assert.equal(await page.locator("#style").isVisible(),true);
+  assert.equal(await page.locator("#end").isVisible(),true);
+ }
  const errors=[];page.on("pageerror",e=>errors.push(e.message));
  const external=[];await page.route(/^https?:\/\//,route=>{external.push(route.request().url());return route.abort();});
  await page.goto(pathToFileURL(app).href);await page.locator("#stageHome").waitFor({state:"visible"});
@@ -53,8 +62,8 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  await page.locator("#lessonJump").selectOption("0");assert.equal(await page.locator("#lessonCount").innerText(),"1 / "+lessonTotal);assert.match(await page.locator("#lessonPrompt").innerText(),/かけ算/);await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),false);await page.locator("#lessonReveal").click();await page.locator("#prev").click();await page.locator("#step").click();assert.equal(await page.locator("#lessonAnswer").isVisible(),false);await page.locator("#lessonJump").selectOption({label:await page.locator("#lessonJump option").last().textContent()});while(await page.evaluate(()=>i<lessons.length-1))await page.locator("#step").click();await page.locator("#prev").click();assert.equal(await page.locator("#lessonCount").innerText(),(lessonTotal-1)+" / "+lessonTotal);await page.locator("#step").click();await page.locator("#step").click();assert.equal(await page.locator("#quiz").isVisible(),true);
  for(const kind of ["simplify","compare","multiply","divide","add","subtract","rationalize","sum"]){
  for(const level of ["1","2","3"]){
- await page.locator("#style").selectOption({index:0});
- await page.locator("#kind").selectOption(kind);await page.locator("#level").selectOption(level);
+ await openControls();await page.locator("#style").selectOption({index:0});
+ await openControls();await page.locator("#kind").selectOption(kind);await openControls();await page.locator("#level").selectOption(level);
  // q is the app's current question. Derive expected answers independently in the node unit suite.
  const question=await page.evaluate(()=>q);
  const before=await page.evaluate(()=>{const {problems,combo}=practice.snapshot();return {attempts:problems,combo}});
@@ -75,13 +84,13 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  assert.equal(await page.evaluate(()=>practice.snapshot().problems),before.attempts+1);await layout();if(level==="2"&&["simplify","rationalize","sum"].includes(kind))await capture("practice-"+kind);flows++;
  }
  }
- await page.locator("#end").click();assert.match(await page.locator("#summary").innerText(),/24/);await layout();await capture("result");
+ await openControls();await page.locator("#end").click();assert.match(await page.locator("#summary").innerText(),/24/);await layout();await capture("result");
 
  // Regression: invalid input, retry, two hints, keypad denominator, quick mode, skip and reset.
  await page.locator("#resume").click();
- await page.locator("#style").selectOption("normal");
- await page.locator("#kind").selectOption("simplify");
- await page.locator("#level").selectOption("1");
+ await openControls();await page.locator("#style").selectOption("normal");
+ await openControls();await page.locator("#kind").selectOption("simplify");
+ await openControls();await page.locator("#level").selectOption("1");
  const retryQ=await page.evaluate(()=>q);
  const retryStart=await page.evaluate(()=>{const {problems,selfCorrect,hintCorrect,retryCorrect,combo}=practice.snapshot();return {attempts:problems,correct:selfCorrect+hintCorrect+retryCorrect,combo}});
  await page.locator("#submit").click();
@@ -104,7 +113,7 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  assert.deepEqual(await page.evaluate(()=>{const {problems,selfCorrect,hintCorrect,retryCorrect,combo}=practice.snapshot();return {attempts:problems,correct:selfCorrect+hintCorrect+retryCorrect,combo}}),{attempts:wrong.attempts,correct:wrong.correct+1,combo:0});
  await layout();regressions++;
  await page.locator("#next").click();
- await page.locator("#kind").selectOption("rationalize");
+ await openControls();await page.locator("#kind").selectOption("rationalize");
  assert.equal(await page.locator("#d").isVisible(),false);
  await page.locator("#a").fill("3");await page.locator("#b").fill("2");
  await page.locator('[data-key="分数"]').click();assert.equal(await page.locator("#d").isVisible(),true);assert.equal(await page.locator("#d").inputValue(),"");
@@ -123,8 +132,8 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  await page.locator('[data-key="分数"]').click();assert.equal(await page.locator("#d").inputValue(),"");await page.locator("#submit").click();assert.match(await page.locator("#feedback").innerText(),/入力/);
  await page.locator("#skip").click();await page.locator("#next").click();assert.equal(await page.locator("#d").isVisible(),false);
  await layout();regressions++;
- await page.locator("#kind").selectOption("compare");
- await page.locator("#style").selectOption("quick");
+ await openControls();await page.locator("#kind").selectOption("compare");
+ await openControls();await page.locator("#style").selectOption("quick");
  const quickBefore=await page.evaluate(()=>{const s=practice.snapshot();return {q,attempts:s.problems,correct:s.selfCorrect+s.hintCorrect+s.retryCorrect,seed}});
  await page.locator("#compare button").filter({hasText:quickBefore.q.answer}).first().click();
  assert.match(await page.locator("#feedback").innerText(),/正解！ 次の問題/);
@@ -138,18 +147,18 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  assert.equal(await page.locator("#worked").isVisible(),true);
  assert.equal(await page.locator("#next").isEnabled(),true);
  await layout();regressions++;
- await page.locator("#end").click();
+ await openControls();await page.locator("#end").click();
  page.once("dialog",dialog=>dialog.accept());
  await page.locator("#reset").click();
  assert.deepEqual(await page.evaluate(()=>{const s=practice.snapshot();return {attempts:s.problems,correct:s.selfCorrect+s.hintCorrect+s.retryCorrect,combo:s.combo,maxCombo:s.bestCombo,history:progress()}}),{attempts:0,correct:0,combo:0,maxCombo:0,history:{}});
  assert.match(await page.locator("#summary").innerText(),/0 \/ 0/);
  await page.locator("#resume").click();assert.equal(await page.evaluate(()=>done),false);assert.equal(await page.locator("#skip").isEnabled(),true);
- await page.locator("#style").selectOption("normal");await page.locator("#kind").selectOption("random");
+ await openControls();await page.locator("#style").selectOption("normal");await openControls();await page.locator("#kind").selectOption("random");
  const seen=new Set();for(let j=0;j<8;j++){seen.add(await page.evaluate(()=>q.kind));await layout();await page.locator("#skip").click();await page.locator("#next").click();randomFlows++;}
  assert.equal(seen.size,8);
  await layout();regressions++;
  await page.locator("#theme").click();await layout();
- await page.locator("#kind").selectOption("sum");
+ await openControls();await page.locator("#kind").selectOption("sum");
  for(let j=0;j<4;j++){
   if(j)await page.locator("#addTerm").click();
   await page.locator("#sum"+j+"a").fill(["123456","-123456","345678","-345678"][j]);
@@ -161,7 +170,7 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  assert.ok(await page.locator("#previewMath .rl-math-render").evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=(innerWidth===320?22:16)));
  await capture("long-sum");notationFlows++;
 
- await page.locator("#kind").selectOption("compare");
+ await openControls();await page.locator("#kind").selectOption("compare");
  const comboBefore=await page.evaluate(()=>practice.snapshot().combo);
  const solveComparison=async()=>{
   const sign=await page.evaluate(()=>q.answer);
@@ -174,7 +183,7 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  assert.equal(await page.evaluate(()=>practice.snapshot().combo),comboBefore+1);
  await solveComparison();
  assert.equal(await page.evaluate(()=>practice.snapshot().combo),comboBefore+1);
- await page.locator("#kind").selectOption("simplify");
+ await openControls();await page.locator("#kind").selectOption("simplify");
  await page.locator("#keypad [data-key='√']").click();
  await layout();
  assert.equal(await page.locator("#b:focus").count(),1);
@@ -214,8 +223,8 @@ const app=path.resolve(__dirname,"../../apps/square-root-lab/index.html");
  assert.equal(afterPass.combo,beforePass.combo);
  notationFlows++;
 
- await page.locator("#kind").selectOption("rationalize");
- await page.locator("#level").selectOption("3");
+ await openControls();await page.locator("#kind").selectOption("rationalize");
+ await openControls();await page.locator("#level").selectOption("3");
  await page.locator("#keypad [data-key='分数']").click();
  assert.equal(await page.locator("#d:focus").count(),1);
  await page.locator("#a").fill("-3");
