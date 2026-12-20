@@ -89,6 +89,6 @@
     if (e.target.closest('button')) menu.close();
   });
   document.querySelector('.lab-head h1 a').onclick = e => {
-    if (!confirm('基本学習の最初に戻りますか？ 現在の入力と途中式は失われます。')) e.preventDefault();
+    if (!confirm(IneqLocale.translate('基本学習の最初に戻りますか？ 現在の入力と途中式は失われます。'))) e.preventDefault();
   };
 })();

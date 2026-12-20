@@ -41,7 +41,7 @@ window.InqStudy = (() => {
     document.body.append(dialog);
     return dialog;
   }
-  function results(r) {
+  function results(r,selection,challengeId) {
     const d=panel('学習結果','inqReport');
     const rate=v=>v===null?'—':Math.round(100*v)+'%';
     const secs=Math.floor(r.elapsedMs/1000);
@@ -54,6 +54,7 @@ window.InqStudy = (() => {
       cell('ヒントを使った問題',r.hintsUsed+'問')+cell('学習時間',Math.floor(secs/60)+'分 '+String(secs%60).padStart(2,'0')+'秒')+'</dl>'+
       '<p class="inq-caption">'+(r.problems?'最終正答率には、ヒントを使った正解と再挑戦での正解も含みます。':'まだ解答していないので、正答率は表示されません。')+'</p>');
     d.showModal();
+    window.ineqAward?.(d,r,selection,challengeId);
   }
   // A fixed worked example: division by -3 is division by 3 followed by sign reversal.
   function explain(kind) {

@@ -8,7 +8,7 @@
 <h1><a href="./index.html">INEQUALITY LAB</a></h1>
 <button id="choose" type="button" aria-haspopup="dialog"></button>
 <button id="preferences" type="button" aria-haspopup="dialog" aria-label="設定"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4l.7 2.7 2 .9 2.5-1.3 2 3.5-2 2v4.4l2 2-2 3.5-2.5-1.3-2 .9L14 22h-4l-.7-2.7-2-.9-2.5 1.3-2-3.5 2-2V9.8l-2-2 2-3.5 2.5 1.3 2-.9Z"/><circle cx="12" cy="12" r="3.5"/></svg><span>設定</span></button>
-</header><main><nav id="modes" aria-label="学習モード"></nav><section class="panel"><div class="top"><h2 id="title"></h2><div id="stats" class="stats hidden"><span id="combo"></span><span id="rate"></span><span id="best"></span><span id="goal"></span></div></div><div id="activity"></div><div id="feedback" class="feedback" aria-live="polite"></div><div id="actions" class="actions hidden"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="finish">学習を終える</button></div></section><footer>EXPLORE &amp; CREATE 試用版 ／ 時間制限なし ／ 学習結果は端末内のセッションのみ。数式フォントは教材に同梱。</footer></main><script src="./study.js"></script><script>(()=>{"use strict";
+</header><main><nav id="modes" aria-label="学習モード"></nav><section class="panel"><div class="top"><h2 id="title"></h2><div id="stats" class="stats hidden"><span id="combo"></span><span id="rate"></span><span id="best"></span><span id="goal"></span></div></div><div id="activity"></div><div id="feedback" class="feedback" aria-live="polite"></div><div id="actions" class="actions hidden"><button id="hint">ヒント</button><button id="next" class="primary hidden">次の問題</button><button id="finish">学習を終える</button></div></section><footer>試用版 ／ 認定記録はこの端末のみ ／ 数式フォントは教材に同梱。</footer></main><script src="./study.js"></script><script>(()=>{"use strict";
 const ManatyPracticeV1=(()=>{
 'use strict';
 // Opt-in v1 proposal. Pure state transitions, no storage/network/timer side effects.
@@ -153,7 +153,18 @@ function render(){const a=$('activity');
  if(mode==='error'){const opts=shuffle(q.opts);a.innerHTML='<p>指定された操作の結果として、正しい式を選ぼう。</p><div class="equation">'+M(q.start)+'</div><div class="step-operation">'+esc(q.operation)+'</div><div class="step-arrow" aria-hidden="true">↓</div><div class="choices next-step-choices">'+opts.map((r,i)=>'<button type="button" data-step="'+i+'">'+M(r)+'</button>').join('')+'</div>';for(const b of a.querySelectorAll('[data-step]'))b.onclick=()=>{if(done||ended)return;const correct=opts[+b.dataset.step]===q.correct;if(correct){b.classList.add('selected-correct');b.insertAdjacentHTML('beforeend','<small class="step-correct-label">✓ 正しい変形</small>');}else b.classList.add('selected-wrong');submit(correct,correct?q.explanation:'操作する数と不等号の向きを確認しよう。');};return;}
 }
 $('hint').onclick=()=>{if(done||ended||free.has(mode))return;session.hint(id);stats();say(({reverse:'白丸は端を含まない。黒丸は含む。',word:'ちょうどその値の場合も含むか考えよう。',integer:'小さい端と大きい端を別々に確認。',create:'(a−c)x と d−b の関係に注目。',error:q?.hint||'両辺への操作を確認しよう。'})[mode]);};
-$('next').onclick=next;$('finish').onclick=()=>{if(ended){start(mode);return;}let s=session.end();InqStudy.results(s);ended=done=true;$('activity').innerHTML='<h2>学習結果</h2><p>演習 '+s.problems+'問 ／ 自力 '+s.selfCorrect+'問 ／ ヒント '+s.hintCorrect+'問 ／ 再挑戦 '+s.retryCorrect+'問</p><p>最高コンボ '+s.bestCombo+' ／ 未完了 '+s.unfinished+'問</p>';$('hint').disabled=true;$('next').classList.add('hidden');$('finish').textContent='もう一度';say('正確さを積み重ねよう。');stats();};
+$('next').onclick=next;$('finish').onclick=()=>{if(ended){start(mode);return;}let s=session.end();InqStudy.results(s,[mode],mode);ended=done=true;$('activity').innerHTML='<h2>学習結果</h2><p>演習 '+s.problems+'問 ／ 自力 '+s.selfCorrect+'問 ／ ヒント '+s.hintCorrect+'問 ／ 再挑戦 '+s.retryCorrect+'問</p><p>最高コンボ '+s.bestCombo+' ／ 未完了 '+s.unfinished+'問</p>';$('hint').disabled=true;$('next').classList.add('hidden');$('finish').textContent='もう一度';say('正確さを積み重ねよう。');stats();};
 document.fonts?.ready.then(measure);start('transform');
 
-})();</script><script src="./appearance.js"></script></body></html>
+})();</script><script src="./appearance.js"></script><dialog class="inq-card" id="certDialog" aria-labelledby="certHeading">
+<button id="certClose"></button><h2 id="certHeading"></h2>
+<p id="certDetails"></p><p id="certPrivacy"></p>
+<form id="certForm" autocomplete="off">
+<label><span id="certNameLabel"></span><input id="certName" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" required></label>
+<button class="primary" id="certMake"></button></form>
+<div role="status" id="certStatus"></div>
+<div hidden id="certOutput"><img id="certImage" alt=""><a id="certSave" download></a><p id="certTip"></p></div>
+</dialog>
+<script src="../../tools/manaty-engine/achievement-v1.js"></script>
+<script src="../../tools/manaty-engine/certificate-renderer-v1.js"></script>
+<script src="./locale.js"></script><script src="./certificates.js"></script></body></html>

@@ -53,5 +53,98 @@ assert.equal(await page.evaluate(()=>{
 await page.close();
 console.log('PASS 4000 inequalities');
 
+{
+ const p=await browser.newPage({viewport:{width:375,height:667},reducedMotion:'reduce'}),errors=[];
+ p.setDefaultTimeout(3500);
+ p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)});
+ p.on('request',r=>{if(/^http/.test(r.url())&&(!r.url().startsWith('http://127.0.0.1:8767/')))errors.push(r.url())});
+ await p.goto(base+'index.html');
+ const f=p,c=s=>f.click(s),state=()=>f.evaluate(()=>JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k=>k.endsWith('.certificates.v1')))||'[]'));
+ const play=async(n,hint=false,misses=0)=>{
+   if(hint)await c('#hint');
+   for(let j=0;j<n;j++){
+     const [a,b]=(await f.textContent('#question')).replaceAll('−','-').split('□').map(Number);
+     assert.ok(Number.isFinite(a+b));
+     const choose=first=>c('#choices button:'+(first?'first':'last')+'-child');
+     if(j<misses)await choose(a>b);await choose(a<b);await c('#next');await choose(a>b);
+     if(j<n-1)await c('#next');
+   }
+   await c('#end');await f.waitForSelector('#inqReport');
+ };
+ const show=async()=>{
+   await f.fill('#certName','TEST Learner');await c('#certMake');
+   await f.waitForFunction(()=>document.querySelector('#certImage').naturalWidth===2400||document.querySelector('#certStatus').textContent.length>18);
+   assert.equal(await f.textContent('#certStatus'),'');
+   assert.equal(await f.evaluate(()=>document.querySelector('#certImage').naturalHeight),1600);
+   assert.ok(!(await f.evaluate(()=>JSON.stringify(localStorage))).includes('TEST Learner'));
+   await c('#certClose');await f.waitForFunction(()=>document.querySelector('#certName').value==='');
+ };
+ await c('#preferences');await c('[data-lang=en]');await c('.lab-menu[open] button');
+ 
+ await play(5);
+ 
+ await c('#openCert');await show();await c('#inqReport button');
+ const [r]=await state();assert.equal(r.tier,'GOLD');
+ await c('#preferences');await c('[data-lang="zh-CN"]');await c('#history');await c('#records button');await show();
+ assert.deepEqual((await state())[0],r);
+ await c('.lab-menu[open] button');await c('#end');await play(5,true);await c('#openCert');await show();
+ assert.equal((await state())[0].tier,'SILVER');
+ await c('#inqReport button');await c('#end');await play(4);
+ assert.equal((await state()).length,2);
+ await c('#inqReport button');await c('#end');await play(10,false,1);await f.waitForSelector('#openCert');
+ assert.equal((await state())[0].tier,'SILVER');
+ await c('#inqReport button');await c('#end');await play(10,false,2);
+ assert.equal((await state()).length,3);
+ await c('#inqReport button');await c('#preferences');await c('[data-lang=ja]');await c('#history');
+ p.once('dialog',d=>d.accept());await c('#records button:last-child');
+ assert.equal((await state()).length,0);
+ assert.deepEqual(errors,[]);console.log('PASS certificate');await p.close();
+}
+{
+ const p=await browser.newPage({viewport:{width:320,height:568}});
+ p.setDefaultTimeout(3000);
+ const errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ const click=s=>p.locator(s).first().click();
+ const check=async(lang,k)=>{
+   const txt=await p.innerText('body');
+   assert.doesNotMatch(txt,lang==='en'?/[ぁ-んァ-ヶ一-龥]/u:/[ぁ-んァ-ヶ]/u,k+' '+txt);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),k);
+ };
+ // Expose the answer in the test response only.
+ await p.route('**/advanced.html',async route=>{
+   const response=await route.fetch();
+   await route.fulfill({response,body:(await response.text()).replace('b.onclick=()=>answer(a,b);','b.dataset.test=String(a.text===q.answer.text);b.onclick=()=>answer(a,b);')});
+ });
+ for(const lang of ['en','zh-CN']){
+   await p.goto(base+'index.html');
+   await click('#preferences');await click('[data-lang="'+lang+'"]');await click('.lab-menu[open] button');
+   for(let i=0;i<=10;i++){
+     await click('#choose');await click('#s'+i);if(i!==10)await click('#hint');await check(lang,'stage '+i);
+   }
+   await p.goto(base+'advanced.html');await click('#high');await click('#toggleAll');
+   for(const k of await p.locator('#topics input').evaluateAll(nodes=>nodes.map(n=>n.value))){
+     const selector='#topics input[value="'+k+'"]';
+     await click(selector);await click('#begin');await click('#hint');await check(lang,k);
+     await click('[data-test=true]');await check(lang,k);await click('#settingsBack');await click(selector);
+   }
+   await click('#topics input[value=absEq]');await click('#begin');
+   for(let i=0;i<5;i++){if(i)await click('#next');await click('[data-test=true]')}
+   await click('#end');await click('#openCert');await click('#certClose');
+   await p.goto(base+'explore.html');
+   for(const k of ['transform','logic','meaning','reverse','integer','create','error','word']){
+     await click('#choose');await click('[data-mode='+k+']');if(await p.isVisible('#hint'))await click('#hint');await check(lang,k);
+   }
+   for(let i=0;i<5;i++){
+     if(i)await click('#next');
+     const text=await p.innerText('.statement');
+     const op=/At least|至少/.test(text)?'≧':/At most|不超过/.test(text)?'≦':/Less than|小于/.test(text)?'<':'>';
+     await p.locator('[data-answer]').getByText(op,{exact:true}).first().click();
+   }
+   await click('#finish');await click('#openCert');await click('#certClose');
+   console.log('PASS all topics and certificates',lang);
+ }
+ assert.deepEqual(errors,[]);await p.close();
+}
 }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
