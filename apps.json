@@ -2628,6 +2628,63 @@
       },
       "displayPriority": 35,
       "releaseTier": "beta"
+    },
+    {
+      "id": "number-calc",
+      "title": "NUMBER CALC",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/number-calc/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/number-calc",
+      "description": {
+        "ja": "符号を決め、素因数の個数を操作して、分数・累乗・乗除の複雑な計算を学ぶ。",
+        "en": "Learn complex fraction, power, multiplication and division calculations by determining the sign and counting prime factors.",
+        "zh": "先判断符号，再通过质因数的个数学习分数、乘方及乘除混合运算。"
+      },
+      "grades": [
+        "j1",
+        "j2"
+      ],
+      "units": [
+        "j1-positive-negative"
+      ],
+      "purposes": [
+        "basics",
+        "practice",
+        "advanced"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "sky",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "正負の符号、素因数分解、累乗、逆数、約分。指数の発展付録付き。",
+          "en": "Signs, prime factorization, powers, reciprocals and cancellation, with an optional exponent appendix.",
+          "zh": "正负号、质因数分解、乘方、倒数和约分，附指数拓展内容。"
+        },
+        "classroom": {
+          "ja": "学習モードで計算の手順を確認し、紙とペンで総合演習に取り組む。",
+          "en": "Explore the calculation steps, then practise with pencil and paper.",
+          "zh": "先学习计算步骤，再用纸笔进行综合练习。"
+        },
+        "certificate": true,
+        "nameInput": true
+      },
+      "publishedAt": "2026-12-20",
+      "updatedAt": "2026-12-20",
+      "version": "1.1 β",
+      "history": [],
+      "variants": [],
+      "displayPriority": 34,
+      "releaseTier": "beta",
+      "keywords": {
+        "ja": "数の計算 正負の数 分数 累乗 素因数分解 約分 乗法 除法 指数",
+        "en": "arithmetic fractions powers prime factorization cancellation",
+        "zh": "数的运算 分数 乘方 质因数分解 约分"
+      }
     }
   ]
 }
