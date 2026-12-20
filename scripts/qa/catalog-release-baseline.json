@@ -300,5 +300,17 @@
       "en",
       "zh"
     ]
+  },
+  {
+    "id": "poly-calc",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/poly-calc/",
+    "releaseTier": "beta",
+    "displayPriority": 32,
+    "languages": [
+      "ja",
+      "en",
+      "zh"
+    ]
   }
 ]
