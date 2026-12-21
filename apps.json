@@ -1,5 +1,27 @@
 {
   "version": 3,
+  "kidsLinks": [
+    {
+      "id": "ouchi-no-michi",
+      "title": {
+        "ja": "みんなで おうちに かえろう！",
+        "en": "Let’s All Go Home!",
+        "zh": "大家一起回家吧！"
+      },
+      "grades": [
+        "e12"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "url": "https://ouchi-no-michi-30.honedcello64.chatgpt.site/",
+      "description": {
+        "ja": "どうぶつに あう みちを とおって、みんなを おうちへ。ぜんぶで 90もん。いちばん みじかい みちで 星を 3つ あつめよう！",
+        "en": "Guide each animal home along its own path. Find the shortest solution to earn three stars in each of 90 puzzles.",
+        "zh": "沿着每只动物专属的小路，送大家回家。共90关，每关用最少步数就能获得三颗星！"
+      }
+    }
+  ],
   "units": [
     {
       "id": "e12-add-sub",
