@@ -11,6 +11,15 @@
       }
     },
     {
+      "id": "e12-multiplication",
+      "grade": "e12",
+      "label": {
+        "ja": "かけ算・九九",
+        "en": "Multiplication tables",
+        "zh": "乘法口诀"
+      }
+    },
+    {
       "id": "j1-positive-negative",
       "grade": "j1",
       "label": {
@@ -1042,6 +1051,66 @@
         "zh": "小学 算术 加减法 数轴 计数片"
       },
       "displayPriority": 52,
+      "releaseTier": "beta"
+    },
+    {
+      "id": "kakezan-world",
+      "title": "かけ算ワールド",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/kakezan-world/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/kakezan-world",
+      "description": {
+        "ja": "でんしゃや おやつで、かけ算の しくみを はっけん！ 九九・あんざん・マスけいさんに ちょうせんしよう。",
+        "en": "Make equal groups with trains or cookies, then try times tables, mental math and grids.",
+        "zh": "用火车或饼干探索乘法，练习乘法口诀、心算和方格题。"
+      },
+      "grades": [
+        "e12"
+      ],
+      "kidsGrades": [
+        2
+      ],
+      "units": [
+        "e12-multiplication"
+      ],
+      "purposes": [
+        "intro",
+        "basics",
+        "practice",
+        "interactive"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "thumbnail": {
+        "accent": "sky",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "１つ分の数といくつ分を絵で確認し、交換法則・分配法則・逆算へ進みます。",
+          "en": "Explore equal groups, swapping and splitting factors, and missing numbers.",
+          "zh": "从等量分组出发，学习交换律、分配律和求未知因数。"
+        },
+        "devices": {
+          "ja": "PC・タブレット・スマートフォン向け。",
+          "en": "Designed for desktop, tablet and phone.",
+          "zh": "适用于电脑、平板和手机。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-22",
+      "updatedAt": "2026-12-22",
+      "version": null,
+      "history": [],
+      "variants": [],
+      "keywords": {
+        "ja": "小学2年 掛け算 九九 100マス 逆算",
+        "en": "times tables multiplication grids",
+        "zh": "二年级 乘法 九九表"
+      },
+      "displayPriority": 51,
       "releaseTier": "beta"
     },
     {
