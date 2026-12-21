@@ -92,6 +92,16 @@
     ]
   },
   {
+    "id": "kakezan-world",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/kakezan-world/",
+    "releaseTier": "beta",
+    "displayPriority": 51,
+    "languages": [
+      "ja"
+    ]
+  },
+  {
     "id": "proof-rush",
     "status": "available",
     "url": "https://manaty-bit.github.io/test1/mole-mvp/",
