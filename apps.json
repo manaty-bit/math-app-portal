@@ -20,6 +20,26 @@
         "en": "Guide each animal home along its own path. Find the shortest solution to earn three stars in each of 90 puzzles.",
         "zh": "沿着每只动物专属的小路，送大家回家。共90关，每关用最少步数就能获得三颗星！"
       }
+    },
+    {
+      "id": "kakezan-world",
+      "title": {
+        "ja": "かけ算ワールド",
+        "en": "Multiplication World",
+        "zh": "乘法世界"
+      },
+      "grades": [
+        "e2"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/kakezan-world/",
+      "description": {
+        "ja": "でんしゃや おやつで、かけ算の しくみを はっけん！ 九九・あんざん・マスけいさんに ちょうせんしよう。",
+        "en": "Make equal groups with trains or cookies, then try times tables, mental math and grids.",
+        "zh": "用火车或饼干探索乘法，练习乘法口诀、心算和方格题。"
+      }
     }
   ],
   "units": [
