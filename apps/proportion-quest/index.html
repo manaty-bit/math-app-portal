@@ -124,4 +124,5 @@
  }
  function score(q,input){if(q.kind==="number"){return Array.isArray(input)&&input.length===2&&input.every(Number.isSafeInteger)&&input[1]!==0&&same(rat(input[0],input[1]),q.answer)}if(q.kind==="plot")return Array.isArray(input)&&input.length===q.answer.length&&q.answer.every(p=>input.some(x=>same(x,p)));return same(q.answer,input)}
  return {rand,pick,rat,val,fmt,R,trip,coord,eq,f,transform,stages,guide,make,score,shuffle};
-})());</script></body></html>
+})());</script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="proportion-quest"></script>
+</body></html>

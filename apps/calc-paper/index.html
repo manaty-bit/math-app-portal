@@ -190,7 +190,8 @@ $('title').oninput=draw;$('coef').onchange=generate;$('order').onchange=generate
 $('paperBtn').onclick=()=>pdf(false);$('keyBtn').onclick=()=>pdf(true);window.onresize=scale
 $('homeBtn').onclick=()=>window.scrollTo(0,0);$('theme').onclick=()=>document.body.classList.toggle('dark')
 ranges();generate();document.fonts.ready.then(draw)
-</script></html>
+</script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="calc-paper"></script>
+</html>
 <!--The MIT License (MIT)
 
 Copyright (c) 2013-2020 Khan Academy and other contributors

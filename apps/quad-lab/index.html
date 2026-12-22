@@ -587,4 +587,5 @@ new MutationObserver(paintHeader).observe(document.documentElement,{attributes:t
 const game=id('game'),levels=id('gameLevels'),lev=button('focusLevel');levels.before(lev);lev.setAttribute('aria-controls','gameLevels');const lesson=id('lessonBar');if(lesson)bar.prepend(lesson);
 let open=false;function paint(){levels.hidden=!open;lev.setAttribute('aria-expanded',String(open));lev.hidden=levels.classList.contains('hide');const active=levels.querySelector('.on,.active,[aria-pressed=true]');lev.replaceChildren(document.createTextNode(words()[4]+(active?' · '+active.textContent.trim():'')+' '+(open?'▴':'▾')))}
 lev.onclick=()=>{open=!open;paint()};levels.addEventListener('click',e=>{if(e.target.closest('button[data-game-l]')&&matchMedia('(max-width:1099px)').matches){open=false;paint();lev.focus({preventScroll:true})}});new MutationObserver(paint).observe(levels,{subtree:true,childList:true,attributes:true,attributeFilter:['class','aria-pressed']});new MutationObserver(()=>{open=false;paint()}).observe(game,{attributes:true,attributeFilter:['class']});new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});paint();
-})();</script></body></html>
+})();</script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="quad-lab"></script>
+</body></html>

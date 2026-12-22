@@ -113,9 +113,9 @@ html[data-tone=dark] .fc-portal-link:focus-visible{outline-color:#ffd46f}
  #play .actions{gap:5px;margin-top:5px;flex-wrap:wrap}
  #play .actions button{min-height:44px;padding:4px 7px;font-size:12px}
  #play .actions .left{flex:1;gap:4px;flex-wrap:wrap}
- #play:has(#next:enabled){display:flex;flex-direction:column}
- #play:has(#next:enabled) .actions{order:1;margin:0 0 5px}
- #play:has(#next:enabled) .feedback{order:2}
+ #play:has(#answers:not([hidden])){display:flex;flex-direction:column}
+ #play .actions{order:1;margin:0 0 5px}
+ #play .feedback{order:2}
  #play:has(#next:enabled) .actions .left button:disabled{display:none}
  #play #next:enabled{flex:1;font-size:14px}
 }

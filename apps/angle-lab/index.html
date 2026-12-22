@@ -280,4 +280,5 @@ function choose(i){stop();topic=i;step=0;render()}function go(i){stop();step=i;r
 // Existing mode handlers already registered. Remove the proof view before their next render.
 tab.onclick=()=>{original.classList.add('hidden');host.classList.remove('hidden');nav.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b===tab));render()};nav.querySelectorAll('.mode:not(#proofTab)').forEach(b=>b.addEventListener('click',()=>{stop();host.classList.add('hidden');original.classList.remove('hidden');document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x===b))}));render();
 })();
-</script></body></html>
+</script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="angle-lab"></script>
+</body></html>
