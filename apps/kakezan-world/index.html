@@ -201,6 +201,23 @@ header button{white-space:nowrap}
 @media(max-width:345px){header .logo img+img{display:none}.hero p{font-size:10px}.cards small{font-size:12px}}
 @media(max-height:690px){.hero{margin:8px 0 12px}.hero+.go{margin:0;min-height:44px}.cards{margin-bottom:4px}}
 @media(max-height:520px) and (min-width:650px){.work:has(.groups):not(:has(.pad)) .panel{display:grid;grid-template-columns:1fr 1fr;align-items:center}.work:not(:has(.pad)) .groups{width:100%;grid-row:1/5;grid-column:1}.work:not(:has(.pad)) .panel>:not(.groups){grid-column:2}.work .controls .go{min-height:45px}}
+/* Rewards appear after solving, outside the mathematical model. */
+.pearls{display:flex;justify-content:center;gap:6px;margin:4px 0}.pearls span{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--mint);background:var(--paper)}.pearls .lit{background:var(--mint);box-shadow:inset 1px 2px 0 #ffffff55}
+.cheer{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--pale);color:var(--mint);border-radius:16px;padding:4px 6px;margin:0 auto 10px}
+.cheer .hero-mascot{width:clamp(58px,10dvh,88px);animation:swim .6s ease-out}
+.cheer strong,.cheer small{display:block}.cheer strong{font-size:clamp(15px,4.5vw,21px)}.cheer small{color:var(--ink)}
+.tryOn{color:var(--mint);background:var(--paper);border:2px solid var(--mint);width:100%;margin-bottom:10px}.tryOn:disabled{opacity:1;box-shadow:none;background:var(--pale)}
+.closet{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:22px}
+.closet button{display:grid;justify-items:center;align-content:center;min-height:88px;padding:5px 0;font-size:13px}
+.closet button:disabled{opacity:1;background:var(--bg);box-shadow:none;color:var(--sub)}
+.closet strong{font-size:28px}.closet .worn{background:var(--pale);border:2px solid var(--mint);color:var(--mint)}
+.closet .hero-mascot,.winner .hero-mascot{width:80px;max-width:90%;height:auto}
+.worn svg{animation:swim .6s ease-out}
+@keyframes swim{0%{transform:translateY(5px) rotate(3deg)}45%{transform:translateY(-6px) rotate(-9deg)}100%{transform:none}}
+@media(max-height:520px) and (min-width:650px){.work:has(.cheer){display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:15px}.work:has(.cheer) .panel:has(.groups){display:block}.work:has(.cheer) .controls{margin:auto 0;width:100%}}
+.dressLink{display:block;font-size:clamp(11px,3.3vw,15px);color:var(--mint);min-height:40px;background:none;border:none;box-shadow:none;padding:0}
+@media(max-width:355px){.dressLink{font-size:11px}}
+@media(min-width:700px) and (min-height:521px) and (max-height:810px){.work:has(.tryOn) .unit{padding:4px;gap:3px}.work:has(.tryOn) .unit i{width:14px}.work:has(.tryOn) .groups{margin:5px auto}}
 </style><main id="app"></main>
 <script>
 const $=document.getElementById('app'),range=n=>Array.from({length:n},(_,i)=>i+1),order=[2,5,3,4,1,6,7,8,9],modes=['かけ算の いみ','九九を おぼえる','あんざん','マスけいさん','かけ算の ひみつ'],laws=['いれかえる','わける','かくれた かず'],pick=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -208,8 +225,32 @@ let D={stars:{},review:[],q:null,total:0,seq:0},page='home',mode=0,ds=[2],size=2
 try{Object.assign(D,JSON.parse(localStorage.getItem('manaty-kids-kakezan-v1'))||{})}catch{}
 const save=()=>{try{localStorage.setItem('manaty-kids-kakezan-v1',JSON.stringify(D))}catch{canSave=false}},key=(a,b)=>a+'x'+b,count=a=>range(9).filter(b=>D.stars[key(a,b)]>=2).length,stars=()=>range(9).reduce((v,a)=>v+count(a),0),B=(label,act,cl='',dis=false)=>'<button class="'+cl+'" onclick="'+act+'" '+(dis?'disabled':'')+'>'+label+'</button>',go=(label,act,dis)=>B(label,act,'go',dis),row=s=>'<div class="row">'+s+'</div>',panel=s=>'<div class="panel">'+s+'</div>',grid=s=>'<div class="grid">'+s+'</div>',eq=s=>'<div class="eq">'+s+'</div>',msg=s=>'<div class="msg" role="status">'+s+'</div>',bar=(n,m)=>'<div class="bar"><div style="width:'+100*n/m+'%"></div></div>';
 delete D.t;
+const looks=['いつもの','あかい ぼうし','はなかざり','めがね','みずいろ リボン','まほうつかい','おうさま'];
+const dress=['',
+'<path fill="#ff7b76" d="M84 24Q86 -10 110 -10Q139 -9 142 24Z"/><path d="M113 22Q139 13 161 25Q159 34 113 28Z" fill="#e64962"/><circle cx="111" cy="-10" r="4" fill="#ffce51"/>',
+'<g transform="translate(97 23)">'+rangePetals()+'<circle r="9" fill="#ffe97e"/></g>',
+'<path d="M137 54Q141 50 145 54" fill="none"/><g fill="none" stroke-width="4"><circle cx="126" cy="54" r="11"/><circle cx="155" cy="54" r="11"/></g>',
+'<path d="M95 20Q62 -14 66 14Q60 47 95 25Q128 45 123 15Q126 -11 95 20Z" fill="#60b9ff"/><circle fill="#cff6ff" cx="95" cy="21" r="9"/>',
+'<path fill="#8664cb" d="M69 28L100 -17L134 21Z"/><path fill="#ffd86b" d="M58 26L143 16L146 26L58 36Z"/><circle fill="#ffd86b" cx="100" cy="-15" r="6"/>',
+'<path fill="#ffce46" d="M82 25L74 -10L94 5L108 -16L123 5L144 -10L136 25Z"/><path fill="#ff6d91" d="M108 4L116 13L108 22L100 13Z"/>'];
+function rangePetals(){return Array.from({length:6},(_,i)=>'<ellipse transform="rotate('+60*i+')" cy="-12" rx="9" ry="14" fill="#ff9abc"/>').join('')}
+const unlocked=()=>Math.min(looks.length-1,Math.floor(D.total/5));
+function buddy(n=D.look||0){return '<svg class="hero-mascot mascotbob" viewBox="0 -24 200 154" role="img" aria-label="まなてぃ　'+looks[n]+'"><path d="M5 112 Q35 101 68 112 T132 112 T198 112" fill="none" stroke="#a7dfe3" stroke-width="5" stroke-linecap="round"/><path d="M37 80 Q12 61 22 43 Q37 29 55 50 Q70 14 115 19 Q163 22 173 61 Q184 94 149 104 Q122 116 84 101 Q64 108 49 98Z" fill="#a6dce0" stroke="#3d7486" stroke-width="3.5" stroke-linejoin="round"/><path d="M119 84 Q103 103 87 91" fill="none" stroke="#3d7486" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="139" cy="61" rx="24" ry="19" fill="#d3eff0"/><circle cx="126" cy="53" r="3.5" fill="#35445d"/><circle cx="155" cy="53" r="3.5" fill="#35445d"/><path d="M134 66 Q141 74 148 66" fill="none" stroke="#35445d" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="119" cy="65" rx="5" ry="3" fill="#f1a8b6"/><ellipse cx="160" cy="65" rx="5" ry="3" fill="#f1a8b6"/><path d="M178 7 L182 17 193 18 185 25 187 36 178 30 169 36 171 25 163 18 174 17Z" fill="#ffcf58" stroke="#dca32d" stroke-width="2"/><path d="M19 8 L22 16 30 19 22 22 19 30 16 22 8 19 16 16Z" fill="#f7a8c2"/><g stroke="#344962" stroke-width="3" stroke-linejoin="round">'+dress[n]+'</g></svg>'}
+function pearls(){return '<span class="pearls" aria-hidden="true">'+range(5).map(i=>'<span class="'+(i<=(D.total%5||5)?'lit':'')+'"></span>').join('')+'</span>'}
+function goal(){return unlocked()<6?'きせかえまで あと '+(5-D.total%5)+'もん！':'きせかえ ぜんぶ あつめたね！'}
+function wardrobe(){
+ return '<h2>まなてぃの きせかえ</h2><p>'+goal()+'</p><div class="closet">'+looks.map((l,n)=>B(n<=unlocked()?buddy(n)+'<span>'+((D.look||0)===n?'✓ ':'')+l+'</span>':'<strong>？</strong>あと '+(5*n-D.total)+'もん','wear('+n+')',(D.look||0)===n?'worn':'',n>unlocked())).join('')+'</div>'
+}
+function wear(n){if(!Number.isInteger(n)||n<0||n>unlocked())return;D.look=n;render()}
+function cheer(q){
+ let n=unlocked(),gift=D.total>0&&D.total%5===0&&D.total<=30;
+ let shout=q.tries?'やりなおして できたね！':q.assist?'ヒントで わかったね！':q.combo>=3?q.combo+'もん れんぞく！':q.feedback;
+ let title=gift?'「'+looks[n]+'」ゲット！':q.feedback.includes('★')?q.feedback:shout;
+ let sub=gift?(q.feedback.includes('★')?q.feedback:shout):unlocked()===6?D.total+'もん できた！':goal();
+ return '<div class="cheer yay" role="status">'+buddy(gift?n:D.look||0)+'<div><strong>'+title+'</strong><small>'+sub+'</small>'+(D.total<=30?pearls():'')+'</div></div>'+(gift?B(D.look===n?'✓ きがえたよ':'さっそく きがえる','wear('+n+')','tryOn',D.look===n):'')
+}
 function scene(){
- return '<div class="hero"><div><div class="eyebrow">さんすう · ２ねんせい</div><h1><span>かけ</span><span>算</span><span>ワールド</span></h1><p>まるを ならべて、九九を はっけん！</p></div><svg class="hero-mascot mascotbob" viewBox="0 0 200 130" role="img" aria-label="にこにこのマナティーと星"><path d="M5 112 Q35 101 68 112 T132 112 T198 112" fill="none" stroke="#a7dfe3" stroke-width="5" stroke-linecap="round"/><path d="M37 80 Q12 61 22 43 Q37 29 55 50 Q70 14 115 19 Q163 22 173 61 Q184 94 149 104 Q122 116 84 101 Q64 108 49 98Z" fill="#a6dce0" stroke="#3d7486" stroke-width="3.5" stroke-linejoin="round"/><path d="M119 84 Q103 103 87 91" fill="none" stroke="#3d7486" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="139" cy="61" rx="24" ry="19" fill="#d3eff0"/><circle cx="126" cy="53" r="3.5" fill="#35445d"/><circle cx="155" cy="53" r="3.5" fill="#35445d"/><path d="M134 66 Q141 74 148 66" fill="none" stroke="#35445d" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="119" cy="65" rx="5" ry="3" fill="#f1a8b6"/><ellipse cx="160" cy="65" rx="5" ry="3" fill="#f1a8b6"/><path d="M178 7 L182 17 193 18 185 25 187 36 178 30 169 36 171 25 163 18 174 17Z" fill="#ffcf58" stroke="#dca32d" stroke-width="2"/><path d="M19 8 L22 16 30 19 22 22 19 30 16 22 8 19 16 16Z" fill="#f7a8c2"/></svg></div>'
+ return '<div class="hero"><div><div class="eyebrow">さんすう · ２ねんせい</div><h1><span>かけ</span><span>算</span><span>ワールド</span></h1><button class="dressLink" onclick="nav(\'album\')">'+goal()+' ›</button></div>'+buddy()+'</div>'
 }
 function icon(i){
  const shapes=[
@@ -221,7 +262,7 @@ function icon(i){
  ];
  return '<svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round">'+shapes[i]+'</svg>'
 }
-function home(){return '<header>'+logo()+settingsButton()+B('⭐ '+stars()+' / 81','nav(\'album\')')+'</header>'+scene()+(D.q?go((D.q.i===D.q.list.length?'けっか　':'つづきから　')+modes[D.q.m],'nav(\'play\')'):'')+'<div class="cards" style="margin-top:12px">'+modes.map((m,i)=>B('<span class="modeico">'+icon(i)+'</span>'+'<div>'+m+'<small>'+['まるを 見て かぞえよう','こえに だして みよう','しきを みて こたえよう','４〜100マス','いれかえ・分け方・□の数'][i]+'</small></div>','setup('+i+')',!D.q&&!i?'startHere':'')).join('')+'</div>'+B('シールちょう　・　'+D.total+' もん できた','nav(\'album\')','quiet')}
+function home(){return '<header>'+logo()+settingsButton()+B('⭐ '+stars()+' / 81','nav(\'album\')')+'</header>'+scene()+(D.q?go((D.q.i===D.q.list.length?'けっか　':'つづきから　')+modes[D.q.m],'nav(\'play\')'):'')+'<div class="cards" style="margin-top:12px">'+modes.map((m,i)=>B('<span class="modeico">'+icon(i)+'</span>'+'<div>'+m+'<small>'+['まるを 見て かぞえよう','こえに だして みよう','しきを みて こたえよう','４〜100マス','いれかえ・分け方・□の数'][i]+'</small></div>','setup('+i+')',!D.q&&!i?'startHere':'')).join('')+'</div>'+B('きせかえ・シールちょう　'+D.total+' もん できた','nav(\'album\')','quiet')}
 function nav(p){page=p;help=false;render();window.scrollTo(0,0)}
 function setup(i){mode=i;ds=[order.find(a=>count(a)<9)||2];nav('setup')}
 function choose(a){ds=mode===2?ds.includes(a)?ds.length>1?ds.filter(x=>x!==a):ds:[...ds,a]:[a];render()}
@@ -304,7 +345,7 @@ if(m===4&&l===1){body=(partial(q)?'<div>'+a+' × '+b+' を わけよう</div>':e
 if(!cut)actions='<p>どう わける？</p>'+row([...new Set([a===5?2:Math.min(5,a-1),Math.ceil(a/2),1])].map(k=>B(k+' と '+(a-k),'D.q.cut='+k+';render()')).join(''));
 else{if(partial(q)){let k=q.phase?a-cut:cut;body+=eq(k+' × '+b+' ＝ '+slot)+'<div class="mini">'+(q.phase?'みぎ':'ひだり')+'の まとまり</div>'}else body+='<div class="calc">'+cut+' × '+b+' ＋ '+(a-cut)+' × '+b+' ＝ '+cut*b+' ＋ '+(a-cut)*b+'</div>';if(!ok)actions=B('わけなおす','D.q.phase=0;D.q.cut=0;D.q.v=String();D.q.feedback=String();render()','quiet');if(!i)actions+=go('やってみる','next()');else keys=true}}
 if(m===4&&l===2){if(!i)slot='4';body='<div class="question">'+a*b+'こを '+(i%2?b+'つに 同じ 数ずつ わけるよ。<br>１つ分は なんこ？':a+'こずつに わけるよ。<br>いくつ分 できる？')+'</div>'+expr(i%2?slot:a,i%2?b:slot,a*b);if(!i){body+=groups(a,b)+caption(a,b);actions=go('やってみる','next()')}else keys=true}
-if(ok)actions='<div class="ok yay" role="status">'+q.feedback+'</div>'+go(i+1===q.list.length?'けっかを みる':'つぎへ','next()');
+if(ok)actions=cheer(q)+go(i+1===q.list.length?'けっかを みる':'つぎへ','next()');
 else if(keys)actions='<div class="tools">'+actions+'<span class="notice '+(q.tries?'warn':'')+'" role="status">'+(q.feedback||(actions?'':v?'「こたえる」で かくにん':m===3?'？の マスに 入る 数は？':'わくに 入る 数を おそう'))+'</span>'+B('ヒント','hint()','quiet')+'</div>'+pad();else if(q.feedback)actions+=msg(q.feedback);
 return s+'<div class="stage">'+(m===3?body:panel(body))+'</div><div class="controls">'+actions+'</div>'+(help?hintView(q):'')}
 function turnArray(){let q=D.q;q.flip=!q.flip;q.show=true;if(q.i&&!q.ok){q.v='';q.feedback=''}render()}
@@ -314,9 +355,9 @@ function repeatGame(){let q=D.q;if(q.m===2&&q.l===3){let old=q.list;mode=2;start
 function recommend(){let q=D.q;ds=q.ds;mode=q.m;D.q=null;if(mode===1&&q.l<2||mode===4&&q.l<2)return start(q.l+1);if(mode===3){one=false;size=q.one?q.size:([3,5,9,10].find(x=>x>q.size)||10);return nav('setup')}mode=mode===4?2:mode+1;nav('setup')}
 const logo=(short=false)=>'<a class="logo '+(short?'short':'')+'" href="../../kids/" aria-label="MANATY LAB KIDS にもどる"><img alt="" src="../../assets/brand/v0.9/manaty-symbol.svg"><img alt="MANATY LAB" src="../../assets/brand/v0.9/manaty-wordmark.svg">KIDS</a>';
 function settingsButton(){return B(D.dark?'ライト':'ダーク','D.dark=!D.dark;render()')}
-function adult(){return '<details class="note"><summary>保護者・先生の方へ</summary><p>小学２年生からのかけ算。初めてなら「かけ算の いみ」で２の段を選び、「もう１つ増やすと、何個増える？」と声をかけてみてください。</p><p>「九九を おぼえる」の読み練習は採点しません。ばらばらの九九・暗算・マス計算で同じ式に別のセットで２回、自力で正解すると星がつきます。誤答した式は暗算で復習できます。</p><p>名前や録音は不要です。進み具合はこのブラウザに保存します。ほかの端末とは共有されません。</p><a href="../../terms.html">利用条件・著作権</a></details>'}
+function adult(){return '<details class="note"><summary>保護者・先生の方へ</summary><p>小学２年生からのかけ算。初めてなら「かけ算の いみ」で２の段を選び、「もう１つ増やすと、何個増える？」と声をかけてみてください。</p><p>「九九を おぼえる」の読み練習は採点しません。ばらばらの九九・暗算・マス計算で同じ式に別のセットで２回、自力で正解すると星がつきます。誤答した式は暗算で復習できます。</p><p>ヒントや再挑戦も含め、５問解くごとにきせかえが１つ増えます（全６種類）。読み練習と見本は対象外です。</p><p>名前や録音は不要です。進み具合はこのブラウザに保存します。ほかの端末とは共有されません。</p><a href="../../terms.html">利用条件・著作権</a></details>'}
 function album(){
-return '<h1>シールちょう</h1><p>おなじ しきに ２かい じぶんで せいかい！<br>９つの ★ で シールが もらえるよ。</p>'+panel(grid(range(9).map(a=>B('<strong>'+ (count(a)===9?'★':'☆')+'</strong>'+a+' のだん<br>'+count(a)+' / 9','ds=['+a+'];mode=2;nav(\'setup\')','sticker')).join('')))+'<p>だんを おすと あんざんに すすめるよ。</p>'+reviewBtn()}
+return wardrobe()+'<h2>九九の シールちょう</h2><p>おなじ しきに ２かい じぶんで せいかい！<br>９つの ★ で シールが もらえるよ。</p>'+panel(grid(range(9).map(a=>B('<strong>'+ (count(a)===9?'★':'☆')+'</strong>'+a+' のだん<br>'+count(a)+' / 9','ds=['+a+'];mode=2;nav(\'setup\')','sticker')).join('')))+'<p>だんを おすと あんざんに すすめるよ。</p>'+reviewBtn()}
 function reviewBtn(){return D.review.length?go('おさらい　'+Math.min(D.review.length,5)+'もん','reviewGame()'):''}
 function reviewGame(){mode=2;ds=order.slice();start(3)}
 function updateProgress(q,good){
@@ -328,7 +369,7 @@ function updateProgress(q,good){
 function result(q){
  let study=q.m===1&&q.l<2,n=q.list.length-(q.m===4?1:0);
  let items=study?'９こ たしかめたよ':('<div class="facts">'+[['じぶんで',q.solo],['ヒント',q.hints||0],['やりなおし',q.wrong??q.bad.length]].map(([t,x])=>'<div><b>'+x+'</b>'+t+'</div>').join('')+'</div><p>'+n+'もん かんせい！　さいこう '+(q.best||0)+' コンボ</p>'+(q.earned?'<p>⭐ ＋'+q.earned+'</p>':'')+(q.bad.length?'<div class="tags">'+q.bad.slice(0,5).map(k=>'<span>'+k.replace('x',' × ')+'</span>').join('')+'</div>':''));
- return panel('<div class="win yay">'+'✓'+'</div><h1>よくできたね！</h1>'+items)+ (q.m===2&&q.l===3?'':study||q.solo>=n*.8?go('つぎの おすすめ','recommend()'):'')+reviewBtn()+go('もういちど','repeatGame()')+B('ホーム','finish()','quiet')
+ return panel('<div class="winner yay">'+buddy()+'</div><h1>よくできたね！</h1>'+items)+ (q.m===2&&q.l===3?'':study||q.solo>=n*.8?go('つぎの おすすめ','recommend()'):'')+reviewBtn()+go('もういちど','repeatGame()')+B('ホーム','finish()','quiet')
 }
 function render(){
  if(D.q&&D.q.combo==null){Object.assign(D.q,{combo:0,best:0,wrong:D.q.bad.length,hints:0})}
