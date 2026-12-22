@@ -447,4 +447,5 @@ $('end').onclick=()=>{if(ended){start(stage,level);return;}anim++;ended=true;let
 $('s0').onclick=()=>{$('end').textContent='学習を終える';start(0);};$('s1').onclick=()=>{$('end').textContent='学習を終える';start(1);};for(let i=2;i<=9;i++)$('s'+i).onclick=()=>start(i);$('level').onchange=e=>{$('end').textContent='学習を終える';start(stage,Number(e.target.value));};document.fonts?.ready.then(()=>fitLabels()).catch(console.warn);buildCalcControls();buildRandom();start(0);note('不等号を選ぼう。');
 } catch(error){console.error(error);const status=document.getElementById('message');status.textContent='初期化に失敗しました。再読み込みしてください。';status.classList.add('bad');}
 })();
-</script><script src="./appearance.js"></script></body></html>
+</script><script src="./appearance.js"></script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="inequality-lab"></script>
+</body></html>
