@@ -33,19 +33,19 @@ header .quiet{font-size:16px;padding:0}.note{margin-top:12px;line-height:1.8;tex
 .bar{height:6px;margin:9px 0;background:var(--line);border-radius:10px;overflow:hidden}.bar div{background:var(--a);height:100%}
 .groups{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));max-width:min(100%,calc(var(--cols)*104px));margin:14px auto;gap:8px}
 .unit{display:grid;grid-template-columns:repeat(var(--dots),auto);align-content:center;justify-content:center;gap:4px;min-height:46px;padding:8px 2px;border-radius:13px;background:var(--light);border:1.5px solid var(--a)}
-.unit i,.array i{display:block;border-radius:50%;background:var(--a);width:clamp(13px,4vw,18px);aspect-ratio:1}
-.unit.fresh,.array .added,.yay{animation:appear .35s ease-out}
+.unit i{display:block;border-radius:50%;background:var(--a);width:clamp(13px,4vw,18px);aspect-ratio:1}
+.unit.fresh,.yay{animation:appear .35s ease-out}
 @keyframes appear{from{opacity:.2;transform:translateY(6px)}}
-.cue,.msg{color:var(--a);margin:7px 0}.guide,.cue{font-size:15px}.array{display:grid;width:max-content;margin:9px auto;gap:2px}.array span{display:block;padding:3px;border-radius:4px;background:var(--light)}
-.array i{width:clamp(10px,calc(5svh - 24px),19px)}.array .alt,.array .added{background:var(--warm)}.array .alt i,.array .added i{background:var(--gold)}
+.cue,.msg{color:var(--a);margin:7px 0}.guide,.cue{font-size:15px}
+
 .board{display:grid;gap:3px;margin:8px auto}.board b{display:grid;place-items:center;min-height:clamp(27px,calc(10svh - 34px),44px);border-radius:8px;background:var(--paper);color:var(--a);font-size:17px}.board .focus{background:var(--warm);color:var(--gold);outline:1px solid var(--gold)}.board .done{background:var(--light)}
 .hintbox{position:fixed;inset:0;background:#10283880;z-index:5;display:grid;place-items:center;padding:14px}.hintbox .panel{width:min(100%,430px);max-height:90svh;overflow:auto}
 .facts div,.tags span,.ok{padding:7px;border-radius:12px;background:var(--light);color:var(--a)}.facts div{font-size:14px}.facts b,.sticker strong{display:block;font-size:24px}.sticker strong{color:var(--gold)}
 .tags{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.win{font-size:46px;color:var(--a)}
 
 @media(max-width:365px){.logo img:first-child{width:27px}.logo img+img{width:76px}header button{padding:3px 6px;font-size:13px}header .quiet{font-size:14px}.cards button{padding:9px}.cards small{font-size:13px}.unit{gap:3px}}
-@media(max-height:780px){.pad button{min-height:48px}.pad{gap:6px}.cards button{padding:7px 11px;font-size:17px}.panel:has(.array) p,.eq{margin:2px 0}.array{margin:5px auto}.array span{padding:2px}.groups{margin:8px auto;gap:6px}.unit{min-height:38px;padding:5px 0}.unit i{width:14px}.eq{font-size:28px}.bar{margin:5px 0}header{margin-bottom:5px}}
-@media(max-height:640px){main{padding:4px 10px}.pad{gap:5px}.array i{width:9px}.array span{padding:1px}.panel:has(.array){font-size:14px}.unit i{width:12px}.groups{margin:6px auto}.board{margin:3px auto}.cards button{padding:5px 10px}.cards{gap:7px}.eq{font-size:25px}.row .quiet{min-height:40px}}
+@media(max-height:780px){.pad button{min-height:48px}.pad{gap:6px}.cards button{padding:7px 11px;font-size:17px}.groups{margin:8px auto;gap:6px}.unit{min-height:38px;padding:5px 0}.unit i{width:14px}.eq{font-size:28px}.bar{margin:5px 0}header{margin-bottom:5px}}
+@media(max-height:640px){main{padding:4px 10px}.pad{gap:5px}.unit i{width:12px}.groups{margin:6px auto}.board{margin:3px auto}.cards button{padding:5px 10px}.cards{gap:7px}.eq{font-size:25px}.row .quiet{min-height:40px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Reading order: prompt, model, equation, controls. */
 body{--ink:#142d30;--sub:#385355;--a:#075f50;--gold:#894409;--line:#c7d5d0;--bg:#f6f8f5;font-weight:750}
@@ -110,11 +110,11 @@ button{font-weight:800;text-wrap:balance}header{margin-bottom:8px}
 .board .axis{box-shadow:inset 0 0 0 2px var(--a)}
 .board .focus{outline:2px solid var(--gold)}
 .board .done{color:var(--ink)}
-.array{gap:2px}.array span{background:var(--light);border-radius:4px}
-.array.cols{column-gap:6px;row-gap:0}.array.rows{row-gap:6px;column-gap:0}
-.array span.dim{background:transparent}.array span.dim i{background:transparent;outline:2px solid var(--sub);outline-offset:-2px}
-.array .section{margin-left:6px}
-.array .added{background:var(--warm)}
+
+
+
+
+
 .hintbox .panel{padding:16px}.hintbox .groups{max-width:290px}
 .stage .panel:has(.groups) .eq{margin:8px 0}
 .controls .row button{font-size:18px;min-height:53px}
@@ -122,11 +122,11 @@ button{font-weight:800;text-wrap:balance}header{margin-bottom:8px}
  .cards button{min-height:62px;padding:7px 12px;font-size:18px}.cards small{font-size:14px}.cards{gap:9px}
  .work .panel{padding:7px;margin:3px 0}.controls{padding-top:4px}.pad{gap:7px}.pad button{min-height:48px}.groups{margin:9px auto}.unit{padding:5px 0;min-height:41px;gap:4px}.unit i{width:14px}
  .exp{font-size:28px}.question{font-size:18px;margin-bottom:4px}.board b{min-height:clamp(26px,calc(10svh - 32px),40px)}.board{gap:3px}
- .work header{margin-bottom:2px}.work .meter{margin-bottom:1px}.array i{width:clamp(10px,calc(5svh - 20px),16px)}.array{margin:5px auto}
- .work .panel:has(.array) p{margin:4px 0}.controls .tools{min-height:44px;margin-bottom:4px}
+ .work header{margin-bottom:2px}.work .meter{margin-bottom:1px}
+.controls .tools{min-height:44px;margin-bottom:4px}
 }
 @media(max-height:630px){
- .unit i{width:12px}.unit{min-height:35px;gap:3px}.exp{font-size:25px}.array i{width:10px}.groups{margin:5px auto}.work .meter{font-size:14px}.eq{font-size:26px}.work .panel{padding:5px}.pad{gap:5px}.controls .tools{min-height:38px}.controls .tools button{min-height:38px}.board{margin:2px auto}.board b{min-height:26px}
+ .unit i{width:12px}.unit{min-height:35px;gap:3px}.exp{font-size:25px}.groups{margin:5px auto}.work .meter{font-size:14px}.eq{font-size:26px}.work .panel{padding:5px}.pad{gap:5px}.controls .tools{min-height:38px}.controls .tools button{min-height:38px}.board{margin:2px auto}.board b{min-height:26px}
 }
 @media(max-width:350px){.exp>div{min-width:48px}.exp small{font-size:12px}.exp{font-size:25px}.tools .quiet,.tools .notice{font-size:14px}.work header strong{font-size:16px}.calc{font-size:16px}.cards small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -135,7 +135,7 @@ button{font-weight:800;text-wrap:balance}header{margin-bottom:8px}
 .exp small{font-size:clamp(13px,3.8vw,17px)}
 .work .cap{font-size:18px}.cap b{color:var(--a)}.cap em{font-style:normal;color:var(--gold)}
 .tools .notice{font-size:15px}.controls>.quiet{margin-bottom:8px}
-@media(max-height:700px){.work .cap{font-size:16px;margin:3px}.exp{margin:4px auto}.work .panel .groups{margin:5px auto}.work .panel .unit{padding:4px 0}.work .panel .array span{padding:1px}}
+@media(max-height:700px){.work .cap{font-size:16px;margin:3px}.exp{margin:4px auto}.work .panel .groups{margin:5px auto}.work .panel .unit{padding:4px 0}}
 /* Keep the keypad in reach for two rows of large groups. */
 @media(max-height:875px){
 .stage .groups .unit{padding:4px 0;gap:3px;min-height:36px}
@@ -248,25 +248,25 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .work .solved{background:var(--pale);color:var(--mint);border-color:var(--mint)}
 .work .calc,.work .cap,.work .eq,.work .splitTitle{font-variant-numeric:tabular-nums;white-space:nowrap}
 .work .stage .cap{margin:3px 0}
-.work .stage .array{align-content:center;gap:2px}
-.work .array .section{margin-left:0}
-.work .array .alt{background:var(--warm)}
-.work .array .dim{background:transparent}
-.work .stage .array.rows,.work .stage .array.cols,.work .stage .array.split{gap:2px}
-.work .stage .array.rows span,.work .stage .array.cols span{border-radius:2px}
-.work .stage .array.rows span{box-shadow:1px 0 var(--light),-1px 0 var(--light)}
-.work .stage .array.cols span{box-shadow:0 1px var(--light),0 -1px var(--light)}
-.work .stage .array.rows span.alt{box-shadow:1px 0 var(--warm),-1px 0 var(--warm)}
-.work .stage .array.cols span.alt{box-shadow:0 1px var(--warm),0 -1px var(--warm)}
+
+
+
+
+
+
+
+
+
+
 .work .stage .groups{max-width:336px}
 .work.mode0 .stage .groups{grid-template-columns:repeat(var(--cols),calc((100% - 12px)/3));justify-content:center}
 .work.mode1 .stage .groups{grid-template-columns:repeat(var(--cols),calc((100% - 12px)/3));justify-content:center}
-.work.law0 .array{height:clamp(119px,22svh,175px)}
-.work.law1 .array{height:clamp(130px,25svh,216px)}
-.work.law0 .stage .array span,.work.law1 .stage .array span{padding:2px}
-.work .stage .array i{width:clamp(10px,2.1svh,18px)}
-.work .stage .array .dim i{background:transparent}
-.work .stage .array.split .section{box-shadow:-2px 0 0 var(--ink)}
+
+
+
+
+
+
 .work .stage .splitTitle{font-size:clamp(15px,4.5vw,20px);line-height:1.5}
 .work.law2.mode4 .stage .panel{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(225px,36svh,320px)}
 .work .stage .question{line-height:1.4}
@@ -274,11 +274,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .work{--unit:calc(3 * var(--dot) + 12px)}
 .work .stage .panel{padding:5px}
 .work .stage .groups{margin:4px auto}
-.work .stage .array span{padding:1px}
+
 .work .exp{margin:4px auto}
 .work .stage .calc{font-size:16px}
 .work .stage .question{font-size:17px}
-.work .stage .array i{width:10px}
+
 }
 @media(min-width:650px) and (max-height:520px){
 .work{--dot:10px;--unit:40px;column-gap:12px}
@@ -287,9 +287,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .work .stage .exp{font-size:24px}
 .work .stage .exp small{font-size:13px}
 .work .stage .eq{font-size:26px}
-.work .stage .array{height:116px}
-.work .stage .array i{width:8px}
-.work .stage .array span{padding:1px!important}
+
+
+
 .work .stage .splitTitle{font-size:16px}
 .work .stage .groups{margin:3px auto}
 .work .stage .msg,.work .stage h2{margin:1px}
@@ -317,6 +317,31 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .work.mode3 .board .axis{background:color-mix(in srgb,var(--light) 42%,var(--paper))}
 .work.mode3 .board .here{background:var(--a);color:var(--paper)}
 @media(orientation:landscape) and (max-height:520px){.work.mode3 .board{grid-auto-rows:clamp(25px,calc(60svh / var(--n)),65px)}}
+
+.model{display:block;width:100%;height:min(calc(var(--rows)*58px),clamp(118px,29svh,254px));margin:10px auto}
+.work.mode4.law2 .stage .panel{min-height:0;justify-content:center;padding:clamp(12px,3svh,24px) 6px}
+.work.mode4.law2 .exp{width:100%}
+.work.mode4.law2 .question{font-size:clamp(17px,4.8vw,22px);line-height:1.55}
+.work.mode4.demo{--dock:124px}
+.work.mode4.demo.law2{--dock:68px}
+.work .stage .groups[style]{height:calc(var(--rows)*(var(--unit) + 6px) - 6px)}
+.work.mode3 .board .top{border-bottom:2px solid var(--sub)}
+.work.mode3 .board .side{border-right:2px solid var(--sub)}
+.work.mode3 .board .focus{position:relative;box-shadow:inset 0 0 0 2px var(--ink);border:0;color:var(--ink)}
+.board .focus::after{content:"";position:absolute;border:6px solid transparent}
+.board .top.focus::after{top:100%;border-top-color:var(--ink)}
+.board .side.focus::after{left:100%;border-left-color:var(--ink)}
+.work.mode3 .board .here{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px var(--paper)}
+@media(min-height:521px){
+ .work.mode3 .board{grid-auto-rows:clamp(30px,min(calc((100svh - var(--dock) - 196px)/var(--n)),27vw),114px);max-width:calc(var(--n)*130px)}
+ .work.mode3,.work.mode4{min-height:0;justify-content:center;gap:clamp(6px,1.7svh,16px)}
+ .work.mode3 .stage,.work.mode4 .stage{flex:0 0 auto}
+ .work.mode3,.work.mode4{padding-top:clamp(0px,calc(10svh - 64px),26px)}
+ .work.mode4.law2:not(.demo) .stage{margin:clamp(10px,5svh,40px) auto;width:100%}
+}
+@media(max-height:640px){.model{height:min(calc(var(--rows)*48px),24svh);margin:6px auto}}
+@media(max-height:520px){.model{height:24svh;margin:3px auto}.work.mode4.law2 .stage .panel{padding:4px}}
+@media(min-height:521px){.work.mode4.law0:not(.demo) .model{height:min(calc(var(--rows)*49px),clamp(104px,calc(35svh - 90px),232px))}}
 </style><main id="app"></main>
 <script>
 const $=document.getElementById('app'),range=n=>Array.from({length:n},(_,i)=>i+1),order=[2,5,3,4,1,6,7,8,9],modes=['かけ算の いみ','九九を おぼえる','あんざん','マスけいさん','かけ算の ひみつ'],laws=['いれかえる','わける','かくれた かず'],pick=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -385,9 +410,27 @@ let moving=false;
 function addGroup(){moving=true;D.q.g++;render();moving=false}
 function groups(a,b,target=b){
  const cols=target<4?target:target===4?2:3;
- return '<div class="groups" role="img" aria-label="'+a+'この '+b+'つ分" style="--cols:'+cols+';--dots:'+(a===4?2:Math.min(a,3))+'">'+range(b).map(n=>'<div class="unit'+(moving&&n===b?' fresh':'')+'" data-n="'+a+'">'+'<i></i>'.repeat(a)+'</div>').join('')+'</div>'
+ return '<div class="groups" role="img" aria-label="'+a+'この '+b+'つ分" style="--rows:'+Math.ceil(target/cols)+';--cols:'+cols+';--dots:'+(a===4?2:Math.min(a,3))+'">'+range(b).map(n=>'<div class="unit'+(moving&&n===b?' fresh':'')+'" data-n="'+a+'">'+'<i></i>'.repeat(a)+'</div>').join('')+'</div>'
 }
-function array(a,b,flip=false,cut=0,extra=false,phase=2){return '<div class="array '+(cut?'split':flip?'cols':'rows')+'" style="grid-template-columns:repeat('+a+',1fr)">'+range(a*b).map(j=>{let x=(j-1)%a,y=Math.floor((j-1)/a);return '<span class="'+(cut&&x===cut?'section ':'')+(cut&&phase<2&&Number(x>=cut)!==phase?'dim ':'')+(extra&&y===b-1?'added ':'')+((cut?x>=cut:flip?x%2:y%2)?'alt':'')+'"><i></i></span>'}).join('')+'</div>'}
+function array(a,b,{flip=false,cut=0,extra=false,phase=2}={}){
+ // Keep the dots on the same lattice while changing the grouping.
+ const w=a*40+(cut?16:0),h=b*40;
+ const desc=cut?cut+'この '+b+'つ分と '+(a-cut)+'この '+b+'つ分':(flip?b:a)+'この '+(flip?a:b)+'つ分';
+ let art='';
+ function frame(x,y,width,height,ring=false,active=false){
+   art+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+(width-6)+'" height="'+(height-6)+'" rx="10" fill="var(--'+(ring?'warm':'light')+')" stroke="var(--'+(active?'ink':ring?'gold':'a')+')" stroke-width="'+(active?3.5:1.5)+'" vector-effect="non-scaling-stroke"/>';
+ }
+ if(cut){
+   frame(0,0,cut*40,h,false,phase===0);
+   frame(cut*40+16,0,(a-cut)*40,h,true,phase===1);
+ }else if(flip)range(a).forEach(n=>frame((n-1)*40,0,40,h));
+ else range(b).forEach(n=>frame(0,(n-1)*40,w,40,extra&&n===b));
+ for(let y=0;y<b;y++)for(let x=0;x<a;x++){
+   const right=cut&&x>=cut,ring=right||extra&&y===b-1;
+   art+='<circle cx="'+(20+40*x+(right?16:0))+'" cy="'+(20+40*y)+'" r="9.5" '+(ring?'fill="var(--paper)" stroke="var(--gold)" stroke-width="4.5"':'fill="var(--a)"')+'/>';
+ }
+ return '<svg class="model" role="img" aria-label="'+desc+'" viewBox="0 0 '+w+' '+h+'" style="--rows:'+b+'">'+art+'</svg>'
+}
 function pad(){
  const digit=n=>B(n,"press('"+n+"')");
  return '<div class="pad"><div class="digits">'+[1,2,3,4,5,6,7,8,9,0].map(digit).join('')+'</div><div class="commands">'+B('⌫ けす',"press('けす')",'undo',!D.q.v)+B('こたえる',"press('OK')",'on',!D.q.v)+'</div></div>'
@@ -430,9 +473,9 @@ else if(!a||!b)s='０を かけても、０に かけても、答えは ０だ�
 else if(m===4&&l===1){let k=q.phase?a-q.cut:q.cut;s=partial(q)?Array(b).fill(k).join(' ＋ '):'２つに わけた こたえを たそう。'}
 else if(b>1)s=a+' × '+(b-1)+' ＝ '+a*(b-1)+'<br>あと '+a+'こ ふえるよ。';
 else s='１つ分の 数は いくつかな？';
-return '<div class="hintbox">'+panel('<h2>ヒント</h2>'+s+(a*b?array(a,b,false,m===4&&l===1?q.cut:0,m!==4):'')+(q.tries>=2?(partial(q)?eq((q.phase?a-q.cut:q.cut)+' × '+b+' ＝ '+(q.phase?a-q.cut:q.cut)*b):eq(a+' × '+b+' ＝ '+a*b)):'')+go('もういちど やる','help=false;render()'))+'</div>'}
+return '<div class="hintbox">'+panel('<h2>ヒント</h2>'+s+(a*b?array(q.a,q.b,{flip:m===4&&l===0&&q.flip,cut:m===4&&l===1?q.cut:0,phase:partial(q)?q.phase:2,extra:m!==4&&b>1}):'')+(q.tries>=2?(partial(q)?eq((q.phase?a-q.cut:q.cut)+' × '+b+' ＝ '+(q.phase?a-q.cut:q.cut)*b):eq(a+' × '+b+' ＝ '+a*b)):'')+go('もういちど やる','help=false;render()'))+'</div>'}
 function board(q){let {X,Y,a,b}=q,col=X.slice(Math.min(X.length-1<5?0:X.length-5,Math.floor(X.indexOf(b)/5)*5)).slice(0,5),rows=Y.slice(Math.min(Y.length-1<5?0:Y.length-5,Math.floor(Y.indexOf(a)/5)*5)).slice(0,5);
-return '<div class="board" style="--n:'+(col.length+1)+'"><b class="head">×</b>'+col.map(x=>'<b class="'+(x===b?'head focus':'head')+'">'+x+'</b>').join('')+rows.map(y=>'<b class="'+(a===y?'head focus':'head')+'">'+y+'</b>'+col.map(x=>{let filled=q.one&&(x!==b||y!==a)||q.done.includes(key(y,x));if(x===b&&y===a)return '<b class="here" aria-live="polite">'+(filled?x*y:q.v||'？')+'</b>';return '<b class="'+(filled?'done ':'')+(x===b||y===a?'axis':'')+'">'+(filled?x*y:'')+'</b>'}).join('')).join('')+'</div>'}
+return '<div class="board" style="--n:'+(col.length+1)+'"><b class="head">×</b>'+col.map(x=>'<b class="'+(x===b?'head top focus':'head top')+'">'+x+'</b>').join('')+rows.map(y=>'<b class="'+(a===y?'head side focus':'head side')+'">'+y+'</b>'+col.map(x=>{let filled=q.one&&(x!==b||y!==a)||q.done.includes(key(y,x));if(x===b&&y===a)return '<b class="here" aria-live="polite">'+(filled?x*y:q.v||'？')+'</b>';return '<b class="'+(filled?'done ':'')+(x===b||y===a?'axis':'')+'">'+(filled?x*y:'')+'</b>'}).join('')).join('')+'</div>'}
 function expr(a,b,n){
  return '<div class="exp"><div class="first"><small>１つ分の数</small><b>'+a+'</b></div><span>×</span><div class="second"><small>いくつ分</small><b>'+b+'</b></div><span>＝</span><div><small>ぜんぶの数</small><b>'+n+'</b></div></div>'
 }
@@ -450,15 +493,15 @@ if(i===4){
  body='<div class="question">'+(ready?'ぜんぶで なんこ？':b+'つ分まで ふやそう')+'</div>'+groups(a,g,b)+caption(a,g)+'<div class="calc">'+(g>1?Array(g).fill(a).join(' ＋ '):'&nbsp;')+'</div>'+expr(a,g,ready?slot:a*g);
  if(ready)keys=true;else actions=go('もう １つ分 ふやす　＋'+a,'addGroup()')
 }}
-if(m===1&&l<2){let visible=l===0||q.show;body=(visible?groups(a,b):'<div class="groups recall">おもいだして みよう！</div>')+expr(a,b,visible?a*b:'？')+'<h2>'+(visible?read(a,b):'こえに だしてみよう')+'</h2>';actions=visible?go(i===8?'おしまい':'つぎへ','next()'):go('めくる','D.q.show=true;render()')}
+if(m===1&&l<2){let visible=l===0||q.show;body=(visible?groups(a,b):'<div class="groups recall" style="--rows:'+Math.ceil(b/3)+'">おもいだして みよう！</div>')+expr(a,b,visible?a*b:'？')+'<h2>'+(visible?read(a,b):'こえに だしてみよう')+'</h2>';actions=visible?go(i===8?'おしまい':'つぎへ','next()'):go('めくる','D.q.show=true;render()')}
 if(m===2||m===1&&l===2||m===3){body=m===3?board(q):'<div class="question">答えは いくつ？</div>'+formula;keys=true}
-if(m===4&&l===0){body='<b>たてと よこで みくらべよう</b>'+array(a,b,flip)+caption(flip?b:a,flip?a:b)+expr(flip?b:a,flip?a:b,i?slot:a*b);
-body+=msg(ok?a+' × '+b+' ＝ '+b+' × '+a:'&nbsp;');if(!ok)actions=B(flip?'よこに みる':'たてに みる','turnArray()',keys||q.show&&i?'quiet':'');if(!i)actions+=go('わかった！','next()',!q.show);else keys=q.show}
+if(m===4&&l===0){body='<b>'+(flip?'たてに '+b:'よこに '+a)+'こずつ かこむよ</b>'+array(a,b,{flip})+caption(flip?b:a,flip?a:b)+expr(flip?b:a,flip?a:b,i?slot:a*b);
+body+=msg(ok?a+' × '+b+' ＝ '+b+' × '+a:q.show?'むきを かえても 数は おなじ':'たてに みると どうなるかな？');if(!ok)actions=B(flip?'よこに みる':'たてに みる','turnArray()',keys||q.show&&i?'quiet':'');if(!i)actions+=go('わかった！','next()',!q.show);else keys=q.show}
 if(m===4&&l===1){
  let part=partial(q),k=q.phase?a-cut:cut;
  let note=!cut?'どう わける？':part?(q.phase?'みぎ':'ひだり')+'の まとまり':cut*b+' ＋ '+(a-cut)*b;
  let problem=part?k:a;
- body='<div class="splitTitle">'+(!cut?a+' × '+b+' を わけよう':a+' × '+b+' ＝ '+cut+' × '+b+' ＋ '+(a-cut)+' × '+b)+'</div>'+array(a,b,false,cut,i?q.phase:2)+'<div class="calc">'+note+'</div>'+eq(problem+' × '+b+' ＝ '+(i?slot:a*b));
+ body='<div class="splitTitle">'+(!cut?a+' × '+b+' を わけよう':a+' × '+b+' ＝ '+cut+' × '+b+' ＋ '+(a-cut)+' × '+b)+'</div>'+array(a,b,{cut,phase:i?q.phase:2})+'<div class="calc">'+note+'</div>'+eq(problem+' × '+b+' ＝ '+(i?slot:a*b));
  if(!cut)actions=row([...new Set([a===5?2:Math.min(5,a-1),Math.ceil(a/2),1])].map(k=>B(k+' と '+(a-k),'D.q.cut='+k+';render()')).join(''));
  else{if(!ok)actions=B('わけなおす','D.q.phase=0;D.q.cut=0;D.q.v=String();D.q.feedback=String();render()','quiet');if(!i)actions+=go('やってみる','next()');else keys=true}}
 if(m===4&&l===2){if(!i)slot='4';body='<div class="question">'+a*b+'こを '+(i%2?b+'つに 同じ 数ずつ わけるよ。<br>１つ分は なんこ？':a+'こずつに わけるよ。<br>いくつ分 できる？')+'</div>'+expr(i%2?slot:a,i%2?b:slot,a*b);if(!i){body=groups(a,b)+body;actions=go('やってみる','next()')}else keys=true}
@@ -492,7 +535,7 @@ function render(){
  if(D.q&&D.q.combo==null){Object.assign(D.q,{combo:0,best:0,wrong:D.q.bad.length,hints:0})}
  save();document.body.className=D.dark?'dark':'';
  if(page==='play'&&D.q.i<D.q.list.length){
- $.innerHTML='<div class="work mode'+D.q.m+' law'+D.q.l+'"><header>'+B('ホーム',"nav('home')",'homeKey')+'<strong>'+(D.q.m===4?laws[D.q.l]:modes[D.q.m])+'</strong>'+settingsButton()+'</header>'+play(D.q)+'</div>';return}
+ $.innerHTML='<div class="work mode'+D.q.m+' law'+D.q.l+(D.q.m===4&&!D.q.i?' demo':'')+'"><header>'+B('ホーム',"nav('home')",'homeKey')+'<strong>'+(D.q.m===4?laws[D.q.l]:modes[D.q.m])+'</strong>'+settingsButton()+'</header>'+play(D.q)+'</div>';return}
  let top='<header>'+logo(true)+B('かけ算ワールド','nav(\'home\')','quiet')+settingsButton()+'</header>';
  $.innerHTML=(page==='home'?home()+adult():top+(page==='album'?album():page==='setup'?settings():play(D.q))+B('ホーム','nav(\'home\')','quiet'))+(canSave?'':'<p>このブラウザでは きろくを のこせません。</p>')
 }
