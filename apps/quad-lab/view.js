@@ -17,7 +17,7 @@ const copy=new Map(`ホーム|Home|首页
 スタンダード|Standard|标准
 ハイレベル|Advanced|进阶
 基本形・小さい整数係数。解の公式は小さな根号。|Small integer coefficients and simple radicals.|小整数系数和简单根式。
-根号の簡単化・重解・解なし・分数の係数なども練習。|Simplify radicals and work with repeated roots, no real roots and fractional coefficients.|练习根式化简、重根、无实根和分数系数。
+根号の簡単化・重解・実数解なし・分数の係数なども練習。|Simplify radicals and work with repeated roots, no real roots and fractional coefficients.|练习根式化简、重根、无实根和分数系数。
 係数の範囲を広げ、分数・小数や複数の式変形を含む入試基礎。|Larger coefficients, fractions, decimals and multi-step problems.|更大的系数、分数、小数及多步变形。
 平方根の準備|Simplifying radicals|根式基础
 平方根の利用|Square root method|直接开平方法
@@ -81,10 +81,10 @@ xの係数の半分を使う|Use half the coefficient of x|使用一次项系数
 条件に合う2つの整数の組は？|Which pair of integers fits?|哪两个整数符合条件？
 次の式を因数分解しなさい。|Factor the expression.|分解因式。
 次の根号を簡単にしなさい。|Simplify the radical.|化简根式。
-次の2次方程式を解きなさい。|Solve the quadratic equation.|解下列一元二次方程。
+次の2次方程式を実数の範囲で解きなさい。|Solve the quadratic equation over the real numbers.|在实数范围内解下列一元二次方程。
 解が2つ|Two roots|两个解
 解1つ・±で入力|One entry or ±|单个解或±
-解なし|No real roots|无实根
+実数解なし|No real roots|无实根
 正解！|Correct!|正确！
 もう一度考えよう。|Try again.|再想一想。
 解き方を確認しよう。|Review the solution.|查看解法。
@@ -152,11 +152,11 @@ for(const [ja,pair] of Object.entries({
   "Which numbers square to the right-hand side?",
   "哪些数的平方等于右边？"
  ],
- "数の2乗は0以上。": [
+ "実数の2乗は0以上。": [
   "A real square is nonnegative.",
   "实数的平方非负。"
  ],
- "右辺が負なので、解はない。": [
+ "右辺が負なので、実数解はない。": [
   "The right side is negative, so there is no real solution.",
   "右边为负数，因此无实数解。"
  ],
@@ -244,7 +244,7 @@ for(const [ja,pair] of Object.entries({
   "Evaluate the radicand.",
   "计算被开方数。"
  ],
- "根号の中が負なので、実数の解はない。": [
+ "根号の中が負なので、実数解はない。": [
   "A negative radicand gives no real roots.",
   "被开方数为负，无实根。"
  ],
@@ -304,7 +304,7 @@ for(const [ja,pair] of Object.entries({
   "Check the radicand.",
   "检查被开方数。"
  ],
- "実数の解はない。": [
+ "実数解はない。": [
   "No real roots.",
   "无实数解。"
  ],
@@ -384,7 +384,7 @@ for(const [ja,pair] of Object.entries({
   "Which number squares to zero?",
   "哪个数的平方为零？"
  ],
- "2乗は0以上なので解なしと判断できる。": [
+ "実数の2乗は0以上なので、実数解はない。": [
   "Squares are nonnegative, so there are no real roots.",
   "平方非负，所以无实根。"
  ],
@@ -528,7 +528,7 @@ for(const [ja,pair] of Object.entries({
   "Second constant",
   "第二个常数"
  ],
- "解なしを選択しました。": [
+ "「実数解なし」を選択しました。": [
   "No real roots selected.",
   "已选择无实根。"
  ],
@@ -568,7 +568,7 @@ for(const [ja,pair] of Object.entries({
   ". Which values of x give zero?",
   "。代入哪些 x 值会得到零？"
  ],
- "かたまりの2乗が負になる数は？": [
+ "2乗すると負になる実数は？": [
   "Which real numbers have a negative square?",
   "哪些实数的平方为负？"
  ],
@@ -712,7 +712,7 @@ for(const [ja,pair] of Object.entries({
   "Steps so far",
   "已完成的步骤"
  ],
- "かたまりの2乗は0以上": [
+ "実数の2乗は0以上": [
   "The square is nonnegative",
   "整体的平方非负"
  ],
@@ -1208,7 +1208,7 @@ for(const [ja,pair] of Object.entries({
   "Tangency gives one repeated root",
   "相切时有一个重根"
  ],
- "交点がなければ解なし": [
+ "交点がなければ実数解なし": [
   "No intersection means no real roots",
   "没有交点时无实根"
  ],
