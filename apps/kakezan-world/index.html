@@ -157,8 +157,8 @@ button{font-weight:800;text-wrap:balance}header{margin-bottom:8px}
 .work .pad button{min-height:45px}
 }
 /* KIDS — たしひきダッシュ！のホームと入力パネル */
-body{--ink:#35445d;--sub:#536783;--paper:#fff;--bg:#f7fbfc;--line:#dce5ec;--shadow:#dbe5e9;--light:#e1f4ff;--a:#106d9e;--warm:#fff1c5;--gold:#8a5208;--mint:#187661;--pale:#dff7ec;--pink:#c83267;--orange:#b85b0a;--hero:#fffdfa;--action:#156fa2;--face:#fff;--shade:#154a71;min-height:100svh;background:radial-gradient(ellipse at 10% 0%,#fff1bf 0,transparent 35%),radial-gradient(ellipse at 100% 12%,#d9f5ff 0,transparent 42%),var(--bg)}
-body.dark{--ink:#f4f8ff;--sub:#c2d4ec;--a:#8cd9ff;--paper:#20334b;--line:#48637e;--shadow:#0e1827;--light:#183f5b;--mint:#8ae9cf;--pale:#194640;--warm:#573e22;--gold:#ffda8d;--pink:#ff99be;--orange:#ffbb76;--hero:#20334b;--action:#8cd9ff;--face:#10263a;--shade:#366487;--bg:#132136;background:var(--bg)}
+body{--ink:#223b58;--sub:#455f7d;--paper:#fff;--bg:#f7fbfc;--line:#dce5ec;--shadow:#dbe5e9;--light:#d9edff;--a:#1254ad;--warm:#ffebc6;--gold:#9d4100;--blueDot:#185bcb;--ring:#c65300;--mark:#ffcc68;--track:#fff3d9;--mint:#187661;--pale:#dff7ec;--pink:#c83267;--orange:#b85b0a;--hero:#fffdfa;--action:#175fb5;--face:#fff;--shade:#154a71;min-height:100svh;background:radial-gradient(ellipse at 10% 0%,#fff2d7 0,transparent 35%),radial-gradient(ellipse at 100% 12%,#dfedff 0,transparent 42%),var(--bg)}
+body.dark{--ink:#f4f8ff;--sub:#c2d4ec;--a:#92d2ff;--blueDot:#84cbff;--ring:#ffb655;--mark:#754100;--track:#413628;--paper:#20334b;--line:#48637e;--shadow:#0e1827;--light:#183f5b;--mint:#8ae9cf;--pale:#194640;--warm:#55371d;--gold:#ffcd82;--pink:#ff99be;--orange:#ffbb76;--hero:#20334b;--action:#8cd9ff;--face:#10263a;--shade:#366487;--bg:#132136;background:var(--bg)}
 button{border-radius:13px;box-shadow:0 3px 0 var(--shadow)}
 header button{box-shadow:0 2px 0 var(--shadow)}
 .hero{display:flex;align-items:center;justify-content:space-between;gap:4px;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;border:2px solid var(--paper);padding:10px 13px;text-align:left;background:var(--hero);box-shadow:0 5px 0 var(--shadow);margin:12px 0 18px}
@@ -313,11 +313,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .dark .work.mode3 .board{--rule:#607991}
 .work.mode3 .board b{min-height:0;border-radius:0;box-shadow:none;outline:none;background:var(--paper);color:var(--ink);font-size:clamp(18px,min(6vw,calc(23svh / var(--n))),30px)}
 .work.mode3 .board .head{color:var(--a);background:var(--light)}
-.work.mode3 .board .focus{background:var(--warm);color:var(--gold)}
-.work.mode3 .board .axis{background:color-mix(in srgb,var(--light) 42%,var(--paper))}
+.work.mode3 .board .focus{background:var(--mark);color:var(--gold)}
+.work.mode3 .board .axis{background:var(--track)}
 .work.mode3 .board .here{background:var(--a);color:var(--paper)}
 @media(orientation:landscape) and (max-height:520px){.work.mode3 .board{grid-auto-rows:clamp(25px,calc(60svh / var(--n)),65px)}}
 
+.unit i{background:var(--blueDot)}
+.work .leftPart{color:var(--a)}
+.work .rightPart{color:var(--gold)}
 .model{display:block;width:100%;height:min(calc(var(--rows)*58px),clamp(118px,29svh,254px));margin:10px auto}
 .work.mode4.law2 .stage .panel{min-height:0;justify-content:center;padding:clamp(12px,3svh,24px) 6px}
 .work.mode4.law2 .exp{width:100%}
@@ -327,11 +330,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .work .stage .groups[style]{height:calc(var(--rows)*(var(--unit) + 6px) - 6px)}
 .work.mode3 .board .top{border-bottom:2px solid var(--sub)}
 .work.mode3 .board .side{border-right:2px solid var(--sub)}
-.work.mode3 .board .focus{position:relative;box-shadow:inset 0 0 0 2px var(--ink);border:0;color:var(--ink)}
+.work.mode3 .board .focus{position:relative;box-shadow:inset 0 0 0 2px var(--gold);border:0;color:var(--ink)}
 .board .focus::after{content:"";position:absolute;border:6px solid transparent}
-.board .top.focus::after{top:100%;border-top-color:var(--ink)}
-.board .side.focus::after{left:100%;border-left-color:var(--ink)}
-.work.mode3 .board .here{background:var(--ink);color:var(--paper);box-shadow:inset 0 0 0 2px var(--ink),inset 0 0 0 3px var(--paper)}
+.board .top.focus::after{top:100%;border-top-color:var(--gold)}
+.board .side.focus::after{left:100%;border-left-color:var(--gold)}
+.work.mode3 .board .here{background:var(--blueDot);color:var(--paper);box-shadow:inset 0 0 0 2px var(--a),inset 0 0 0 3px var(--paper)}
 @media(min-height:521px){
  .work.mode3 .board{grid-auto-rows:clamp(30px,min(calc((100svh - var(--dock) - 196px)/var(--n)),27vw),114px);max-width:calc(var(--n)*130px)}
  .work.mode3,.work.mode4{min-height:0;justify-content:center;gap:clamp(6px,1.7svh,16px)}
@@ -427,7 +430,7 @@ function array(a,b,{flip=false,cut=0,extra=false,phase=2}={}){
  else range(b).forEach(n=>frame(0,(n-1)*40,w,40,extra&&n===b));
  for(let y=0;y<b;y++)for(let x=0;x<a;x++){
    const right=cut&&x>=cut,ring=right||extra&&y===b-1;
-   art+='<circle cx="'+(20+40*x+(right?16:0))+'" cy="'+(20+40*y)+'" r="9.5" '+(ring?'fill="var(--paper)" stroke="var(--gold)" stroke-width="4.5"':'fill="var(--a)"')+'/>';
+   art+='<circle cx="'+(20+40*x+(right?16:0))+'" cy="'+(20+40*y)+'" r="9.5" '+(ring?'fill="var(--paper)" stroke="var(--ring)" stroke-width="4.5"':'fill="var(--blueDot)"')+'/>';
  }
  return '<svg class="model" role="img" aria-label="'+desc+'" viewBox="0 0 '+w+' '+h+'" style="--rows:'+b+'">'+art+'</svg>'
 }
@@ -499,9 +502,10 @@ if(m===4&&l===0){body='<b>'+(flip?'たてに '+b:'よこに '+a)+'こずつ か�
 body+=msg(ok?a+' × '+b+' ＝ '+b+' × '+a:q.show?'むきを かえても 数は おなじ':'たてに みると どうなるかな？');if(!ok)actions=B(flip?'よこに みる':'たてに みる','turnArray()',keys||q.show&&i?'quiet':'');if(!i)actions+=go('わかった！','next()',!q.show);else keys=q.show}
 if(m===4&&l===1){
  let part=partial(q),k=q.phase?a-cut:cut;
- let note=!cut?'どう わける？':part?(q.phase?'みぎ':'ひだり')+'の まとまり':cut*b+' ＋ '+(a-cut)*b;
+ const parts=(left,right)=>'<span class="leftPart">'+left+'</span> ＋ <span class="rightPart">'+right+'</span>';
+ let note=!cut?'どう わける？':part?(q.phase?'みぎ':'ひだり')+'の まとまり':parts(cut*b,(a-cut)*b);
  let problem=part?k:a;
- body='<div class="splitTitle">'+(!cut?a+' × '+b+' を わけよう':a+' × '+b+' ＝ '+cut+' × '+b+' ＋ '+(a-cut)+' × '+b)+'</div>'+array(a,b,{cut,phase:i?q.phase:2})+'<div class="calc">'+note+'</div>'+eq(problem+' × '+b+' ＝ '+(i?slot:a*b));
+ body='<div class="splitTitle">'+(!cut?a+' × '+b+' を わけよう':a+' × '+b+' ＝ '+parts(cut+' × '+b,(a-cut)+' × '+b))+'</div>'+array(a,b,{cut,phase:i?q.phase:2})+'<div class="calc">'+note+'</div>'+eq(problem+' × '+b+' ＝ '+(i?slot:a*b));
  if(!cut)actions=row([...new Set([a===5?2:Math.min(5,a-1),Math.ceil(a/2),1])].map(k=>B(k+' と '+(a-k),'D.q.cut='+k+';render()')).join(''));
  else{if(!ok)actions=B('わけなおす','D.q.phase=0;D.q.cut=0;D.q.v=String();D.q.feedback=String();render()','quiet');if(!i)actions+=go('やってみる','next()');else keys=true}}
 if(m===4&&l===2){if(!i)slot='4';body='<div class="question">'+a*b+'こを '+(i%2?b+'つに 同じ 数ずつ わけるよ。<br>１つ分は なんこ？':a+'こずつに わけるよ。<br>いくつ分 できる？')+'</div>'+expr(i%2?slot:a,i%2?b:slot,a*b);if(!i){body=groups(a,b)+body;actions=go('やってみる','next()')}else keys=true}
