@@ -125,7 +125,7 @@ async function verify(engine){
   for(const width of [320,390,1366]){
    await t.setViewportSize({width,height:768});
    assert.ok(await t.locator('#fcLesson button').evaluateAll(nodes=>nodes.length===2&&nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44)));
-   await setting(t,()=>t.locator('#fcSettingsPanel button').evaluateAll(nodes=>{if(nodes.length!==3||!nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44))throw Error('settings controls overflow')}));
+   await setting(t,()=>t.locator('#fcSettingsPanel button').evaluateAll(nodes=>{if(nodes.length!==4||!nodes.some(n=>n.textContent==="授業ツール")||!nodes.every(n=>n.getBoundingClientRect().right<=innerWidth+1&&n.offsetHeight>=44))throw Error('settings controls overflow')}));
    if(width===320)await t.screenshot({path:'lesson-'+engine.name()+'.png'});
   }
   assert.equal(await t.inputValue('#fcLanguage'),'ja');
