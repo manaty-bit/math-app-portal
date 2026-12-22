@@ -533,7 +533,7 @@ function updateProgress(q,good){
 function result(q){
  let study=q.m===1&&q.l<2,n=q.list.length-(q.m===4?1:0);
  let items=study?'９こ たしかめたよ':('<div class="facts">'+[['じぶんで',q.solo],['ヒント',q.hints||0],['やりなおし',q.wrong??q.bad.length]].map(([t,x])=>'<div><b>'+x+'</b>'+t+'</div>').join('')+'</div><p>'+n+'もん かんせい！　さいこう '+(q.best||0)+' コンボ</p>'+(q.earned?'<p>⭐ ＋'+q.earned+'</p>':'')+(q.bad.length?'<div class="tags">'+q.bad.slice(0,5).map(k=>'<span>'+k.replace('x',' × ')+'</span>').join('')+'</div>':''));
- return panel('<div class="winner yay">'+buddy()+'</div><h1>よくできたね！</h1>'+items)+ (q.m===2&&q.l===3?'':study||q.solo>=n*.8?go('つぎの おすすめ','recommend()'):'')+reviewBtn()+go('もういちど','repeatGame()')+B('ホーム','finish()','quiet')
+ return panel('<div class="winner yay">'+buddy()+'</div><h1>よくできたね！</h1>'+items)+ (q.m===2&&q.l===3?'':study||q.solo>=n*.8?go('つぎの おすすめ','recommend()'):'')+reviewBtn()+go('もういちど','repeatGame()')
 }
 function render(){
  if(D.q&&D.q.combo==null){Object.assign(D.q,{combo:0,best:0,wrong:D.q.bad.length,hints:0})}
@@ -541,7 +541,7 @@ function render(){
  if(page==='play'&&D.q.i<D.q.list.length){
  $.innerHTML='<div class="work mode'+D.q.m+' law'+D.q.l+(D.q.m===4&&!D.q.i?' demo':'')+'"><header>'+B('ホーム',"nav('home')",'homeKey')+'<strong>'+(D.q.m===4?laws[D.q.l]:modes[D.q.m])+'</strong>'+settingsButton()+'</header>'+play(D.q)+'</div>';return}
  let top='<header>'+logo(true)+B('かけ算ワールド','nav(\'home\')','quiet')+settingsButton()+'</header>';
- $.innerHTML=(page==='home'?home()+adult():top+(page==='album'?album():page==='setup'?settings():play(D.q))+B('ホーム','nav(\'home\')','quiet'))+(canSave?'':'<p>このブラウザでは きろくを のこせません。</p>')
+ $.innerHTML=(page==='home'?home()+adult():top+(page==='album'?album():page==='setup'?settings():play(D.q))+B('ホーム',page==='result'?'finish()':'nav(\'home\')','quiet'))+(canSave?'':'<p>このブラウザでは きろくを のこせません。</p>')
 }
 render()
 </script></html>
