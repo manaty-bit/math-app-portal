@@ -1169,4 +1169,5 @@ map.innerHTML=icon('M3 5h18M3 12h18M3 19h18')+'<span></span>';
 map.onclick=()=>id('mapOpen').click();
 const paint=()=>{const label=id('title').textContent.trim()||words()[0];map.querySelector('span').textContent=label;map.setAttribute('aria-label',words()[0]+': '+label)};
 new MutationObserver(paint).observe(id('title'),{childList:true,subtree:true,characterData:true});paint();
-})();</script></body></html>
+})();</script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="construct-lab"></script>
+</body></html>
