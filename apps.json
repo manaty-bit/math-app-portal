@@ -36,9 +36,9 @@
       ],
       "url": "https://manaty-bit.github.io/math-app-portal/apps/kakezan-world/",
       "description": {
-        "ja": "でんしゃや おやつで、かけ算の しくみを はっけん！ 九九・あんざん・マスけいさんに ちょうせんしよう。",
-        "en": "Make equal groups with trains or cookies, then try times tables, mental math and grids.",
-        "zh": "用火车或饼干探索乘法，练习乘法口诀、心算和方格题。"
+        "ja": "まるを １くみずつ ふやして、かけ算の しくみを みてみよう。九九や マスけいさんも れんしゅうできるよ。",
+        "en": "Add one group of dots at a time to see how multiplication works. Practise times tables and multiplication grids.",
+        "zh": "一组一组地增加圆点，理解乘法的含义，再练习乘法口诀和方格题。"
       }
     }
   ],

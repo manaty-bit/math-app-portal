@@ -1,73 +1,189 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>かけ算ワールド | MANATY LAB KIDS</title><link rel="icon" href="../../assets/brand/v0.9/manaty-icon-micro.svg"><meta name="theme-color" content="#fff8e9"><meta name="description" content="まとまりを作って九九を発見。かけ算のしくみから暗算、マス計算まで自分のペースで練習できます。">
 <style>
-*{box-sizing:border-box;touch-action:manipulation}body{margin:0;--ink:#173451;--a:#1560bd;--bg:#eaf5ff;--light:#cee6ff;background:var(--bg);color:var(--ink);font:700 16px/1.5 ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans",system-ui,sans-serif}body.t1{--bg:#fff1ef;--a:#af3661;--light:#ffd9df;--ink:#582d47}body.t2{--bg:#f1f5f5;--a:#26595b;--light:#dceaea;--ink:#203639}main{max-width:530px;margin:auto;padding: max(10px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));text-align:center}button{font:inherit;cursor:pointer;border:0;background:white;color:inherit;border-radius:17px;min-height:48px;padding:8px 12px;box-shadow:0 3px 0 #15395721;-webkit-tap-highlight-color:transparent}button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.55;cursor:default}button.on,.go{color:white;background:var(--a)}.go{width:100%;font-size:19px;margin-top:10px;min-height:54px}h1,h2,p{margin:10px 0}h1{font-size:clamp(24px,7vw,32px);letter-spacing:.025em}h2{font-size:21px}small,.sub{font-size:14px;font-weight:650}header,.row,.tabs{display:flex;gap:7px;align-items:center;justify-content:space-between}header button{font-size:14px}header{margin-bottom:12px}.tabs button,.row>*{flex:1;padding:6px 3px}.tabs{margin:10px 0 15px}.tabs button{font-size:14px}.panel{border-radius:24px;padding:14px;background:white;margin:12px 0;box-shadow:0 4px 0 #1632430e}.panel button:not(.on,.go){background:var(--bg)}.hero{overflow:hidden;position:relative;border-radius:26px;background:#abe1ff;text-align:left;margin:12px 0}.hero svg{display:block;width:100%}.hero h1{position:absolute;top:5%;left:5%;margin:0;color:#10375c}.t1 .hero h1,.t2 .hero h1{color:var(--ink)}.cards,.grid,.pad{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}.cards button{text-align:left;padding:12px;font-size:18px;border-radius:21px;position:relative}.cards small{display:block;margin-top:4px}.cards svg{width:46px;display:block;margin-bottom:6px}.cards button:last-child{grid-column:1/-1;display:flex;align-items:center;gap:12px}.cards button:last-child svg{margin:0}.cards button:before{content:'＋';position:absolute;right:12px;top:12px;font-size:18px;color:var(--a)}.grid,.pad{grid-template-columns:repeat(3,1fr);gap:8px}.grid button{font-size:18px}.pad button{font-size:24px;min-height:clamp(48px,7.5dvh,65px);padding:4px}.pad button:nth-child(3n+1):last-child{grid-column:1/-1}.eq{font-size:clamp(27px,8vw,38px);font-variant-numeric:tabular-nums;line-height:1.4;white-space:nowrap;margin:6px 0}.ans{color:var(--a);border-bottom:3px solid;display:inline-block;min-width:1.6em}.msg{color:var(--a);min-height:26px;margin:8px 0}.bar{height:8px;background:var(--light);border-radius:8px;margin:10px 0;overflow:hidden}.bar div{background:var(--a);height:100%}.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px auto;max-width:340px}.unit{display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;gap:3px;padding:6px;border-radius:12px;background:var(--light);align-content:center;min-height:42px}.unit i,.array i{width:clamp(12px,4vw,20px);aspect-ratio:1;background:var(--a);border-radius:50%;display:block}.t0 .unit{background:#1862a9;border-bottom:5px solid #193550;box-shadow:inset 0 0 0 2px #114d88;position:relative}.t0 .unit:after{content:'';position:absolute;bottom:-10px;width:68%;height:10px;background:radial-gradient(circle at 14% 50%,#1d3546 4px,transparent 5px),radial-gradient(circle at 86% 50%,#1d3546 4px,transparent 5px)}.t0 .unit i{background:#ffbf46;border-radius:3px;border:2px solid #ffe49a}.t1 .unit{border-radius:30px;background:#fff7dc;box-shadow:0 2px 0 #edbe9c}.t1 .unit i{background:radial-gradient(circle at 30% 30%,#754429 12%,transparent 14%),radial-gradient(circle at 63% 65%,#754429 11%,transparent 13%),#f4b45a;border:1px solid #b97036}.unit:last-child,.yay{animation:pop .35s ease-out}.t0 .unit:last-child{animation:drive .4s ease-out}@keyframes drive{from{transform:translateX(45px);opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.8)}}.array{display:grid;width:max-content;margin:14px auto;gap:2px}.array span{background:var(--light);padding:4px;border-radius:4px;transition:background .3s}.array .alt{background:#ffe3a0}.array .alt i{background:#a95011}.array i{width:clamp(12px,min(4.5vw,2.4dvh),23px)}.board{display:grid;gap:3px;margin:8px auto}.board b,.board button{display:grid;place-items:center;padding:0;border-radius:9px;min-height:clamp(35px,5.6dvh,48px);box-shadow:none;font-size:17px}.board b{color:var(--a)}.board .focus{background:#ffdc75;color:#412c0d}.board .done{background:var(--light)}.quiet{background:transparent;box-shadow:none;color:var(--a);font-size:14px}.sticker{border-radius:18px;background:var(--bg);padding:10px 0;font-size:14px}.sticker strong{font-size:30px;display:block}.star{color:#a15a00}.mini{font-size:14px}.win{font-size:48px;color:var(--a)}.ok{background:#d3f6dc;color:#185237;border-radius:14px;padding:6px}.tip{background:#fff5cb;color:#653f00;border-radius:14px;padding:8px}.hintbox{position:fixed;inset:0;z-index:2;background:#10283870;display:grid;place-items:center;padding:12px}.hintbox .panel{width:min(100%,420px);max-height:92dvh;overflow:auto}.nowrap{white-space:nowrap}
-@media(max-height:720px){main{padding-top:6px}header,.panel,.msg,h2,p,.bar{margin:6px 0}.board b,.board button{min-height:32px}.eq{font-size:27px}.panel{padding:9px}.pad{gap:6px}.array{margin:7px auto}.cards button{padding:9px}.cards svg{width:37px}.go{min-height:48px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media(max-height:760px){.array span{padding:2px}.array i{width:min(4vw,2dvh)}.array{margin:6px auto}.groups{margin:9px auto}.unit i{width:14px}.panel:has(.array){padding:6px}.panel:has(.array) .eq{font-size:25px;margin:0}.hero svg{max-height:135px}.hero h1{font-size:24px}.cards button{font-size:16px}.cards button:last-child small{font-size:13px}.tabs{margin-bottom:6px}}.pad button:nth-child(10){font-size:18px}.array .added{animation:pop .55s ease-out;background:#ffda83}.t0 .ok:before{content:"🚂　"}.t1 .ok:before{content:"🍪　"}.board b:not(.focus,.done){background:#ffffff85}.cards button:before{content:""}body,body.t1,body.t2{--bg:#fff8e9;--ink:#243b45;--paper:#fffefa;--line:#e6dac2;--a:#21695c;--light:#d9efdf;background:var(--bg);color:var(--ink)}
-.t1{--a:#a6365f!important;--light:#f9d6e1!important}
-.t2{--a:#34586a!important;--light:#dce9ef!important}
-main{max-width:510px}
-button,.panel{border:1px solid var(--line);background:var(--paper);box-shadow:0 3px 0 var(--line)}
-header{gap:5px;margin:0 0 10px}header button{padding:4px 9px;border-radius:15px;min-height:44px}
-.logo{display:flex;gap:4px;align-items:center;text-decoration:none;font-size:14px;font-weight:950;letter-spacing:.02em;color:#ae4168;padding:4px;border-radius:14px;min-height:44px}
-.logo img:first-child{width:36px}.logo img+img{width:97px}
-header .logo img+img{max-width:24vw}
-header .logo.short img+img{display:none}
-header .quiet{font-size:15px;padding:2px}
-.quiet{border:none;box-shadow:none;background:none}.go,.on{border-color:transparent;box-shadow:0 3px 0 #14384135}
-.hero{border-radius:23px;box-shadow:0 3px 0 var(--line)}.hero svg{max-height:none}
-.tabs{padding:4px;background:#eee5d1;border-radius:18px;gap:3px}.tabs button{background:none;box-shadow:none;border:none;min-height:43px;border-radius:14px}
-.tabs button.on{background:var(--paper);color:var(--a);box-shadow:0 2px 3px #48351624}
-.cards button{padding:13px;line-height:1.45}.cards button small{font-weight:600;font-size:14px}
-.cards button svg{width:40px;margin-bottom:8px}
-.cards button::before{display:none}.cards button:nth-child(1){background:#d9efdf}.cards button:nth-child(2){background:#ffecb7}.cards button:nth-child(3){background:#f9d6e1}.cards button:nth-child(4){background:#d4eaf7}.cards button:last-child{background:#e5def6}
-.cards button{color:#243b45;border-color:#0000000b;box-shadow:0 3px 0 #48351625}
-.t2 .cards button{background:var(--paper);color:var(--ink);border-color:var(--line)}
-.note{font-size:14px;line-height:1.75;text-align:left;margin:16px 2px}
-.note summary{cursor:pointer;color:var(--a);padding:8px 0}
-.pad .on{font-size:19px}.pad button{font-variant-numeric:tabular-nums}
-.eq,.calc{font-family:"Latin Modern Math","Cambria Math","Times New Roman",serif;letter-spacing:0;word-spacing:-.04em}.eq{font-size:clamp(30px,8vw,39px)}.eq .ans{font-family:system-ui,sans-serif;font-size:.88em}
-.row>span{line-height:1.35}.panel:has(.unit),.panel:has(.array){overflow:hidden}.board b:not(.focus,.done){background:var(--paper)}
-.array span{transition:background .3s,border-radius .3s}.array span.alt{background:#ffe5b0}.array span.alt i{background:#a14b13}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.facts div{border-radius:10px;background:var(--bg);padding:5px;font-size:14px}.facts b{display:block;font-size:22px}
-.tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}.tags span{background:var(--light);padding:4px 9px;border-radius:12px}
-.guide{font-size:15px;line-height:1.6}.cue{color:var(--a);font-size:15px;margin:6px 0}.panel .quiet{background:none!important}
-button:focus-visible,a:focus-visible{outline:3px solid #c36c00;outline-offset:2px}
-body.dark{--bg:#17272e;--ink:#fffaf0;--paper:#233943;--line:#405965;--a:#8fe0c8!important;--light:#344f60!important}
-.dark .on,.dark .go{color:#102e31;background:#8fe0c8}.dark .logo{background:#fffefa}.dark .tabs{background:#0e1f26}.dark .tabs .on{background:var(--paper);color:var(--a)}
-.dark .hero h1{color:#243b45}.dark .t2 .hero h1{color:#243b45}.dark .board .focus{color:#352903}.dark .panel button:not(.go,.on){color:var(--ink)}.dark .ok{color:#0b442a}.dark .array span.added i{background:#24574a}
-@media(max-width:365px){header button{font-size:13px;padding:4px 6px}.logo{gap:2px}.logo img:first-child{width:28px}.cards button{padding:10px;font-size:16px}.cards button small{font-size:13px}.tabs button{font-size:13px}header .quiet{font-size:13px}.cards button:last-child{gap:5px}.cards button:last-child small{font-size:12px}}
-@media(max-height:750px){.cards button{padding:9px 11px}.cards button svg{width:32px;margin-bottom:3px}.hero{margin:8px 0}.tabs{margin:8px 0}.cards{gap:8px}.bar{margin:6px 0}.panel:has(.array) .eq,.eq{font-size:27px}.panel:has(.array) p{margin:2px}.array{margin:4px auto}.pad button{min-height:48px}.groups{margin:8px auto}.unit{padding:4px}.unit i{width:min(14px,2.1dvh)}}
-@media(max-height:650px){.board b{min-height:28px}.bar{height:5px}.array i{width:10px}.panel{margin:4px 0}.panel:has(.array) .eq{font-size:23px}.panel:has(.array){font-size:14px}.row .quiet{min-height:40px}.pad{gap:5px}.eq{margin:2px}.groups{gap:6px}header{margin-bottom:5px}}
+*{box-sizing:border-box;touch-action:manipulation}
+body{margin:0;--bg:#f9f8f2;--ink:#20383b;--a:#156655;--light:#deefe8;--paper:#fff;--line:#d7e0da;--gold:#975211;--warm:#fce6bd;--sub:#506664;background:var(--bg);color:var(--ink);font:700 16px/1.5 "Hiragino Maru Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif}
+body.dark{--bg:#142327;--ink:#f2faf7;--a:#95e3cc;--light:#24463f;--paper:#1f3338;--line:#405458;--gold:#ffd28e;--warm:#543d20;--sub:#bbd2cc}
+main{max-width:510px;margin:auto;padding:max(9px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));text-align:center}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:15px;background:var(--paper);min-height:48px;padding:7px 10px;box-shadow:0 2px 0 var(--line);-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.6}a{color:var(--a)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header,.row,.brandline{display:flex;justify-content:space-between;align-items:center;gap:7px}
+header{margin-bottom:10px}header button{min-height:44px;padding:5px 9px;font-size:14px}
+.logo{display:flex;align-items:center;gap:4px;min-height:44px;text-decoration:none;color:#ae4168;font-weight:950;font-size:14px}
+.logo img:first-child{width:35px}.logo img+img{width:95px}.short img+img{display:none}.dark .logo{background:#fffefa;border-radius:13px;padding:4px}
+h1{font-size:clamp(23px,6.5vw,30px);margin:11px 0}h2{font-size:20px}h2,p{margin:9px 0}
+small,.mini,.note,.quiet{font-size:14px}.quiet{background:none;border:0;color:var(--a);box-shadow:none}
+header .quiet{font-size:16px;padding:0}.note{margin-top:12px;line-height:1.8;text-align:left;color:var(--sub)}summary{cursor:pointer;padding:8px}
+.brandline{margin:12px 0 17px}.brandline h1{margin:0}.mark{display:flex;gap:4px}.mark span{display:grid;gap:4px;border:1.5px solid var(--a);border-radius:9px;padding:5px}.mark i{background:var(--a);width:8px;height:8px;border-radius:50%}
+.cards{display:grid;gap:9px}.cards button{display:flex;text-align:left;align-items:center;gap:14px;padding:10px 15px;font-size:18px;line-height:1.4}
+.cards small{display:block;color:var(--sub);font-weight:600;margin-top:2px}
+.cards button:first-child{background:var(--light);border-color:var(--a)}
+.cards svg{width:36px;height:36px;color:var(--a);flex-shrink:0}
+.go,button.on{background:var(--a);color:var(--paper);border-color:transparent;box-shadow:none}
+.go{width:100%;font-size:18px;min-height:52px;margin-top:11px}.resume{margin:0 0 12px}
+.row>*{flex:1;padding:6px 3px}.row small{color:var(--a)}
+.panel{border:1px solid var(--line);background:var(--paper);border-radius:20px;margin:12px 0;padding:13px}
+.grid,.pad,.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid button{font-size:18px}.grid small{font-size:13px}
+.pad button{min-height:clamp(48px,7dvh,64px);font-size:24px;padding:4px}
+.pad button:nth-child(10),.pad .on{font-size:18px}
+.eq,.calc{font-family:"Latin Modern Math","Cambria Math","Times New Roman",serif;word-spacing:-.04em;font-variant-numeric:tabular-nums}
+.eq{font-size:clamp(28px,8.6vw,37px);line-height:1.35;margin:6px 0;white-space:nowrap}.calc{font-size:20px}
+.ans{color:var(--a);display:inline-block;min-width:1.6em;border-bottom:3px solid}
+.bar{height:6px;margin:9px 0;background:var(--line);border-radius:10px;overflow:hidden}.bar div{background:var(--a);height:100%}
+.groups{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));max-width:min(100%,calc(var(--cols)*104px));margin:14px auto;gap:8px}
+.unit{display:grid;grid-template-columns:repeat(var(--dots),auto);align-content:center;justify-content:center;gap:4px;min-height:46px;padding:8px 2px;border-radius:13px;background:var(--light);border:1.5px solid var(--a)}
+.unit i,.array i{display:block;border-radius:50%;background:var(--a);width:clamp(13px,4vw,18px);aspect-ratio:1}
+.unit.fresh,.array .added,.yay{animation:appear .35s ease-out}
+@keyframes appear{from{opacity:.2;transform:translateY(6px)}}
+.cue,.msg{color:var(--a);margin:7px 0}.guide,.cue{font-size:15px}.array{display:grid;width:max-content;margin:9px auto;gap:2px}.array span{display:block;padding:3px;border-radius:4px;background:var(--light)}
+.array i{width:clamp(10px,calc(5dvh - 24px),19px)}.array .alt,.array .added{background:var(--warm)}.array .alt i,.array .added i{background:var(--gold)}
+.board{display:grid;gap:3px;margin:8px auto}.board b{display:grid;place-items:center;min-height:clamp(27px,calc(10dvh - 34px),44px);border-radius:8px;background:var(--paper);color:var(--a);font-size:17px}.board .focus{background:var(--warm);color:var(--gold);outline:1px solid var(--gold)}.board .done{background:var(--light)}
+.hintbox{position:fixed;inset:0;background:#10283880;z-index:5;display:grid;place-items:center;padding:14px}.hintbox .panel{width:min(100%,430px);max-height:90dvh;overflow:auto}
+.facts div,.tags span,.ok{padding:7px;border-radius:12px;background:var(--light);color:var(--a)}.facts div{font-size:14px}.facts b,.sticker strong{display:block;font-size:24px}.sticker strong{color:var(--gold)}
+.tags{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.win{font-size:46px;color:var(--a)}
+main:has(.pad) .panel{margin:6px 0;padding:7px}main:has(.pad) .panel+.quiet{float:left;min-height:44px;padding:3px;width:31%}main:has(.pad) .panel~.row{min-height:44px;gap:0}main:has(.pad) .panel~.row .quiet{min-height:44px;flex:0 0 68px}.pad{clear:both}main:has(.pad)>button.quiet:last-child{display:none}
+@media(max-width:365px){.logo img:first-child{width:27px}.logo img+img{width:76px}header button{padding:3px 6px;font-size:13px}header .quiet{font-size:14px}.cards button{padding:9px}.cards small{font-size:13px}.unit{gap:3px}}
+@media(max-height:780px){.pad button{min-height:48px}.pad{gap:6px}.cards button{padding:7px 11px;font-size:17px}.brandline{margin:9px 0 12px}.panel:has(.array) p,.eq{margin:2px 0}.array{margin:5px auto}.array span{padding:2px}.groups{margin:8px auto;gap:6px}.unit{min-height:38px;padding:5px 0}.unit i{width:14px}.eq{font-size:28px}.bar{margin:5px 0}header{margin-bottom:5px}}
+@media(max-height:640px){main{padding:4px 10px}.pad{gap:5px}.array i{width:9px}.array span{padding:1px}.panel:has(.array){font-size:14px}.unit i{width:12px}.groups{margin:6px auto}.board{margin:3px auto}.cards button{padding:5px 10px}.cards{gap:7px}.eq{font-size:25px}.row .quiet{min-height:40px}.brandline{margin:6px 0 10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.panel:has(.array) .mini{line-height:1.1}.panel:has(.array) .eq{margin:2px 0}.array span.added{background:#ffd574}.panel:has(.array)+.quiet{min-height:40px;padding:3px}body.dark .tabs .on{color:#8fe0c8}.panel .unit{animation-duration:.3s}.calc{font-size:18px}
-@media(max-height:710px){.array i{width:11px}.array{margin:3px auto}.array span{padding:2px}.panel:has(.array){padding:4px}.panel:has(.array)+.quiet{font-size:14px;min-height:32px}.row .quiet{min-height:38px}.pad button{min-height:48px}.panel:has(.array) p{font-size:14px}.panel:has(.array) .eq{line-height:1.2}}
-main:has(.pad)>button.quiet:last-of-type{display:none}
-main:has(.pad) .panel:has(.array){margin:6px 0;padding:6px}
-main:has(.pad) .array{margin:5px auto}
-main:has(.pad) .array span{padding:2px}
-main:has(.pad) .array i{width:clamp(10px,calc(5dvh - 24px),19px)}
-main:has(.pad) .panel:has(.array)+.quiet{display:block;float:left;position:relative;z-index:1;min-height:44px;width:31%;font-size:14px;padding:3px}
-main:has(.pad) .panel:has(.array)~.row{min-height:44px;gap:0}
-main:has(.pad) .panel:has(.array)~.row .quiet{min-height:44px;flex:0 0 65px}
-.pad{clear:both}
-@media(max-height:800px){.pad button{min-height:48px}.pad{gap:6px}.board b{min-height:clamp(26px,calc(10dvh - 34px),42px)}main:has(.pad) .eq{margin:3px 0;font-size:27px}.panel:has(.array) p{margin:2px 0}}
-@media(max-height:610px){main:has(.pad){padding:2px 9px}main:has(.pad) header{margin-bottom:1px}main:has(.pad) .board{margin:3px auto}main:has(.pad) .bar{margin:3px 0}.row .quiet{min-height:38px}main:has(.pad) .array i{width:9px}main:has(.pad) .array span{padding:1px}}
+/* Reading order: prompt, model, equation, controls. */
+body{--ink:#142d30;--sub:#385355;--a:#075f50;--gold:#894409;--line:#c7d5d0;--bg:#f6f8f5;font-weight:750}
+body.dark{--ink:#fff;--sub:#d2e3e0;--a:#90f1d3;--line:#567174;--gold:#ffdb99}
+button{font-weight:800;text-wrap:balance}header{margin-bottom:8px}
+.brandline{margin:12px 0}.brandline h1{font-size:clamp(23px,7.4vw,32px)}
+.cards button{min-height:72px;gap:15px;font-size:20px;padding:10px 14px}
+.cards small{font-size:15px;color:var(--sub);line-height:1.4}
+.cards button:first-child{background:var(--paper);border-color:var(--line)}
+.cards button.startHere{background:var(--a);color:var(--paper);border-color:var(--a)}
+.cards button.startHere small,.cards .startHere svg{color:inherit}
+.cards svg{width:34px;height:34px}.cards{margin:12px 0;gap:11px}
+.grid button{font-variant-numeric:tabular-nums;line-height:1.35}
+.grid .on{outline:2px solid var(--a);outline-offset:1px}
+.grid button small{font-size:14px}
+.cap{font-size:15px;color:var(--sub);margin:7px 0}
+.question{font-size:clamp(18px,5.3vw,23px);line-height:1.4;margin:2px auto 10px;font-weight:850}
+.exp{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,1.8vw,11px);margin:7px auto 3px;line-height:1.18;font:800 clamp(29px,8.4vw,40px)/1.25 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.exp>div{min-width:58px;display:grid;justify-items:center;gap:5px}
+.exp small{font:750 clamp(13px,3.6vw,16px)/1.25 system-ui,sans-serif;white-space:nowrap}
+.exp .first{color:var(--a)}.exp .second{color:var(--gold)}
+.exp b,.exp>span{height:1.48em;line-height:1.45;display:grid;align-items:center}
+.exp b{width:100%;border-radius:10px}
+.first b{background:var(--light)}.second b{background:var(--warm)}
+.ans,.exp .ans{display:inline-grid;place-items:center;min-width:2em;line-height:1.25;min-height:1.48em;border:2.5px solid var(--a);border-radius:10px;background:var(--light);color:var(--a);font-weight:850;vertical-align:middle}
+.eq,.calc{font-family:system-ui,sans-serif;font-weight:750;word-spacing:0;font-variant-numeric:tabular-nums}
+.eq{font-size:clamp(30px,9.2vw,42px)}
+.calc{font-size:clamp(17px,5vw,23px);letter-spacing:.01em}
+.groups{gap:clamp(6px,2.3vw,12px);max-width:min(100%,calc(var(--cols)*112px));margin:14px auto}
+.unit{background:var(--light);border:2px solid var(--a);padding:9px 2px;min-height:52px;gap:5px}
+.unit i{width:clamp(14px,4.5vw,21px)}
+.unit.fresh{animation:arrive .55s ease-out}
+@keyframes arrive{from{outline:4px solid var(--gold);transform:translateY(5px)}to{outline:0 solid transparent;transform:none}}
+.unit[data-n="5"] i:nth-child(3){grid-column:2;grid-row:2}
+.unit[data-n="5"] i:nth-child(2),.unit[data-n="5"] i:nth-child(5){grid-column:3}
+.unit[data-n="5"] i:nth-child(n+4){grid-row:3}
+.unit[data-n="7"] i:last-child{grid-column:2}
+.unit[data-n="8"] i:nth-child(5){grid-column:3}
+.work{min-height:calc(100dvh - max(9px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)));display:flex;flex-direction:column}
+.work header{margin:0 0 7px}.work header .homeKey{color:var(--a);font-size:16px;min-width:78px}
+.work header strong{font-size:18px}
+.work .meter{display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.4;margin-bottom:5px;white-space:nowrap}
+.meter .bar{flex:1;background:var(--line);height:7px}
+.work .panel{margin:6px 0;padding:12px 8px}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center}
+.stage:has(.board){justify-content:center}
+.controls{margin-top:auto;padding:8px 0 2px}
+.controls .go{margin:0;min-height:56px;font-size:20px}
+.controls .cue{font-size:17px}
+.controls .tools{display:flex;align-items:center;gap:6px;min-height:48px;margin-bottom:6px;justify-content:space-between}
+.tools .quiet{padding:4px 9px;min-height:44px;font-size:16px;white-space:nowrap;background:var(--light)}
+.tools .notice{flex:1;text-align:center;line-height:1.25;font-size:16px;overflow-wrap:anywhere}
+.tools .notice:empty{margin-left:auto}
+.notice.warn{color:var(--gold)}.notice:only-child{text-align:center}
+.pad{gap:9px}.pad button{font-size:clamp(23px,6.8vw,30px);min-height:clamp(48px,7.3dvh,68px);padding:0}
+.pad button.on,.pad button:nth-child(10){font-size:19px}
+.pad button:nth-child(10){background:var(--bg)}
+.pad .on:disabled{background:var(--light);color:var(--a);opacity:1}
+.ok{font-size:20px;padding:10px;margin:0 0 10px}
+.board{gap:4px;margin:5px auto;width:100%}.board b{font-size:clamp(17px,5vw,22px);min-height:clamp(29px,5.25dvh,48px)}
+.board .here{background:var(--a);color:var(--paper);outline:2px solid var(--a)}
+.board .axis{box-shadow:inset 0 0 0 2px var(--a)}
+.board .focus{outline:2px solid var(--gold)}
+.board .done{color:var(--ink)}
+.array{gap:2px}.array span{background:var(--light);border-radius:4px}
+.array.cols{column-gap:6px;row-gap:0}.array.rows{row-gap:6px;column-gap:0}
+.array span.dim{background:transparent}.array span.dim i{background:transparent;outline:2px solid var(--sub);outline-offset:-2px}
+.array .section{margin-left:6px}
+.array .added{background:var(--warm)}
+.hintbox .panel{padding:16px}.hintbox .groups{max-width:290px}
+.stage .panel:has(.groups) .eq{margin:8px 0}
+.controls .row button{font-size:18px;min-height:53px}
+@media(max-height:760px){
+ .brandline{margin:8px 0}.cards button{min-height:62px;padding:7px 12px;font-size:18px}.cards small{font-size:14px}.cards{gap:9px}
+ .work .panel{padding:7px;margin:3px 0}.controls{padding-top:4px}.pad{gap:7px}.pad button{min-height:48px}.groups{margin:9px auto}.unit{padding:5px 0;min-height:41px;gap:4px}.unit i{width:14px}
+ .exp{font-size:28px}.question{font-size:18px;margin-bottom:4px}.board b{min-height:clamp(26px,calc(10dvh - 32px),40px)}.board{gap:3px}
+ .work header{margin-bottom:2px}.work .meter{margin-bottom:1px}.array i{width:clamp(10px,calc(5dvh - 20px),16px)}.array{margin:5px auto}
+ .work .panel:has(.array) p{margin:4px 0}.controls .tools{min-height:44px;margin-bottom:4px}
+}
+@media(max-height:630px){
+ .unit i{width:12px}.unit{min-height:35px;gap:3px}.exp{font-size:25px}.array i{width:10px}.groups{margin:5px auto}.work .meter{font-size:14px}.eq{font-size:26px}.work .panel{padding:5px}.pad{gap:5px}.controls .tools{min-height:38px}.controls .tools button{min-height:38px}.board{margin:2px auto}.board b{min-height:26px}
+}
+@media(max-width:350px){.exp>div{min-width:48px}.exp small{font-size:12px}.exp{font-size:25px}.tools .quiet,.tools .notice{font-size:14px}.work header strong{font-size:16px}.calc{font-size:16px}.cards small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.exp .ans{background:var(--paper);border-color:currentColor;color:inherit}
+.exp small{font-size:clamp(13px,3.8vw,17px)}
+.work .cap{font-size:18px}.cap b{color:var(--a)}.cap em{font-style:normal;color:var(--gold)}
+.tools .notice{font-size:15px}.controls>.quiet{margin-bottom:8px}
+@media(max-height:700px){.work .cap{font-size:16px;margin:3px}.exp{margin:4px auto}.work .panel .groups{margin:5px auto}.work .panel .unit{padding:4px 0}.work .panel .array span{padding:1px}}
+/* Keep the keypad in reach for two rows of large groups. */
+@media(max-height:875px){
+.stage:has(.ans) .groups .unit{padding:4px 0;gap:3px;min-height:36px}
+.stage:has(.ans) .unit i{width:clamp(10px,calc(3dvh - 6px),15px)}
+.stage:has(.ans) .groups{margin:5px auto;gap:6px}
+.stage:has(.ans) .cap{margin:3px}
+}
+@media(max-height:710px){
+.stage:has(.ans) .groups .unit{padding:2px 0;gap:2px}
+.stage:has(.ans) .unit i{width:12px}
+}
+@media(max-height:630px){
+.stage:has(.ans) .groups .unit{padding:1px 0;min-height:28px}
+.stage:has(.ans) .unit i{width:10px}
+.stage:has(.ans) .question{margin:0;font-size:16px}
+.work .meter{line-height:1.1}.work .cap{margin:0}
+.work .panel:has(.groups) .exp{margin:1px auto}
+.exp>div{gap:2px}.work .panel:has(.groups){padding:3px;margin:0}
+.work .pad button{min-height:45px}
+}
 </style><main id="app"></main>
 <script>
-const $=document.getElementById('app'),range=n=>Array.from({length:n},(_,i)=>i+1),order=[2,5,3,4,1,6,7,8,9],themes=['でんしゃ','おやつやさん','シンプル'],modes=['つくろう','九九を おぼえる','あんざん','マスけいさん','かけ算の ひみつ'],laws=['いれかえる','わける','かくれた かず'],pick=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let D={t:0,stars:{},review:[],q:null,total:0,seq:0},page='home',mode=0,ds=[2],size=2,mix=false,one=true,help=false,canSave=true;
+const $=document.getElementById('app'),range=n=>Array.from({length:n},(_,i)=>i+1),order=[2,5,3,4,1,6,7,8,9],modes=['かけ算の いみ','九九を おぼえる','あんざん','マスけいさん','かけ算の ひみつ'],laws=['いれかえる','わける','かくれた かず'],pick=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let D={stars:{},review:[],q:null,total:0,seq:0},page='home',mode=0,ds=[2],size=2,mix=false,one=true,help=false,canSave=true;
 try{Object.assign(D,JSON.parse(localStorage.getItem('manaty-kids-kakezan-v1'))||{})}catch{}
-const save=()=>{try{localStorage.setItem('manaty-kids-kakezan-v1',JSON.stringify(D))}catch{canSave=false}},key=(a,b)=>a+'x'+b,count=a=>range(9).filter(b=>D.stars[key(a,b)]>=2).length,stars=()=>range(9).reduce((v,a)=>v+count(a),0),unit=()=>['りょう','さら','くみ'][D.t],B=(label,act,cl='',dis=false)=>'<button class="'+cl+'" onclick="'+act+'" '+(dis?'disabled':'')+'>'+label+'</button>',go=(label,act,dis)=>B(label,act,'go',dis),row=s=>'<div class="row">'+s+'</div>',panel=s=>'<div class="panel">'+s+'</div>',grid=s=>'<div class="grid">'+s+'</div>',eq=s=>'<div class="eq">'+s+'</div>',msg=s=>'<div class="msg" role="status">'+s+'</div>',bar=(n,m)=>'<div class="bar"><div style="width:'+100*n/m+'%"></div></div>',tabs=()=>'<div class="tabs">'+themes.map((t,i)=>B(t,'D.t='+i+';render()',D.t===i?'on':'')).join('')+'</div>';
-function scene(){let t=D.t;return '<div class="hero"><h1>かけ算ワールド</h1><svg viewBox="0 0 360 153" aria-hidden="true">'+(t===2?'<rect width="360" height="153" fill="#dceaea"/>'+range(4).map(x=>range(3).map(y=>'<circle cx="'+(x*70+y*16-50)+'" cy="99" r="7" fill="#26595b"/>').join('')).join(''):'<rect width="360" height="153" fill="'+(t?'#ffdfdc':'#a6deff')+'"/><circle cx="313" cy="34" r="20" fill="#ffca45"/><path fill="white" d="M208 64a13 13 0 0 1 16-14 20 20 0 0 1 39 4q16-1 16 10M12 77q1-10 14-10a17 17 0 0 1 33 1q13 0 15 9"/><path fill="#74c6ac" d="M0 125Q60 42 167 115Q280 49 360 89V153H0"/><path fill="#b4df82" d="M0 112Q111 151 231 105T360 109V153H0"/>'+(t?'<g transform="translate(74 58)"><rect x="0" y="16" width="210" height="72" rx="12" fill="#fff6df"/><rect x="13" y="43" width="125" height="35" rx="6" fill="#f7c5b6"/><rect x="148" y="41" width="48" height="47" rx="6" fill="#a05145"/>'+range(9).map(j=>'<rect x="'+(j*24-27)+'" width="24" height="31" rx="9" fill="'+(j%2?'#e75376':'#fff4d9')+'"/>').join('')+range(3).map(j=>'<circle cx="'+(j*41-7)+'" cy="60" r="14" fill="#e99c44" stroke="#b76935" stroke-width="2"/><path d="M'+(j*41-14)+' 56h4m4 8h4m-1-9h3" stroke="#85462e" stroke-width="4"/>').join('')+'</g>':'<path stroke="#365472" stroke-width="5" d="M0 138H360"/><g fill="#1766bf"><rect x="38" y="93" width="89" height="33" rx="8"/><rect x="134" y="93" width="89" height="33" rx="8"/><path d="M230 126V68H282V94H316Q332 94 332 126Z"/><rect x="224" y="61" width="65" height="10" rx="5" fill="#ee5747"/><path d="M300 94V74H318V94"/><rect x="240" y="76" width="30" height="25" rx="5" fill="#fff"/></g>'+[47,72,97,143,168,193].map(x=>'<rect x="'+x+'" y="77" width="21" height="23" rx="4" fill="#ffbd3c" stroke="#ffdc78" stroke-width="3"/>').join('')+'<path d="M39 115H330" stroke="#fff" stroke-width="5"/>'+[57,109,154,205,251,309].map(x=>'<circle cx="'+x+'" cy="126" r="9" fill="#dceaff" stroke="#203951" stroke-width="6"/>').join('')))+'</svg></div>'}
-function icon(i){return '<svg viewBox="0 0 48 42" aria-hidden="true">'+['<g fill="#218873"><circle cx="12" cy="11" r="9"/><circle cx="35" cy="11" r="9"/><circle cx="12" cy="32" r="9"/><circle cx="35" cy="32" r="9"/></g>','<path fill="#ffbc39" d="M2 4Q15 1 23 8V40Q14 34 2 36M46 4Q33 1 25 8V40Q34 34 46 36"/><path stroke="#9d511b" stroke-width="3" d="M7 14l11 2M7 22l11 2M30 16l11-2M30 24l11-2"/>','<path fill="#ec6342" d="M22 1H42L27 17H40L10 42L19 24H6Z"/>',range(9).map(n=>'<rect x="'+((n-1)%3*15+3)+'" y="'+Math.floor((n-1)/3)*14+'" width="12" height="12" rx="3" fill="'+(n===5?'#ffbd3c':'#387ade')+'"/>').join(''),'<path fill="#945bc7" d="M20 0Q23 17 40 21Q24 24 20 42Q16 24 0 21Q16 17 20 0M40 0L43 6L48 8L43 10L40 16L37 10L32 8L37 6Z"/>'][i]+'</svg>'}
-function home(){return '<header>'+logo()+settingsButton()+B('⭐ '+stars()+' / 81','nav(\'album\')')+'</header>'+scene()+tabs()+(D.q?go((D.q.i===D.q.list.length?'けっか　':'つづきから　')+modes[D.q.m],'nav(\'play\')'):'<div class="cue">はじめてなら「つくろう」から！</div>')+'<div class="cards" style="margin-top:12px">'+modes.map((m,i)=>B(icon(i)+'<div>'+m+'<small>'+['なんこずつ？','こえに だそう','５もんに ちょうせん','４〜100マス','いれかえる・わける・かくれた かず'][i]+'</small></div>','setup('+i+')')).join('')+'</div>'+B('シールちょう　・　'+D.total+' もん できた','nav(\'album\')','quiet')}
+const save=()=>{try{localStorage.setItem('manaty-kids-kakezan-v1',JSON.stringify(D))}catch{canSave=false}},key=(a,b)=>a+'x'+b,count=a=>range(9).filter(b=>D.stars[key(a,b)]>=2).length,stars=()=>range(9).reduce((v,a)=>v+count(a),0),B=(label,act,cl='',dis=false)=>'<button class="'+cl+'" onclick="'+act+'" '+(dis?'disabled':'')+'>'+label+'</button>',go=(label,act,dis)=>B(label,act,'go',dis),row=s=>'<div class="row">'+s+'</div>',panel=s=>'<div class="panel">'+s+'</div>',grid=s=>'<div class="grid">'+s+'</div>',eq=s=>'<div class="eq">'+s+'</div>',msg=s=>'<div class="msg" role="status">'+s+'</div>',bar=(n,m)=>'<div class="bar"><div style="width:'+100*n/m+'%"></div></div>';
+delete D.t;
+function scene(){
+ return '<div class="brandline"><h1>かけ算ワールド</h1><div class="mark" aria-hidden="true">'+('<span><i></i><i></i><i></i></span>').repeat(4)+'</div></div>'
+}
+function icon(i){
+ const shapes=[
+ '<g fill="currentColor" stroke="none"><circle cx="9" cy="9" r="4"/><circle cx="23" cy="9" r="4"/><circle cx="9" cy="23" r="4"/><circle cx="23" cy="23" r="4"/></g>',
+ '<path d="M16 8Q10 3 2 6V26Q9 23 16 28Q23 23 30 26V6Q22 3 16 8V28"/>',
+ '<path d="M6 5L16 15M16 5L6 15M11 22H27M11 28H27"/>',
+ '<rect x="3" y="3" width="26" height="26" rx="4"/><path d="M12 3V29M20 3V29M3 12H29M3 20H29"/>',
+ '<circle cx="13" cy="13" r="10"/><path d="M21 21L30 30M10 10C10 6 17 6 17 10C17 13 13 12 13 15M13 19V19.2"/>'
+ ];
+ return '<svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round">'+shapes[i]+'</svg>'
+}
+function home(){return '<header>'+logo()+settingsButton()+B('⭐ '+stars()+' / 81','nav(\'album\')')+'</header>'+scene()+(D.q?go((D.q.i===D.q.list.length?'けっか　':'つづきから　')+modes[D.q.m],'nav(\'play\')'):'')+'<div class="cards" style="margin-top:12px">'+modes.map((m,i)=>B(icon(i)+'<div>'+m+'<small>'+['まるを 見て かぞえよう','こえに だして みよう','しきを みて こたえよう','４〜100マス','いれかえる・わける・かくれた かず'][i]+'</small></div>','setup('+i+')',!D.q&&!i?'startHere':'')).join('')+'</div>'+B('シールちょう　・　'+D.total+' もん できた','nav(\'album\')','quiet')}
 function nav(p){page=p;help=false;render();window.scrollTo(0,0)}
 function setup(i){mode=i;ds=[order.find(a=>count(a)<9)||2];nav('setup')}
 function choose(a){ds=mode===2?ds.includes(a)?ds.length>1?ds.filter(x=>x!==a):ds:[...ds,a]:[a];render()}
 function settings(){let s='<h1>'+modes[mode]+'</h1>';if(D.q)s+='<p class="mini">あたらしく はじめると、まえの れんしゅうは おわるよ。</p>';
 if(mode===4)return s+laws.map((l,i)=>panel('<h2>'+l+'</h2>'+['3 × 4 と 4 × 3','7 × 8 を ２つに','3 × □ ＝ 12'][i]+go('やってみる','start('+i+')'))).join('');
-if(mode===3)return s+'<p>なんマスに する？</p>'+grid([2,3,5,9,10].map(a=>B(a*a+' マス','size='+a+';render()',a===size?'on':'')).join(''))+panel(row(B('１つ あける','one=true;render()',one?'on':'')+B('ぜんぶ','one=false;render()',!one?'on':''))+'<br>'+row(B('じゅんばん','mix=false;render()',!mix?'on':'')+B('ばらばら','mix=true;render()',mix?'on':'')))+(size===10?panel('０こずつ ならべても、０くみ ならべても、ぜんぶで ０こ。<br>０ × ３ ＝ ３ × ０ ＝ ０'):'')+go('はじめる','start()');
-s+='<div class="guide">'+['１つぶんを ふやして かぞえよう。','よむ → かくす → ばらばらに とく','じかんは きにせず やってみよう。'][mode]+'</div><p>'+(mode===2?'いくつでも えらべるよ':'すきな だんを えらぼう')+'</p>'+grid(order.map(a=>B(a+' のだん<br><small>★ '+count(a)+' / 9</small>','choose('+a+')',ds.includes(a)?'on':'')).join(''));
+if(mode===3)return s+'<p>なんマスに する？</p>'+grid([2,3,5,9,10].map(a=>B(a*a+' マス','size='+a+';render()',a===size?'on':'')).join(''))+panel(row(B('１マスだけ','one=true;render()',one?'on':'')+B('ぜんぶ','one=false;render()',!one?'on':''))+'<br>'+row(B('じゅんばん','mix=false;render()',!mix?'on':'')+B('ばらばら','mix=true;render()',mix?'on':'')))+(size===10?panel('１つ分が ０こでも、かける 数が ０でも、ぜんぶで ０こ。<br>０ × ３ ＝ ３ × ０ ＝ ０'):'')+go('はじめる','start()');
+s+='<div class="guide">'+['１つ分ずつ ふやして かぞえよう。','よむ → かくす → ばらばらに とく','じかんは きにせず やってみよう。'][mode]+'</div><p>'+(mode===2?'いくつでも えらべるよ':'すきな だんを えらぼう')+'</p>'+grid(range(9).map(a=>B(a+' のだん<br><small>★ '+count(a)+' / 9</small>','choose('+a+')',ds.includes(a)?'on':'')).join(''));
 return s+(mode===1?go('じゅんばんに よむ','start(0)')+go('こたえを かくす','start(1)')+go('ばらばらに とく','start(2)'):(mode===2?B('ぜんぶ えらぶ','ds=order.slice();render()','quiet'):'')+go('はじめる','start()')+(mode===2?reviewBtn():''))}
 const readings=['いんいち いんに いんさん いんし いんご いんろく いんしち いんはち いんく','にいち にに にさん にし にご にろく にしち にはち にく','さんいち さんに さざん さんし さんご さぶろく さんしち さんぱ さんく','しいち しに しさん しし しご しろく ししち しは しく','ごいち ごに ごさん ごし ごご ごろく ごしち ごは ごっく','ろくいち ろくに ろくさん ろくし ろくご ろくろく ろくしち ろくは ろっく','しちいち しちに しちさん しちし しちご しちろく しちしち しちは しちく','はちいち はちに はちさん はちし はちご はちろく はちしち はっぱ はっく','くいち くに くさん くし くご くろく くしち くは くく'],num=['','いち','に','さん','し','ご','ろく','しち','はち','く'];
 function read(a,b){let n=a*b,t=Math.floor(n/10);return readings[a-1].split(' ')[b-1]+(t?'　':'が　')+(t?(t===1?'':num[t])+'じゅう':'')+num[n%10]}
@@ -80,9 +196,14 @@ if(M===2&&l===3)list=D.review.slice(0,5).map(k=>k.split('x').map(Number));if(M==
 if(M===4)list=[[[3,4],[2,5],[4,2],[3,6],[5,4],[7,3]],[[5,3],[7,8],[4,6],[6,4],[8,5],[9,6]],[[3,4],[3,4],[2,5],[5,3],[4,6],[3,7]]][l];
 D.q={m:M,l,list,X,Y,i:0,solo:0,earned:0,ds:ds.slice(),size,mix,one,done:[],bad:[],before:stars(),combo:0,best:0,hints:0,wrong:0,session:++D.seq};fresh();nav('play')}
 function fresh(){let q=D.q,[a,b]=q.list[q.i];Object.assign(q,{a,b,v:'',tries:0,assist:false,ok:false,feedback:'',g:1,flip:false,cut:0,phase:0,show:false,opts:shuffle([[a,b],[b,a],[a,b+1]].filter((p,i)=>i!==1||a!==b))});help=false}
-function groups(a,b){return '<div class="groups">'+range(b).map(()=>'<div class="unit">'+'<i></i>'.repeat(a)+'</div>').join('')+'</div>'}
-function array(a,b,flip=false,cut=0,extra=false){return '<div class="array" style="grid-template-columns:repeat('+a+',1fr)">'+range(a*b).map(j=>{let x=(j-1)%a,y=Math.floor((j-1)/a);return '<span class="'+(extra&&y===b-1?'added ':'')+((cut?x>=cut:flip?x%2:y%2)?'alt':'')+'"><i></i></span>'}).join('')+'</div>'}
-function pad(){return '<div class="pad">'+[1,2,3,4,5,6,7,8,9,'けす',0,'OK'].map(x=>B(x,'press(\''+x+'\')',x==='OK'?'on':'')).join('')+'</div>'}
+let moving=false;
+function addGroup(){moving=true;D.q.g++;render();moving=false}
+function groups(a,b,target=b){
+ const cols=target<4?target:target===4?2:3;
+ return '<div class="groups" role="img" aria-label="'+a+'この '+b+'つ分" style="--cols:'+cols+';--dots:'+(a===4?2:Math.min(a,3))+'">'+range(b).map(n=>'<div class="unit'+(moving&&n===b?' fresh':'')+'" data-n="'+a+'">'+'<i></i>'.repeat(a)+'</div>').join('')+'</div>'
+}
+function array(a,b,flip=false,cut=0,extra=false,phase=2){return '<div class="array '+(cut?'split':flip?'cols':'rows')+'" style="grid-template-columns:repeat('+a+',1fr)">'+range(a*b).map(j=>{let x=(j-1)%a,y=Math.floor((j-1)/a);return '<span class="'+(cut&&x===cut?'section ':'')+(cut&&phase<2&&Number(x>=cut)!==phase?'dim ':'')+(extra&&y===b-1?'added ':'')+((cut?x>=cut:flip?x%2:y%2)?'alt':'')+'"><i></i></span>'}).join('')+'</div>'}
+function pad(){return '<div class="pad">'+[1,2,3,4,5,6,7,8,9,'けす',0,'OK'].map(x=>B(x==='OK'?'こたえる':x,'press(\''+x+'\')',x==='OK'?'on':'',x==='OK'&&!D.q.v)).join('')+'</div>'}
 function partial(q){return q.m===4&&q.l===1&&q.i&&q.cut&&q.phase<2}
 function press(x){let q=D.q;if(!q||q.ok||help)return;if(x==='OK'){
 if(q.v==='')return;
@@ -102,41 +223,52 @@ render()}
 function next(){let q=D.q;window.scrollTo(0,0);if(++q.i===q.list.length){page='result';render();return}fresh();render()}
 function hint(){D.q.assist=true;help=true;render()}
 function hintView(q){let {a,b,m,l,i}=q,s='';
-if(m===4&&l===0&&q.flip)[a,b]=[b,a];if(m===4&&l===2)s=i%2?b+'くみに １こずつ くばろう。':a+'こずつ かぞえてみよう。';
-else if(!a||!b)s='０こずつ、または ０くみ。ぜんぶで ０こだよ。';
+if(m===4&&l===0&&q.flip)[a,b]=[b,a];if(m===4&&l===2)s=i%2?b+'つに 同じ 数ずつ わけよう。':a+'こずつ かぞえてみよう。';
+else if(!a||!b)s='０を かけても、０に かけても、答えは ０だよ。';
 else if(m===4&&l===1){let k=q.phase?a-q.cut:q.cut;s=partial(q)?Array(b).fill(k).join(' ＋ '):'２つに わけた こたえを たそう。'}
 else if(b>1)s=a+' × '+(b-1)+' ＝ '+a*(b-1)+'<br>あと '+a+'こ ふえるよ。';
-else s='１くみ だけだよ。';
+else s='１つ分の 数は いくつかな？';
 return '<div class="hintbox">'+panel('<h2>ヒント</h2>'+s+(a*b?array(a,b,false,m===4&&l===1?q.cut:0,m!==4):'')+(q.tries>=2?(partial(q)?eq((q.phase?a-q.cut:q.cut)+' × '+b+' ＝ '+(q.phase?a-q.cut:q.cut)*b):eq(a+' × '+b+' ＝ '+a*b)):'')+go('もういちど やる','help=false;render()'))+'</div>'}
 function board(q){let {X,Y,a,b}=q,col=X.slice(Math.min(X.length-1<5?0:X.length-5,Math.floor(X.indexOf(b)/5)*5)).slice(0,5),rows=Y.slice(Math.min(Y.length-1<5?0:Y.length-5,Math.floor(Y.indexOf(a)/5)*5)).slice(0,5);
-return '<div class="board" style="grid-template-columns:repeat('+(col.length+1)+',1fr)"><b>×</b>'+col.map(x=>'<b class="'+(x===b?'focus':'')+'">'+x+'</b>').join('')+rows.map(y=>'<b class="'+(a===y?'focus':'')+'">'+y+'</b>'+col.map(x=>{let filled=q.one&&(x!==b||y!==a)||q.done.includes(key(y,x));return '<b class="'+(filled?'done':x===b&&y===a?'focus':'')+'">'+(filled?x*y:x===b&&y===a?'？':'·')+'</b>'}).join('')).join('')+'</div>'}
-function play(q){if(q.i>=q.list.length)return result(q);let {a,b,m,l,i,g,ok,flip,cut,v}=q,slot='<span class="ans">'+(v||'？')+'</span>',s='<div class="row"><b>'+(m===4?laws[l]:modes[m])+'</b><small>'+(q.combo?q.combo+' コンボ':'')+'</small><span>'+(m===4&&!i?'みほん':(m===4?i:i+1)+' / '+(q.list.length-(m===4?1:0)))+'</span></div>'+bar(i+(ok?1:0),q.list.length),body='',keys=false,actions='',formula=eq(a+' × '+b+' ＝ '+slot);
+return '<div class="board" style="grid-template-columns:repeat('+(col.length+1)+',1fr)"><b>×</b>'+col.map(x=>'<b class="'+(x===b?'focus':'')+'">'+x+'</b>').join('')+rows.map(y=>'<b class="'+(a===y?'focus':'')+'">'+y+'</b>'+col.map(x=>{let filled=q.one&&(x!==b||y!==a)||q.done.includes(key(y,x));return '<b class="'+(x===b&&y===a?'here':(filled?'done ':'')+(x===b||y===a?'axis':''))+'">'+(filled?x*y:x===b&&y===a?'？':'·')+'</b>'}).join('')).join('')+'</div>'}
+function expr(a,b,n){
+ return '<div class="exp"><div class="first"><small>１つ分の数</small><b>'+a+'</b></div><span>×</span><div class="second"><small>いくつ分</small><b>'+b+'</b></div><span>＝</span><div><small>ぜんぶの数</small><b>'+n+'</b></div></div>'
+}
+function caption(a,b){return '<div class="cap"><b>'+a+'こ</b>の <em>'+b+'つ分</em></div>'}
+function play(q){if(q.i>=q.list.length)return result(q);
+let {a,b,m,l,i,g,ok,flip,cut,v}=q,slot=ok?v:'<span class="ans">'+(v||'？')+'</span>',
+s='<div class="meter"><span>'+(m===4&&!i?'みほん':(m===4?i:i+1)+' / '+(q.list.length-(m===4?1:0)))+'</span>'+bar(i+(ok?1:0),q.list.length)+'<span>'+(q.combo?q.combo+' コンボ':'')+'</span></div>',
+body='',keys=false,actions='',formula=eq(a+' × '+b+' ＝ '+slot);
 if(m===0){let ready=g===b;
-body=i===4?'<b>えに あう しきは？</b>'+groups(a,b):'<b>'+a+'こずつ '+b+unit()+'に しよう</b>'+groups(a,g)+'<div>'+Array(g).fill(a).join(' ＋ ')+'</div>';
-if(!ready&&i!==4){body+=eq(a+' × '+g+' ＝ '+g*a);actions=(g===b-1?'<p class="cue">あと '+a+'こで、ぜんぶで なんこ？</p>':'')+go('もう １'+unit()+'　＋'+a,'D.q.g++;render()')}
-else if(i===4&&!ok){body+='<p>「１つぶん × いくつぶん」は どれ？</p>';actions=row(q.opts.map(([x,y])=>B(x+' × '+y,'chooseEq('+x+','+y+')')).join(''))}
-else{body+=formula;keys=true}}
-if(m===1&&l<2){let visible=l===0||q.show;body=(visible?groups(a,b):'<p class="cue">おもいだして みよう！</p>')+eq(a+' × '+b+' ＝ '+(visible?a*b:'？'))+'<h2>'+(visible?read(a,b):'こえに だしてみよう')+'</h2>';actions=visible?go(i===8?'おしまい':'つぎへ','next()'):go('めくる','D.q.show=true;render()')}
-if(m===2||m===1&&l===2||m===3){if(m===3)s+=board(q);body=formula;keys=true}
-if(m===4&&l===0){body='<b>たてと よこで みくらべよう</b>'+array(a,b,flip)+eq((flip?b:a)+' × '+(flip?a:b)+' ＝ '+(i?slot:a*b))+'<p>'+(flip?b:a)+'こずつ '+(flip?a:b)+'くみ</p>';
-if(ok)body+=msg(a+' × '+b+' ＝ '+b+' × '+a);if(!ok)actions=B(flip?'よこに みる':'たてに みる','turnArray()');if(!i)actions+=go('わかった！','next()',!q.show);else keys=q.show}
-if(m===4&&l===1){body=(partial(q)?'<div>'+a+' × '+b+' を わけよう</div>':eq(a+' × '+b+' ＝ '+(i?slot:a*b)))+array(a,b,false,cut);
+if(i===4){
+ body='<div class="question">まるに あう しきは どれ？</div>'+groups(a,b);
+ if(ok)body+=caption(a,b)+expr(a,b,a*b);
+ else{body+='<p>１つ分の数 × いくつ分</p>';actions=row(q.opts.map(([x,y])=>B(x+' × '+y,'chooseEq('+x+','+y+')')).join(''))}
+}else{
+ body='<div class="question">'+(ready?'ぜんぶで なんこ？':b+'つ分まで ふやそう')+'</div>'+groups(a,g,b)+caption(a,g)+(g>1?'<div class="calc">'+Array(g).fill(a).join(' ＋ ')+'</div>':'')+expr(a,g,ready?slot:a*g);
+ if(ready)keys=true;else actions=go('もう １つ分 ふやす　＋'+a,'addGroup()')
+}}
+if(m===1&&l<2){let visible=l===0||q.show;body=(visible?groups(a,b):'<p class="cue">おもいだして みよう！</p>')+expr(a,b,visible?a*b:'？')+'<h2>'+(visible?read(a,b):'こえに だしてみよう')+'</h2>';actions=visible?go(i===8?'おしまい':'つぎへ','next()'):go('めくる','D.q.show=true;render()')}
+if(m===2||m===1&&l===2||m===3){body=(m===3?board(q):'<div class="question">答えは いくつ？</div>')+formula;keys=true}
+if(m===4&&l===0){body='<b>たてと よこで みくらべよう</b>'+array(a,b,flip)+caption(flip?b:a,flip?a:b)+expr(flip?b:a,flip?a:b,i?slot:a*b);
+if(ok)body+=msg(a+' × '+b+' ＝ '+b+' × '+a);if(!ok)actions=B(flip?'よこに みる':'たてに みる','turnArray()',keys||q.show&&i?'quiet':'');if(!i)actions+=go('わかった！','next()',!q.show);else keys=q.show}
+if(m===4&&l===1){body=(partial(q)?'<div>'+a+' × '+b+' を わけよう</div>':eq(a+' × '+b+' ＝ '+(i?slot:a*b)))+array(a,b,false,cut,i?q.phase:2);
 if(!cut)actions='<p>どう わける？</p>'+row([...new Set([a===5?2:Math.min(5,a-1),Math.ceil(a/2),1])].map(k=>B(k+' と '+(a-k),'D.q.cut='+k+';render()')).join(''));
 else{if(partial(q)){let k=q.phase?a-cut:cut;body+=eq(k+' × '+b+' ＝ '+slot)+'<div class="mini">'+(q.phase?'みぎ':'ひだり')+'の まとまり</div>'}else body+='<div class="calc">'+cut+' × '+b+' ＋ '+(a-cut)+' × '+b+' ＝ '+cut*b+' ＋ '+(a-cut)*b+'</div>';if(!ok)actions=B('わけなおす','D.q.phase=0;D.q.cut=0;D.q.v=String();D.q.feedback=String();render()','quiet');if(!i)actions+=go('やってみる','next()');else keys=true}}
-if(m===4&&l===2){if(!i)slot='4';body='<p>'+a*b+'こを '+(i%2?b+'くみに。１くみ なんこ？':a+'こずつ。なんくみ？')+'</p>'+eq((i%2?slot:a)+' × '+(i%2?b:slot)+' ＝ '+a*b);if(!i){body+=groups(a,b)+'３こずつ ４くみで 12こ';actions=go('やってみる','next()')}else keys=true}
+if(m===4&&l===2){if(!i)slot='4';body='<div class="question">'+a*b+'こを '+(i%2?b+'つに 同じ 数ずつ わけるよ。<br>１つ分は なんこ？':a+'こずつに わけるよ。<br>いくつ分 できる？')+'</div>'+expr(i%2?slot:a,i%2?b:slot,a*b);if(!i){body+=groups(a,b)+caption(a,b);actions=go('やってみる','next()')}else keys=true}
 if(ok)actions='<div class="ok yay" role="status">'+q.feedback+'</div>'+go(i+1===q.list.length?'けっかを みる':'つぎへ','next()');
-else if(keys)actions+=row('<span class="mini" role="status">'+q.feedback+'</span>'+B('ヒント','hint()','quiet'))+pad();else if(q.feedback)actions+=msg(q.feedback);
-return s+(m===3?body:panel(body))+actions+(help?hintView(q):'')}
+else if(keys)actions='<div class="tools">'+actions+'<span class="notice '+(q.tries?'warn':'')+'" role="status">'+(q.feedback||(actions?'':m===3?'？の マスに 入る 数は？':'わくに 入る 数を おそう'))+'</span>'+B('ヒント','hint()','quiet')+'</div>'+pad();else if(q.feedback)actions+=msg(q.feedback);
+return s+'<div class="stage">'+(m===3?body:panel(body))+'</div><div class="controls">'+actions+'</div>'+(help?hintView(q):'')}
 function turnArray(){let q=D.q;q.flip=!q.flip;q.show=true;if(q.i&&!q.ok){q.v='';q.feedback=''}render()}
-function chooseEq(x,y){let q=D.q;if(x===q.a&&y===q.b)check(x*y);else{q.tries++;q.combo=0;q.feedback='１つぶんの '+q.a+' を さきに かこう';render()}}
+function chooseEq(x,y){let q=D.q;if(x===q.a&&y===q.b)check(x*y);else{q.tries++;q.combo=0;q.feedback='１つ分の数 '+q.a+' を さきに かこう';render()}}
 function finish(){D.q=null;nav('home')}
 function repeatGame(){let q=D.q;if(q.m===2&&q.l===3){let old=q.list;mode=2;start();D.q.l=3;D.q.list=old;fresh();render();return}mode=q.m;ds=q.ds;size=q.size;mix=q.mix;one=q.one;start(q.l)}
 function recommend(){let q=D.q;ds=q.ds;mode=q.m;D.q=null;if(mode===1&&q.l<2||mode===4&&q.l<2)return start(q.l+1);if(mode===3){one=false;size=q.one?q.size:([3,5,9,10].find(x=>x>q.size)||10);return nav('setup')}mode=mode===4?2:mode+1;nav('setup')}
 const logo=(short=false)=>'<a class="logo '+(short?'short':'')+'" href="../../kids/" aria-label="MANATY LAB KIDS にもどる"><img alt="" src="../../assets/brand/v0.9/manaty-symbol.svg"><img alt="MANATY LAB" src="../../assets/brand/v0.9/manaty-wordmark.svg">KIDS</a>';
 function settingsButton(){return B(D.dark?'ライト':'ダーク','D.dark=!D.dark;render()')}
-function adult(){return '<details class="note"><summary>保護者・先生の方へ</summary><p>小学２年生からのかけ算。初めてなら「つくろう」で２の段を選び、「もう１つ増やすと、何個増える？」と声をかけてみてください。</p><p>「九九を おぼえる」の読み練習は採点しません。ばらばらの九九・暗算・マス計算で同じ式に別のセットで２回、自力で正解すると星がつきます。誤答した式は暗算で復習できます。</p><p>名前や録音は不要です。進み具合はこのブラウザに保存します。ほかの端末とは共有されません。</p><a href="../../terms.html">利用条件・著作権</a></details>'}
+function adult(){return '<details class="note"><summary>保護者・先生の方へ</summary><p>小学２年生からのかけ算。初めてなら「かけ算の いみ」で２の段を選び、「もう１つ増やすと、何個増える？」と声をかけてみてください。</p><p>「九九を おぼえる」の読み練習は採点しません。ばらばらの九九・暗算・マス計算で同じ式に別のセットで２回、自力で正解すると星がつきます。誤答した式は暗算で復習できます。</p><p>名前や録音は不要です。進み具合はこのブラウザに保存します。ほかの端末とは共有されません。</p><a href="../../terms.html">利用条件・著作権</a></details>'}
 function album(){
-return '<h1>シールちょう</h1><p>おなじ しきに ２かい じぶんで せいかい！<br>９つの ★ で シールが もらえるよ。</p>'+panel(grid(order.map(a=>B('<strong>'+ (count(a)===9?[['🚂','🚃','🚅','🚇','🚞','🚆','🚝','🚋','🚄'][a-1],['🍪','🍮','🍩','🍓','🍰','🧁','🍨','🍫','🍡'][a-1],a+'のだん'][D.t]:'☆')+'</strong>'+a+' のだん<br>'+count(a)+' / 9','ds=['+a+'];mode=2;nav(\'setup\')','sticker')).join('')))+'<p>だんを おすと あんざんに すすめるよ。</p>'+reviewBtn()}
+return '<h1>シールちょう</h1><p>おなじ しきに ２かい じぶんで せいかい！<br>９つの ★ で シールが もらえるよ。</p>'+panel(grid(range(9).map(a=>B('<strong>'+ (count(a)===9?'★':'☆')+'</strong>'+a+' のだん<br>'+count(a)+' / 9','ds=['+a+'];mode=2;nav(\'setup\')','sticker')).join('')))+'<p>だんを おすと あんざんに すすめるよ。</p>'+reviewBtn()}
 function reviewBtn(){return D.review.length?go('おさらい　'+Math.min(D.review.length,5)+'もん','reviewGame()'):''}
 function reviewGame(){mode=2;ds=order.slice();start(3)}
 function updateProgress(q,good){
@@ -148,12 +280,14 @@ function updateProgress(q,good){
 function result(q){
  let study=q.m===1&&q.l<2,n=q.list.length-(q.m===4?1:0);
  let items=study?'９こ たしかめたよ':('<div class="facts">'+[['じぶんで',q.solo],['ヒント',q.hints||0],['やりなおし',q.wrong??q.bad.length]].map(([t,x])=>'<div><b>'+x+'</b>'+t+'</div>').join('')+'</div><p>'+n+'もん かんせい！　さいこう '+(q.best||0)+' コンボ</p>'+(q.earned?'<p>⭐ ＋'+q.earned+'</p>':'')+(q.bad.length?'<div class="tags">'+q.bad.slice(0,5).map(k=>'<span>'+k.replace('x',' × ')+'</span>').join('')+'</div>':''));
- return panel('<div class="win yay">'+(D.t===2?'✓':D.t?'🍰':'🚂')+'</div><h1>よくできたね！</h1>'+items)+ (q.m===2&&q.l===3?'':study||q.solo>=n*.8?go('つぎの おすすめ','recommend()'):'')+reviewBtn()+go('もういちど','repeatGame()')+B('ホーム','finish()','quiet')
+ return panel('<div class="win yay">'+'✓'+'</div><h1>よくできたね！</h1>'+items)+ (q.m===2&&q.l===3?'':study||q.solo>=n*.8?go('つぎの おすすめ','recommend()'):'')+reviewBtn()+go('もういちど','repeatGame()')+B('ホーム','finish()','quiet')
 }
 function render(){
  if(D.q&&D.q.combo==null){Object.assign(D.q,{combo:0,best:0,wrong:D.q.bad.length,hints:0})}
- save();document.body.className='t'+D.t+(D.dark?' dark':'');
- let top='<header>'+logo(true)+B('かけ算ワールド','nav(\'home\')','quiet')+B(themes[D.t],'D.t=(D.t+1)%3;render()')+'</header>';
+ save();document.body.className=D.dark?'dark':'';
+ if(page==='play'&&D.q.i<D.q.list.length){
+ $.innerHTML='<div class="work"><header>'+B('ホーム',"nav('home')",'homeKey')+'<strong>'+(D.q.m===4?laws[D.q.l]:modes[D.q.m])+'</strong>'+settingsButton()+'</header>'+play(D.q)+'</div>';return}
+ let top='<header>'+logo(true)+B('かけ算ワールド','nav(\'home\')','quiet')+settingsButton()+'</header>';
  $.innerHTML=(page==='home'?home()+adult():top+(page==='album'?album():page==='setup'?settings():play(D.q))+B('ホーム','nav(\'home\')','quiet'))+(canSave?'':'<p>このブラウザでは きろくを のこせません。</p>')
 }
 render()
