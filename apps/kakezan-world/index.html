@@ -308,6 +308,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .work .controls:has(.tryOn) .pearls{margin:2px auto}
 .work .controls:has(.tryOn) .pearls span{height:10px;width:10px}
 .work .stage .panel .calc{min-height:1.5em}
+/* One continuous grid. The selected cell doubles as the answer field. */
+.work.mode3 .board{--rule:#b8cbd6;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-auto-rows:clamp(31px,min(15vw,calc(47svh / var(--n))),85px);background:var(--rule);gap:1px;padding:1px;width:100%;max-width:calc(var(--n) * 104px);font-variant-numeric:tabular-nums}
+.dark .work.mode3 .board{--rule:#607991}
+.work.mode3 .board b{min-height:0;border-radius:0;box-shadow:none;outline:none;background:var(--paper);color:var(--ink);font-size:clamp(18px,min(6vw,calc(23svh / var(--n))),30px)}
+.work.mode3 .board .head{color:var(--a);background:var(--light)}
+.work.mode3 .board .focus{background:var(--warm);color:var(--gold)}
+.work.mode3 .board .axis{background:color-mix(in srgb,var(--light) 42%,var(--paper))}
+.work.mode3 .board .here{background:var(--a);color:var(--paper)}
+@media(orientation:landscape) and (max-height:520px){.work.mode3 .board{grid-auto-rows:clamp(25px,calc(60svh / var(--n)),65px)}}
 </style><main id="app"></main>
 <script>
 const $=document.getElementById('app'),range=n=>Array.from({length:n},(_,i)=>i+1),order=[2,5,3,4,1,6,7,8,9],modes=['かけ算の いみ','九九を おぼえる','あんざん','マスけいさん','かけ算の ひみつ'],laws=['いれかえる','わける','かくれた かず'],pick=a=>a[Math.floor(Math.random()*a.length)],shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -393,7 +402,7 @@ else {q.combo=0;q.tries++;q.feedback=part+' × '+q.b+' は？';if(q.tries>=2){q.
 q.v='';render();return}
 check(+q.v);return}q.feedback='';q.v=x==='けす'?q.v.slice(0,-1):q.v==='0'?x:q.v.length<2?q.v+x:q.v;
  // Keep the actual keys mounted between taps, including keyboard focus.
- const field=$.querySelector?.('.stage .ans');
+ const field=$.querySelector?.('.stage .ans, .board .here');
  if(!field){render();return}
  field.textContent=q.v||'？';
  $.querySelectorAll('.commands button').forEach(button=>button.disabled=!q.v);
@@ -404,7 +413,7 @@ check(+q.v);return}q.feedback='';q.v=x==='けす'?q.v.slice(0,-1):q.v==='0'?x:q.
 }
 function inputTip(q){
  if(q.m===4&&q.l<2)return '';
- return q.v?'「こたえる」で かくにん':q.m===3?'？の マスに 入る 数は？':'わくに 入る 数を おそう'
+ return q.v?'「こたえる」で かくにん':q.m===3?'たてと よこを 見よう':'わくに 入る 数を おそう'
 }
 function answer(q){return q.m===4&&q.l===2?(q.i%2?q.a:q.b):q.a*q.b}
 function check(x){let q=D.q;if(q.ok)return;let {m,l,a,b,i}=q,inv=m===4&&l===2,k=key(a,b),study=m===1&&l<2||m===4&&!i;
@@ -423,7 +432,7 @@ else if(b>1)s=a+' × '+(b-1)+' ＝ '+a*(b-1)+'<br>あと '+a+'こ ふえるよ�
 else s='１つ分の 数は いくつかな？';
 return '<div class="hintbox">'+panel('<h2>ヒント</h2>'+s+(a*b?array(a,b,false,m===4&&l===1?q.cut:0,m!==4):'')+(q.tries>=2?(partial(q)?eq((q.phase?a-q.cut:q.cut)+' × '+b+' ＝ '+(q.phase?a-q.cut:q.cut)*b):eq(a+' × '+b+' ＝ '+a*b)):'')+go('もういちど やる','help=false;render()'))+'</div>'}
 function board(q){let {X,Y,a,b}=q,col=X.slice(Math.min(X.length-1<5?0:X.length-5,Math.floor(X.indexOf(b)/5)*5)).slice(0,5),rows=Y.slice(Math.min(Y.length-1<5?0:Y.length-5,Math.floor(Y.indexOf(a)/5)*5)).slice(0,5);
-return '<div class="board" style="grid-template-columns:repeat('+(col.length+1)+',1fr)"><b>×</b>'+col.map(x=>'<b class="'+(x===b?'focus':'')+'">'+x+'</b>').join('')+rows.map(y=>'<b class="'+(a===y?'focus':'')+'">'+y+'</b>'+col.map(x=>{let filled=q.one&&(x!==b||y!==a)||q.done.includes(key(y,x));return '<b class="'+(x===b&&y===a?'here':(filled?'done ':'')+(x===b||y===a?'axis':''))+'">'+(filled?x*y:x===b&&y===a?'？':'·')+'</b>'}).join('')).join('')+'</div>'}
+return '<div class="board" style="--n:'+(col.length+1)+'"><b class="head">×</b>'+col.map(x=>'<b class="'+(x===b?'head focus':'head')+'">'+x+'</b>').join('')+rows.map(y=>'<b class="'+(a===y?'head focus':'head')+'">'+y+'</b>'+col.map(x=>{let filled=q.one&&(x!==b||y!==a)||q.done.includes(key(y,x));if(x===b&&y===a)return '<b class="here" aria-live="polite">'+(filled?x*y:q.v||'？')+'</b>';return '<b class="'+(filled?'done ':'')+(x===b||y===a?'axis':'')+'">'+(filled?x*y:'')+'</b>'}).join('')).join('')+'</div>'}
 function expr(a,b,n){
  return '<div class="exp"><div class="first"><small>１つ分の数</small><b>'+a+'</b></div><span>×</span><div class="second"><small>いくつ分</small><b>'+b+'</b></div><span>＝</span><div><small>ぜんぶの数</small><b>'+n+'</b></div></div>'
 }
@@ -442,7 +451,7 @@ if(i===4){
  if(ready)keys=true;else actions=go('もう １つ分 ふやす　＋'+a,'addGroup()')
 }}
 if(m===1&&l<2){let visible=l===0||q.show;body=(visible?groups(a,b):'<div class="groups recall">おもいだして みよう！</div>')+expr(a,b,visible?a*b:'？')+'<h2>'+(visible?read(a,b):'こえに だしてみよう')+'</h2>';actions=visible?go(i===8?'おしまい':'つぎへ','next()'):go('めくる','D.q.show=true;render()')}
-if(m===2||m===1&&l===2||m===3){body=(m===3?board(q):'<div class="question">答えは いくつ？</div>')+formula;keys=true}
+if(m===2||m===1&&l===2||m===3){body=m===3?board(q):'<div class="question">答えは いくつ？</div>'+formula;keys=true}
 if(m===4&&l===0){body='<b>たてと よこで みくらべよう</b>'+array(a,b,flip)+caption(flip?b:a,flip?a:b)+expr(flip?b:a,flip?a:b,i?slot:a*b);
 body+=msg(ok?a+' × '+b+' ＝ '+b+' × '+a:'&nbsp;');if(!ok)actions=B(flip?'よこに みる':'たてに みる','turnArray()',keys||q.show&&i?'quiet':'');if(!i)actions+=go('わかった！','next()',!q.show);else keys=q.show}
 if(m===4&&l===1){
