@@ -15,6 +15,22 @@
 @media(max-width:620px){.wrap{width:calc(100% - 24px)}.header-in{min-height:57px;gap:5px}.brand{gap:4px}.symbol{width:35px;height:30px}.brandword{width:99px}.kids{font-size:14px}.header-right{gap:5px}.back{font-size:.7rem}.languages button{min-height:35px;padding:3px 5px;font-size:.7rem}.hero{margin:10px auto 12px;padding:12px 14px;grid-template-columns:minmax(0,1fr) 90px;gap:5px;border-radius:18px}.hero h1{font-size:clamp(1.35rem,5.2vw,1.85rem)}.hero p{font-size:.75rem}.eyebrow{font-size:.56rem}.hero-art{height:83px}.hero-art img{width:100%}.deco{width:22px;height:22px;font-size:1rem;border-radius:7px}.deco.star{width:17px;height:17px;font-size:.6rem}.trust{margin-top:5px;gap:4px}.trust span{font-size:.62rem;padding:2px 6px}.section-title{margin:8px 0 6px}.section-title h2{font-size:1.05rem}.grades{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:14px}.grade{min-height:49px;border-radius:10px}.grade b{font-size:1.12rem}.grade span{font-size:.65rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.game{border-radius:13px}.game-body{padding:9px;gap:4px}.game h3{font-size:1rem}.game p{font-size:.73rem;line-height:1.45}.tag{font-size:.68rem}.play{min-height:45px;font-size:.9rem}.adults{margin-top:20px}.game:only-child{grid-column:1/-1;max-width:370px;width:100%}.game:only-child .art{aspect-ratio:2.3/1}.game:only-child .game-body{padding:11px 13px}}
 @media(max-width:380px){.brandword{width:82px}.symbol{width:28px}.kids{font-size:12px}.back{font-size:.65rem}.languages button{padding-inline:4px;font-size:.65rem}.header-right{gap:4px}.hero-art{height:72px}.hero{grid-template-columns:minmax(0,1fr) 75px}}
 @media(prefers-reduced-motion:no-preference){.grade,.play,.game{transition:transform .15s ease,background .15s ease}.grade:hover,.play:hover{transform:translateY(-1px)}}
+.game-actions{display:flex;gap:7px;margin-top:5px}
+.game-actions .play{flex:1;margin:0;min-width:0;line-height:1.25;text-align:center}
+.share-key{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:44px;padding:6px 10px;background:#eff8f4;color:var(--green);border:1px solid #a6cfc2;border-radius:13px;font-size:.85rem;font-weight:800}
+.share-key:hover{background:#dff2eb}
+.share-key svg{width:19px;height:19px}
+@media(max-width:540px){.game-actions .share-key{flex-direction:column;gap:2px;padding:3px 5px;font-size:.67rem;line-height:1.15}.game-actions .play{font-size:clamp(.75rem,3.7vw,.9rem)}}
+.share-page{display:flex;justify-content:center;margin:20px 0}
+#shareBox{margin:auto;width:min(92vw,390px);padding:20px;border:none;border-radius:22px;color:var(--ink);background:var(--paper)}
+#shareBox::backdrop{background:#152f39a6}
+#shareBox h2{font-size:1.15rem;line-height:1.45}
+#shareBox textarea{resize:none;overflow-wrap:anywhere;word-break:break-all;line-height:1.4;display:block;width:100%;padding:12px 10px;font:16px system-ui;color:#304b58;background:white;border:1px solid #9ebbb5;border-radius:10px;margin:14px 0}
+#shareBox button{width:100%;margin:4px 0;min-height:46px;border-radius:12px;font-weight:800}
+#shareBox button[hidden]{display:none}
+#copyUrl{background:var(--green);color:white;border:0}
+#dismissShare{color:var(--green);border:none;background:transparent}
+#shareStatus{color:var(--green);font-size:.9rem;margin-top:6px;text-align:center}
 </style>
 </head>
 <body>
@@ -26,16 +42,24 @@
 <main class="wrap">
 <section class="hero" aria-labelledby="hero"><div><div class="eyebrow">PLAY. LEARN. DISCOVER.</div><h1 id="hero"><span data-i="hero1">さんすうって、</span><br><span style="color:var(--green)" data-i="hero2">おもしろい！</span></h1><p data-i="sub">あそんで、ためして、できるようになろう。</p><div class="trust"><span data-i="free">ずっと むりょう</span><span data-i="account">とうろく いらない</span></div></div><div class="hero-art" aria-hidden="true"><img src="../assets/brand/v0.9/manaty-symbol.svg" alt=""><span class="deco plus">＋</span><span class="deco minus">−</span><span class="deco star">✦</span></div></section>
 <section aria-labelledby="gradeTitle"><div class="section-title"><h2 id="gradeTitle" data-i="gradeTitle">なんねんせい？</h2></div><div id="grades" class="grades" role="group" aria-labelledby="gradeTitle"></div></section>
-<section id="games" aria-labelledby="gameTitle"><div class="section-title"><h2 id="gameTitle" data-i="gameTitle">ゲームで あそぼう！</h2><small id="count" aria-live="polite"></small></div><div id="grid" class="grid" aria-live="polite"></div><noscript><p>JavaScriptを有効にしてください。<a href="../apps/tashihiki-dash/">たしひきダッシュ！</a></p></noscript></section>
+<section id="games" aria-labelledby="gameTitle"><div class="section-title"><h2 id="gameTitle" data-i="gameTitle">ゲームで あそぼう！</h2><small id="count" aria-live="polite"></small></div><div id="grid" class="grid" aria-live="polite"></div><div class="share-page" id="pageShare"></div><noscript><p>JavaScriptを有効にしてください。<a href="../apps/tashihiki-dash/">たしひきダッシュ！</a></p></noscript></section>
 <details class="adults"><summary data-i="adults">先生・保護者の方へ</summary><p data-i="adultBody">小学生向けの無料教材です。ゲームは登録不要で、氏名の入力を必要としません。数直線やおはじきなどを操作して、計算の意味から学べるように設計しています。教材ごとの対応言語はカードに表示しています。</p><p><a href="../terms.html" data-i="terms">利用条件・著作権</a></p></details>
 </main>
 <footer class="footer"><div class="wrap"><span>© 2026 MANATY LAB</span><div><a href="../" data-i="math">中学・高校数学のページ</a><a href="../terms.html" data-i="terms">利用条件・著作権</a></div></div></footer>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+<h2 id="shareTitle"></h2>
+<textarea id="shareUrl" aria-label="URL" rows="3" readonly></textarea>
+<button type="button" id="copyUrl" autofocus data-i="copy"></button>
+<button type="button" class="share-key" id="nativeShare" data-i="send"></button>
+<div role="status" id="shareStatus"></div>
+<button type="button" id="dismissShare" data-i="close"></button>
+</dialog>
 <script>
 "use strict";
 const dict={
-ja:{skip:"ゲームへ",back:"数学へ ↗",hero1:"さんすうって、",hero2:"おもしろい！",sub:"あそんで、ためして、できるようになろう。",free:"ずっと むりょう",account:"とうろく いらない",gradeTitle:"なんねんせい？",gameTitle:"ゲームで あそぼう！",all:"すべて",grade:"ねん",count:n=>n+"この ゲーム",play:"あそぶ",empty:"この がくねんの ゲームは まだ ないよ。ほかの がくねんも みてみよう！",loading:"ゲームを さがしているよ。",error:"ゲームを よみこめなかったよ。",retry:"もういちど",adults:"先生・保護者の方へ",adultBody:"小学生向けの無料教材です。ゲームは登録不要で、氏名の入力を必要としません。数直線やおはじきなどを操作して、計算の意味から学べるように設計しています。教材ごとの対応言語はカードに表示しています。",terms:"利用条件・著作権",math:"中学・高校数学のページ",langJa:"日本語",langEn:"英語",langZh:"中国語",title:"たしひきダッシュ！",description:"すうちょくせんや おはじきで、たしざん・ひきざん！ □に はいる かずも さがそう。"},
-en:{skip:"Skip to games",back:"Math ↗",hero1:"Math is",hero2:"so much fun!",sub:"Play, try, and discover what you can do.",free:"Free to play",account:"No account",gradeTitle:"Choose your grade",gameTitle:"Let's play!",all:"All",grade:"Grade",count:n=>n+" game"+(n===1?"":"s"),play:"Play",empty:"No games for this grade yet. Try another grade!",loading:"Loading games…",error:"Couldn't load games.",retry:"Try again",adults:"For teachers and parents",adultBody:"Free games for elementary learners. No account or name input is required. Explore the meaning of arithmetic using number lines and counters. The supported game languages appear on each card.",terms:"Terms and copyright",math:"Middle and high school mathematics",langJa:"Japanese",langEn:"English",langZh:"Chinese",title:"Add & Subtract Dash!",description:"Explore addition, subtraction and missing numbers with number lines and counters."},
-zh:{skip:"跳到游戏",back:"中学数学 ↗",hero1:"算术",hero2:"真有趣！",sub:"玩一玩，试一试，一起学习！",free:"免费",account:"无需注册",gradeTitle:"你上几年级？",gameTitle:"一起玩游戏！",all:"全部",grade:"年级",count:n=>n+" 个游戏",play:"开始游戏",empty:"这个年级还没有游戏，试试其他年级吧！",loading:"正在加载游戏…",error:"无法加载游戏。",retry:"重试",adults:"教师与家长",adultBody:"免费的小学生学习游戏，无需注册或输入姓名。通过数轴和计数片理解算术。各游戏支持的语言显示在卡片上。",terms:"使用条款与版权",math:"初高中数学",langJa:"日语",langEn:"英语",langZh:"中文",title:"加减法冲刺！",description:"使用数轴和计数片练习加减法及填空题。"}
+ja:{share:"共有",pageShare:"キッズの一覧を共有",copy:"URLをコピー",send:"ほかのアプリで共有",close:"閉じる",done:"コピーしました",manual:"上のURLを長押しするか、選択してコピーしてください。",skip:"ゲームへ",back:"数学へ ↗",hero1:"さんすうって、",hero2:"おもしろい！",sub:"あそんで、ためして、できるようになろう。",free:"ずっと むりょう",account:"とうろく いらない",gradeTitle:"なんねんせい？",gameTitle:"ゲームで あそぼう！",all:"すべて",grade:"ねん",count:n=>n+"この ゲーム",play:"あそぶ",empty:"この がくねんの ゲームは まだ ないよ。ほかの がくねんも みてみよう！",loading:"ゲームを さがしているよ。",error:"ゲームを よみこめなかったよ。",retry:"もういちど",adults:"先生・保護者の方へ",adultBody:"小学生向けの無料教材です。ゲームは登録不要で、氏名の入力を必要としません。数直線やおはじきなどを操作して、計算の意味から学べるように設計しています。教材ごとの対応言語はカードに表示しています。",terms:"利用条件・著作権",math:"中学・高校数学のページ",langJa:"日本語",langEn:"英語",langZh:"中国語",title:"たしひきダッシュ！",description:"すうちょくせんや おはじきで、たしざん・ひきざん！ □に はいる かずも さがそう。"},
+en:{share:"Share",pageShare:"Share the Kids page",copy:"Copy URL",send:"Share via another app",close:"Close",done:"URL copied",manual:"Select the URL above and copy it.",skip:"Skip to games",back:"Math ↗",hero1:"Math is",hero2:"so much fun!",sub:"Play, try, and discover what you can do.",free:"Free to play",account:"No account",gradeTitle:"Choose your grade",gameTitle:"Let's play!",all:"All",grade:"Grade",count:n=>n+" game"+(n===1?"":"s"),play:"Play",empty:"No games for this grade yet. Try another grade!",loading:"Loading games…",error:"Couldn't load games.",retry:"Try again",adults:"For teachers and parents",adultBody:"Free games for elementary learners. No account or name input is required. Explore the meaning of arithmetic using number lines and counters. The supported game languages appear on each card.",terms:"Terms and copyright",math:"Middle and high school mathematics",langJa:"Japanese",langEn:"English",langZh:"Chinese",title:"Add & Subtract Dash!",description:"Explore addition, subtraction and missing numbers with number lines and counters."},
+zh:{share:"分享",pageShare:"分享儿童专区",copy:"复制链接",send:"通过其他应用分享",close:"关闭",done:"已复制链接",manual:"请选择上方的网址并复制。",skip:"跳到游戏",back:"中学数学 ↗",hero1:"算术",hero2:"真有趣！",sub:"玩一玩，试一试，一起学习！",free:"免费",account:"无需注册",gradeTitle:"你上几年级？",gameTitle:"一起玩游戏！",all:"全部",grade:"年级",count:n=>n+" 个游戏",play:"开始游戏",empty:"这个年级还没有游戏，试试其他年级吧！",loading:"正在加载游戏…",error:"无法加载游戏。",retry:"重试",adults:"教师与家长",adultBody:"免费的小学生学习游戏，无需注册或输入姓名。通过数轴和计数片理解算术。各游戏支持的语言显示在卡片上。",terms:"使用条款与版权",math:"初高中数学",langJa:"日语",langEn:"英语",langZh:"中文",title:"加减法冲刺！",description:"使用数轴和计数片练习加减法及填空题。"}
 };
 const $=id=>document.getElementById(id);
 let lang="ja",selected=0,apps=[],status="loading";
@@ -48,9 +72,43 @@ const kukuThumb='<svg viewBox="0 0 240 135" aria-hidden="true"><rect width="240"
 const thumb='<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="320" height="180" fill="#f9e4ae"/><circle cx="270" cy="38" r="21" fill="#fff8e9"/><g fill="none" stroke="#21695c" stroke-width="3.5" stroke-linecap="round"><path d="M40 112H280M52 105V119M88 105V119M124 103V121M160 105V119M196 105V119M232 103V121M268 105V119"/><path d="M88 94V78H196M185 69L196 78L185 87" stroke="#c65f86"/></g><text x="160" y="49" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="36" fill="#243b45">7 + 3 = 10</text><g font-family="Arial,sans-serif" font-weight="700" font-size="14" text-anchor="middle" fill="#435b60"><text x="88" y="137">7</text><text x="124" y="137">8</text><text x="160" y="137">9</text><text x="196" y="137">10</text></g><g fill="#87cebb" stroke="#21695c" stroke-width="1.5"><circle cx="61" cy="156" r="8"/><circle cx="83" cy="156" r="8"/><circle cx="105" cy="156" r="8"/><circle cx="127" cy="156" r="8"/><circle cx="149" cy="156" r="8"/><circle cx="171" cy="156" r="8"/><circle cx="193" cy="156" r="8"/></g><g fill="#edaac0" stroke="#ae4168" stroke-width="1.5"><circle cx="215" cy="156" r="8"/><circle cx="237" cy="156" r="8"/><circle cx="259" cy="156" r="8"/></g></svg>';
 const homeArt='<svg viewBox="0 0 240 135" aria-hidden="true"><rect width="240" height="135" fill="#c9f0dd"/><g transform="translate(9 5.0625) scale(.925)" stroke="#234c54" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M81 98Q112 120 134 88T181 87" stroke="#fff9df" stroke-width="14" fill="none"/><path d="M81 98Q112 120 134 88T181 87" stroke-dasharray="3 7" stroke-width="3" fill="none"/><path fill="#fff7dc" d="M155 54h51v38h-51z"/><path fill="#ff9076" d="M146 57l34-30 35 30z"/><path fill="#ffcc64" d="M172 92V77a9 9 0 0 1 18 0v15z"/><path fill="#fffdf4" d="M48 57C17 2 59 3 65 50C77 3 109 12 84 57C117 80 95 108 65 108S12 80 48 57Z"/><path d="M49 73v3m32-3v3m-19 5 3 3 3-3" fill="none"/><path stroke="#ffa993" stroke-width="6" d="M41 84h6m36 0h6"/><path fill="#ffda55" stroke-width="3" d="M125 27l6 12 13 2-10 10 2 13-11-6-12 6 2-13-10-10 13-2z"/></g></svg>';
 function renderGrades(){const buttons=[];for(let i=0;i<=6;i++){const b=make("button","grade");b.type="button";b.setAttribute("aria-pressed",String(i===selected));b.setAttribute("aria-label",i?gradeLabel([i]):t("all"));b.append(make("b","",i?String(i):"✦"),make("span","",i?t("grade"):t("all")));b.onclick=()=>{selected=i;renderGrades();renderGames();$("grades").children[i].focus();};buttons.push(b);}$("grades").replaceChildren(...buttons);}
+function shareButton(title,url,page=false){
+ const button=make("button","share-key");
+ button.type="button";
+ button.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>';
+ const label=t(page?"pageShare":"share");
+ button.append(make("span","",label));
+ button.setAttribute("aria-label",page?label:label+" · "+title);
+ button.onclick=()=>{
+  $("shareTitle").textContent=title;
+  $("shareUrl").value=url;
+  $("shareStatus").textContent="";
+  const data={title,url};
+  const native=$("nativeShare");
+  native.hidden=typeof navigator.share!=="function";
+  native.onclick=async()=>{
+   try{await navigator.share(data)}
+   catch(err){if(err.name!=="AbortError")native.hidden=true}
+  };
+  $("copyUrl").onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText(url);
+    if($("shareUrl").value===url)$("shareStatus").textContent=t("done");
+   }catch{
+    if(!$("shareBox").open||$("shareUrl").value!==url)return;
+    $("shareUrl").focus();$("shareUrl").select();
+    $("shareStatus").textContent=t("manual");
+   }
+  };
+  $("shareBox").showModal();
+ };
+ return button;
+}
+$("shareUrl").onclick=()=>$("shareUrl").select();
+$("dismissShare").onclick=()=>$("shareBox").close();
 function renderGames(){const grid=$("grid");grid.replaceChildren();const list=apps.filter(a=>selected===0||a.kidsGrades.includes(selected));$("count").textContent=status==="ready"?t("count")(list.length):"";if(status!=="ready"||list.length===0){const box=make("div","notice",t(status==="ready"?"empty":status==="error"?"error":"loading"));if(status==="error"){box.append(document.createElement("br"));const b=make("button","",t("retry"));b.type="button";b.onclick=load;box.append(b);}grid.append(box);return;}
-for(const a of list){const card=make("article","game"),art=make("div","art");if(a.id==="tashihiki-dash")art.innerHTML=thumb;else if(a.id==="kakezan-world")art.innerHTML=kukuThumb;else if(a.id==="ouchi-no-michi")art.innerHTML=homeArt;else{art.append(make("strong","", "＋  −  ×  ÷"));}const body=make("div","game-body");body.append(make("div","tag",gradeLabel(a.kidsGrades)),make("h3","",a.id==="tashihiki-dash"?t("title"):typeof a.title==="string"?a.title:local(a.title)),make("p","",a.id==="tashihiki-dash"?t("description"):local(a.description)));const languages=(a.languages||[]).map(code=>t({ja:"langJa",en:"langEn",zh:"langZh"}[code])||code);body.append(make("small","",languages.join(" / ")));try{const url=new URL(a.url);if(url.protocol==="https:"){const link=make("a","play","▶ "+t("play"));link.href=url.href;body.append(link);}}catch{}card.append(art,body);grid.append(card);}}
-function render(){document.documentElement.lang=lang==="zh"?"zh-CN":lang;document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));renderGrades();renderGames();}
+for(const a of list){const card=make("article","game"),art=make("div","art");if(a.id==="tashihiki-dash")art.innerHTML=thumb;else if(a.id==="kakezan-world")art.innerHTML=kukuThumb;else if(a.id==="ouchi-no-michi")art.innerHTML=homeArt;else{art.append(make("strong","", "＋  −  ×  ÷"));}const body=make("div","game-body");const title=a.id==="tashihiki-dash"?t("title"):typeof a.title==="string"?a.title:local(a.title);body.append(make("div","tag",gradeLabel(a.kidsGrades)),make("h3","",title),make("p","",a.id==="tashihiki-dash"?t("description"):local(a.description)));const languages=(a.languages||[]).map(code=>t({ja:"langJa",en:"langEn",zh:"langZh"}[code])||code);body.append(make("small","",languages.join(" / ")));try{const url=new URL(a.url);if(url.protocol==="https:"){const link=make("a","play","▶ "+t("play"));link.href=url.href;const actions=make("div","game-actions");actions.append(link,shareButton(title,url.href));body.append(actions);}}catch{}card.append(art,body);grid.append(card);}}
+function render(){$("pageShare").replaceChildren(shareButton("MANATY LAB KIDS","https://manaty-bit.github.io/math-app-portal/kids/",true));document.documentElement.lang=lang==="zh"?"zh-CN":lang;document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));document.querySelectorAll("[data-lang]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.lang===lang)));renderGrades();renderGames();}
 async function load(){status="loading";renderGames();try{const res=await fetch("../apps.json",{cache:"no-cache"});if(!res.ok)throw Error("catalog");const data=await res.json();if(data.version!==3||!Array.isArray(data.apps))throw Error("format");apps=data.apps.filter(a=>a.status==="available"&&Array.isArray(a.grades)).concat(data.kidsLinks||[]).map(a=>({...a,kidsGrades:gradeNumbers(a.grades)})).filter(a=>a.kidsGrades.length);status="ready";}catch{status="error";}renderGames();}
 document.querySelectorAll("[data-lang]").forEach(el=>el.onclick=()=>{lang=el.dataset.lang;try{localStorage.setItem("manaty-lab-lang",lang);}catch{}render();});render();load();
 </script>
