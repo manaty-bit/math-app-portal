@@ -1,0 +1,47 @@
+/* INTEGRAL and CALC DUO have the subject and course selectors above setup. */
+body[data-companion] .switches,body[data-companion] #app>nav{max-width:580px;margin:5px auto}
+body[data-companion] .switches nav{margin:0}
+body[data-companion] .fastMenu{gap:7px}
+body[data-companion] .fastMenu select{margin:0}
+body[data-companion] .fastMenu .preview{padding:17px 4px 8px}
+body[data-companion] .fastMenu .preview .math{padding:1px}
+body[data-companion] #controls .stack:has(figure){gap:10px}
+body[data-companion] #controls figure{width:min(235px,38svh,100%)}
+body[data-companion] #controls figure svg{display:block}
+@media(max-height:760px){
+ body[data-companion]:not(.drilling) main{padding-block:4px}
+ body[data-companion]:not(.drilling) header{margin-bottom:5px;padding-block:0 4px}
+ body[data-companion] #app .fastMenu{padding:10px;gap:4px}
+ body[data-companion] #app .pickrow button{min-height:34px}
+ body[data-companion] .fastMenu .go{min-height:42px}
+}
+@media(max-width:550px) and (max-height:640px){
+ body[data-companion]:not(.drilling) header{margin:0;padding:0}
+ body[data-companion] #appSettings summary{padding:7px}
+ body[data-companion] #app:has(.fastMenu) nav{padding:3px}
+ body[data-companion] #app:has(.fastMenu) nav button{min-height:32px}
+ body[data-companion] .fastMenu .preview{padding:12px 2px 3px}
+ body[data-companion] .fastMenu h1{margin:0}
+}
+@media(min-width:551px) and (max-height:540px){
+ body[data-companion]:not(.drilling) main{width:97%;max-width:960px;padding:2px 0}
+ body[data-companion]:not(.drilling) header{padding:0;margin:0}
+ body[data-companion] #appSettings summary{padding:6px 11px}
+ body[data-companion] #app:has(.fastMenu){display:grid;grid-template-columns:auto minmax(220px,1fr);gap:5px;margin-top:4px}
+ body[data-companion] #app:has(.fastMenu)>:is(.switches,nav){gap:4px;margin:0;max-width:none}
+ body[data-companion] #app:has(.fastMenu) nav{padding:3px}
+ body[data-companion] #app:has(.fastMenu) nav button{min-height:clamp(31px,9svh,42px);white-space:nowrap;padding:3px 9px}
+ body[data-companion] #app .fastMenu{display:grid;grid-auto-flow:row dense;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));height:auto;max-width:none;padding:7px;gap:4px 12px;margin:0}
+ body[data-companion] #app .fastMenu>*{width:100%;grid-column:1}
+ body[data-companion] #app .fastMenu .pickrow{grid-column:2;grid-template-columns:51px 1fr}
+ body[data-companion] #app .fastMenu .go{grid-column:2;grid-row:5/7}
+ body[data-companion] .fastMenu h1{font-size:17px;margin:0}
+ body[data-companion] .fastMenu .preview{font-size:16px;padding:13px 2px 4px}
+ body[data-companion] .fastMenu select{padding:5px}
+}
+@media(min-width:551px) and (max-height:350px){
+ body[data-companion] #app .fastMenu{gap:2px 9px;padding:4px 6px}
+ body[data-companion] #app:has(.fastMenu) nav{padding:2px}
+ body[data-companion] .fastMenu .preview{padding:13px 2px 1px}
+ body[data-companion] .fastMenu p{font-size:11px}
+}
