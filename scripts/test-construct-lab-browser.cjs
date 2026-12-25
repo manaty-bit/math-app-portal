@@ -11,6 +11,9 @@ async function checkDrawingCamera(browser,isWebKit=false){
   await page.locator('#point').click();
   await page.locator('#board').scrollIntoViewIfNeeded();
   const initial=await state();
+  const fitView=await page.locator('#board').getAttribute('viewBox');
+  const [x,y,w,h]=fitView.split(' ').map(Number);
+  assert.ok(x<=0&&y<=0&&x+w>=1000&&y+h>=600,'fit contains the complete original lesson');
   const originalGeometry=s=>[s.shapes,s.history,s.tool,s.comp,s.ruler];
   if(width===1366){
    await page.locator('#viewIn').click();await page.locator('#viewIn').click();
@@ -58,7 +61,7 @@ async function checkDrawingCamera(browser,isWebKit=false){
   assert.equal(drawn.length,1);
   assert.ok(Math.hypot(drawn[0].x-target.x,drawn[0].y-target.y)<2,JSON.stringify({drawn,target}));
   await page.locator('#viewReset').click();
-  assert.deepEqual(await page.locator('#board').getAttribute('viewBox'),'0 0 1000 600');
+  assert.deepEqual(await page.locator('#board').getAttribute('viewBox'),fitView);
   assert.equal(await page.evaluate(()=>shapes.length),1);
   await page.locator('#viewIn').click();await page.locator('#viewIn').click();await page.locator('#viewIn').click();await page.locator('#viewIn').click();
   assert.ok(await page.locator('#viewIn').isDisabled());
@@ -107,6 +110,7 @@ async function checkIndependentConstructMath(browser){
  console.log('CONSTRUCT INDEPENDENT MATH PASS',checks.length,'angles and radicals');
  for(const lang of ['Ja','En','Zh']){
   await page.locator('#appSettingsLabel').click();await page.locator('#lang'+lang).click();await page.locator('#appSettingsLabel').click();
+  if(!await page.locator('#lesson').isVisible())await page.locator('#problem').click();
   await page.locator('#lesson').selectOption('20');
   assert.ok(await page.locator('#prompt math msqrt').count(),'radical is semantic MathML '+lang);
   await page.locator('#hint').click();
@@ -119,6 +123,7 @@ async function checkIndependentConstructMath(browser){
   assert.ok(ops.some(x=>x[0]==='='&&x[1]==='0.2777778em'&&x[2]==='0.2777778em'),'Rel spacing '+lang);
   assert.ok(ops.some(x=>x[0]==='+'&&x[1]==='0.2222222em'&&x[2]==='0.2222222em'),'Bin spacing '+lang);
   await page.locator('#exitDemo').click();
+  await page.locator('#problem').click();
   await page.locator('#lesson').selectOption('61');
   assert.ok(await page.locator('#prompt math').evaluateAll(es=>es.some(e=>/^1[：:]2$/.test(e.getAttribute('aria-label')))),'ratio semantic MathML '+lang);
   await page.locator('#lesson').selectOption('18');
@@ -302,7 +307,10 @@ module.exports=async function(){
    page.on('dialog',d=>d.accept());
    await page.goto('http://127.0.0.1:8767/apps/construct-lab/');
    const fit=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'CONSTRUCT LAB horizontal overflow '+width);
-   const select=async i=>page.locator('#lesson').selectOption(String(i));
+   const select=async i=>{
+    if(!await page.locator('#lesson').isVisible())await click('problem');
+    await page.locator('#lesson').selectOption(String(i));
+   };
    const click=async id=>page.locator('#'+id).click();
    await page.locator('#board').waitFor();await fit();
    // FIG-LABEL-03A regression: the angle vertex O belongs on the exterior bisector.
@@ -344,7 +352,7 @@ module.exports=async function(){
     assert.equal(await page.evaluate(()=>shapes.length),0);
     await click('hintClose');await click('hint');assert.equal(await page.evaluate(()=>demostep),0);await click('nextStep');await click('prevStep');await click('exitDemo');
     await click('whyOpen');await click('whyNext');await click('whyNext');assert.ok(await page.locator('#whyNext').isDisabled());await click('whyClose');
-    await click('mapOpen');
+    await click('focusMenu');
     const expected=require('./qa/construct-lessons.json');
     assert.deepEqual(await page.evaluate(()=>lessonOrder.map(i=>({id:i,title:originals[i].title,group:originals[i].group,graded:gradedIds.includes(i)}))),expected,'reviewed curriculum and stable record IDs');
     assert.equal(new Set(expected.map(x=>x.id)).size,expected.length);
@@ -363,7 +371,7 @@ module.exports=async function(){
      return [img.naturalWidth,img.naturalHeight,img.src===document.querySelector('#caSave').href,JSON.stringify(localStorage).includes('Example XYZ')];
     }),[2400,1600,true,false]);
     await click('caClose');
-    await page.evaluate(()=>markHelp());await click('check');
+    await click('dismiss');await page.evaluate(()=>markHelp());await click('check');
     assert.equal(await page.locator('#caIssue').count(),0);
     await fit();
    }
