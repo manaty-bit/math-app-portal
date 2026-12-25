@@ -1,7 +1,8 @@
 
 const $=id=>document.getElementById(id),app=$('app'),pop=$('pop'),rand=n=>Math.floor(Math.random()*n),pick=a=>a[rand(a.length)],shuffle=a=>{a=a.slice();for(let j=a.length-1;j;j--){let k=rand(j+1);[a[k],a[j]]=[a[j],a[k]]}return a}
-function load(k){try{let x=JSON.parse(localStorage.getItem('calc3.training.'+k));if(x&&typeof x==='object'&&!Array.isArray(x))return x}catch{}return {}}
-function save(k,v){try{localStorage.setItem('calc3.training.'+k,JSON.stringify(v))}catch{}}
+const diffDemo=document.body.dataset.diffV2!==undefined && new URLSearchParams(location.search).get('teacher')==='1';
+function load(k){if(diffDemo)return {};try{let x=JSON.parse(localStorage.getItem('calc3.training.'+k));if(x&&typeof x==='object'&&!Array.isArray(x))return x}catch{}return {}}
+function save(k,v){if(diffDemo)return;try{localStorage.setItem('calc3.training.'+k,JSON.stringify(v))}catch{}}
 const t=v=>v.split('|')[lang]||v.split('|')[0],M=v=>'<div class="math">'+katex.renderToString(v,{displayMode:true,throwOnError:true,output:'htmlAndMathml'})+'</div>',btn=(label,fn,cls='')=>'<button class="'+cls+'" onclick="'+fn+'">'+label+'</button>'
 const lang=0
 function fit(){
@@ -14,7 +15,7 @@ function msg(v,c=''){$('msg').className=c;$('msg').textContent=v}
 // Exact rational functions. A monomial stores sorted symbol indices, including
 // fractional powers in half-units. Transcendental calls share an index only
 // when both the function and its symbolic argument agree.
-function judge(raw,r){
+function judge(raw,r,trig=null){
  let incomplete=t('入力途中の部分やかっこを確認しよう。|Check incomplete fields or parentheses.|请检查空格和括号。'),wrong=t('式を見直そう。符号や係数も確認してね。|Check your expression, signs and factors.|请检查符号与系数。')
  let budget=24000,atoms=[],roots=new Map()
  function check(x){if(!x)throw Error('syntax')}
@@ -89,7 +90,7 @@ function judge(raw,r){
  let groupedArg=['(','{','|'].includes(peek()),v=groupedArg?base():factor()
  if(!groupedArg)while(['x','y','t','π','e'].includes(peek()))v=times(v,factor())
  let z=scalar(v);if(p==='L'&&z&&z[0]*z[1]<=0n)throw Error('syntax')
- let w=atom(p,v);return exponent?powerOf(w,exponent):w
+ let w=(trig&&p!=='L')?trig(p,v,{atom,scalar,plus,times,invert,negative,val,equals,ipow}):atom(p,v);return exponent?powerOf(w,exponent):w
  }
  throw Error('syntax')
  }
@@ -376,5 +377,5 @@ function reveal(ok=false){
 }
 $('cfg').textContent='◐ 配色'
 $('cfg').onclick=()=>document.body.classList.toggle('dark')
-if(load('color').dark)document.body.classList.add('dark');$('cfg').onclick=()=>save('color',{dark:document.body.classList.toggle('dark')});window.addEventListener('resize',fit);document.fonts.addEventListener('loadingdone',fit);home()
+if(load('color').dark)document.body.classList.add('dark');$('cfg').onclick=()=>save('color',{dark:document.body.classList.toggle('dark')});window.addEventListener('resize',fit);document.fonts.addEventListener('loadingdone',fit);if(!document.body.hasAttribute('data-diff-v2'))home()
 
