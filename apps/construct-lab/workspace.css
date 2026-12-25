@@ -126,7 +126,7 @@ body.focus #rail,body.focus #boardViewControls{display:none}
 body.focus main #tools{top:6px;right:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 8px);border:1px solid var(--line);border-radius:12px;box-shadow:var(--lift)}
 body.focus main #tools.atBottom{top:auto;bottom:6px}
 body.focus:has(.atBottom) #drawer{top:6px;bottom:auto}
-body.focus #leave{color:var(--info);background:var(--info-bg)}
+body.focus #tools #focus{color:var(--info);background:var(--info-bg)}
 @media(max-width:1120px){
  #tools #toolsMain button .tool-label,#tools #workspaceOpen span{display:none}
  #tools #toolsMain button{padding-inline:5px}
@@ -263,3 +263,11 @@ body.focus #drawer #toolRow #quickUndo{display:none}
  #drawer{width:32vw}
 }
 
+
+@media(max-width:407px){
+ body.folded #toolsMain #select{display:none}
+}
+@media(max-width:362px){
+ body.folded #tools #focusHeader{position:absolute;right:3px;top:54px;background:var(--surface);border:1px solid var(--line)}
+ body.folded:not(.focus) #boardViewControls{right:52px}
+}

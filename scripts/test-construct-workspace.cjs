@@ -33,7 +33,7 @@ module.exports=async function testCompactWorkspace(){
    assert.ok(!await page.locator('#drawer').isVisible());
    await click('viewIn');
    const enlarged=await geometry();
-   for(const action of ['problem','pin','problem','focusHeader','focusHeader','workspaceOpen','pin','dismiss','focus','leave']){
+   for(const action of ['problem','pin','problem','focusHeader','focusHeader','workspaceOpen','pin','dismiss','focus','focus']){
     await click(action);
     assert.equal(await geometry(),enlarged,action+' preserves the zoomed drawing and instrument positions');
    }
@@ -94,7 +94,7 @@ module.exports=async function testCompactWorkspace(){
    assert.ok(await page.locator('#circleNow').isVisible()&&await page.locator('#roleFinal').isVisible());
    assert.ok(await page.locator('#toolsEdit #redo').isVisible()&&await page.locator('#toolsEdit #reset').isVisible(),'focus mode keeps edit controls available');
    await click('dismiss');
-   await click('leave');
+   await click('focus');
    await click('workspaceOpen');
    assert.ok(await page.locator('#workspaceOptions #toolsEdit').isVisible(),'compact mode restores the settings panel');
    assert.equal(await fit(),true);

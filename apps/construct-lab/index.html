@@ -1208,7 +1208,7 @@ try{headerOff=constructStorage.getItem("ml-focus-header-v1")==="1"}catch{}
 const teacherHome=document.querySelector(".header-actions");
 const toggle=makeButton("focusHeader",document.querySelector(".header-actions"));
 toggle.setAttribute("aria-controls",header.id);
-const leave=makeButton("leave",tools),edge=makeButton("edge",tools);
+const focusButton=$("focus"),edge=makeButton("edge",tools);
 const task=makeButton("taskName",header);
 task.onclick=()=>$("problem").click();
 const toolRow=document.createElement("div");toolRow.id="toolRow";
@@ -1300,11 +1300,13 @@ function paintDesk(){
   else teacherHome.prepend($("teacherLabel"));
  }
 
+ if(hidden)tools.insertBefore(focusButton,edge);
+ else teacherHome.insertBefore(focusButton,$("full"));
  if(headerOff)tools.append(toggle);else teacherHome.append(toggle);
  toggle.hidden=focusOn;toggle.setAttribute("aria-expanded",String(!hidden));
- leave.hidden=edge.hidden=!focusOn;
+ edge.hidden=!focusOn;focusButton.setAttribute("aria-pressed",String(focusOn));
  decorate("focusHeader",hidden?"show":"hide",false);
- decorate("focus");decorate("leave","leave",false);decorate("edge","edge",false);
+ decorate("focus",focusOn?"leave":"focus",!hidden);decorate("edge","edge",false);
  decorate("full",document.fullscreenElement?"normal":"full");
  decorate("dismiss","dismiss",false);decorate("workspaceOpen");
  for(const id of actions)decorate(id);
@@ -1330,10 +1332,9 @@ function setFocus(value){
  if(focusOn)$("workspaceOptionsBody").prepend(toolRow);
  else rowAnchor.after(toolRow);
  paintDesk();
- (value?leave:headerOff?toggle:$("focus")).focus({preventScroll:true});
+ focusButton.focus({preventScroll:true});
 }
-$("focus").onclick=()=>setFocus(true);
-leave.onclick=()=>setFocus(false);
+focusButton.onclick=()=>setFocus(!focusOn);
 edge.onclick=()=>tools.classList.toggle("atBottom");
 toggle.onclick=()=>{
  headerOff=!headerOff;paintDesk();
@@ -1343,7 +1344,7 @@ document.addEventListener("keydown",e=>{
  if(e.key!=="Escape"||document.querySelector("dialog[open]")||$("appSettings").open)return;
  if(pane||focusOn){
   e.preventDefault();e.stopImmediatePropagation();
-  if(pane)$("dismiss").click();else leave.click()
+  if(pane)$("dismiss").click();else focusButton.click()
  }
 },true);
 document.addEventListener("fullscreenchange",paintDesk);
