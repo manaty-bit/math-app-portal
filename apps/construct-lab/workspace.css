@@ -1,112 +1,3 @@
-/* Keep more of the viewport for the drawing while retaining the desktop controls. */
-@media (min-width: 761px) {
-  body[data-header="a"] header.app-header { min-height: 62px; padding-block: 4px; }
-  body[data-header="a"] header.app-header .official-symbol { width: 55px; }
-  main { padding: 6px 8px; gap: 6px; }
-  #tools { padding: 4px; gap: 4px 8px; }
-  #tools .stylebar { flex: 1 1 auto; }
-}
-
-#workspaceOptions[hidden] { display: none; }
-#workspaceOptions {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: #f1f4eb;
-  padding: .3rem .4rem;
-}
-#workspaceOptions summary { cursor: pointer; min-height: 40px; align-content: center; font-size: .8rem; font-weight: 750; }
-#workspaceOptions .toolgroup { border: 0; padding: .25rem 0; }
-#workspaceOptions .stylebar { position: static; max-width: 100%; box-shadow: none; margin: .3rem 0 0; }
-#workspaceOptions .toolgroup button { min-height: 44px; padding: 4px 6px; font-size: 12px; }
-#workspaceOptions .toolgroup svg { width: 18px; height: 18px; fill: none; stroke: currentColor; }
-#workspaceOptions[open] > div { margin-top: .25rem; }
-
-@media (max-width: 760px), (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
-  body[data-header="a"] header.app-header .app-title small { display: none; }
-  header.app-header .app-title { flex: 0 1 auto; }
-  #tools {
-    min-width: 0;
-    gap: 4px;
-    padding: 3px;
-  }
-  #tools .toolgroup {
-    flex-wrap: nowrap;
-    flex: none;
-    padding-right: 5px;
-  }
-  #tools button { min-height: 44px; padding: 4px 7px; }
-  #tools .line-role { flex: none; flex-wrap: nowrap; }
-  #tools .line-role button { min-height: 44px; }
-  .panel { min-width: 0; }
-  .panel > #title { order: -4; }
-  .panel > #prompt { order: -3; }
-  .panel > #lessonActions, .panel > #demo { order: -2; }
-  .panel > #result, .panel > #hintPanel, .panel > #whyPanel { order: -1; }
-}
-
-@media (max-width: 760px) and (orientation: portrait) {
-  main { grid-template-rows: auto minmax(280px, 51dvh) auto auto; }
-  body:not(.focus) #tools { display: grid; grid-template-columns: minmax(0,1fr); }
-  body:not(.focus) #tools .toolgroup, body:not(.focus) #tools > .line-role {
-    overflow-x: auto;
-    max-width: 100%;
-    scrollbar-width: thin;
-  }
-  body.focus #tools { flex-wrap: nowrap; overflow-x: auto; }
-}
-
-@media (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
-  body { height: 100dvh; min-height: 0; overflow: hidden; }
-  body[data-header="a"] header.app-header, body.focus header.app-header {
-    min-height: 44px; gap: 5px 8px; padding: 2px 6px;
-  }
-  body[data-header="a"] header.app-header .official-symbol { width: 39px; }
-  body[data-header="a"] header.app-header .official-wordmark { width: 77px; }
-  header.app-header .app-title h1, body.focus header.app-header .app-title h1 { font-size: 17px; }
-  header.app-header .official-brand { border: 0; padding-right: 0; }
-  header.app-header .sp { display: block; }
-  header.app-header > button { min-height: 44px; padding: 3px 6px; }
-  header.app-header .language button { min-height: 38px; padding: 3px 7px; }
-  main, body.demo-active.focus main, body.why-active.focus main {
-    display: grid;
-    grid-template-columns: minmax(0,1fr) clamp(160px,25vw,232px);
-    grid-template-rows: auto minmax(0,1fr) auto;
-    min-height: 0;
-    padding: 4px;
-    gap: 4px;
-  }
-  body.focus:not(.demo-active):not(.why-active) main { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr) auto; }
-  #tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
-  #tools .stylebar { flex: none; }
-  .panel { padding: 7px; gap: 6px; overscroll-behavior: contain; }
-  .panel > * { flex-shrink: 0; }
-  .panel h2 { font-size: 16px; }
-  .panel .instruction { font-size: 14px; }
-  .panel .actions button { min-height: 44px; padding: 4px 6px; }
-  footer { min-height: 0; font-size: 11px; }
-  footer .pill { padding-block: 1px; }
-  #shortcuts { display: none; }
-  .comp-dock { max-height: 100%; overflow: auto; }
-}
-
-#workspaceOpen { flex: none; }
-@media (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
-  #toolsMain :is(#style,#fill,#erase) { justify-content: center; min-width: 44px; }
-  #toolsMain :is(#style,#fill,#erase) .tool-label { display: none; }
-}
-
-
-/* Quick undo is available beside the active tool on all viewports. */
-#toolsContext #quickUndo:not([hidden]) { display: inline-flex; flex-shrink: 0; }
-#toolsContext #quickUndo svg { flex: none; }
-@media (max-width: 760px), (orientation: landscape) and (max-height: 540px) and (max-width: 1100px) {
-  #toolsContext #quickUndo:not([hidden]) { min-height: 44px; min-width: 44px; }
-}
-@media (max-width: 760px) and (orientation: portrait) {
-  body:not(.focus) #tools #toolsContext:has(#quickUndo:not([hidden])) { flex-wrap: wrap; padding-right: 0; }
-  body:not(.focus) #toolsContext #quickUndo { gap: 3px; padding-inline: 5px; }
-}
-
 /* Dark appearance: official v0.9 logo; title contrast. Light assets and certificate source unchanged. */
 html[data-theme="dark"] body header.app-header .official-brand{background:transparent;border-right-color:var(--line)}
 html[data-theme="dark"] header.app-header .official-symbol{content:url("../../assets/brand/v0.9/manaty-symbol-dark.svg")}
@@ -129,21 +20,254 @@ header.app-header .app-settings-menu .language,header.app-header .app-settings-m
 header.app-header .app-settings-menu :is(#appLanguage,#themeGroup,#effectsGroup){display:flex;flex-wrap:wrap;gap:5px;min-width:0;border:0;background:transparent;padding:0}
 header.app-header .app-settings-menu .settings-caption{flex:0 0 100%;font-size:12px;font-weight:750;line-height:1.2}
 header.app-header .app-settings-menu :is(#appLanguage,#themeGroup,#effectsGroup)>button{flex:1;min-width:0;min-height:44px;font-size:13px;white-space:normal;overflow-wrap:anywhere}
-@media(max-width:760px) and (orientation:portrait){
- body[data-header] header.app-header,body.focus header.app-header{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 7px}
- header.app-header #appSettings{grid-column:3;grid-row:1}
- header.app-header .header-actions{grid-column:1/-1;grid-row:2;justify-content:flex-start}
+/* The board is independent of the controls. #frame measures the lesson area,
+   with all other whitespace also available for construction. */
+body[data-header]{
+ --bar:48px;--strip:52px;--side:66px;--foot:60px;--dock:0px;
+ --lift:0 3px 14px #13283d19,0 1px 3px #13283d0d;
+ height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none;
 }
-@media(orientation:landscape) and (max-height:540px) and (max-width:1100px){
- body[data-header] header.app-header,body.focus header.app-header{padding:2px 6px;gap:6px}
- body[data-header] header.app-header .app-title h1,body.focus header.app-header .app-title h1{font-size:17px}
+body.folded,body.focus{--bar:0px}
+body.focus{--side:0px;--dock:0px}
+body[data-header] main,body[data-header] main .canvas{
+ display:block;position:absolute;inset:0;min-height:0;min-width:0;height:100%;padding:0;margin:0;border:0;border-radius:0;
+}
+#frame{position:absolute;inset:100px 66px 60px 0;pointer-events:none;visibility:hidden}
+#board{position:absolute;inset:0}
+#focusAppHeader{z-index:10}
+body[data-header] #focusAppHeader{
+ height:48px;min-height:48px;padding:1px 8px;gap:6px;
+ grid-template-columns:44px auto minmax(0,1fr) auto auto;
+ background:var(--surface);border-bottom:1px solid var(--line)
+}
+#focusAppHeader .app-title h1{font-size:20px!important;white-space:nowrap;letter-spacing:-.03em}
+#focusAppHeader #appSettings{grid-column:4}
+#focusAppHeader .header-actions{grid-column:5;gap:4px}
+#focusAppHeader #taskName{
+ grid-area:1/3;justify-self:start;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ font-size:14px;color:var(--info);background:var(--info-bg);border:0;padding:6px 12px;min-height:36px
+}
+#focusAppHeader :is(button,#appSettingsLabel),#tools button,#rail button,#drawer button,#toolRow button{
+ min-width:44px;min-height:44px;cursor:pointer;touch-action:manipulation
+}
+#focusAppHeader .header-actions button,#appSettings #appSettingsLabel,#tools button,#rail button,#drawerHead button,#toolRow button{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;
+ background:transparent;border:1px solid transparent;border-radius:8px;color:var(--ink);padding:4px 8px;
+ font-size:13px;white-space:nowrap;font-weight:650
+}
+#appSettings #appSettingsLabel{background:var(--subtle)}
+#tools,#rail,#toolRow,#boardViewControls,#drawer,#notice{
+ background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--lift)
+}
+#tools,#rail,#toolRow,#boardViewControls,#notice,#drawer{position:absolute}
+body[data-header] main #tools{
+ z-index:5;top:var(--bar);left:0;right:0;height:var(--strip);margin:0;display:flex;
+ flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;padding:3px;
+ border-width:0 0 1px;border-radius:0;box-shadow:0 2px 5px #142a4209
+}
+#tools #toolsMain{display:flex;flex-wrap:nowrap;gap:3px;align-items:center;padding:0;border:0;min-width:0}
+
+#tools #toolsMain :is(#undo,#quickUndo,#redo){padding-inline:5px}
+#tools #toolsMain :is(#undo,#quickUndo,#redo) span{display:none}
+#tools #toolsMain :is(#undo,#quickUndo){margin-left:6px}
+#tools #workspaceOpen,#toolRow #roleWrap{background:var(--subtle)}
+#tools svg,#toolRow svg,#drawer svg,#rail svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tools button:hover,#rail button:hover,#drawerHead button:hover,#toolRow button:hover,#focusAppHeader .header-actions button:hover{background:var(--info-bg);color:var(--info);border-color:var(--line)}
+#tools button.on,#rail button.on,#drawerHead #pin.on,#toolRow button.on,#tools #workspaceOpen.on{
+ color:white;background:var(--primary);border-color:var(--primary)
+}
+#rail{
+ z-index:4;right:0;top:calc(var(--bar) + var(--strip));bottom:0;width:var(--side);
+ display:flex;flex-direction:column;gap:5px;padding:7px 4px;overflow-y:auto;overscroll-behavior:contain;
+ border-width:0 0 0 1px;box-shadow:-2px 0 5px #142a4209
+}
+#rail button{flex:0 0 auto;flex-direction:column;gap:4px;font-size:11px;line-height:1.2;min-height:56px;padding:4px 0}
+#rail #focusMenu:not(.on){color:var(--info);background:var(--info-bg)}
+#rail #check:not(.on){color:var(--success);background:var(--success-bg)}
+#rail #hintOpen:not(.on){color:var(--attention)}
+#toolRow,#boardViewControls{
+ bottom:calc(var(--dock) + 7px);border-radius:11px;display:flex;align-items:center;gap:3px;padding:3px;z-index:2;
+}
+#toolRow{width:max-content;left:7px;max-width:calc(100% - var(--side) - 280px);overflow-x:auto;scrollbar-width:thin}
+#toolRow #toolsContext,#toolRow .line-role{display:flex;flex-wrap:nowrap;gap:2px;flex:none;border:0;padding:0}
+#toolRow:has(#toolsContext[hidden]):has(#roleWrap[hidden]){display:none}
+#toolRow #roleFinal.on{background:#176957;border-color:#176957}
+#toolRow #lineKind,#toolRow #rulerDraw,#toolRow #circleNow{color:var(--info);background:var(--info-bg)}
+#boardViewControls{right:calc(var(--side) + 7px);border:1px solid var(--line)}
+#boardViewControls button:not(.on){background:transparent;border-color:transparent}
+#compDock{bottom:calc(var(--dock) + 66px);right:calc(var(--side) + 8px);max-height:calc(100% - var(--bar) - var(--strip) - var(--dock) - 72px);overflow:auto;z-index:3}
+#notice{z-index:7;top:calc(var(--bar) + 60px);left:50%;transform:translateX(-50%);border-radius:10px;padding:8px 12px;pointer-events:none;font-size:14px;width:max-content;max-width:80%}
+#drawer{
+ z-index:6;right:calc(var(--side) + 7px);top:calc(var(--bar) + var(--strip) + 6px);
+ display:flex;gap:0;padding:0;overflow:hidden;width:min(352px,calc(100% - var(--side) - 14px));
+ max-height:calc(100% - var(--bar) - var(--strip) - 12px);border-radius:14px;box-shadow:0 6px 26px #0d283428
+}
+#drawerHead{display:flex;gap:4px;align-items:center;padding:4px 7px 4px 15px;border-bottom:1px solid var(--line);flex:none}
+#drawerTitle{flex:1;font-size:15px}
+#drawerHead #pin{font-size:12px;background:var(--subtle)}
+#drawerContent{overflow:auto;overscroll-behavior:contain;padding:14px;display:flex;flex-direction:column;gap:12px}
+#drawerContent>*{flex:none;order:0;max-width:100%;min-width:0;overflow-wrap:anywhere}
+#drawer .outsidePane,#drawer [hidden],body[data-header] [hidden],#drawer #result:empty,#drawer .study-options:not(:has(:is(select,button):not([hidden]))){display:none!important}
+#drawer #title{font-size:19px}
+#drawer #prompt{font-size:16px}
+#drawer select{min-height:44px;font-size:16px}
+#drawer #lessonActions button{width:100%;min-height:44px;font-size:14px}
+#drawer #result{font-weight:700}
+#drawer #privacy{font-size:11px}
+#drawer footer{flex-wrap:wrap}
+#workspaceOptions .toolgroup,#workspaceOptions .stylebar{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0;border:0}
+#workspaceOptions .toolgroup:empty{display:none}
+#workspaceOptions .toolgroup button{display:flex;align-items:center;gap:4px;padding:4px 7px;font-size:13px}
+#workspaceOptions .stylebar{position:static;max-width:100%;box-shadow:none;margin:0;background:transparent;overflow:visible}
+#workspaceOptions .stylebar .palette{flex-wrap:wrap;gap:7px;padding:6px}
+#workspaceOptions .swatch{width:36px;height:36px;min-height:36px;min-width:36px;border-radius:50%}
+#workspaceOptions .stylebar select{width:auto}
+body.focus #rail,body.focus #boardViewControls{display:none}
+body.focus main #tools{top:6px;right:auto;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 8px);border:1px solid var(--line);border-radius:12px;box-shadow:var(--lift)}
+body.focus main #tools.atBottom{top:auto;bottom:6px}
+body.focus:has(.atBottom) #drawer{top:6px;bottom:auto}
+body.focus #tools #focus{color:var(--info);background:var(--info-bg)}
+@media(max-width:1120px){
+ #tools #toolsMain button .tool-label,#tools #workspaceOpen span{display:none}
+ #tools #toolsMain button{padding-inline:5px}
+ #toolRow button{font-size:12px;padding-inline:5px}
+}
+@media(max-width:900px){
+ #focusAppHeader #taskName{display:none}
+ #focusAppHeader .header-actions button span{display:none}
+ #toolRow #lock span{display:none}
+}
+@media(max-width:760px){
+ #focusAppHeader #appSettingsLabel{font-size:0;gap:0;padding:0}
+ #focusAppHeader #appSettingsLabel:after{display:none}
+ #focusAppHeader #appSettingsLabel span{display:none}
+ #focusAppHeader .header-actions{gap:0}
+ body[data-header] #focusAppHeader{padding-inline:2px;gap:1px;grid-template-columns:40px auto minmax(0,1fr) auto auto}
+ #focusAppHeader .app-title h1{font-size:16px!important}
+ #focusAppHeader .header-actions button{padding:0}
+ #focusAppHeader .teacher-indicator{position:fixed;left:5px;top:102px;z-index:2;font-size:11px}
+ #tools #toolsMain{gap:0}
+ #tools #toolsMain :is(#undo,#quickUndo){margin-left:0}
+ #toolRow{max-width:calc(100% - var(--side) - 14px)}
+ #toolRow button{padding-inline:3px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ body:not(.focus){--side:0px;--dock:62px}
+ #frame{inset:100px 0 170px}
+ #rail{top:auto;bottom:0;width:100%;height:var(--dock);flex-direction:row;gap:3px;padding:2px 4px;border-width:1px 0 0;justify-content:center}
+ #rail button{flex:1 1 0;max-width:116px;min-height:44px}
+ #drawer{top:auto;bottom:calc(var(--dock) + 3px);right:0;width:100%;max-height:min(48dvh,calc(100% - var(--bar) - 120px));border-radius:16px 16px 0 0}
+ #boardViewControls{top:calc(var(--bar) + var(--strip) + 6px);bottom:auto}
+ #toolRow{left:50%;transform:translateX(-50%)}
+ body.focus #drawer{bottom:6px}
+ body.focus:has(.atBottom) #drawer{top:6px;bottom:auto}
+ #compDock{top:calc(var(--bar) + 116px);bottom:auto;max-height:calc(100% - var(--bar) - var(--dock) - 185px)}
+ @media(prefers-reduced-motion:no-preference){#drawer{animation:sheet-in .16s ease-out}@keyframes sheet-in{from{transform:translateY(20px);opacity:.5}}}
+}
+@media(max-height:540px) and (orientation:landscape){
+ body:not(.focus){--side:56px}
+ #frame{inset:100px 56px 14px 56px}
+ #rail{gap:0;padding:2px 4px;justify-content:safe center}
+ #rail button{min-height:44px;flex:1 0 44px;max-height:62px;gap:1px;padding:1px}
+ #rail button span{font-size:10px}
+ #boardViewControls{top:calc(var(--bar) + 58px);bottom:6px;left:4px;right:auto;flex-direction:column;justify-content:safe center;overflow:auto;max-height:236px;margin-block:auto}
+ #toolRow{left:auto;right:calc(var(--side) + 6px);max-width:calc(100% - var(--side) - 74px);bottom:4px}
+ #toolRow #lock span{display:none}
+ #compDock{bottom:60px;max-height:calc(100% - var(--bar) - 116px)}
+}
+@media(max-width:370px){
+ #focusAppHeader .app-title h1{font-size:14px!important;white-space:normal;line-height:1.02}
+}
+@media(max-width:430px){
+ body[data-header] main #tools{gap:0;padding:2px}
+ #tools #toolsMain{flex:1;justify-content:space-evenly}
+ body.focus main #tools{width:calc(100% - 4px)}
+}
+@media(max-width:407px){
+ body.focus #toolsMain #select{display:none}
+}
+@media(max-width:362px){
+ body.folded:not(.focus) #toolsMain #select,body.focus #toolsMain #select{display:none}
+}
+#toolRow #quickUndo .tool-label,#drawer #stepsLabel,body.demo-active #toolRow,body.why-active #toolRow{display:none}
+#toolRow #quickUndo{background:var(--subtle)}
+#drawer:has(#pin.on)[data-pane=problem] #drawerContent > :not(#prompt,#title,#reflectionControls,#pointAnswer,#extra){display:none}
+#drawer:has(#pin.on)[data-pane=problem]{height:auto}
+#workspaceOptions{padding:8px;border-radius:10px}
+#workspaceOptions .toolgroup{gap:4px}
+#focusAppHeader .official-brand{width:40px;min-width:0}
+#focusAppHeader .official-brand .official-symbol{width:36px}
+#focusAppHeader .app-title{min-width:0}
+#toolRow #toolsContext #quickUndo{padding:0}
+@media(max-width:760px) and (orientation:portrait){
+ #frame{inset:100px 0 208px}
+ #drawer{max-height:36dvh}
+ #drawer[data-pane=workspaceOpen]{max-height:46dvh}
+ #drawerContent{padding:9px 12px;gap:7px}
+ #drawerHead{padding:2px 6px 2px 12px}
+ #drawer #title{font-size:16px}
+ #drawer #prompt,#drawer #demoText{font-size:15px}
+ #drawer #demoText{min-height:0;margin:4px 0;padding:6px}
+ #drawer .demo-track{margin:0}
+ #drawer #demoCount{margin:2px 0;font-size:11px}
+ #drawer .actions button{padding:4px 6px}
+ #drawer[data-pane=problem]:has(#pin.on){max-height:25dvh}
+ #toolRow #toolsContext,#toolRow .line-role{gap:1px}
+ #toolRow{gap:1px}
+ #toolRow button{white-space:normal;line-height:1.13}
+ html:lang(en) #toolRow button{max-width:65px;overflow-wrap:anywhere}
+ html:lang(en) #toolRow #roleAux{max-width:93px}
+}
+@media(max-width:375px){
+ #toolRow button{padding-inline:2px;font-size:11px}
+ html:lang(en) #toolRow button{max-width:49px}
+ html:lang(en) #toolRow #roleAux{max-width:76px}
+}
+@media(max-width:362px){
+ body.focus #toolsMain #erase{display:inline-flex}
+ body.focus #tools #edge{position:fixed;right:0;top:54px;background:var(--surface);border:1px solid var(--line)}
+ body.focus #tools.atBottom #edge{top:auto;bottom:54px}
+}
+@media(max-width:1100px) and (orientation:landscape){
+ #drawer{width:clamp(215px,29vw,305px)}
+ #drawerContent{padding:10px}
 }
 
-/* U01: keep the 44px camera controls beside the board on short landscape screens. */
-@media (orientation:landscape) and (min-width:640px) and (max-width:1100px) and (max-height:430px) {
-  body .canvas { grid-template: minmax(0,1fr) / 56px minmax(0,1fr); }
-  .canvas #boardViewControls {
-    flex-direction:column; justify-content:safe center; overflow-y:auto;
-    border-bottom:0; border-right:1px solid var(--line); padding:3px 0;
-  }
+body>#teacherLabel{position:fixed;left:5px;top:60px;z-index:5;pointer-events:none}
+body.focus:has(.atBottom)>#teacherLabel{top:auto;bottom:60px}
+@media(max-width:760px) and (orientation:portrait){
+ body:has(#drawer:not([hidden]) #pin.on) #toolRow{top:auto;bottom:calc(var(--dock) + 25dvh + 8px)}
+ body:has(#drawer:not([hidden]):not([data-pane=problem]) #pin.on) #toolRow{top:calc(var(--bar) + 112px);bottom:auto}
+ #toolRow .line-role,#toolRow #toolsContext{flex-shrink:0}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #drawer{max-height:calc(100% - var(--bar) - var(--strip) - 66px)}
+ #drawer:is([data-pane=hint],[data-pane=whyOpen],[data-pane=hintOpen],[data-pane=check]){max-height:calc(100% - var(--bar) - var(--strip) - 12px)}
+ #toolRow{left:62px;right:auto}
+ body.focus #toolRow{left:6px}
+}
+@media(min-width:370px) and (max-width:760px){
+ html:lang(ja) #focusAppHeader #focus:after{content:"集中";font-size:12px}
+ html:lang(ja) #focusAppHeader #focus{padding:2px 6px;color:var(--info);background:var(--info-bg)}
+}
+
+/* In focus mode keep the drawing clear. The same controls remain in tool settings. */
+body.focus main #tools{height:46px;padding:0 2px}
+body.focus #drawer #toolRow{
+ position:static;width:100%;max-width:none;overflow:visible;transform:none;flex-wrap:wrap;
+ padding:0;box-shadow:none;background:none;border:0;gap:4px
+}
+body.focus #drawer #toolRow :is(#toolsContext,#roleWrap){flex-wrap:wrap;max-width:100%}
+body.focus #drawer #toolRow #quickUndo{display:none}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+ #drawer{width:32vw}
+}
+
+
+@media(max-width:407px){
+ body.folded #toolsMain #select{display:none}
+}
+@media(max-width:362px){
+ body.folded #tools #focusHeader{position:absolute;right:3px;top:54px;background:var(--surface);border:1px solid var(--line)}
+ body.folded:not(.focus) #boardViewControls{right:52px}
 }

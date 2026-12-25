@@ -20,11 +20,25 @@ module.exports=async function testCompactWorkspace(){
     assert.ok(await page.evaluate(()=>document.querySelector('#board').getScreenCTM().d*600)>=215,
       width+'px landscape has at least 215px of drawn height with '+tool);
    }
+   const geometry=()=>page.evaluate(()=>{
+    const m=svg.getScreenCTM();
+    return JSON.stringify([m.a,m.d,m.e,m.f,boardView,ruler,comp,shapes,tool]);
+   });
+   const initial=await geometry();
    await click('workspaceOpen');
-   assert.ok(await page.locator('#workspaceOptions').evaluate(el=>el.open));
+   assert.ok(await page.locator('#workspaceOptions').isVisible());
    assert.ok(await page.locator('#undo').isVisible());
    assert.ok(await page.locator('#roleWrap').isVisible());
-   await page.locator('#workspaceOptionsLabel').click();
+   await click('workspaceOpen');
+   assert.ok(!await page.locator('#drawer').isVisible());
+   await click('viewIn');
+   const enlarged=await geometry();
+   for(const action of ['problem','pin','problem','focusHeader','focusHeader','workspaceOpen','pin','dismiss','focus','focus']){
+    await click(action);
+    assert.equal(await geometry(),enlarged,action+' preserves the zoomed drawing and instrument positions');
+   }
+   await click('viewReset');
+   assert.equal(await geometry(),initial);
 
    const cdp=await page.context().newCDPSession(page);
    const drag=async (kind,delta,offset={x:0,y:0},cancel=false)=>{
@@ -72,9 +86,17 @@ module.exports=async function testCompactWorkspace(){
    });
    assert.deepEqual(alternatives,[[1,true],[1,true],[1,true],[1,true]]);
    await click('focus');
-   assert.ok(await page.locator('#tools #toolsEdit').count(),'focus mode keeps edit controls available');
+   assert.ok(await page.locator('#tools #undo').isVisible(),'focus mode keeps undo available');
+   const free=await page.evaluate(()=>1-tools.offsetHeight*tools.offsetWidth/(innerWidth*innerHeight));
+   assert.ok(free>=.90,'floating toolbar leaves at least 90% of the screen free');
+   assert.ok(!await page.locator('#rail').isVisible()&&!await page.locator('#focusAppHeader').isVisible());
+   await click('workspaceOpen');
+   assert.ok(await page.locator('#circleNow').isVisible()&&await page.locator('#roleFinal').isVisible());
+   assert.ok(await page.locator('#toolsEdit #redo').isVisible()&&await page.locator('#toolsEdit #reset').isVisible(),'focus mode keeps edit controls available');
+   await click('dismiss');
    await click('focus');
-   assert.ok(await page.locator('#workspaceOptions #toolsEdit').count(),'compact mode restores the settings panel');
+   await click('workspaceOpen');
+   assert.ok(await page.locator('#workspaceOptions #toolsEdit').isVisible(),'compact mode restores the settings panel');
    assert.equal(await fit(),true);
    assert.deepEqual(errors,[]);
    console.log('CONSTRUCT WORKSPACE PASS',width,height,'touch drag / multiple mathematical routes / layout');
