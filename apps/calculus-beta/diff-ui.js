@@ -12,25 +12,7 @@ const modes = {
   review:['苦手克服','解き直しと新しい類題','rotate'],
   history:['学習記録','この端末での成長','chart']
 };
-const paths={
- repeat:'M4 11V8a3 3 0 0 1 3-3h13m-4-3 4 3-4 3M20 13v3a3 3 0 0 1-3 3H4m4 3-4-3 4-3',
- book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
- steps:'M3 19h6v-6h6V7h6M4 10l7-7M5 3h6v6',
- grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
- pen:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4M13 21h8',
- shuffle:'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c3 0 4-3 4-3m4-6s1-3 4-3h3m-3-3 3 3-3 3',
- clock:'M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v5l4 2M9 1h6',
- rotate:'M4 5v6h6M4 11a8 8 0 1 1 1 6',
- bolt:'M13.5 2 4 14h7L10 22l10-13h-7z',
- check:'m5 12 4 4L19 6',
- hint:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4m-2-4v-6m-2-2 2 2 2-2',
- view:'M1.5 12s3.6-7 10.5-7 10.5 7 10.5 7-3.6 7-10.5 7S1.5 12 1.5 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
- help:'M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16h.01',
- chart:'M3 3v18h18M8 16v-3m5 3V7m5 9V4'
-};
-const icon=k=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
-const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const button=(txt,cmd,cls='',attr='')=>'<button class="'+cls+'" data-act="'+cmd+'" '+attr+'>'+txt+'</button>';
+const {icon,esc,button,fmts,prefix}=exerciseUI;
 const pref=load('diff.preferences'), store=load('diff.v2');
 let canSave=true;
 for(const k of ['weak','stats','seen','marks','best'])if(!store[k]||typeof store[k]!=='object'||Array.isArray(store[k]))store[k]={};
@@ -44,33 +26,10 @@ const picklist=(name,id,l,i)=>'<label class="field">'+name+'<select id="'+id+'">
 function pills(label,cmd,ls,v){
  return '<div class="pickrow"><b>'+label+'</b><nav aria-label="'+label+'">'+ls.map(([id,x])=>button(x,cmd+':'+id,id===v?'on':'','aria-pressed="'+(id===v)+'"')).join('')+'</nav></div>';
 }
-const fmts={write:'式入力',pick:'4択',blank:'穴埋め'};
 const sect=(name)=>'<div class="row sect"><h1>'+name+'</h1>'+button('ホーム','main','soft')+'</div>';
-// A centered KaTeX box can initially overflow on both sides. After the shared
-// fit pass, use its full measured width and re-center once it fits.
-function fitPractice(){
- if(!document.body.classList.contains('drilling'))return;
- for(const formula of app.querySelectorAll('.work .math')){
-  const content=formula.querySelector('.katex-html');
-  if(!content||!formula.clientWidth)continue;
-  if(formula.scrollWidth>formula.clientWidth){
-   const px=parseFloat(getComputedStyle(formula).fontSize);
-   formula.style.fontSize=Math.max(14,Math.floor(px*(formula.clientWidth-4)/formula.scrollWidth))+'px';
-  }
-  content.parentNode.style.textAlign=formula.scrollWidth>formula.clientWidth?'left':'';
-  if(formula.parentNode.id==='q'){
-   const area=content.getBoundingClientRect();
-   const width=Array.from(content.children).reduce((w,item)=>w+item.getBoundingClientRect().width,0);
-   formula.closest('.questionFace').classList.toggle('wide',width>area.width*.7);
-  }
- }
-}
-window.addEventListener('resize',fitPractice);
-document.fonts.addEventListener('loadingdone',fitPractice);
-pop.addEventListener('close',fitPractice);
 function paint(html,where,scroll=true){
  app.innerHTML=html;document.body.classList.toggle('drilling',where==='question');
- fit();fitPractice();if(scroll)scrollTo(0,0);
+ fit();if(scroll)scrollTo(0,0);
 }
 function settingsPanel(){
  show('<div class="row"><h2>設定</h2>'+button('閉じる','close')+'</div>'+
@@ -78,11 +37,7 @@ function settingsPanel(){
  pills('演出','fun',[[0,'SIMPLE'],[1,'FUN']],+!!pref.fun)+
  button(diffDemo?'通常モードに戻る':'先生モードで実演','demo','green')+'<small>先生モードでは学習履歴や設定を読み書きしません。切り替えると練習中の問題は終了します。</small><p>FUNでは正解と連続正解を色と短い動きで知らせます。</p><details><summary>使い方と採点</summary><p>式入力では導関数の右辺を入力します。log は自然対数です。関数が定義され、微分できる範囲で考えます。分母が 0 になる点を除きます。</p><p>ヒントは新しい段階を開くと1回。連続正解中は通算3回目でコンボが終了します。誤答でコンボは0に戻ります。ヒントを使った正解は自力正解とは分けます。解答を見ると復習に残ります。</p><p>展開・通分や一部の三角恒等式に対応しています。すべての別解を判定できるわけではありません。</p></details><small>日本語版 β 2.1　練習記録はこのブラウザ内に保存します。</small>');
 }
-const cfg=$('cfg');
-cfg.insertAdjacentHTML('beforebegin','<details id="appSettings"><summary>設定</summary><div class="app-settings-menu"></div></details>');
-document.querySelector('.app-settings-menu').append(cfg);
-cfg.textContent='配色・演出・先生モード';if(diffDemo)document.querySelector('#appSettings summary').textContent='先生';cfg.onclick=()=>{$('appSettings').open=false;settingsPanel()};
-document.addEventListener('click',e=>{if(!e.target.closest('#appSettings'))$('appSettings').open=false});
+exerciseUI.settings(settingsPanel);
 const previous=()=>Object.keys(store.weak).length;
 function dashboard(){
  let head='<div class="row welcome"><h1>微分トレーニング</h1><small>数学Ⅱ・Ⅲ</small></div>';
@@ -298,35 +253,20 @@ function refreshTime(){
 }
 // The track describes finished attempts. Highlight the active slot only while answering.
 function progressTrack(){
- if(game.fast)return '<span class="track timed" aria-hidden="true"><i id="countdown"></i></span>';
- const n=game.log.length, currentNo=round.locked?n:n+1;
- const count='<strong>'+currentNo+'</strong>'+(game.goal?' / '+game.goal:' 問目');
- if(!game.goal||game.goal>30)return count;
- const slots=Array.from({length:game.goal},(_,i)=>{
-   const result=game.log[i]?.status;
-   const state=result==='self'?'earned':result?'assisted':i===currentNo-1?'now':'';
-   const name=result?labels[result]:state?'解答中':'未解答';
-   return '<i class="'+state+'" title="第'+(i+1)+'問　'+name+'"></i>';
+ return exerciseUI.progress({
+  fast:game.fast,goal:game.goal,number:game.log.length+(round.locked?0:1),
+  resultAt(i){
+   const key=game.log[i]?.status;
+   return key?{self:key==='self',label:labels[key]}:null;
+  }
  });
- return count+'<span class="track" aria-hidden="true">'+slots.join('')+'</span>';
 }
 function playHeader(){
  const [label,,glyph]=modes[mode];
  const subtitle=mode==='sprint'||mode==='lesson'?game.name:mode==='step'?diffTracks[track].name+' Lv.'+(step+1):'';
  const context=mode==='review'?'':game.retry||subtitle.replace(/ (sin|cos|tan|log)$/,'');
- return '<div class="playtop">'+
-  '<div class="sessionName">'+icon(glyph)+'<b>'+label+'</b>'+(context?'<small>'+esc(context)+'</small>':'')+'</div>'+
-  '<div id="progress">'+progressTrack()+'</div>'+
-  '<span class="time">'+icon('clock')+'<span id="watch"></span></span>'+
-  '<span class="streak">'+icon('bolt')+'<span id="combo"></span></span>'+button('終了','end')+'</div>';
+ return exerciseUI.header(label,glyph,context,progressTrack());
 }
-function promptFor(r){
- if(r.m===3)return '媒介変数で表された曲線の導関数を <i>t</i> で表せ';
- if(r.m===4)return '陰関数の導関数を <i>x</i>、<i>y</i> で表せ';
- if(r.m===5)return '陰関数の第2次導関数を <i>x</i>、<i>y</i> で表せ';
- return r.m===6?'第2次導関数を求めよ':'導関数を求めよ';
-}
-function prefix(r){return r.m===6?"f''(x)=":r.m===0?"f'(x)=":r.m===5?'\\frac{d^2y}{dx^2}=':'\\frac{dy}{dx}='}
 function numPad(){
  return '<div class="digits">'+['1','2','3','4','5','6','7','8','9','−','0','⌫'].map(k=>button(k,'digit:'+k,/^\d$/.test(k)?'':'soft')).join('')+'</div>';
 }
@@ -342,29 +282,14 @@ function nextQuestion(feedback=''){
  let r=current=queue[pos],kind=game.fmt;
  s='';active=true;finished=false;writing=kind==='write';editor=null;
  round={r,hints:0,miss:false,at:performance.now(),choice:[],locked:false};
- let head=playHeader();
- let entry=kind==='write'?'<div class="sheet"><span class="prefix">'+M(prefix(r))+'</span><math-field id="entry" inputmode="none" math-virtual-keyboard-policy="manual" aria-label="導関数の右辺"></math-field></div>':kind==='blank'?blankMarkup(r):'';
- let action=kind==='pick'?'正しい式を選ぼう':kind==='blank'?'空欄に入る整数を答えよう':'右辺の式を入力しよう';
- const guide=kind==='write'?button(icon('help')+'入力ガイド','guide'):'';
- const note=feedback?'前問　'+feedback+'　'+(game.log.at(-1).ms/1000).toFixed(1)+'秒':action;
- const info='<div class="writerNote"><div id="msg" role="status" class="'+(feedback?'good':'')+'">'+note+'</div></div>';
- const label='<div class="entryTitle">'+icon(kind==='pick'?'grid':'pen')+'<span>'+fmts[kind]+'</span>'+guide+'</div>';
- let keypad='';
- if(kind==='write'){
-  keypad=drawPad(r).replace('data-key="frac"','aria-label="分数" data-key="frac"').replace('data-key="pow"','aria-label="指数" data-key="pow"');
- }else if(kind==='pick'){
-  round.choice=shuffle([r.ans,...r.wrong]);
-  keypad='<div class="options">'+round.choice.map((o,i)=>button('<span class="optionNo">'+(i+1)+'</span>'+M(o),'pick:'+i)).join('')+'</div>';
- }else keypad=numPad();
- let foot=game.fast?'':'<div class="foot">'+button(icon('hint')+'ヒント','tip')+button(icon('view')+'解答を見る','answer')+(kind==='pick'?'':button(icon('check')+'答え合わせ','submit','primary'))+'</div>';
- const question='<div class="questionFace"><p>'+promptFor(r)+'</p><div id="q">'+M(viewQ(r))+'</div></div>';
- const response='<div class="response">'+label+entry+info+(game.fast?'':'<small id="tipStatus"></small>')+'</div>';
- paint(head+'<div class="panel work"><article class="practice">'+question+response+'</article><article id="controls">'+keypad+foot+'</article></div>','question');
- if(writing){
-   enterPad(r);
-   const sheet=editor.closest('.sheet');
-   sheet.addEventListener('click',e=>{if(!round.locked&&e.target!==editor)editor.focus({preventScroll:true})});
- }
+ if(kind==='pick')round.choice=shuffle([r.ans,...r.wrong]);
+ const html=exerciseUI.question(r,{
+   kind,fast:game.fast,options:round.choice,
+   blank:kind==='blank'?blankMarkup(r):'',digits:kind==='blank'?numPad():'',
+   feedback:feedback?'前問　'+feedback+'　'+(game.log.at(-1).ms/1000).toFixed(1)+'秒':''
+ });
+ paint(playHeader()+html,'question');
+ if(writing)exerciseUI.attachInput(r);
  if(kind==='blank'){
   $('digit').oninput=()=>{s=$('digit').value;msg('')};
   $('digit').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkAnswer()}};
@@ -467,7 +392,7 @@ function choose(n,el){
  let correct=round.choice[n]===current.ans;
  if(!correct){
   wrongAttempt();
-  if(!game.fast){el.disabled=true;el.classList.add('wrong');el.querySelector('.optionNo').textContent='再考';return}
+  if(!game.fast){exerciseUI.rejectChoice(el);return}
  }
  complete(correct?'ok':'wrong');
 }
@@ -490,8 +415,8 @@ function complete(kind){
  $('controls').innerHTML='<div class="stack"><small>解答例</small>'+M(prefix(r)+r.ans)+'<p>'+esc(r.hint)+'</p>'+
  button(end?'結果を見る':'次の問題へ','advance','primary')+
  '<details><summary>公式を確認</summary>'+M(stageRule(r))+(r.refs?.length?'<small>分野別の参考資料</small>'+longLinks(r.refs):'')+'</details></div>';
- $('controls').querySelector('details').addEventListener('toggle',()=>{fit();fitPractice()});
- fit();fitPractice();
+ $('controls').querySelector('details').addEventListener('toggle',()=>{fit()});
+ fit();
 }
 const labels={self:'自力正解',retry:'再挑戦で正解',hint:'ヒントで正解',wrong:'誤答',shown:'解答を確認'};
 function finish(){
