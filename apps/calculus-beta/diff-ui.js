@@ -21,6 +21,11 @@ const paths={
  shuffle:'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c3 0 4-3 4-3m4-6s1-3 4-3h3m-3-3 3 3-3 3',
  clock:'M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 8v5l4 2M9 1h6',
  rotate:'M4 5v6h6M4 11a8 8 0 1 1 1 6',
+ bolt:'M13.5 2 4 14h7L10 22l10-13h-7z',
+ check:'m5 12 4 4L19 6',
+ hint:'M9 18c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 22h4m-2-4v-6m-2-2 2 2 2-2',
+ view:'M1.5 12s3.6-7 10.5-7 10.5 7 10.5 7-3.6 7-10.5 7S1.5 12 1.5 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ help:'M21 12A9 9 0 1 1 3 12a9 9 0 1 1 18 0M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 16h.01',
  chart:'M3 3v18h18M8 16v-3m5 3V7m5 9V4'
 };
 const icon=k=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
@@ -41,15 +46,37 @@ function pills(label,cmd,ls,v){
 }
 const fmts={write:'式入力',pick:'4択',blank:'穴埋め'};
 const sect=(name)=>'<div class="row sect"><h1>'+name+'</h1>'+button('ホーム','main','soft')+'</div>';
+// A centered KaTeX box can initially overflow on both sides. After the shared
+// fit pass, use its full measured width and re-center once it fits.
+function fitPractice(){
+ if(!document.body.classList.contains('drilling'))return;
+ for(const formula of app.querySelectorAll('.work .math')){
+  const content=formula.querySelector('.katex-html');
+  if(!content||!formula.clientWidth)continue;
+  if(formula.scrollWidth>formula.clientWidth){
+   const px=parseFloat(getComputedStyle(formula).fontSize);
+   formula.style.fontSize=Math.max(14,Math.floor(px*(formula.clientWidth-4)/formula.scrollWidth))+'px';
+  }
+  content.parentNode.style.textAlign=formula.scrollWidth>formula.clientWidth?'left':'';
+  if(formula.parentNode.id==='q'){
+   const area=content.getBoundingClientRect();
+   const width=Array.from(content.children).reduce((w,item)=>w+item.getBoundingClientRect().width,0);
+   formula.closest('.questionFace').classList.toggle('wide',width>area.width*.7);
+  }
+ }
+}
+window.addEventListener('resize',fitPractice);
+document.fonts.addEventListener('loadingdone',fitPractice);
+pop.addEventListener('close',fitPractice);
 function paint(html,where,scroll=true){
  app.innerHTML=html;document.body.classList.toggle('drilling',where==='question');
- fit();if(scroll)scrollTo(0,0);
+ fit();fitPractice();if(scroll)scrollTo(0,0);
 }
 function settingsPanel(){
  show('<div class="row"><h2>設定</h2>'+button('閉じる','close')+'</div>'+
  pills('配色','theme',[[0,'ライト'],[1,'ダーク']],+document.body.classList.contains('dark'))+
  pills('演出','fun',[[0,'SIMPLE'],[1,'FUN']],+!!pref.fun)+
- button(diffDemo?'通常モードに戻る':'先生モードで実演','demo','green')+'<small>先生モードでは学習履歴や設定を読み書きしません。切り替えると練習中の問題は終了します。</small><p>FUNでは正解と連続正解を色と短い動きで知らせます。</p><details><summary>使い方と採点</summary><p>式入力では導関数の右辺を入力します。log は自然対数です。関数が定義され、微分できる範囲で考えます。分母が 0 になる点を除きます。</p><p>ヒントは新しい段階を開くと1回。連続正解中は通算3回目でコンボが終了します。誤答でコンボは0に戻ります。ヒントを使った正解は自力正解とは分けます。解答を見ると復習に残ります。</p><p>展開・通分や一部の三角恒等式に対応しています。すべての別解を判定できるわけではありません。</p></details><small>日本語版 β 2.0　練習記録はこのブラウザ内に保存します。</small>');
+ button(diffDemo?'通常モードに戻る':'先生モードで実演','demo','green')+'<small>先生モードでは学習履歴や設定を読み書きしません。切り替えると練習中の問題は終了します。</small><p>FUNでは正解と連続正解を色と短い動きで知らせます。</p><details><summary>使い方と採点</summary><p>式入力では導関数の右辺を入力します。log は自然対数です。関数が定義され、微分できる範囲で考えます。分母が 0 になる点を除きます。</p><p>ヒントは新しい段階を開くと1回。連続正解中は通算3回目でコンボが終了します。誤答でコンボは0に戻ります。ヒントを使った正解は自力正解とは分けます。解答を見ると復習に残ります。</p><p>展開・通分や一部の三角恒等式に対応しています。すべての別解を判定できるわけではありません。</p></details><small>日本語版 β 2.1　練習記録はこのブラウザ内に保存します。</small>');
 }
 const cfg=$('cfg');
 cfg.insertAdjacentHTML('beforebegin','<details id="appSettings"><summary>設定</summary><div class="app-settings-menu"></div></details>');
@@ -266,12 +293,37 @@ function refreshTime(){
  if(!active||!game)return;
  let t=performance.now()-game.started;
  if(game.fast&&t>=60000)return finish();
+ if(game.fast&&$('countdown'))$('countdown').style.width=(100-t/600)+'%';
  if($('watch'))$('watch').textContent=game.fast?Math.ceil((60000-t)/1000)+'秒':(t/1000).toFixed(1)+'秒';
 }
+// The track describes finished attempts. Highlight the active slot only while answering.
+function progressTrack(){
+ if(game.fast)return '<span class="track timed" aria-hidden="true"><i id="countdown"></i></span>';
+ const n=game.log.length, currentNo=round.locked?n:n+1;
+ const count='<strong>'+currentNo+'</strong>'+(game.goal?' / '+game.goal:' 問目');
+ if(!game.goal||game.goal>30)return count;
+ const slots=Array.from({length:game.goal},(_,i)=>{
+   const result=game.log[i]?.status;
+   const state=result==='self'?'earned':result?'assisted':i===currentNo-1?'now':'';
+   const name=result?labels[result]:state?'解答中':'未解答';
+   return '<i class="'+state+'" title="第'+(i+1)+'問　'+name+'"></i>';
+ });
+ return count+'<span class="track" aria-hidden="true">'+slots.join('')+'</span>';
+}
+function playHeader(){
+ const [label,,glyph]=modes[mode];
+ const subtitle=mode==='sprint'||mode==='lesson'?game.name:mode==='step'?diffTracks[track].name+' Lv.'+(step+1):'';
+ const context=mode==='review'?'':game.retry||subtitle.replace(/ (sin|cos|tan|log)$/,'');
+ return '<div class="playtop">'+
+  '<div class="sessionName">'+icon(glyph)+'<b>'+label+'</b>'+(context?'<small>'+esc(context)+'</small>':'')+'</div>'+
+  '<div id="progress">'+progressTrack()+'</div>'+
+  '<span class="time">'+icon('clock')+'<span id="watch"></span></span>'+
+  '<span class="streak">'+icon('bolt')+'<span id="combo"></span></span>'+button('終了','end')+'</div>';
+}
 function promptFor(r){
- if(r.m===3)return '媒介変数で表された曲線の導関数を t で表せ';
- if(r.m===4)return '陰関数の導関数を x、y で表せ';
- if(r.m===5)return '陰関数の第2次導関数を x、y で表せ';
+ if(r.m===3)return '媒介変数で表された曲線の導関数を <i>t</i> で表せ';
+ if(r.m===4)return '陰関数の導関数を <i>x</i>、<i>y</i> で表せ';
+ if(r.m===5)return '陰関数の第2次導関数を <i>x</i>、<i>y</i> で表せ';
  return r.m===6?'第2次導関数を求めよ':'導関数を求めよ';
 }
 function prefix(r){return r.m===6?"f''(x)=":r.m===0?"f'(x)=":r.m===5?'\\frac{d^2y}{dx^2}=':'\\frac{dy}{dx}='}
@@ -290,20 +342,29 @@ function nextQuestion(feedback=''){
  let r=current=queue[pos],kind=game.fmt;
  s='';active=true;finished=false;writing=kind==='write';editor=null;
  round={r,hints:0,miss:false,at:performance.now(),choice:[],locked:false};
- let head='<div class="playtop"><b>'+(game.fast?'60秒':(game.log.length+1)+(game.goal?' / '+game.goal:'問目'))+'</b><span id="watch"></span><span id="combo">'+combo+' 連続</span>'+button('終了','end')+'</div>';
+ let head=playHeader();
  let entry=kind==='write'?'<div class="sheet"><span class="prefix">'+M(prefix(r))+'</span><math-field id="entry" inputmode="none" math-virtual-keyboard-policy="manual" aria-label="導関数の右辺"></math-field></div>':kind==='blank'?blankMarkup(r):'';
  let action=kind==='pick'?'正しい式を選ぼう':kind==='blank'?'空欄に入る整数を答えよう':'右辺の式を入力しよう';
- let info='<div class="writerNote"><div id="msg" role="status" class="'+(feedback?'good':'')+'">'+(feedback||action)+'</div>'+(kind==='write'?button('入力ガイド','guide'):'')+'</div>';
+ const guide=kind==='write'?button(icon('help')+'入力ガイド','guide'):'';
+ const note=feedback?'前問　'+feedback+'　'+(game.log.at(-1).ms/1000).toFixed(1)+'秒':action;
+ const info='<div class="writerNote"><div id="msg" role="status" class="'+(feedback?'good':'')+'">'+note+'</div></div>';
+ const label='<div class="entryTitle">'+icon(kind==='pick'?'grid':'pen')+'<span>'+fmts[kind]+'</span>'+guide+'</div>';
  let keypad='';
  if(kind==='write'){
   keypad=drawPad(r).replace('data-key="frac"','aria-label="分数" data-key="frac"').replace('data-key="pow"','aria-label="指数" data-key="pow"');
  }else if(kind==='pick'){
   round.choice=shuffle([r.ans,...r.wrong]);
-  keypad='<div class="options">'+round.choice.map((o,i)=>button(M(o),'pick:'+i)).join('')+'</div>';
+  keypad='<div class="options">'+round.choice.map((o,i)=>button('<span class="optionNo">'+(i+1)+'</span>'+M(o),'pick:'+i)).join('')+'</div>';
  }else keypad=numPad();
- let foot=game.fast?'':'<div class="foot">'+button('ヒント','tip')+button('解答を見る','answer')+(kind==='pick'?'':button('答え合わせ','submit','primary'))+'</div>';
- paint(head+'<div class="panel work"><article class="practice"><p>'+promptFor(r)+'</p><div id="q">'+M(viewQ(r))+'</div>'+entry+info+'<small id="tipStatus"></small></article><article id="controls">'+keypad+foot+'</article></div>','question');
- if(writing)enterPad(r);
+ let foot=game.fast?'':'<div class="foot">'+button(icon('hint')+'ヒント','tip')+button(icon('view')+'解答を見る','answer')+(kind==='pick'?'':button(icon('check')+'答え合わせ','submit','primary'))+'</div>';
+ const question='<div class="questionFace"><p>'+promptFor(r)+'</p><div id="q">'+M(viewQ(r))+'</div></div>';
+ const response='<div class="response">'+label+entry+info+(game.fast?'':'<small id="tipStatus"></small>')+'</div>';
+ paint(head+'<div class="panel work"><article class="practice">'+question+response+'</article><article id="controls">'+keypad+foot+'</article></div>','question');
+ if(writing){
+   enterPad(r);
+   const sheet=editor.closest('.sheet');
+   sheet.addEventListener('click',e=>{if(!round.locked&&e.target!==editor)editor.focus({preventScroll:true})});
+ }
  if(kind==='blank'){
   $('digit').oninput=()=>{s=$('digit').value;msg('')};
   $('digit').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();checkAnswer()}};
@@ -312,7 +373,15 @@ function nextQuestion(feedback=''){
 }
 function status(){
  if($('combo'))$('combo').textContent=combo+' 連続';
- if($('tipStatus')&&!game.fast)$('tipStatus').textContent=combo?'ヒントあと'+(3-game.tips)+'回でコンボ終了':'連続正解中はヒント3回でコンボ終了';
+ if($('tipStatus')){
+  const remaining=3-game.tips;
+  const caption=combo?'ヒントあと'+remaining+'回でコンボ終了':'連続正解中はヒント3回でコンボ終了';
+  $('tipStatus').innerHTML='<span class="tipDots" aria-hidden="true">'+[1,2,3].map(i=>'<i class="'+(i<=remaining?'lit':'')+'"></i>').join('')+'</span>'+caption;
+ }
+ if(round.locked){
+   $('progress').innerHTML=progressTrack();
+   $('tipStatus')?.setAttribute('hidden','');
+ }
 }
 
 
@@ -398,7 +467,7 @@ function choose(n,el){
  let correct=round.choice[n]===current.ans;
  if(!correct){
   wrongAttempt();
-  if(!game.fast){el.disabled=true;el.classList.add('wrong');return}
+  if(!game.fast){el.disabled=true;el.classList.add('wrong');el.querySelector('.optionNo').textContent='再考';return}
  }
  complete(correct?'ok':'wrong');
 }
@@ -410,9 +479,9 @@ function complete(kind){
  if(good){game.peak=Math.max(game.peak,++combo);trackWeak(r,true)}
  else if(statusKey==='shown')trackWeak(r,false);
  game.log.push({r,status:statusKey,ms:performance.now()-round.at,miss:round.miss});
- let text=good?'正解！ '+combo+' 連続':statusKey==='retry'?'再挑戦で正解！':statusKey==='hint'?'正解！ ヒント使用':statusKey==='wrong'?'前の問題は復習へ':'解答を確認';
+ let text=good?'正解！':statusKey==='retry'?'再挑戦で正解！':statusKey==='hint'?'正解！ ヒント使用':statusKey==='wrong'?'復習に追加':'解答を確認';
  if((mode==='sprint'||mode==='rush'||mode==='mix'||mode==='formula'||mode==='review')&&kind!=='reveal'){
-  pos++;nextQuestion(text);if(statusKey==='wrong'&&active)msg(text,'wrong');return;
+  pos++;nextQuestion(text);if(statusKey==='wrong'&&active)$('msg').className='wrong';return;
  }
  status();msg(text,kind==='reveal'?'':'good');
  if(editor){editor.readOnly=true;editor.blur()}
@@ -421,7 +490,8 @@ function complete(kind){
  $('controls').innerHTML='<div class="stack"><small>解答例</small>'+M(prefix(r)+r.ans)+'<p>'+esc(r.hint)+'</p>'+
  button(end?'結果を見る':'次の問題へ','advance','primary')+
  '<details><summary>公式を確認</summary>'+M(stageRule(r))+(r.refs?.length?'<small>分野別の参考資料</small>'+longLinks(r.refs):'')+'</details></div>';
- fit();
+ $('controls').querySelector('details').addEventListener('toggle',()=>{fit();fitPractice()});
+ fit();fitPractice();
 }
 const labels={self:'自力正解',retry:'再挑戦で正解',hint:'ヒントで正解',wrong:'誤答',shown:'解答を確認'};
 function finish(){
