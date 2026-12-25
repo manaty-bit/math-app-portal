@@ -1,0 +1,157 @@
+
+/* DIFF DRILL • use the palette and math fonts from the shared app */
+body[data-diff-v2]{--rim:#7d8b9b;--warm:#865105;--cream:#fff3d8}
+body.dark[data-diff-v2]{--rim:#8295aa;--warm:#ffd48b;--cream:#463826}
+body header{padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px;gap:10px}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+header button:first-of-type{font-size:19px;letter-spacing:-.4px}
+#appSettings{position:relative;border:0;padding:0;background:none;flex:none}
+#appSettings summary{cursor:pointer;list-style:none;background:var(--paper);border:1px solid var(--line);padding:10px 13px;border-radius:11px}
+#appSettings summary::-webkit-details-marker{display:none}
+.app-settings-menu{position:absolute;right:0;top:calc(100% + 6px);width:205px;padding:10px;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 40px #16283c24;border-radius:12px;z-index:100}
+#appSettings #cfg{width:100%;background:var(--sub);font:inherit;letter-spacing:normal}
+#app{max-width:920px;margin:auto}
+.welcome{margin:22px 0 16px;justify-content:start}
+.welcome small{padding:4px 10px;background:var(--tint);color:var(--info);border-radius:20px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;position:relative;text-align:left;gap:14px;padding:20px;border-radius:17px}
+.mode b{font-size:17px;display:block;line-height:1.45}
+.mode small{display:block;margin-top:4px;font-size:13px;font-weight:500}
+.mode i{position:absolute;right:16px;top:21px;color:var(--mut);font:24px/1.3 system-ui}
+.emblem{display:grid;place-items:center;background:var(--tint);color:var(--info);border-radius:13px;width:44px;height:44px}
+.mode.step .emblem,.mode.review .emblem,.mode.formula .emblem{color:var(--ok);background:var(--mint)}
+.mode.rush .emblem,.mode.exam .emblem{background:var(--cream);color:var(--warm)}
+.mode.sprint{background:var(--a);border-color:var(--a);color:white}
+.mode.sprint small,.mode.sprint i{color:white}
+.mode.sprint .emblem{background:#ffffff25;color:white}
+.suggest{margin-top:12px;width:100%}.note{margin-top:14px}
+.fastMenu{padding:20px;gap:12px;border-radius:18px}
+.field{display:grid;gap:5px;min-width:0}
+.field select{border-color:var(--rim);background:var(--paper);color:var(--ink)}
+.fastMenu .preview{font-size:19px;padding:21px 5px 13px}
+.fastMenu h1,.result h1{font-size:20px}
+#app .sect{margin:0 0 4px}.sect button,.playtop button,.note button{min-height:39px;padding:6px 12px}
+#app .pickrow button{min-height:41px}
+#app .pickrow nav{margin:0;min-width:0}
+body .fastMenu .go{min-height:49px}
+#app .score{background:var(--mint);color:var(--ok);border-radius:12px;padding:15px;line-height:1.9}
+.score p,.score small{color:inherit}
+#app .good{color:var(--ok)}
+#app .playtop{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:14px;font-variant-numeric:tabular-nums}
+#combo{margin-left:auto;background:var(--mint);color:var(--ok);padding:4px 10px;border-radius:9px}
+#app .practice p{color:var(--ink);font-size:15px}
+#app #tipStatus{display:block;color:var(--mut);font-size:11px;margin-top:4px}
+#controls .foot{display:flex;gap:6px}
+#controls .foot button{flex:auto;font-size:14px;padding:7px 2px}
+#controls .foot button.primary{flex-grow:2}
+#controls .options button{min-height:60px}
+#controls button.wrong:disabled{opacity:1;text-decoration:line-through}
+#controls .options button.wrong::before{content:'再考';font-size:11px}
+.fillin{display:flex;justify-content:center;align-items:center;padding:8px 4px;min-height:80px;gap:3px;max-width:100%;overflow:auto;border-radius:12px;background:var(--tint)}
+#digit{background:var(--paper);border-radius:9px;border:2px solid var(--info);width:3em;height:2em;color:var(--ink);font:23px KaTeX_Main,serif;text-align:center;flex:none}
+.digits{display:grid;gap:6px;grid-template-columns:repeat(3,1fr)}
+.digits button{font:24px KaTeX_Main,serif;min-height:55px;padding:5px}
+#pop{max-height:88dvh;overflow:auto}
+#pop nav button{font-size:13px}
+.hist details p,#pop p,.stack>p{font-weight:500}
+#app .result .hist{text-align:left}
+.fun .mode .emblem{filter:saturate(1.5)}
+.fun #combo{border:1px solid var(--ok)}
+@media(prefers-reduced-motion:no-preference){
+ .fun #msg.good,.fun #combo{animation:lightup .27s ease-out}
+ @keyframes lightup{0%{transform:translateY(3px);opacity:.65}65%{transform:translateY(-1px);opacity:1}}
+}
+@media(max-width:740px){
+ body main{width:95%;padding-top:5px}
+ body header{margin-bottom:9px;padding:2px 0 6px;gap:6px}
+ header .brand img{width:32px}
+ header .brand img+img{width:83px}
+ header button:first-of-type{font-size:16px}
+ .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mode{padding:12px 11px;gap:7px;border-radius:14px}
+ .mode i{top:9px;right:12px}.mode b{font-size:15px}.mode small{font-size:11px;margin-top:2px}
+ .mode .emblem{width:33px;height:33px;border-radius:10px}.emblem svg{width:21px}
+ .mode.sprint{grid-column:1/-1;flex-direction:row;gap:12px;align-items:center}
+ .mode.sprint .emblem{width:45px;height:45px}
+ .mode.sprint i{top:16px}
+ .welcome{margin:10px 0}.welcome h1{font-size:20px}
+ .note{margin-top:9px}
+ .fastMenu{padding:13px;gap:9px}
+ #controls .foot button{font-size:13px}
+ #app .playtop{margin-bottom:6px;gap:8px;font-size:13px}
+ #app .practice p{font-size:13px}
+ body.drilling main{padding-bottom:5px}
+ .work .sheet{min-height:64px}
+ #app .work{gap:7px}
+ #app .work .writekeys button{height:clamp(38px,6.2svh,56px)}
+ .options button .math{padding:0}
+}
+@media(max-width:360px){
+ header .brand img+img{width:70px}
+ .mode{padding:9px}.mode b{font-size:14px}
+ #appSettings summary{padding:9px}
+ #app .pickrow{grid-template-columns:52px 1fr}
+ #app .pickrow button{font-size:12px}
+ .fillin .math{font-size:16px}
+}
+@media(max-width:740px) and (max-height:700px){
+ .fastMenu{gap:5px;padding:9px}
+ #app .pickrow button{min-height:35px}
+ .work .practice #q{min-height:40px}
+ #app .playtop button{min-height:32px}
+ #app #tipStatus{margin:1px 0 0}
+ #app .work .writekeys button{height:clamp(34px,5.95svh,42px)}
+ .work .sheet{min-height:52px}
+ #controls .foot button{min-height:39px}
+}
+@media(min-width:690px) and (max-height:510px){
+ body.drilling main{padding:3px 0}
+ body.drilling header{display:none}
+ #app .playtop{margin-bottom:3px}#app .playtop button{min-height:31px;padding:3px 10px}
+ #app .work{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #app .work article{padding:6px}
+ #app .work .writekeys button{height:clamp(30px,9svh,40px)}
+ #app .work .editstrip button,#app .work .foot button{min-height:32px;padding:2px}
+ #app .work .foot{margin-top:4px}
+ #app .work .digits button{min-height:44px}
+ #app .work .options{gap:3px}
+ #app .work .options button{min-height:44px;padding:3px}
+}
+
+
+@media(min-width:741px) and (max-height:825px){
+ body .fastMenu{padding:13px;gap:7px;margin:3px auto}
+ .fastMenu .preview{padding:17px 4px 8px}
+ body header{margin-bottom:9px}
+}
+@media(max-width:740px) and (max-height:720px){
+ .mode{gap:4px;padding:9px}.mode .emblem{height:29px;width:29px}
+ .mode.sprint{padding:8px 11px}.mode.sprint .emblem{height:39px;width:39px}
+ .modes{gap:6px}.welcome{margin:7px 0}.mode small{margin:0}
+ body main{padding-bottom:6px}
+}
+@media(max-width:360px) and (max-height:620px){
+ .mode{padding:7px}.mode small{font-size:10px}
+ .fastMenu .preview{padding-top:15px;padding-bottom:6px}.fastMenu select{padding:7px}
+ .mode i{right:9px;top:7px}
+}
+@media(min-width:741px) and (max-height:510px){
+ .mode{display:flex;flex-direction:row;align-items:center;gap:8px;padding:10px 7px;min-height:67px}
+ .mode b{font-size:14px}.mode small{font-size:11px}.mode i{display:none}
+ .mode .emblem{width:33px;height:33px}
+ .welcome{margin:7px 0}.welcome h1{font-size:18px}.modes{gap:7px}
+ body main{padding:0 0 5px}body header{padding:2px 0;margin-bottom:5px}
+ .note{margin-top:6px}
+ #app .fastMenu{display:flex;max-width:100%;flex-flow:column wrap;align-content:space-between;height:315px;gap:6px;padding:9px}
+ .fastMenu>*{width:49%}.fastMenu .field select{padding:6px}.fastMenu .preview{font-size:16px}.fastMenu .preview .math{padding:1px}
+ #app .fastMenu .pickrow button{min-height:34px}
+ .fastMenu .go{min-height:42px!important}
+}
+@media(max-width:360px) and (max-height:620px){body main{padding-bottom:1px}}
+@media(min-width:741px) and (max-height:510px){.note{margin-top:2px}}
+header .brand{background:transparent;padding:3px}
+header .brand img.symbol{width:42px}
+header .brand img.wordmark{width:96px}
+.dark .brand .day,body:not(.dark) .brand .night{display:none}
+@media(max-width:740px){header .brand img.symbol{width:33px}header .brand img.wordmark{width:80px}}
+@media(max-width:360px){header .brand img.symbol{width:30px}header .brand img.wordmark{width:70px}}
