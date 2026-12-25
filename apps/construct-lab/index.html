@@ -34,7 +34,7 @@ header.app-header .teacher-controls a,header.app-header .teacher-controls button
 header.app-header .teacher-controls strong{color:#84500D;background:#FFF2D9;padding:5px 8px;border-radius:8px;font-size:12px}
 header.app-header .teacher-controls :is(a,button):focus-visible{outline:3px solid #285A91;outline-offset:2px}
 @media (max-width:760px), (orientation:landscape) and (max-height:540px){header.app-header .teacher-controls{gap:3px}header.app-header .teacher-controls :is(a,button){padding:3px 6px}}
-</style><link rel="stylesheet" href="./workspace.css"><style>
+</style><style>
 .construct-inline-math{font-family:"Latin Modern Math","CMU Serif","STIX Two Math","Cambria Math",math;white-space:nowrap;font-size:1em;vertical-align:baseline}
 /* Phase 6 — PAPER & INK. DARK uses a navy drafting board for classroom monitors. Original geometry colours remain in the data and SVG export. */
 :root {
@@ -129,7 +129,14 @@ header.app-header .app-settings-menu .teacher-controls{gap:6px}
 #boardViewControls button:disabled{opacity:.55;cursor:default}
 #board.view-pan{cursor:grab}#board.view-pan:active{cursor:grabbing}
 @media(max-width:360px){#boardViewControls{gap:2px;padding-inline:3px}#boardViewControls button{padding-inline:4px;font-size:12px}}
-</style></head><body data-header="a"><header class="app-header"><a class="official-brand" href="../../" aria-label="MANATY LAB"><img class="official-symbol" src="../../assets/brand/v0.9/manaty-symbol.svg" width="960" height="560" alt="" decoding="async"><img class="official-wordmark" src="../../assets/brand/v0.9/manaty-wordmark.svg" width="1156" height="195" alt="MANATY LAB" decoding="async"></a><div class="app-title"><h1>CONSTRUCT LAB</h1><small>Draw. Discover. Prove. <span id="subtitle">｜ 作図の実験室</span></small></div><details id="appSettings"><summary id="appSettingsLabel">設定</summary><div class="app-settings-menu"><div id="appLanguage" class="language" role="group" aria-label="言語"><span class="settings-caption" aria-hidden="true">言語</span><button id="langJa" lang="ja">日本語</button><button id="langEn" lang="en">English</button><button id="langZh" lang="zh-CN">简体中文</button></div><div class="appearance-controls" id="appearanceControls"><div id="themeGroup" role="group" aria-label="外観"><span class="settings-caption" aria-hidden="true">外観</span><button type="button" id="themeLight" aria-pressed="true">LIGHT</button><button type="button" id="themeDark" aria-pressed="false">DARK</button></div><div id="effectsGroup" role="group" aria-label="演出"><span class="settings-caption" aria-hidden="true">演出</span><button type="button" id="effectSimple" aria-pressed="true">SIMPLE</button><button type="button" id="effectFun" aria-pressed="false">FUN</button></div></div><div id="teacherControls" class="teacher-controls"><a id="teacherStart" href="?teacher=1" target="_blank" rel="noopener" hidden>先生モード</a><button id="teacherRestart" type="button" hidden>先生モードを最初から</button><button id="teacherExit" type="button" hidden>先生モードを終了</button></div></div></details><div class="header-actions"><strong id="teacherLabel" class="teacher-indicator" hidden>先生モード</strong><button id="focus">授業画面</button><button id="full">全画面</button></div></header><main><div class="toolbar" id="tools"><div class="toolgroup" id="toolsMain"></div><button id="workspaceOpen" type="button" aria-controls="workspaceOptions" hidden>道具設定</button><div class="toolgroup" id="toolsContext"></div><div class="toolgroup" id="toolsEdit"></div><div class="toolgroup" id="toolsView"></div><div id="styleBar" class="stylebar" hidden><div id="roleWrap" class="line-role"><button id="roleAux" type="button">補助線</button><button id="roleFinal" type="button">完成線</button></div><label id="pointLabelWrap" hidden><span id="pointLabelText">点の名前</span><select id="pointLabel"><option value="auto">自動</option><option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option><option value="O">O</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select></label><div id="dashWrap" class="line-role" role="group" aria-label="線種"><button id="solidLine" type="button" class="on" aria-pressed="true">実線</button><button id="dashedLine" type="button" aria-pressed="false">破線</button></div><div class="palette" id="palette" role="group"></div><label id="customWrap" class="customColor"><input id="customColor" type="color" value="#245c90"><span id="customLabel">色</span></label><label id="weightWrap"><span id="weightLabel">太さ</span><select id="lineWeight"><option value="2">細</option><option value="3" selected>標準</option><option value="5">太</option></select></label><label id="opacityWrap" hidden><span id="opacityLabel">透明度</span><select id="fillOpacity"><option value=".18">18%</option><option value=".32" selected>32%</option><option value=".55">55%</option></select></label></div></div><div class="canvas"><div id="boardViewControls" role="group" aria-label="作図面の表示"><button type="button" id="viewOut" aria-label="縮小" title="縮小">−</button><output id="viewPercent" aria-live="polite">100%</output><button type="button" id="viewIn" aria-label="拡大" title="拡大">＋</button><button type="button" id="viewPan" aria-label="表示位置を移動" aria-pressed="false" disabled>移動</button><button type="button" id="viewReset" aria-label="全体表示" disabled>全体</button></div><svg id="board" viewBox="0 0 1000 600" role="img" aria-label="定規とコンパスを操作する作図面"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e7ede4" stroke-width="1"/></pattern><clipPath id="viewClip"><rect id="viewClipRect" width="1000" height="600"/></clipPath></defs><g id="viewWorld" clip-path="url(#viewClip)"><rect id="boardPaper" width="1000" height="600" fill="#fffef9"/><rect id="gridLayer" width="1000" height="600" fill="url(#grid)" opacity=".6"/><g id="fills"></g><g id="drawing"></g><g id="instrument"></g></g></svg><div id="compDock" class="comp-dock" hidden><div class="dock-title"><strong id="dockTitle">コンパス操作</strong><button id="dockClose" aria-label="操作パネルを閉じる">×</button></div><small id="dockNotice"></small><div class="dock-actions"><button id="dockTurn" class="on">向き調整</button><button id="dockDraw">円弧を描く</button></div><svg id="compDial" viewBox="0 0 160 105" aria-label="コンパスの回転ダイヤル"><circle cx="80" cy="52.5" r="39" fill="#eaf2e8" stroke="#9cb8aa" stroke-width="1.5"/><circle cx="80" cy="52.5" r="4" fill="#256cb3"/><g id="dialHand"><line x1="80" y1="52.5" x2="119" y2="52.5" stroke="#176957" stroke-width="3" stroke-linecap="round"/><circle cx="119" cy="52.5" r="8" fill="#176957" stroke="white" stroke-width="2"/></g></svg><label><span id="widthLabel">開き幅</span><input id="dockRadius" type="range" min="8" max="700" step="1" aria-label="コンパスの開き幅"></label><button id="dockRecover">針を動かさず向き復帰</button></div></div><aside class="panel"><details id="workspaceOptions" hidden><summary id="workspaceOptionsLabel">道具・表示の設定</summary><div id="workspaceOptionsBody"></div></details><div class="tag" id="chapter">FREE DRAW</div><div class="study-head"><button id="mapOpen">学習マップ</button><span id="progressMini"></span></div><select id="lesson" aria-label="ステージを選ぶ"></select><button id="pointAnswer" hidden type="button">点を置く</button><div class="study-options"><select id="judgeMode" aria-label="判定モード"><option value="practice">練習</option><option value="exam">入試・作図跡</option></select><button id="variantBtn">類題に挑戦</button><button id="originalBtn" hidden>元の問題</button><span id="variantLabel"></span></div><h2 id="title"></h2><p id="prompt" class="instruction"></p><div id="lessonActions" class="actions"><button id="check" class="primary">できた！ 判定</button><button id="hintOpen">ヒント</button><button id="hint">解答・作図手順</button><button id="whyOpen">なぜ？</button><button id="nextLesson">次の課題 →</button></div><div id="hintPanel" class="study-note" hidden><strong id="hintCount"></strong><p id="hintText" aria-live="polite"></p><div class="actions"><button id="hintNext">次のヒント</button><button id="hintClose">閉じる</button></div></div><div id="whyPanel" class="study-note" hidden><strong id="whyCount"></strong><p id="whyText" aria-live="polite"></p><div class="actions"><button id="whyPrev">← 前</button><button id="whyNext">次の一手 →</button><button id="whyClose">閉じる</button></div></div><div id="demo" hidden><div id="stepsLabel" class="tag">解答・作図手順</div><div class="demo-track"><span id="demoProgress"></span></div><p id="demoCount" class="tag"></p><p id="demoText" class="note" aria-live="polite"></p><div class="actions demo-buttons"><button id="prevStep">← 前</button><button id="nextStep" class="primary">次の一手 →</button><button id="restartDemo">最初から</button><button id="exitDemo">自分の作図に戻る</button></div></div><div id="reflectionControls" hidden><label><span id="pLabelText">経由点 P</span> <input id="pSlide" type="range" min="100" max="900" value="500"></label><label id="qLabel"><span id="qLabelText">経由点 Q</span> <input id="qSlide" type="range" min="100" max="900" value="650"></label><div class="actions"><button id="reflect">反転・最短経路</button><button id="hideReflect">元の図へ</button></div><p id="length" class="note"></p></div><p id="result" role="status" aria-live="polite"></p><p id="traceResult" class="note" hidden></p><div id="toolHelp" class="note"></div><div id="extra" class="note" hidden></div><small id="privacy">作図はこのブラウザ内だけで処理されます。個人情報の入力・送信はありません。 v2.0.0 preview</small></aside><footer><span id="status" class="pill" role="status"></span><span id="shortcuts">操作：ドラッグ／タップ　Esc 選択　Ctrl+Z 戻す</span></footer></main><dialog id="mapDialog" aria-labelledby="mapTitle"><div class="map-shell"><div class="map-heading"><div><h2 id="mapTitle">学習マップ</h2><p id="mapSummary"></p></div><button id="mapClose">閉じる</button></div><div class="actions"><button id="mapUncleared">未達成から</button><button id="mapReview">復習する</button></div><div class="map-filter"><input id="mapSearch" type="search" placeholder="問題名から探す"><select id="mapUnit"></select><select id="mapType"><option value="all">すべて</option><option value="point">点を求める</option><option value="new">未クリア</option></select></div><p id="mapNotice" class="note"></p><div id="mapGroups"></div></div></dialog><dialog id="constructionAward" style="box-sizing:border-box;width:min(94vw,620px);max-height:92dvh;overflow:auto;padding:16px;border-radius:16px;border:1px solid currentColor;background:var(--paper,#fff);color:var(--ink,#142c33)">
+</style><link rel="stylesheet" href="./workspace.css?v=20261226-1"></head><body data-header="a"><header class="app-header" id="focusAppHeader"><a class="official-brand" href="../../" aria-label="MANATY LAB"><img class="official-symbol" src="../../assets/brand/v0.9/manaty-symbol.svg" width="960" height="560" alt="" decoding="async"><img class="official-wordmark" src="../../assets/brand/v0.9/manaty-wordmark.svg" width="1156" height="195" alt="MANATY LAB" decoding="async"></a><div class="app-title"><h1>CONSTRUCT LAB</h1><small>Draw. Discover. Prove. <span id="subtitle">｜ 作図の実験室</span></small></div><details id="appSettings"><summary id="appSettingsLabel">設定</summary><div class="app-settings-menu"><div id="appLanguage" class="language" role="group" aria-label="言語"><span class="settings-caption" aria-hidden="true">言語</span><button id="langJa" lang="ja">日本語</button><button id="langEn" lang="en">English</button><button id="langZh" lang="zh-CN">简体中文</button></div><div class="appearance-controls" id="appearanceControls"><div id="themeGroup" role="group" aria-label="外観"><span class="settings-caption" aria-hidden="true">外観</span><button type="button" id="themeLight" aria-pressed="true">LIGHT</button><button type="button" id="themeDark" aria-pressed="false">DARK</button></div><div id="effectsGroup" role="group" aria-label="演出"><span class="settings-caption" aria-hidden="true">演出</span><button type="button" id="effectSimple" aria-pressed="true">SIMPLE</button><button type="button" id="effectFun" aria-pressed="false">FUN</button></div></div><div id="teacherControls" class="teacher-controls"><a id="teacherStart" href="?teacher=1" target="_blank" rel="noopener" hidden>先生モード</a><button id="teacherRestart" type="button" hidden>先生モードを最初から</button><button id="teacherExit" type="button" hidden>先生モードを終了</button></div></div></details><div class="header-actions"><strong id="teacherLabel" class="teacher-indicator" hidden>先生モード</strong><button id="focus">集中モード</button><button id="full">全画面</button></div></header><main>
+<div id="frame" aria-hidden="true"></div>
+<nav id="rail"><button type="button" id="problem"></button><button type="button" id="focusMenu" aria-haspopup="dialog"></button></nav>
+<div id="notice" role="status" hidden></div>
+<div class="toolbar" id="tools"><div class="toolgroup" id="toolsMain"></div><button id="workspaceOpen" type="button" aria-controls="workspaceOptions" hidden>道具設定</button><div class="toolgroup" id="toolsContext"></div><div class="toolgroup" id="toolsEdit"></div><div class="toolgroup" id="toolsView"></div><div id="styleBar" class="stylebar" hidden><div id="roleWrap" class="line-role"><button id="roleAux" type="button">補助線</button><button id="roleFinal" type="button">完成線</button></div><label id="pointLabelWrap" hidden><span id="pointLabelText">点の名前</span><select id="pointLabel"><option value="auto">自動</option><option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option><option value="O">O</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select></label><div id="dashWrap" class="line-role" role="group" aria-label="線種"><button id="solidLine" type="button" class="on" aria-pressed="true">実線</button><button id="dashedLine" type="button" aria-pressed="false">破線</button></div><div class="palette" id="palette" role="group"></div><label id="customWrap" class="customColor"><input id="customColor" type="color" value="#245c90"><span id="customLabel">色</span></label><label id="weightWrap"><span id="weightLabel">太さ</span><select id="lineWeight"><option value="2">細</option><option value="3" selected>標準</option><option value="5">太</option></select></label><label id="opacityWrap" hidden><span id="opacityLabel">透明度</span><select id="fillOpacity"><option value=".18">18%</option><option value=".32" selected>32%</option><option value=".55">55%</option></select></label></div></div><div class="canvas"><div id="boardViewControls" role="group" aria-label="作図面の表示"><button type="button" id="viewOut" aria-label="縮小" title="縮小">−</button><output id="viewPercent" aria-live="polite">100%</output><button type="button" id="viewIn" aria-label="拡大" title="拡大">＋</button><button type="button" id="viewPan" aria-label="表示位置を移動" aria-pressed="false" disabled>移動</button><button type="button" id="viewReset" aria-label="全体表示" disabled>全体</button></div><svg id="board" viewBox="0 0 1000 600" role="img" aria-label="定規とコンパスを操作する作図面"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e7ede4" stroke-width="1"/></pattern><clipPath id="viewClip"><rect id="viewClipRect" width="1000" height="600"/></clipPath></defs><g id="viewWorld" clip-path="url(#viewClip)"><rect id="boardPaper" width="1000" height="600" fill="#fffef9"/><rect id="gridLayer" width="1000" height="600" fill="url(#grid)" opacity=".6"/><g id="fills"></g><g id="drawing"></g><g id="instrument"></g></g></svg><div id="compDock" class="comp-dock" hidden><div class="dock-title"><strong id="dockTitle">コンパス操作</strong><button id="dockClose" aria-label="操作パネルを閉じる">×</button></div><small id="dockNotice"></small><div class="dock-actions"><button id="dockTurn" class="on">向き調整</button><button id="dockDraw">円弧を描く</button></div><svg id="compDial" viewBox="0 0 160 105" aria-label="コンパスの回転ダイヤル"><circle cx="80" cy="52.5" r="39" fill="#eaf2e8" stroke="#9cb8aa" stroke-width="1.5"/><circle cx="80" cy="52.5" r="4" fill="#256cb3"/><g id="dialHand"><line x1="80" y1="52.5" x2="119" y2="52.5" stroke="#176957" stroke-width="3" stroke-linecap="round"/><circle cx="119" cy="52.5" r="8" fill="#176957" stroke="white" stroke-width="2"/></g></svg><label><span id="widthLabel">開き幅</span><input id="dockRadius" type="range" min="8" max="700" step="1" aria-label="コンパスの開き幅"></label><button id="dockRecover">針を動かさず向き復帰</button></div></div><aside class="panel" id="drawer" hidden aria-labelledby="drawerTitle">
+<div id="drawerHead"><strong id="drawerTitle"></strong><button id="pin"></button><button id="dismiss"></button></div>
+<div id="drawerContent">
+<section id="workspaceOptions"><strong id="workspaceOptionsLabel" hidden></strong><div id="workspaceOptionsBody"></div></section><div class="tag" id="chapter">FREE DRAW</div><div class="study-head"><button id="mapOpen">学習マップ</button><span id="progressMini"></span></div><select id="lesson" aria-label="ステージを選ぶ"></select><button id="pointAnswer" hidden type="button">点を置く</button><div class="study-options"><select id="judgeMode" aria-label="判定モード"><option value="practice">練習</option><option value="exam">入試・作図跡</option></select><button id="variantBtn">類題に挑戦</button><button id="originalBtn" hidden>元の問題</button><span id="variantLabel"></span></div><h2 id="title"></h2><p id="prompt" class="instruction"></p><div id="lessonActions" class="actions"><button id="check" class="primary">できた！ 判定</button><button id="hintOpen">ヒント</button><button id="hint">解答・作図手順</button><button id="whyOpen">なぜ？</button><button id="nextLesson">次の課題 →</button></div><div id="hintPanel" class="study-note" hidden><strong id="hintCount"></strong><p id="hintText" aria-live="polite"></p><div class="actions"><button id="hintNext">次のヒント</button><button id="hintClose">閉じる</button></div></div><div id="whyPanel" class="study-note" hidden><strong id="whyCount"></strong><p id="whyText" aria-live="polite"></p><div class="actions"><button id="whyPrev">← 前</button><button id="whyNext">次の一手 →</button><button id="whyClose">閉じる</button></div></div><div id="demo" hidden><div id="stepsLabel" class="tag">解答・作図手順</div><div class="demo-track"><span id="demoProgress"></span></div><p id="demoCount" class="tag"></p><p id="demoText" class="note" aria-live="polite"></p><div class="actions demo-buttons"><button id="prevStep">← 前</button><button id="nextStep" class="primary">次の一手 →</button><button id="restartDemo">最初から</button><button id="exitDemo">自分の作図に戻る</button></div></div><div id="reflectionControls" hidden><label><span id="pLabelText">経由点 P</span> <input id="pSlide" type="range" min="100" max="900" value="500"></label><label id="qLabel"><span id="qLabelText">経由点 Q</span> <input id="qSlide" type="range" min="100" max="900" value="650"></label><div class="actions"><button id="reflect">反転・最短経路</button><button id="hideReflect">元の図へ</button></div><p id="length" class="note"></p></div><p id="result" role="status" aria-live="polite"></p><p id="traceResult" class="note" hidden></p><div id="toolHelp" class="note"></div><div id="extra" class="note" hidden></div><small id="privacy">作図はこのブラウザ内だけで処理されます。個人情報の入力・送信はありません。 v2.0.0 preview</small></div></aside><footer><span id="status" class="pill" role="status"></span><span id="shortcuts">操作：ドラッグ／タップ　Esc 選択　Ctrl+Z 戻す</span></footer></main><dialog id="mapDialog" aria-labelledby="mapTitle"><div class="map-shell"><div class="map-heading"><div><h2 id="mapTitle">学習マップ</h2><p id="mapSummary"></p></div><button id="mapClose">閉じる</button></div><div class="actions"><button id="mapUncleared">未達成から</button><button id="mapReview">復習する</button></div><div class="map-filter"><input id="mapSearch" type="search" placeholder="問題名から探す"><select id="mapUnit"></select><select id="mapType"><option value="all">すべて</option><option value="point">点を求める</option><option value="new">未クリア</option></select></div><p id="mapNotice" class="note"></p><div id="mapGroups"></div></div></dialog><dialog id="constructionAward" style="box-sizing:border-box;width:min(94vw,620px);max-height:92dvh;overflow:auto;padding:16px;border-radius:16px;border:1px solid currentColor;background:var(--paper,#fff);color:var(--ink,#142c33)">
 <button id="caClose" type="button"></button><h2 id="caHeading"></h2>
 <label id="caNameLabel" for="caName"></label>
 <input id="caName" autocomplete="off" maxlength="40" spellcheck="false" style="width:100%;box-sizing:border-box;min-height:44px;font-size:16px">
@@ -164,7 +171,7 @@ function paintAppearance(){
   document.documentElement.dataset.theme=appearance.theme;
   document.documentElement.dataset.effects=appearance.effects;
   const labels=appearanceLabels[language];
-  $("appSettingsLabel").textContent=({ja:"設定",en:"Settings",zh:"设置"})[language];
+  if(typeof deskWords!=="undefined")decorate("appSettingsLabel","settings");
   $("appLanguage").setAttribute("aria-label",({ja:"言語",en:"Language",zh:"语言"})[language]);
   $("effectsGroup").setAttribute("aria-label",labels[0]);
   $("themeGroup").setAttribute("aria-label",labels[1]);
@@ -510,10 +517,10 @@ function setConstructMathText(id,value){
 function applyLanguage(){paintBoardView();paintTeacherControls();paintAppearance();translateStyle();$("workspaceOptionsLabel").textContent=({ja:"道具・表示の設定",en:"Tool and display settings",zh:"工具和显示设置"})[language];$("workspaceOpen").textContent=({ja:"道具設定",en:"Settings",zh:"工具设置"})[language];document.documentElement.lang=language==="zh"?"zh-CN":language;for(const [id,meta] of Object.entries(toolMeta)){paintToolButton($(id),meta)}
 const labels={full:"全画面",dockTitle:"コンパス操作",dockTurn:"向き調整",dockDraw:"円弧を描く",widthLabel:"開き幅",dockRecover:"針を動かさず向き復帰",check:"できた！ 判定",hint:"解答・作図手順",nextLesson:"次の課題 →",stepsLabel:"解答・作図手順",prevStep:"← 前",nextStep:"次の一手 →",restartDemo:"最初から",exitDemo:"自分の作図に戻る",pLabelText:"経由点 P",qLabelText:"経由点 Q",reflect:"反転・最短経路",hideReflect:"元の図へ",shortcuts:"操作：ドラッグ／タップ　Esc 選択　Ctrl+Z 戻す"};for(const [id,label] of Object.entries(labels))$(id).textContent=tr(label);
 for(const [id,labels] of Object.entries({check:["答え合わせ","Check answer","检查答案"],hint:["解答を見る","Show answer","查看答案"],nextLesson:["次の問題","Next question","下一题"],prevStep:["前の手順","Previous step","上一步"],nextStep:["次の手順","Next step","下一步"],shortcuts:["操作：ドラッグ／タップ　Esc 選択　Ctrl+Z 1手戻す","Drag / tap · Esc select · Ctrl+Z undo","拖动／轻触 · Esc 选择 · Ctrl+Z 撤销一步"]}))$(id).textContent=labels[["ja","en","zh"].indexOf(language)];
-$("subtitle").textContent="｜ "+tr("作図の実験室");$("privacy").textContent=tr("作図はこのブラウザ内だけで処理されます。個人情報の入力・送信はありません。")+" v2.0.0 preview";$("focus").textContent=tr(document.body.classList.contains("focus")?"説明を表示":"授業画面");
+$("subtitle").textContent="｜ "+tr("作図の実験室");$("privacy").textContent=tr("作図はこのブラウザ内だけで処理されます。個人情報の入力・送信はありません。")+" v2.0.0 preview";
 for(const [id,label] of Object.entries({board:"定規とコンパスを操作する作図面",dockClose:"操作パネルを閉じる",compDial:"コンパスの回転ダイヤル",dockRadius:"コンパスの開き幅",lesson:"ステージを選ぶ"}))$(id).setAttribute("aria-label",tr(label));
 for(const [id,value] of [["langJa","ja"],["langEn","en"],["langZh","zh"]]){$(id).classList.toggle("on",language===value);$(id).setAttribute("aria-pressed",String(language===value))}
-buildLessons();const l=L[index];setConstructMathText("title",tr(l.title));$("chapter").textContent=tr(l.group);setConstructMathText("prompt",tr(l.prompt));setConstructMathText("extra",tr(l.extra||""));if(lastResult==="check"&&l.targets.length){const v=resultFor(index,shapes);$("result").textContent=v.ok===v.total?tr("クリア！ 問題の完成条件を満たしています。"):tr("完成条件 ")+v.ok+" / "+v.total+(language==="en"?". ":"。")+v.detail}else if(lastResult&&lastResult.style)$("result").textContent=tr(lastResult.style);else if(lastResult==="fullscreen")$("result").textContent=tr("この環境では全画面表示が使えません。授業画面ボタンをご利用ください。");else $("result").textContent="";
+buildLessons();const l=L[index];setConstructMathText("title",tr(l.title));$("chapter").textContent=tr(l.group);setConstructMathText("prompt",tr(l.prompt));setConstructMathText("extra",tr(l.extra||""));if(lastResult==="check"&&l.targets.length){const v=resultFor(index,shapes);$("result").textContent=v.ok===v.total?tr("クリア！ 問題の完成条件を満たしています。"):tr("完成条件 ")+v.ok+" / "+v.total+(language==="en"?". ":"。")+v.detail}else if(lastResult&&lastResult.style)$("result").textContent=tr(lastResult.style);else $("result").textContent="";
 studyText();whyText();if(lastResult==="check")showTrace();if(demostep>=0)updateDemo();else render()}
 function changeLanguage(v){if(drag||dialDrag)return;language=v;try{constructStorage.setItem("construct-lang",v)}catch(_){}applyLanguage()}
 document.addEventListener("pointerdown",e=>{if($("appSettings").open&&!$("appSettings").contains(e.target))$("appSettings").open=false});
@@ -609,7 +616,7 @@ function layoutPointLabels(){
   const directions=pointLabelDirections(p,lines,[...rings,...arcs.filter(q=>on(q.s,p)).map(q=>({c:q.s.c,r:q.s.r}))]);
   const ownRadius=Math.max(0,...dots.filter(q=>dist(q.c,p)<.01).map(q=>q.r+q.sw));
   const clearance=(box,center)=>{
-   let score=Math.min(box.x-3,box.y-3,W-3-box.x-box.width,H-3-box.y-box.height,labelPointGap(box,p)-ownRadius-.5*h);
+   let score=Math.min(box.x-paper.left-3,box.y-paper.top-3,paper.right-3-box.x-box.width,paper.bottom-3-box.y-box.height,labelPointGap(box,p)-ownRadius-.5*h);
    for(const q of dots){const own=dist(q.c,p)<.01;score=Math.min(score,labelPointGap(box,q.c)-q.r-q.sw-(own?.5:.3)*h);if(!own)score=Math.min(score,dist(center,q.c)-dist(center,p))}
    for(const l of lines)score=Math.min(score,labelSegmentGap(box,l.a,l.b)-l.sw-.3*h);
    for(const q of rings){const min=labelPointGap(box,q.c),max=Math.max(...[P(box.x,box.y),P(box.x+box.width,box.y),P(box.x,box.y+box.height),P(box.x+box.width,box.y+box.height)].map(z=>dist(z,q.c)));score=Math.min(score,Math.max(min-q.r,q.r-max,0)-q.sw-.3*h)}
@@ -630,16 +637,16 @@ function layoutPointLabels(){
 }
 function arcPath(c,r,a,s){const p=pol(c,r,a),q=pol(c,r,a+s);return "M"+p.x+" "+p.y+" A"+r+" "+r+" 0 "+(Math.abs(s)>Math.PI?1:0)+" "+(s>=0?1:0)+" "+q.x+" "+q.y}
 function geometry(s){return s.k==="p"||s.k==="l"||s.k==="c"}function all(){return [...L[index].base,...shapes.filter(geometry)]}
-function candidates(){if(candidateCache&&candidateCache.base===L[index].base&&candidateCache.shapes===shapes&&candidateCache.n===shapes.length&&candidateCache.aux===showAux)return candidateCache.pts;let a=all().filter(s=>showAux||!s.aux),pts=[];for(const s of a){if(s.k==="p")pts.push(s.p);else if(s.k==="l")pts.push(s.a,s.b);else if(!s.hideCenter)pts.push(s.c)}for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)pts.push(...intersect(a[i],a[j]));const unique=new Map();for(const p of pts)if(Number.isFinite(p.x)&&Number.isFinite(p.y)&&p.x>=0&&p.x<=W&&p.y>=0&&p.y<=H){const key=Math.round(p.x*100)+","+Math.round(p.y*100);if(!unique.has(key))unique.set(key,p)}const result=[...unique.values()];candidateCache={base:L[index].base,shapes,n:shapes.length,aux:showAux,pts:result};return result}
+function candidates(){if(candidateCache&&candidateCache.base===L[index].base&&candidateCache.shapes===shapes&&candidateCache.n===shapes.length&&candidateCache.aux===showAux)return candidateCache.pts;let a=all().filter(s=>showAux||!s.aux),pts=[];for(const s of a){if(s.k==="p")pts.push(s.p);else if(s.k==="l")pts.push(s.a,s.b);else if(!s.hideCenter)pts.push(s.c)}for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)pts.push(...intersect(a[i],a[j]));const unique=new Map();for(const p of pts)if(Number.isFinite(p.x)&&Number.isFinite(p.y)&&inBoard(p,0)){const key=Math.round(p.x*100)+","+Math.round(p.y*100);if(!unique.has(key))unique.set(key,p)}const result=[...unique.values()];candidateCache={base:L[index].base,shapes,n:shapes.length,aux:showAux,pts:result};return result}
 function tolerance(){const m=svg.getScreenCTM();return Math.min(38,13/Math.max(.01,m?Math.hypot(m.a,m.b):1))}
 function snap(p){let best=p,d=tolerance();for(let q of candidates()){let e=dist(p,q);if(e<d){best=q;d=e}}return P(best.x,best.y)}
 function drawShape(s,kind="user"){if(!geometry(s)||kind==="user"&&s.aux&&!showAux)return;let color=kind==="demo"?"#12795e":s.color||(kind==="base"?"#31443f":"#245c90");if(s.k==="p"){circle(drawing,s.p,4.8,{fill:color});if(s.label)pointText(drawing,s.p,s.label);return}
-if(s.k==="l"){let a=s.a,b=s.b;if(s.inf){let u=unit(sub(b,a));a=add(a,mul(u,-2000));b=add(b,mul(u,2000))}line(drawing,a,b,{stroke:color,"stroke-width":s.aux?1.6:kind==="demo"?3:(s.width||(kind==="base"?2.5:3)),"stroke-opacity":s.aux?.56:1,"stroke-linecap":"round","stroke-dasharray":s.dash?"8 6":"none"});return}
+if(s.k==="l"){let a=s.a,b=s.b;if(s.inf){let u=unit(sub(b,a));const extent=paper.width+paper.height;a=add(a,mul(u,-extent));b=add(b,mul(u,extent))}line(drawing,a,b,{stroke:color,"stroke-width":s.aux?1.6:kind==="demo"?3:(s.width||(kind==="base"?2.5:3)),"stroke-opacity":s.aux?.56:1,"stroke-linecap":"round","stroke-dasharray":s.dash?"8 6":"none"});return}
 let attrs={stroke:kind==="demo"?"#31977a":color,"stroke-width":s.aux?1.5:kind==="demo"?2:(s.width||2),opacity:s.aux?.56:1,fill:"none","stroke-dasharray":s.dash?"8 6":"none"};if(Math.abs(s.sweep)>=TAU-.0001)circle(drawing,s.c,s.r,attrs);else if(Math.abs(s.sweep)>.001)path(drawing,arcPath(s.c,s.r,s.start,s.sweep),attrs)._labelArc=s}
 function handle(p,kind,color,label){circle(instrument,p,17,{fill:"#fffefa",stroke:color,"stroke-width":2.5,"data-h":kind});circle(instrument,p,5,{fill:color,"pointer-events":"none"});if(label)text(instrument,add(p,P(20,-17)),label,{"font-size":16,fill:color})}
-function inBoard(p,m=24){return p.x>=m&&p.x<=W-m&&p.y>=m&&p.y<=H-m}
-function bounded(p){return P(clamp(p.x,0,W),clamp(p.y,0,H))}
-function needsDock(){const {p,back,needleGrip}=compassParts();return !inBoard(p)||!inBoard(back)||!inBoard(needleGrip)}
+function inBoard(p,m=24){return p.x>=paper.left+m&&p.x<=paper.right-m&&p.y>=paper.top+m&&p.y<=paper.bottom-m}
+function bounded(p){return P(clamp(p.x,paper.left,paper.right),clamp(p.y,paper.top,paper.bottom))}
+function needsDock(){const {p,back,needleGrip}=compassParts();return [p,back,needleGrip].some(q=>!inBoard(q)||!insideBoardView(q)||!visibleHandle(q))}
 function recoverAngle(){const corners=[P(35,35),P(W-35,35),P(35,H-35),P(W-35,H-35)];const far=corners.reduce((a,b)=>dist(comp.c,a)>dist(comp.c,b)?a:b);comp.a=ang(sub(far,comp.c))}
 function syncDock(){const active=tool==="compass"&&demostep<0&&whyLevel<0&&!reflection,clipped=active&&needsDock();if(!clipped)dockDismiss=false;$("dockToggle").hidden=!active;$("compDock").hidden=!active||(!dockOpen&&(!clipped||dockDismiss)&&!dialDrag);$("dockNotice").textContent=clipped?tr("先端が画面外でも操作できます。"):tr("ダイヤルをドラッグして回転。");$("dialHand").setAttribute("transform","rotate("+(comp.a*180/Math.PI)+" 80 52.5)");$("dockRadius").value=comp.r;$("dockRadius").disabled=comp.locked||!!dialDrag;$("dockTurn").classList.toggle("on",dockMode==="turn");$("dockDraw").classList.toggle("on",dockMode==="draw");$("dockToggle").classList.toggle("on",!$("compDock").hidden);$("dockTurn").disabled=$("dockDraw").disabled=$("dockRecover").disabled=!!dialDrag}
 // Original vector instrument: separate pencil, adjustable clamp, hinge, and steel needle.
@@ -750,14 +757,14 @@ function renderRuler(state=ruler,interactive=true,t=rulerPenT){
 function render(){syncToolVisibility();syncStyleBar();roleRefresh();$("fills").replaceChildren();drawing.replaceChildren();instrument.replaceChildren();$("gridLayer").setAttribute("visibility",showGrid?"visible":"hidden");if(reflection&&demostep<0){$("toolHelp").hidden=true;renderReflection();layoutPointLabels();syncDock();return}if(demostep<0&&whyLevel<0)for(const s of shapes)if(s.k==="f")drawFill(s);(reflection&&demostep>=0?L[index].demoBase:L[index].base).forEach((s,i)=>{const st=demostep<0&&whyLevel<0?shapes.find(x=>x.k==="style"&&x.baseIndex===i):null;drawShape(st?{...s,color:st.color,width:st.width,dash:st.dash}:s,"base")});if(whyLevel>=0){whyDiagram()}else if(demostep>=0){const plan=activePlan();for(let i=0;i<=demostep;i++)for(const s of plan[i].shapes){const final=L[index].targets.some(t=>matches(t,s))||s.k==="l"&&L[index].targets.some(t=>t.k==="l"&&dist(t.a,s.a)<.01&&directionOK(sub(s.b,s.a),sub(t.b,t.a)));drawShape(i===demostep?{...s,color:"#b56b25",width:4}:{...s,color:final||s.k==="p"?"#12795e":"#789c8e",width:final?3.5:1.5},"user")}demoGhost(plan[demostep])}else{for(const s of shapes)drawShape(s);if(preview)drawShape({...preview,color:inkColor,width:inkWidth,dash:inkDash,aux:roleAux},"user");if(tool==="compass")renderCompass();if(tool==="ruler")renderRuler();if(tool==="point"){for(const p of candidates())circle(instrument,p,3.2,{fill:"#9b8050","fill-opacity":.55,"pointer-events":"none"})}}
 layoutPointLabels();
 for(const id of ["select","point","ruler","compass","style","fill","erase"])$(id).classList.toggle("on",tool===id);$("lock").classList.toggle("on",comp.locked);$("circleNow").disabled=tool!=="compass"||demostep>=0||whyLevel>=0;$("lineKind").textContent=lineInfinite?tr("直線（無限）"):tr("線分");$("lineKind").hidden=tool!=="ruler"||demostep>=0||whyLevel>=0;$("rulerDraw").hidden=tool!=="ruler"||demostep>=0||whyLevel>=0;$("rulerDraw").textContent=lineInfinite?tr("両端を通る直線"):tr("両端を結ぶ");$("rulerDraw").disabled=!!drag;$("undo").disabled=!history.length||whyLevel>=0||demostep>=0;$("redo").disabled=!future.length||whyLevel>=0||demostep>=0;$("quickUndo").disabled=$("undo").disabled||!!drag||!!dialDrag;$("aux").classList.toggle("on",!showAux);$("gridToggle").classList.toggle("on",showGrid);$("status").textContent=demostep>=0?tr("実演中"):tool==="compass"?tr("コンパス｜")+(comp.locked?tr("幅固定"):tr("幅調整")):tool==="ruler"?tr("定規｜")+(lineInfinite?tr("直線"):tr("線分")):tool==="style"?tr("線の変更"):tool==="fill"?tr("塗りつぶし"):tr("作図する");syncDock();$("toolHelp").hidden=demostep>=0||whyLevel>=0;$("toolHelp").textContent={select:tr("道具を選択しよう。点や交点は自動で吸着します。"),point:tr("点・交点をタップすると記録できます。"),ruler:tr("青：定規の両端を点に合わせる。緑：鉛筆の後端をドラッグして描く。橙：描かずに鉛筆を移動。定規本体で全体を移動。線分は両端で止まり、「両端を結ぶ」でも描けます。"),compass:tr("青：中心を移動　橙：幅を調整　緑：円弧を描く　紫：幅を変えずに描かずに回す。上のつまみで全体を移動。「幅を固定」で同じ半径を保つ。画面外では補助ダイヤルを使う。"),style:tr("線を選ぶと色・太さが変わります。"),fill:tr("囲まれた領域をタップして塗りつぶします。"),erase:tr("消したい作図線や点をタップ。問題の初期図形は消えません。")}[tool];}
-function setTool(t){if(reflection||drag||dialDrag||touches.size||panDrag)return;setPanMode(false);if(demostep>=0)endDemo();if(whyLevel>=0)closeWhy();tool=t;preview=null;render()}
+function setTool(t){if(reflection||drag||dialDrag||touches.size||panDrag)return;if(deskReady && pane && (!pinned || whyLevel>=0 || demostep>=0))showPane(null);setPanMode(false);if(demostep>=0)endDemo();if(whyLevel>=0)closeWhy();tool=t;preview=null;render()}
 function push(){candidateCache=null;$("traceResult").hidden=true;history.push(shapes.slice());if(history.length>200)history.shift();future=[]}
 function commit(s){if(whyLevel>=0||demostep>=0)return;candidateCache=null;$("traceResult").hidden=true;lastResult=null;push();shapes.push(geometry(s)?{...s,color:inkColor,width:inkWidth,dash:s.k!=="p"&&inkDash,aux:s.k!=="p"&&roleAux}:s);$("result").textContent=""}
 function undo(){candidateCache=null;$("traceResult").hidden=true;lastResult=null;if(reflection||demostep>=0||whyLevel>=0||!history.length)return;future.push(shapes.slice());shapes=history.pop();render()}
 function redo(){candidateCache=null;$("traceResult").hidden=true;lastResult=null;if(reflection||demostep>=0||whyLevel>=0||!future.length)return;history.push(shapes.slice());shapes=future.pop();render()}
 function pos(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let m=svg.getScreenCTM();return m?p.matrixTransform(m.inverse()):P(0,0)}
 function project(p){const u=unit(sub(ruler.b,ruler.a)),len=dist(ruler.a,ruler.b),t=clamp(dot(sub(p,ruler.a),u),0,len);if(t<=1e-8)return {...ruler.a};if(t>=len-1e-8)return {...ruler.b};const v=add(ruler.a,mul(u,t));let best=v,d=tolerance();for(const q of [ruler.a,ruler.b,...candidates()]){const s=dot(sub(q,ruler.a),u);if(s<0||s>len||Math.abs(cross(u,sub(q,ruler.a)))>.01)continue;const gap=dist(v,q);if(gap<d){best=q;d=gap}}return {...best}}
-function rulerShift(a,b,delta){let dx=clamp(delta.x,-Math.min(a.x,b.x),W-Math.max(a.x,b.x)),dy=clamp(delta.y,-Math.min(a.y,b.y),H-Math.max(a.y,b.y));let x=add(a,P(dx,dy)),y=add(b,P(dx,dy)),q=snap(x),s=sub(q,x);if(inBoard(add(y,s),0)){x=q;y=add(y,s)}return {a:x,b:y}}
+function rulerShift(a,b,delta){let dx=clamp(delta.x,paper.left-Math.min(a.x,b.x),paper.right-Math.max(a.x,b.x)),dy=clamp(delta.y,paper.top-Math.min(a.y,b.y),paper.bottom-Math.max(a.y,b.y));let x=add(a,P(dx,dy)),y=add(b,P(dx,dy)),q=snap(x),s=sub(q,x);if(inBoard(add(y,s),0)){x=q;y=add(y,s)}return {a:x,b:y}}
 
 // Touch target size is in CSS pixels; snapping and scoring stay in board units.
 function touchHandle(event, hit) {
@@ -791,10 +798,57 @@ function finish(e,cancel=false){if(!drag||e.pointerId!==drag.id)return;if(cancel
 
 // A viewport camera, never a transform of the underlying mathematical model.
 const boardView={zoom:1,x:0,y:0},touches=new Map();
+// The 1000 × 600 lesson frame never depends on drawers, tools or header visibility.
+// Give the unused space around it real coordinates for drawing, filling and export.
+const paper={};
+let frame;
+function screenBox(z,x,y){
+ return {x:x-frame.dx/z,y:y-frame.dy/z,width:frame.w/z,height:frame.h/z}
+}
+function applyRect(el,rect){
+ for(const [key,value] of Object.entries(rect))el.setAttribute(key,value)
+}
+function resetPaper(retain=false){
+ const b=svg.getBoundingClientRect(),r=$("frame").getBoundingClientRect();
+ const scale=Math.max(.12,Math.min(r.width/W,r.height/H));
+ frame={dx:(r.left-b.left+r.width/2)/scale-W/2,dy:(r.top-b.top+r.height/2)/scale-H/2,w:b.width/scale,h:b.height/scale};
+ const v=screenBox(1,0,0),prev=retain?{...paper}:{left:0,top:0,right:W,bottom:H};
+ paper.left=Math.floor(Math.min(v.x,prev.left));paper.top=Math.floor(Math.min(v.y,prev.top));
+ paper.right=Math.ceil(Math.max(v.x+v.width,prev.right));paper.bottom=Math.ceil(Math.max(v.y+v.height,prev.bottom));
+ paper.width=paper.right-paper.left;paper.height=paper.bottom-paper.top;
+ const rect={x:paper.left,y:paper.top,width:paper.width,height:paper.height};
+ for(const id of ["boardPaper","gridLayer"])applyRect($(id),rect);
+ candidateCache=null;
+}
+function panRange(z){
+ const v=screenBox(z,0,0);
+ return {left:paper.left-v.x,top:paper.top-v.y,right:paper.right-v.x-v.width,bottom:paper.bottom-v.y-v.height}
+}
+function canPan(){
+ const r=panRange(boardView.zoom);
+ return boardView.zoom>1.00001||r.right-r.left>2||r.bottom-r.top>2
+}
+function visibleHandle(q){
+ const m=svg.getScreenCTM(),p=new DOMPoint(q.x,q.y).matrixTransform(m);
+ const r=$("frame").getBoundingClientRect();
+ return p.x>r.left+8&&p.x<r.right-8&&p.y>r.top+8&&p.y<r.bottom-8
+}
+function resizePaper(){
+ if(drag)finish({pointerId:drag.id},true);
+ if(dialDrag)finishDial({pointerId:dialDrag.id},true);
+ touches.clear();pinch=null;pendingTap=null;touchBlocked=false;panDrag=null;
+ resetPaper(shapes.length>0||history.length>0||tool==="compass"||tool==="ruler");
+ setBoardView(boardView.zoom,boardView.x,boardView.y);
+ render();
+}
+
 let pinch=null,touchBlocked=false,pendingTap=null,panMode=false,panDrag=null;
 const tapTools=new Set(["point","style","fill","erase"]);
 function captureBoardPointer(id){try{svg.setPointerCapture(id)}catch(_){}}
-function insideBoardView(p){const e=1e-6;return p.x>=boardView.x-e&&p.x<=boardView.x+W/boardView.zoom+e&&p.y>=boardView.y-e&&p.y<=boardView.y+H/boardView.zoom+e}
+function insideBoardView(p){
+ const v=svg.viewBox.baseVal;
+ return inBoard(p,0)&&p.x>=v.x&&p.x<=v.x+v.width&&p.y>=v.y&&p.y<=v.y+v.height
+}
 function paintBoardView(){
  const labels={ja:["縮小","拡大","移動","全体","作図面の表示","表示位置を移動","全体表示"],en:["Zoom out","Zoom in","Pan","Fit","Drawing view","Pan drawing","Fit drawing"],zh:["缩小","放大","移动","全图","作图视图","移动视图","显示全图"]}[language];
  for(const [id,label] of [["viewOut",labels[0]],["viewIn",labels[1]],["viewPan",labels[5]],["viewReset",labels[6]]]){
@@ -804,16 +858,18 @@ function paintBoardView(){
  $("boardViewControls").setAttribute("aria-label",labels[4]);
  $("viewPercent").value=Math.round(boardView.zoom*100)+"%";
  $("viewOut").disabled=boardView.zoom<=1.00001;$("viewIn").disabled=boardView.zoom>=3.99999;
- $("viewPan").disabled=boardView.zoom<=1.00001;$("viewReset").disabled=boardView.zoom<=1.00001;
+ $("viewPan").disabled=!canPan();$("viewReset").disabled=!canPan();
  $("viewPan").setAttribute("aria-pressed",String(panMode));$("viewPan").classList.toggle("on",panMode);svg.classList.toggle("view-pan",panMode);
 }
-function setPanMode(value){panMode=!!value&&boardView.zoom>1.00001;paintBoardView()}
+function setPanMode(value){panMode=!!value&&canPan();paintBoardView()}
 function setBoardView(zoom,x,y){
  zoom=clamp(zoom,1,4);const w=W/zoom,h=H/zoom;
- boardView.zoom=zoom;boardView.x=clamp(x,0,W-w);boardView.y=clamp(y,0,H-h);
- svg.setAttribute("viewBox",[boardView.x,boardView.y,w,h].join(" "));
- const clip=$("viewClipRect");for(const [key,v] of Object.entries({x:boardView.x,y:boardView.y,width:w,height:h}))clip.setAttribute(key,v);
- if(zoom<=1.00001)panMode=false;
+ const range=panRange(zoom);
+ boardView.zoom=zoom;boardView.x=clamp(x,range.left,range.right);boardView.y=clamp(y,range.top,range.bottom);
+ const v=screenBox(zoom,boardView.x,boardView.y);
+ svg.setAttribute("viewBox",[v.x,v.y,v.width,v.height].join(" "));
+ applyRect($("viewClipRect"),v);
+ if(!canPan())panMode=false;
  paintBoardView();
 }
 function resetBoardView(){touches.clear();pinch=null;pendingTap=null;touchBlocked=false;panDrag=null;panMode=false;setBoardView(1,0,0)}
@@ -1072,7 +1128,7 @@ star(1200,880,19,G)
 })();
 
 $("check").onclick=()=>{const l=L[index];if(!l.targets.length)return;const {ok,total,detail}=resultFor(index,shapes),pass=ok===total;lastResult="check";$("result").className=pass?"ok":"warn";$("result").textContent=pass?tr("クリア！ 問題の完成条件を満たしています。"):tr("完成条件 ")+ok+" / "+total+(language==="en"?". ":"。")+detail;showTrace();saveProgress(pass);if(pass){constructionAwards?.expose();try{let done=JSON.parse(constructStorage.getItem("construct-done")||"[]");if(!done.includes(index)){done.push(index);constructStorage.setItem("construct-done",JSON.stringify(done))}}catch(_){}}};
-function load(i,v=null){resetBoardView();whyLevel=-1;document.body.classList.remove("why-active");$("whyPanel").hidden=true;$("traceResult").hidden=true;candidateCache=null;if(variantInfo)L[index]=originals[index];variantInfo=v;if(v)L[i]=makeVariation(i,v.serial);hintLevel=0;assisted=false;roleAux=i!==0;inkDash=false;$("pointLabel").value="auto";$("hintPanel").hidden=true;document.body.classList.remove("demo-active");lastResult=null;dockOpen=false;dockDismiss=false;dockMode="turn";dialDrag=null;index=i;shapes=[];history=[];future=[];drag=null;preview=null;demostep=-1;tool="select";comp={c:P(390,310),r:140,a:0,locked:false};ruler={a:P(300,350),b:P(700,350)};rulerPenT=0;showAux=true;lineInfinite=false;let l=L[i];reflection=!!l.reflection;reflectShown=false;$("lesson").value=i;setConstructMathText("title",tr(l.title));$("chapter").textContent=tr(l.group);setConstructMathText("prompt",tr(l.prompt));$("extra").hidden=!l.extra||!!l.targets.length;setConstructMathText("extra",tr(l.extra||""));$("demo").hidden=true;$("result").textContent="";$("check").disabled=false;$("check").hidden=!l.targets.length;$("hint").hidden=!l.demoPlan.length;$("nextLesson").disabled=lessonOrder.indexOf(i)===lessonOrder.length-1;$("reflectionControls").hidden=!reflection;$("qLabel").hidden=l.reflection!==2;$("pSlide").value=500;$("qSlide").value=650;$("toolHelp").hidden=reflection;for(const id of ["select","point","ruler","compass","style","fill","erase","lock","circleNow","lineKind","rulerDraw","undo","redo","aux","reset"])$(id).hidden=reflection;studyRefresh();whyRefresh();render()}
+function load(i,v=null){resetPaper();resetBoardView();whyLevel=-1;document.body.classList.remove("why-active");$("whyPanel").hidden=true;$("traceResult").hidden=true;candidateCache=null;if(variantInfo)L[index]=originals[index];variantInfo=v;if(v)L[i]=makeVariation(i,v.serial);hintLevel=0;assisted=false;roleAux=i!==0;inkDash=false;$("pointLabel").value="auto";$("hintPanel").hidden=true;document.body.classList.remove("demo-active");lastResult=null;dockOpen=false;dockDismiss=false;dockMode="turn";dialDrag=null;index=i;shapes=[];history=[];future=[];drag=null;preview=null;demostep=-1;tool="select";comp={c:P(390,310),r:140,a:0,locked:false};ruler={a:P(300,350),b:P(700,350)};rulerPenT=0;showAux=true;lineInfinite=false;let l=L[i];reflection=!!l.reflection;reflectShown=false;$("lesson").value=i;setConstructMathText("title",tr(l.title));$("chapter").textContent=tr(l.group);setConstructMathText("prompt",tr(l.prompt));$("extra").hidden=!l.extra||!!l.targets.length;setConstructMathText("extra",tr(l.extra||""));$("demo").hidden=true;$("result").textContent="";$("check").disabled=false;$("check").hidden=!l.targets.length;$("hint").hidden=!l.demoPlan.length;$("nextLesson").disabled=lessonOrder.indexOf(i)===lessonOrder.length-1;$("reflectionControls").hidden=!reflection;$("qLabel").hidden=l.reflection!==2;$("pSlide").value=500;$("qSlide").value=650;$("toolHelp").hidden=reflection;for(const id of ["select","point","ruler","compass","style","fill","erase","lock","circleNow","lineKind","rulerDraw","undo","redo","aux","reset"])$(id).hidden=reflection;studyRefresh();whyRefresh();render();if(deskReady)showPane(i || pinned ? "problem" : null)}
 function buildLessons(){const sel=$("lesson");sel.replaceChildren();let group,last;lessonOrder.forEach((i,displayIndex)=>{const l=L[i];if(last!==l.group){group=document.createElement("optgroup");group.label=tr(l.group);last=l.group;sel.append(group)}let o=document.createElement("option");o.value=i;o.textContent=(i?String(displayIndex).padStart(2,"0")+"　":"")+tr(l.title);group.append(o)});sel.value=index}buildLessons();$("lesson").onchange=e=>switchTo(Number(e.target.value));$("nextLesson").onclick=()=>switchTo(lessonOrder[Math.min(lessonOrder.length-1,lessonOrder.indexOf(index)+1)]);
 function updateDemo(){const plan=activePlan(),s=plan[demostep];setConstructMathText("demoText",actionText(s));$("demoCount").textContent=demostep===0?tr("最初の図")+" · 0 / "+(plan.length-1):demostep+" / "+(plan.length-1)+(demostep===plan.length-1?" · "+tr("完成！"):"");$("demoProgress").style.width=(100*demostep/Math.max(1,plan.length-1))+"%";$("prevStep").disabled=demostep===0;$("nextStep").disabled=demostep===plan.length-1;$("extra").hidden=true;$("reflectionControls").hidden=true;$("toolHelp").hidden=true;render()}
 $("hint").onclick=()=>{if(!activePlan().length||drag||dialDrag)return;if(whyLevel>=0)closeWhy();markHelp();$("hintPanel").hidden=true;demostep=0;$("demo").hidden=false;$("check").disabled=true;document.body.classList.add("demo-active");updateDemo()};$("prevStep").onclick=()=>{if(demostep>0){demostep--;updateDemo()}};$("nextStep").onclick=()=>{if(demostep>=0&&demostep<activePlan().length-1){demostep++;updateDemo()}};$("restartDemo").onclick=()=>{if(demostep>=0){demostep=0;updateDemo()}};function endDemo(){demostep=-1;document.body.classList.remove("demo-active");$("demo").hidden=true;$("check").disabled=false;$("extra").hidden=!L[index].extra||!!L[index].targets.length;$("reflectionControls").hidden=!reflection;render()}$("exitDemo").onclick=endDemo;
@@ -1092,82 +1148,213 @@ function initStyle(){$("solidLine").onclick=()=>{if(!drag&&!dialDrag){inkDash=fa
 $("customColor").oninput=e=>{if(!drag&&!dialDrag){inkColor=e.target.value;render()}};$("lineWeight").onchange=e=>{inkWidth=Number(e.target.value);render()};$("fillOpacity").onchange=e=>{fillAlpha=Number(e.target.value);render()}}
 function translateStyle(){$("pointLabelText").textContent=tr("点の名前");$("pointLabel").options[0].textContent=tr("自動");$("dashWrap").setAttribute("aria-label",tr("線種"));$("solidLine").textContent=tr("実線");$("dashedLine").textContent=tr("破線");for(const b of $("palette").children){const label=tr(b.getAttribute("data-label"));b.title=label;b.setAttribute("aria-label",label)}$("palette").setAttribute("aria-label",tr("色"));$("customColor").setAttribute("aria-label",tr("自由色"));$("customLabel").textContent=tr("色");$("weightLabel").textContent=tr("太さ");$("opacityLabel").textContent=tr("透明度");const options=$("lineWeight").options;if(options)for(let i=0;i<3;i++)options[i].textContent=tr(["細","標準","太"][i])}
 function syncStyleBar(){const active=!reflection&&demostep<0&&whyLevel<0&&["point","ruler","compass","style","fill"].includes(tool);$("styleBar").hidden=!active;$("pointLabelWrap").hidden=tool!=="point";$("weightWrap").hidden=tool==="fill"||tool==="point";$("dashWrap").hidden=!["ruler","compass","style"].includes(tool);for(const [id,on] of [["solidLine",!inkDash],["dashedLine",inkDash]]){$(id).classList.toggle("on",on);$(id).setAttribute("aria-pressed",String(on));}$("opacityWrap").hidden=tool!=="fill";for(const b of $("palette").children){const selected=b.getAttribute("data-color")===inkColor;b.classList.toggle("on",selected);b.setAttribute("aria-pressed",String(selected))}$("customColor").value=inkColor;$("lineWeight").value=inkWidth;$("fillOpacity").value=fillAlpha}
-function notifyStyle(msg){lastResult={style:msg};$("result").className="";$("result").textContent=tr(msg)}
+function notifyStyle(msg){notify(tr(msg));lastResult={style:msg};$("result").className="";$("result").textContent=tr(msg)}
 function restyleAt(p){let best=null,d=tolerance();L[index].base.forEach((s,i)=>{if(s.k==="l"||s.k==="c"){let z=distanceTo(s,p);if(z<d){d=z;best={baseIndex:i}}}});shapes.forEach((s,i)=>{if((s.k==="l"||s.k==="c")&&(!s.aux||showAux)){let z=distanceTo(s,p);if(z<=d){d=z;best={i}}}});if(!best){notifyStyle("線や円弧を選んでください。");return}push();if(best.i!==undefined)shapes[best.i]={...shapes[best.i],color:inkColor,width:inkWidth,dash:inkDash,aux:roleAux};else{shapes=shapes.filter(s=>!(s.k==="style"&&s.baseIndex===best.baseIndex));shapes.push({k:"style",baseIndex:best.baseIndex,color:inkColor,width:inkWidth,dash:inkDash})}notifyStyle("色を変更しました。");render()}
-function boundaryMask(){const c=document.createElement("canvas");c.width=W;c.height=H;const ctx=c.getContext("2d",{willReadFrequently:true});if(!ctx)return null;ctx.strokeStyle="#000";ctx.lineWidth=2.5;ctx.lineCap="round";ctx.lineJoin="round";for(const s of all()){if(s.k==="p"||(!showAux&&s.aux))continue;ctx.beginPath();if(s.k==="l"){let a=s.a,b=s.b;if(s.inf){const u=unit(sub(b,a));a=add(a,mul(u,-2000));b=add(b,mul(u,2000))}ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else ctx.arc(s.c.x,s.c.y,s.r,s.start,s.start+s.sweep,s.sweep<0);ctx.stroke()}return ctx.getImageData(0,0,W,H).data}
+function boundaryMask(){const c=document.createElement("canvas");c.width=paper.width;c.height=paper.height;const ctx=c.getContext("2d",{willReadFrequently:true});if(!ctx)return null;ctx.translate(-paper.left,-paper.top);ctx.strokeStyle="#000";ctx.lineWidth=2.5;ctx.lineCap="round";ctx.lineJoin="round";for(const s of all()){if(s.k==="p"||(!showAux&&s.aux))continue;ctx.beginPath();if(s.k==="l"){let a=s.a,b=s.b;if(s.inf){const u=unit(sub(b,a));const extent=paper.width+paper.height;a=add(a,mul(u,-extent));b=add(b,mul(u,extent))}ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y)}else ctx.arc(s.c.x,s.c.y,s.r,s.start,s.start+s.sweep,s.sweep<0);ctx.stroke()}return ctx.getImageData(0,0,paper.width,paper.height).data}
 function enclosedRuns(mask,x,y,w,h){x=Math.floor(x);y=Math.floor(y);if(x<0||x>=w||y<0||y>=h)return null;const n=w*h,start=y*w+x,blocked=i=>mask[i*4+3]>64;if(blocked(start))return null;const visited=new Uint8Array(n),q=new Int32Array(n);let head=0,tail=1;q[0]=start;visited[start]=1;function addCell(i){if(!visited[i]&&!blocked(i)){visited[i]=1;q[tail++]=i}}while(head<tail){const i=q[head++],xx=i%w,yy=(i/w)|0;if(xx===0||yy===0||xx===w-1||yy===h-1)return null;addCell(i-1);addCell(i+1);addCell(i-w);addCell(i+w)}let runs=[];for(let yy=0;yy<h;yy++){let base=yy*w;for(let xx=0;xx<w;){if(!visited[base+xx]){xx++;continue}let a=xx;while(xx<w&&visited[base+xx])xx++;runs.push([yy,a,xx])}}return runs}
 function insideFill(f,p){const y=Math.floor(p.y),x=Math.floor(p.x);return f.runs.some(r=>r[0]===y&&r[1]<=x&&x<r[2])}
-function fillAt(p){let mask;try{mask=boundaryMask()}catch(_){mask=null}const runs=mask&&enclosedRuns(mask,p.x,p.y,W,H);if(!runs||!runs.length){notifyStyle("閉じた領域を選んでください。線のすき間も確認しましょう。");return}push();shapes=shapes.filter(s=>!(s.k==="f"&&insideFill(s,p)));shapes.push({k:"f",runs,color:inkColor,opacity:fillAlpha});notifyStyle("塗りつぶしました。");render()}
+function fillAt(p){let mask;try{mask=boundaryMask()}catch(_){mask=null}const runs=mask&&enclosedRuns(mask,p.x-paper.left,p.y-paper.top,paper.width,paper.height)?.map(([y,a,b])=>[y+paper.top,a+paper.left,b+paper.left]);if(!runs||!runs.length){notifyStyle("閉じた領域を選んでください。線のすき間も確認しましょう。");return}push();shapes=shapes.filter(s=>!(s.k==="f"&&insideFill(s,p)));shapes.push({k:"f",runs,color:inkColor,opacity:fillAlpha});notifyStyle("塗りつぶしました。");render()}
 function drawFill(f){const d=f.runs.map(([y,a,b])=>"M"+a+" "+y+"H"+b+"v1H"+a+"Z").join("");node($("fills"),"path",{d,fill:f.color,"fill-opacity":f.opacity,stroke:"none","shape-rendering":"crispEdges","pointer-events":"none"})}
 
-function exportSVG(){let clone=svg.cloneNode(true);clone.setAttribute("viewBox",`0 0 ${W} ${H}`);clone.querySelector("#viewWorld").removeAttribute("clip-path");clone.querySelector("#viewClip").remove();clone.querySelector("#instrument").remove();for(const el of clone.querySelectorAll("[data-night-fill],[data-night-stroke]")){for(const key of ["fill","stroke"]){el.removeAttribute("data-night-"+key);el.style.removeProperty("--night-"+key)}if(!el.getAttribute("style"))el.removeAttribute("style")}clone.setAttribute("xmlns",NS);clone.setAttribute("width",W);clone.setAttribute("height",H);let url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:"image/svg+xml"}));let a=document.createElement("a");a.href=url;a.download="construct-lab.svg";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$("focus").onclick=()=>{document.body.classList.toggle("focus");$("focus").textContent=document.body.classList.contains("focus")?tr("説明を表示"):tr("授業画面")};$("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(_){lastResult="fullscreen";$("result").textContent=tr("この環境では全画面表示が使えません。授業画面ボタンをご利用ください。")}};
-document.addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;if(whyLevel>=0&&["ArrowRight","ArrowLeft","Escape"].includes(e.key)){e.preventDefault();if(e.key==="Escape")closeWhy();else if(e.key==="ArrowRight")$("whyNext").onclick();else $("whyPrev").onclick();return}if(demostep>=0&&["ArrowRight","ArrowLeft","Escape"].includes(e.key)){e.preventDefault();if(e.key==="Escape")endDemo();else if(e.key==="ArrowRight")$("nextStep").onclick();else $("prevStep").onclick();return}if(e.key==="Escape")setTool("select");if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo()}});try{const layout=new URLSearchParams(location.search).get("header");if(["a","b","c"].includes(layout))document.body.dataset.header=layout}catch(_){}initStyle();bindStudy();bindWhy();load(0);applyLanguage();if(document.fonts)document.fonts.ready.then(()=>{if(!drag&&!dialDrag)render()});
-// Reuse the existing controls so visibility, language and state stay in sync.
-const compactWorkspace=matchMedia("(max-width: 760px), (orientation: landscape) and (max-height: 540px) and (max-width: 1100px)");
-const workspaceControls=["toolsEdit","toolsView","styleBar","roleWrap"].map(id=>{
- const element=$(id), anchor=document.createComment(id);
- element.before(anchor);
- return {element,anchor,id};
-});
-function syncWorkspace() {
- const show=compactWorkspace.matches&&!document.body.classList.contains("focus");
- const panel=$("workspaceOptions"), body=$("workspaceOptionsBody");
- if(panel.hidden===!show)return;
- panel.hidden=!show;
- $("workspaceOpen").hidden=!show;
- for(const {id,element,anchor} of workspaceControls){
-  if(!show)anchor.after(element);
-  else if(id==="roleWrap")$("toolsContext").after(element);
-  else body.append(element);
- }
-}
-$("workspaceOpen").addEventListener("click",()=>{
- const panel=$("workspaceOptions");
- if(panel.hidden)return;
- panel.open=true;
- const summary=$("workspaceOptionsLabel");
- summary.scrollIntoView({block:"nearest"});
- summary.focus({preventScroll:true});
-});
-syncWorkspace();
-compactWorkspace.addEventListener("change",syncWorkspace);
-new MutationObserver(syncWorkspace).observe(document.body,{attributes:true,attributeFilter:["class"]});
+function exportSVG(){let clone=svg.cloneNode(true);clone.setAttribute("viewBox",[paper.left,paper.top,paper.width,paper.height].join(" "));clone.querySelector("#viewWorld").removeAttribute("clip-path");clone.querySelector("#viewClip").remove();clone.querySelector("#instrument").remove();for(const el of clone.querySelectorAll("[data-night-fill],[data-night-stroke]")){for(const key of ["fill","stroke"]){el.removeAttribute("data-night-"+key);el.style.removeProperty("--night-"+key)}if(!el.getAttribute("style"))el.removeAttribute("style")}clone.setAttribute("xmlns",NS);clone.setAttribute("width",paper.width);clone.setAttribute("height",paper.height);let url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:"image/svg+xml"}));let a=document.createElement("a");a.href=url;a.download="construct-lab.svg";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$("full").onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch(_){setFocus(true);notify(word("fallback"))}};
+document.addEventListener("keydown",e=>{if(["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;if(whyLevel>=0&&["ArrowRight","ArrowLeft","Escape"].includes(e.key)){e.preventDefault();if(e.key==="Escape")showPane(null);else if(e.key==="ArrowRight")$("whyNext").onclick();else $("whyPrev").onclick();return}if(demostep>=0&&["ArrowRight","ArrowLeft","Escape"].includes(e.key)){e.preventDefault();if(e.key==="Escape")showPane(null);else if(e.key==="ArrowRight")$("nextStep").onclick();else $("prevStep").onclick();return}if(e.key==="Escape")setTool("select");if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo()}});try{const layout=new URLSearchParams(location.search).get("header");if(["a","b","c"].includes(layout))document.body.dataset.header=layout}catch(_){}let deskReady=false;initStyle();bindStudy();bindWhy();load(0);applyLanguage();if(document.fonts)document.fonts.ready.then(()=>{if(!drag&&!dialDrag)render()});
 
-</script><script>(() => {
-'use strict';
-const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
-const header=q("header.app-header");
-if(!header)return;
-const words=()=>document.documentElement.lang.startsWith('ja')?['学習メニュー','閉じる','ヘッダーを表示','ヘッダーを隠す','難易度'] : document.documentElement.lang.startsWith('zh')?['学习菜单','关闭','显示标题栏','隐藏标题栏','难度']:['Learning menu','Close','Show header','Hide header','Difficulty'];
-const icon=p=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
-const button=(i)=>{const b=document.createElement('button');b.type='button';b.id=i;return b};
-const bar=document.createElement('div');bar.id='focusBar';header.after(bar);const top=document.createElement('div');top.id='focusTop';header.before(top);top.append(header,bar);
-const toggle=button('focusHeader');header.id=header.id||'focusAppHeader';toggle.setAttribute('aria-controls',header.id);bar.append(toggle);
-const st=document.createElement('style');st.textContent=`
-#focusAppHeader[hidden]{display:none!important}
-#focusBar{display:flex;align-items:center;gap:6px;min-width:0;margin:4px 0 8px}
-#focusBar button,#focusClose,#focusLevel{min-width:44px;min-height:44px;border-radius:9px;box-shadow:none}
-#focusMenu{display:flex;align-items:center;gap:8px;text-align:left;flex:1;min-width:0;padding:6px 10px;font-size:.82rem}
-#focusMenu span{min-width:0;overflow-wrap:anywhere}
-#focusMenu svg,#focusHeader svg,#focusClose svg{flex:none}
-#focusHeader,#focusClose{display:grid;place-items:center;margin-left:auto;padding:8px}
-#focusDrawer{box-sizing:border-box;position:fixed;inset:0 auto 0 0;margin:0;width:min(350px,90vw);max-width:none;height:100dvh;max-height:100dvh;padding:12px;border:0;border-right:1px solid #8093a8;border-radius:0;background:#fbfaf6;color:#182e39;overflow:auto;overscroll-behavior:contain}
-#focusDrawer::backdrop{background:rgba(5,15,27,.55)}
-#focusDrawerHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-html:is([data-tone=dark],[data-appearance=dark],[data-theme=dark],[data-mode=dark]) #focusDrawer,body:is(.dark,[data-theme=dark],[data-tone=dark],[data-appearance=dark]) #focusDrawer{background:#202d3d;color:#eef4fb}
-`+"body[data-header] header.app-header,body.focus header.app-header{grid-template-columns:44px minmax(0,1fr) auto}\nheader.app-header #appSettings{grid-column:3;grid-row:1}\n#focusBar{flex:none;margin:0;padding:4px 8px;flex-wrap:wrap}\n#focusBar .header-actions{display:flex;align-items:center;gap:4px;min-width:0}\n#focusBar .header-actions button{font-size:12px;padding:4px 6px;white-space:nowrap}\n#focusBar #focusMenu{min-width:84px}\n@media(max-width:400px){#focusBar{gap:4px;padding:3px 6px}#focusBar .header-actions{gap:3px}#focusBar #focusMenu{padding:4px 6px}#focusBar .header-actions button{padding:4px}}\n";
-st.textContent+=`\n@media(orientation:landscape) and (max-height:540px) and (max-width:1100px){#focusTop{display:flex;align-items:center;flex:none;min-width:0}#focusTop header.app-header{flex:0 1 44%;min-width:0;grid-template-columns:40px minmax(0,1fr) auto;gap:4px;padding:2px 4px}#focusTop header.app-header .app-title h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#focusTop #focusBar{flex:1;flex-wrap:nowrap;min-width:0;padding:2px 4px;gap:3px}#focusTop #focusBar #focusMenu{min-width:44px;padding:3px 4px}#focusTop #focusBar #focusMenu span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#focusTop #focusBar .header-actions button{padding:3px 4px}#focusTop #teacherLabel:not([hidden]){font-size:10px;max-width:55px;overflow:hidden;text-overflow:ellipsis}}`;document.head.append(st);
-let hidden=false;
-try{if(new URLSearchParams(location.search).get('teacher')!=='1') hidden=localStorage.getItem('ml-focus-header-v1')==='1'}catch{}
-function paintHeader(){header.hidden=hidden;toggle.setAttribute('aria-expanded',String(!hidden));toggle.title=words()[hidden?2:3];toggle.setAttribute('aria-label',toggle.title);toggle.innerHTML=icon(hidden?'M6 9l6 6 6-6':'M6 15l6-6 6 6');if(hidden)header.querySelectorAll('details[open]').forEach(d=>d.open=false)}
-toggle.onclick=()=>{hidden=!hidden;paintHeader();try{if(new URLSearchParams(location.search).get('teacher')!=='1')localStorage.setItem('ml-focus-header-v1',hidden?'1':'0')}catch{}};
-paintHeader();
-new MutationObserver(paintHeader).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-const actions=q('.header-actions'), map=button('focusMenu');bar.prepend(map);bar.insertBefore(actions,toggle);map.setAttribute('aria-haspopup','dialog');
-map.innerHTML=icon('M3 5h18M3 12h18M3 19h18')+'<span></span>';
-map.onclick=()=>id('mapOpen').click();
-const paint=()=>{const label=id('title').textContent.trim()||words()[0];map.querySelector('span').textContent=label;map.setAttribute('aria-label',words()[0]+': '+label)};
-new MutationObserver(paint).observe(id('title'),{childList:true,subtree:true,characterData:true});paint();
-})();</script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="construct-lab"></script>
+</script><script>
+"use strict";
+// One set of native controls. Only their presentation changes between viewports.
+const deskWords={
+ problem:["問題","Task","题目"], focusMenu:["問題選択","Tasks","选题"], hintOpen:["ヒント","Hint","提示"],
+ check:["判定","Check","检查"], hint:["解答","Steps","解答"], whyOpen:["なぜ？","Why?","为什么"],
+ workspaceOpen:["道具設定","Tools","工具设置"], focus:["集中モード","Focus","专注模式"],
+ leave:["集中モードを終了","Exit focus","退出专注模式"], full:["全画面","Full screen","全屏"],
+ normal:["全画面を終了","Exit full screen","退出全屏"], hide:["ヘッダーを隠す","Hide header","隐藏标题栏"],
+ show:["ヘッダーを表示","Show header","显示标题栏"], pin:["固定","Pin","固定"], unpin:["固定を解除","Unpin","取消固定"],
+ dismiss:["閉じる","Close","关闭"], rail:["学習メニュー","Learning menu","学习菜单"],
+ fallback:["全画面に対応していないため、集中モードに切り替えました。","Full screen unavailable. Focus mode is on.","无法全屏，已切换到专注模式。"],
+ edge:["道具を上下に移動","Move toolbar to opposite edge","上下移动工具栏"],
+ details:["解答・作図手順","Construction steps","解答与作图步骤"], settings:["設定","Settings","设置"]
+};
+const word=k=>deskWords[k][["ja","en","zh"].indexOf(language)];
+const glyphs={
+ settings:"M12 2l2 2 3-.4.9 2.9L21 8l-1 4 1 4-3.1 1.5-.9 2.9-3-.4-2 2-2-2-3 .4-.9-2.9L3 16l1-4-1-4 3.1-1.5L7 3.6l3 .4z M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0",
+ problem:"M4 3h13l3 3v15H4z M8 9h8M8 13h8M8 17h5",
+ focusMenu:"M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16M15 5v16",
+ hintOpen:"M9 17c0-4-4-4-4-9a7 7 0 0114 0c0 5-4 5-4 9z M10 21h4",
+ check:"M21 12a9 9 0 11-18 0 9 9 0 0118 0 M8 12l3 3 5-6",
+ hint:"M4 4h16v16H4z M10 8l6 4-6 4z",
+ whyOpen:"M21 12a9 9 0 11-18 0 9 9 0 0118 0 M9 9a3 3 0 115 2l-2 2v1 M12 17v.1",
+ workspaceOpen:"M3 6h5m4 0h9M3 17h10m4 0h4 M12 6a2 2 0 11-4 0 2 2 0 014 0 M17 17a2 2 0 11-4 0 2 2 0 014 0",
+ focus:"M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5 M15 12a3 3 0 11-6 0 3 3 0 016 0",
+ leave:"M4 9h5V4M15 4v5h5M9 20v-5H4M20 15h-5v5",
+ full:"M4 10V4h6M14 20h6v-6M4 14v6h6M14 4h6v6M4 4l6 6M20 20l-6-6",
+ normal:"M10 4v6H4M20 14h-6v6M4 4l6 6M20 20l-6-6",
+ show:"M6 9l6 6 6-6",hide:"M6 15l6-6 6 6",dismiss:"M6 6l12 12M18 6L6 18",
+ pin:"M7 3h10l-2 2v6l4 4H5l4-4V5z M12 15v6",edge:"M8 7l4-4 4 4M12 3v18M8 17l4 4 4-4"
+};
+function decorate(id,key=id,caption=true,label=word(key)){
+ const el=$(id);
+ el.title=label;el.setAttribute("aria-label",label);
+ el.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+glyphs[key]+'"/></svg>';
+ if(caption){const span=document.createElement("span");span.textContent=label;el.append(span)}
+}
+function makeButton(id,parent){
+ const b=document.createElement("button");b.type="button";b.id=id;parent.append(b);return b
+}
+let pane=null,pinned=false,compact=false,focusOn=false,headerOff=false,timer;
+const header=$("focusAppHeader"),panel=$("drawer"),rail=$("rail"),tools=$("tools");
+try{headerOff=constructStorage.getItem("ml-focus-header-v1")==="1"}catch{}
+// Keep the teacher-session indicator visible even with the header folded.
+const teacherHome=document.querySelector(".header-actions");
+const toggle=makeButton("focusHeader",document.querySelector(".header-actions"));
+toggle.setAttribute("aria-controls",header.id);
+const leave=makeButton("leave",tools),edge=makeButton("edge",tools);
+const task=makeButton("taskName",header);
+task.onclick=()=>$("problem").click();
+const toolRow=document.createElement("div");toolRow.id="toolRow";
+tools.after(toolRow);
+toolRow.append($("toolsContext"),$("roleWrap"));
+const rowAnchor=document.createComment("tool row");toolRow.before(rowAnchor);
+const styleTools=document.createElement("div");
+styleTools.className="toolgroup";styleTools.id="styleTools";
+$("workspaceOptionsBody").append(styleTools,$("styleBar"),$("toolsEdit"),$("toolsView"));
+$("toolsMain").append($("erase"),$("undo"));
+$("workspaceOpen").hidden=false;
+// Tapping a selected tool again releases it, including on very narrow screens.
+for(const id of ["point","ruler","compass","erase","style","fill"]){
+ $(id).onclick=()=>setTool(tool===id?"select":id);
+}
+const media=matchMedia("(max-width: 760px), (max-height: 540px)");
+function fitTools(){
+ compact=media.matches;
+ (compact?styleTools:$("toolsMain")).append($("style"),$("fill"));
+ if(!compact)$("toolsMain").insertBefore($("redo"),$("style"));
+ else $("toolsEdit").prepend($("redo"));
+}
+fitTools();media.addEventListener("change",fitTools);
+const actions=["problem","focusMenu","hintOpen","check","hint","whyOpen"];
+for(const id of actions)rail.append($(id));
+$("check").classList.remove("primary");
+$("focusMenu").onclick=()=>$("mapOpen").click();
+const blocks={
+ problem:[$("chapter"),$("title"),$("prompt"),$("pointAnswer"),$("reflectionControls"),$("extra"),document.querySelector(".study-head"),$("lesson"),document.querySelector(".study-options"),$("lessonActions"),$("toolHelp"),$("privacy")],
+ hintOpen:[$("hintPanel")],hint:[$("demo")],whyOpen:[$("whyPanel")],
+ check:[$("result"),$("traceResult"),$("lessonActions")],
+ workspaceOpen:[$("workspaceOptions"),$("toolHelp"),document.querySelector("footer")]
+};
+const sections=[...new Set(Object.values(blocks).flat())];
+const titleFor=k=>k==="hint"?word("details"):k==="workspaceOpen"?$("workspaceOptionsLabel").textContent:word(k);
+function paintPane(){
+ panel.hidden=!pane;
+ panel.dataset.pane=pane||"";
+ for(const key of Object.keys(blocks)){
+  $(key).setAttribute("aria-expanded",String(pane===key));
+  $(key).setAttribute("aria-controls","drawer");
+  $(key).classList.toggle("on",pane===key);
+ }
+ if(!pane)return;
+ $("drawerTitle").textContent=titleFor(pane);
+ $("pin").classList.toggle("on",pinned);$("pin").setAttribute("aria-pressed",String(pinned));
+ decorate("pin","pin",true,word(pinned?"unpin":"pin"));
+}
+// Keep the application’s hidden flags intact, including per-lesson availability.
+function showPane(next){
+ if(pane==="hint"&&next!==pane&&demostep>=0)endDemo();
+ if(pane==="whyOpen"&&next!==pane&&whyLevel>=0)closeWhy();
+ if(pane==="hintOpen"&&next!==pane)$("hintPanel").hidden=true;
+ pane=next;
+ for(const node of sections)node.classList.toggle("outsidePane",!blocks[pane]?.includes(node));
+ if(pane)for(const node of blocks[pane])$("drawerContent").append(node);
+ $("drawerContent").scrollTop=0;
+ paintPane();
+}
+for(const key of Object.keys(blocks)){
+ const el=$(key),activate=el.onclick;
+ el.onclick=()=>{
+  if(cameraBusy())return;
+  if(pane===key){showPane(null);return}
+  showPane(null);
+  if(activate)activate.call(el);
+  showPane(key);
+ };
+}
+$("reflect").onclick=()=>$("hint").click();
+$("dismiss").onclick=()=>{const prev=pane;showPane(null);if(prev)$(prev).focus({preventScroll:true})};
+for(const id of ["hintClose","whyClose","exitDemo"])$(id).onclick=$("dismiss").onclick;
+$("pin").onclick=()=>{pinned=!pinned;paintPane()};
+svg.addEventListener("pointerdown",()=>{
+ if(pane==="check"||(!pinned&&pane&&pane!=="hint"&&pane!=="whyOpen"))showPane(null);
+},true);
+function notify(text){
+ clearTimeout(timer);$("notice").textContent=text;$("notice").hidden=false;
+ timer=setTimeout(()=>$("notice").hidden=true,3000);
+}
+function paintDesk(){
+ const hidden=headerOff||focusOn;
+ header.hidden=hidden;
+ document.body.classList.toggle("folded",headerOff);
+ document.body.classList.toggle("focus",focusOn);
+ if(hidden)$("appSettings").open=false;
+ if(teacherMode){
+  if(hidden)document.body.append($("teacherLabel"));
+  else teacherHome.prepend($("teacherLabel"));
+ }
+
+ if(headerOff)tools.append(toggle);else teacherHome.append(toggle);
+ toggle.hidden=focusOn;toggle.setAttribute("aria-expanded",String(!hidden));
+ leave.hidden=edge.hidden=!focusOn;
+ decorate("focusHeader",hidden?"show":"hide",false);
+ decorate("focus");decorate("leave","leave",false);decorate("edge","edge",false);
+ decorate("full",document.fullscreenElement?"normal":"full");
+ decorate("dismiss","dismiss",false);decorate("workspaceOpen");
+ for(const id of actions)decorate(id);
+ $("focusMenu").title=tr("問題を選ぶ");$("focusMenu").setAttribute("aria-label",tr("問題を選ぶ"));
+ rail.setAttribute("aria-label",word("rail"));
+ task.textContent=$("title").textContent;task.title=task.textContent;
+ decorate("appSettingsLabel","settings");
+ if(language==="en"){
+  $("roleAux").textContent="Guide";
+  $("roleAux").title="Construction line";
+  $("roleFinal").textContent="Final";
+  $("roleFinal").title="Final line";
+  $("dockToggle").textContent="Dial";
+ }else{
+  $("roleAux").removeAttribute("title");$("roleFinal").removeAttribute("title");
+ }
+ paintPane();
+}
+function setFocus(value){
+ if(cameraBusy())return;
+ showPane(null);
+ focusOn=value;tools.classList.remove("atBottom");
+ if(focusOn)$("workspaceOptionsBody").prepend(toolRow);
+ else rowAnchor.after(toolRow);
+ paintDesk();
+ (value?leave:headerOff?toggle:$("focus")).focus({preventScroll:true});
+}
+$("focus").onclick=()=>setFocus(true);
+leave.onclick=()=>setFocus(false);
+edge.onclick=()=>tools.classList.toggle("atBottom");
+toggle.onclick=()=>{
+ headerOff=!headerOff;paintDesk();
+ try{constructStorage.setItem("ml-focus-header-v1",headerOff?"1":"0")}catch{}
+};
+document.addEventListener("keydown",e=>{
+ if(e.key!=="Escape"||document.querySelector("dialog[open]")||$("appSettings").open)return;
+ if(pane||focusOn){
+  e.preventDefault();e.stopImmediatePropagation();
+  if(pane)$("dismiss").click();else leave.click()
+ }
+},true);
+document.addEventListener("fullscreenchange",paintDesk);
+new MutationObserver(paintDesk).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+new MutationObserver(()=>{task.textContent=task.title=$("title").textContent}).observe($("title"),{childList:true,subtree:true,characterData:true});
+let lastSize=[svg.clientWidth,svg.clientHeight].join("/");
+new ResizeObserver(()=>{
+ const size=[svg.clientWidth,svg.clientHeight].join("/");
+ if(size!==lastSize){lastSize=size;resizePaper()}
+}).observe(svg);
+deskReady=true;showPane(null);paintDesk();
+
+</script><script src="../../tools/manaty-engine/lesson-tools-v1.js" data-app="construct-lab"></script>
 </body></html>
