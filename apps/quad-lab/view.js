@@ -1,5 +1,22 @@
 (()=>{
-const copy=new Map(`ホーム|Home|首页
+const copy=new Map(`学習メニュー|Learning menu|学习菜单
+閉じる|Close|关闭
+途中式|Steps|步骤
+解を確認|Check roots|检查解
+積を確認|Check factors|检查因式
+たすき掛けを確認|Check products|检查乘积
+入力した解|Your answer|输入的解
+係数|Coefficients|系数
+根号の中|Radicand|根号内
+解の入力|Enter roots|输入解
+解を選択|Choose roots|选择解
+式を選択|Select an expression|选择算式
+解法を選択|Choose a method|选择解法
+間違いを選択|Find the error|找出错误
+整数の入力|Enter integers|输入整数
+答えの確認|Review|核对答案
+ヒントを表示|Show hint|显示提示
+ホーム|Home|首页
 先生モード|Teaching mode|教师模式
 最初から|Restart|重新开始
 授業を終了|End lesson|结束授课
@@ -17,7 +34,7 @@ const copy=new Map(`ホーム|Home|首页
 スタンダード|Standard|标准
 ハイレベル|Advanced|进阶
 基本形・小さい整数係数。解の公式は小さな根号。|Small integer coefficients and simple radicals.|小整数系数和简单根式。
-根号の簡単化・重解・解なし・分数の係数なども練習。|Simplify radicals and work with repeated roots, no real roots and fractional coefficients.|练习根式化简、重根、无实根和分数系数。
+根号の簡単化・重解・実数解なし・分数の係数なども練習。|Simplify radicals and work with repeated roots, no real roots and fractional coefficients.|练习根式化简、重根、无实根和分数系数。
 係数の範囲を広げ、分数・小数や複数の式変形を含む入試基礎。|Larger coefficients, fractions, decimals and multi-step problems.|更大的系数、分数、小数及多步变形。
 平方根の準備|Simplifying radicals|根式基础
 平方根の利用|Square root method|直接开平方法
@@ -63,7 +80,7 @@ xの係数の半分を使う|Use half the coefficient of x|使用一次项系数
 コンボ|Combo|连击
 最高コンボ|Best combo|最高连击
 ヒント|Hint|提示
-わからない|Show answer|查看答案
+解答を見る|Show answer|查看答案
 答え合わせ|Check|检查答案
 次の問題へ|Next question|下一题
 解き方のヒント|Hints|解题提示
@@ -81,10 +98,10 @@ xの係数の半分を使う|Use half the coefficient of x|使用一次项系数
 条件に合う2つの整数の組は？|Which pair of integers fits?|哪两个整数符合条件？
 次の式を因数分解しなさい。|Factor the expression.|分解因式。
 次の根号を簡単にしなさい。|Simplify the radical.|化简根式。
-次の2次方程式を解きなさい。|Solve the quadratic equation.|解下列一元二次方程。
-解が2つ|Two roots|两个解
-解1つ・±で入力|One entry or ±|单个解或±
-解なし|No real roots|无实根
+次の2次方程式の実数解を求めよう。|Find all real roots.|求下列方程的实数解。
+2枠で入力|Two fields|分两格填
+1枠（±可）|One or ±|一格或±
+実数解なし|No real roots|无实根
 正解！|Correct!|正确！
 もう一度考えよう。|Try again.|再想一想。
 解き方を確認しよう。|Review the solution.|查看解法。
@@ -156,7 +173,7 @@ for(const [ja,pair] of Object.entries({
   "A real square is nonnegative.",
   "实数的平方非负。"
  ],
- "右辺が負なので、解はない。": [
+ "右辺が負なので、実数の解はない。": [
   "The right side is negative, so there is no real solution.",
   "右边为负数，因此无实数解。"
  ],
@@ -384,7 +401,7 @@ for(const [ja,pair] of Object.entries({
   "Which number squares to zero?",
   "哪个数的平方为零？"
  ],
- "2乗は0以上なので解なしと判断できる。": [
+ "2乗は0以上なので実数解なしと判断できる。": [
   "Squares are nonnegative, so there are no real roots.",
   "平方非负，所以无实根。"
  ],
@@ -528,7 +545,7 @@ for(const [ja,pair] of Object.entries({
   "Second constant",
   "第二个常数"
  ],
- "解なしを選択しました。": [
+ "「実数解なし」を選びました。": [
   "No real roots selected.",
   "已选择无实根。"
  ],
@@ -1208,7 +1225,7 @@ for(const [ja,pair] of Object.entries({
   "Tangency gives one repeated root",
   "相切时有一个重根"
  ],
- "交点がなければ解なし": [
+ "交点がなければ実数解なし": [
   "No intersection means no real roots",
   "没有交点时无实根"
  ],
@@ -1484,3 +1501,152 @@ $('theme').addEventListener('click',save);
 paint();
 new MutationObserver(changes=>{for(const change of changes)for(const n of change.addedNodes)walk(n)}).observe(document.body,{childList:true,subtree:true});
 })();
+/* The workspace only presents the existing question, guidance and attempt.
+   No answer is submitted, scored or persisted from these view updates. */
+document.addEventListener('DOMContentLoaded', () => {
+ const game=$('game'), drawer=$('deskDrawer'), side=$('deskSide'), notes=$('deskNotes');
+ const board=game.querySelector('.desk-board'), entry=game.querySelector('.desk-entry');
+ const header=$('focusAppHeader'), focus=$('focusHeader');
+ const text=(node,value)=>{if(node.textContent!==value)node.textContent=value};
+ const tr=(ja,en,zh)=>({ja,en,zh}[$('quadLang').value]||ja);
+ const active=()=>!game.classList.contains('hide');
+ const setMath=(el,tex)=>{
+  if(el.dataset.deskSource===tex)return;
+  el.dataset.deskSource=tex;
+  if(window.MathJax?.typesetClear)MathJax.typesetClear([el]);
+  el.innerHTML=tex;
+  if(tex)typeset();
+ };
+ $('deskMenu').onclick=()=>{
+  $('deskMenu').setAttribute('aria-expanded','true');
+  drawer.showModal();
+ };
+ $('deskClose').onclick=()=>drawer.close();
+ drawer.onclose=()=>$('deskMenu').setAttribute('aria-expanded','false');
+ drawer.onclick=e=>{
+  if(e.target!==drawer)return;
+  const r=drawer.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)drawer.close();
+ };
+ function focusLayout(){
+  const compact=active()&&header.hidden, moveFocus=focus.matches(':focus-visible');
+  if(compact && focus.parentNode!==$('finish').parentNode)$('finish').before(focus);
+  if(!compact && focus.parentNode!==$('focusBar'))$('focusBar').append(focus);
+  if(moveFocus)focus.focus({preventScroll:true});
+  const word=header.hidden?tr('戻す','Restore','还原'):tr('集中','Focus','专注');
+  focus.dataset.caption=word;
+  if(active()){
+   focus.title=header.hidden?tr('集中モードを終了','Exit focus mode','退出专注模式'):tr('集中モード','Focus mode','专注模式');
+   focus.setAttribute('aria-label',focus.title);
+  }
+  if(!active()){
+   focus.title=header.hidden?tr('ヘッダーを表示','Show header','显示标题栏'):tr('ヘッダーを隠す','Hide header','隐藏标题栏');
+   focus.setAttribute('aria-label',focus.title);
+   if(drawer.open)drawer.close();
+  }
+ }
+ new MutationObserver(focusLayout).observe(header,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(focusLayout).observe(game,{attributes:true,attributeFilter:['class']});
+ function disclosure(open){
+  side.hidden=!open;
+  notes.setAttribute('aria-expanded',String(open));
+  text(notes,window.quadText(open?'閉じる':state.hintUsed&&!state.guideAt?'ヒントを表示':'途中式'));
+  if(open)side.scrollTop=0;
+ }
+ notes.onclick=()=>disclosure(side.hidden);
+ $('hint').addEventListener('click',()=>{if(!state.answered){notes.hidden=false;disclosure(true)}});
+ $('moreStep').addEventListener('click',()=>requestAnimationFrame(()=>{side.scrollTop=side.scrollHeight}));
+ $('exampleBtn').addEventListener('click',()=>{side.scrollTop=0});
+ // Mirror the student's actual terms, without simplifying the answer before checking.
+ function typedRoot(e){
+  const frac=e.form.includes('frac'),mix=e.form.startsWith('mix');
+  const radix=mix||e.form.startsWith('rad');
+  const sign=s=>s==='±'?'\\pm ':s;
+  if(e.pending||!(radix?e.r:e.p)||(frac&&!e.d))return '';
+  const n=sign(e.sign)+(mix?e.p+sign(e.op):'')+(radix?e.q+'\\sqrt{'+e.r+'}':e.p);
+  return frac?'\\frac{'+n+'}{'+e.d+'}':n;
+ }
+ function updatePreview(){
+  const preview=$('deskPreview');
+  let tex='';
+  if(!state.answered&&$('answerArea').querySelector('.pad-answer')){
+   const slot=$('answerArea').querySelector('.pad-slot.active');
+   const card=slot?.closest('.pad-expr');
+   if(card&&card.scrollWidth>card.clientWidth)card.scrollLeft=slot.getBoundingClientRect().x-card.getBoundingClientRect().x-card.clientWidth/2+slot.offsetWidth/2;
+   const values=state.pad.slice(0,state.answerMode).map(typedRoot);
+   if(values.some(Boolean))tex='x='+values.map(v=>v||'\\square').join(',\\;');
+  }
+  preview.hidden=!tex;
+  setMath(preview,tex?'<span class="desk-label">入力した解</span>'+T(tex):'');
+ }
+ function updateTrack(key,labels,pos){
+  const track=$('deskTrack');
+  if(track.dataset.route===key)return;
+  track.dataset.route=key;
+  track.replaceChildren(...labels.map((item,i)=>{
+   const el=document.createElement('span');
+   el.textContent=item;
+   if(i<pos)el.className='done';
+   if(i===pos)el.setAttribute('aria-current','step');
+   return el;
+  }));
+ }
+ let previous=null, step=-1;
+ function updateDesk(){
+  if(!active()||!state.Q)return;
+  const Q=state.Q, done=state.answered, guiding=state.guideAt<state.guide.length;
+  const cross=[8,9].includes(Q.stage)&&!state.crossDone;
+  const formula=[5,6].includes(Q.stage)&&state.guide.length>0;
+  const changed=previous!==Q||step!==state.guideAt;
+  previous=Q;step=state.guideAt;
+  const track=done?['答えの確認']:formula?['係数','根号の中','解の入力']:
+    guiding?state.guide.map((_,i)=>'STEP '+(i+1)):
+    [cross||Q.kind==='factor'?'整数の入力':Q.kind==='method'?'解法を選択':Q.kind==='error'?'間違いを選択':
+      isFourChoice()?Q.kind==='radical'?'式を選択':'解を選択':'解の入力'];
+  updateTrack(track.join('/')+step,track,(formula||guiding)&&!done?step:0);
+  const count=$('deskCount'), no=state.index+1;
+  count.textContent=tr('第'+no+'問','Q'+no,'第'+no+'题');
+  if(state.combo){
+   const combo=document.createElement('span');
+   combo.className='desk-combo';
+   combo.textContent=state.combo+tr('コンボ',' combo','连击');
+   count.append(combo);
+  }
+  game.dataset.phase=done?'review':cross?'cross':guiding?'guide':Q.kind;
+  if(!done&&!guiding&&!$('submit').classList.contains('hide')){
+   text($('submit'),window.quadText(cross?'たすき掛けを確認':Q.kind==='factor'?'積を確認':'解を確認'));
+  }
+  notes.hidden=done||!(step||state.hintUsed||state.crossDone);
+  if(done){
+   if(side.parentNode!==entry)entry.querySelector('.actions').before(side);
+   disclosure(true);
+  }else{
+   if(side.parentNode!==board)board.append(side);
+   if(changed)disclosure(false);
+  }
+  // Only carry forward values that have already been chosen correctly.
+  const history=[];
+  if(formula){
+   history.push(Q.steps[1].math);
+   if(step>=1)history.push(Q.steps[0].math);
+   if(step>=2)history.push(Q.steps[2].math);
+  }else if(Q.stage===4&&step)history.push(state.guide[0].correct);
+  else if(Q.stage===7&&step)history.push(Q.steps[0].math);
+  setMath($('deskWork'),history.map(eq=>'<div>'+T(eq)+'</div>').join(''));
+  updatePreview();
+  if(changed||done)window.scrollTo(0,0);
+ }
+ const watch=new MutationObserver(updateDesk);
+ watch.observe($('answerArea'),{childList:true});
+ watch.observe($('combo'),{childList:true});
+ watch.observe($('next'),{attributes:true,attributeFilter:['class']});
+ $('quadLang').addEventListener('change',()=>{focusLayout();updateDesk()});
+ focusLayout();
+ // Use the same stage button and grading path as the home screen.
+ const query=new URLSearchParams(location.search), stage=query.get('stage');
+ if(query.get('mode')==='practice'&&stage)document.querySelector('[data-session="practice"]').click();
+ if(stage){
+  const button=Array.from($('stages').children).find(el=>el.dataset.stage===stage&&!el.classList.contains('hide'));
+  if(button)button.click();
+ }
+});
