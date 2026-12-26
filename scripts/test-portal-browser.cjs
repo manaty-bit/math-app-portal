@@ -1,4 +1,5 @@
 require('./test-sequence-suite.cjs');
+require('../apps/proportion-quest/test-phase7.cjs');
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 (async()=>{
@@ -21,7 +22,10 @@ const {chromium}=require('playwright');
    assert.equal(await page.locator('.brand img').count(),2);
    for(const img of await page.locator('.brand img').all())assert.ok(await img.evaluate(e=>e.complete&&e.naturalWidth>0),'brand asset');
    for(const lang of ['0','1','2']){
+    await page.locator('#prefs').click();
     await page.locator('#lang').selectOption(lang);
+    await page.locator('#appearance').click();
+    await page.locator('#done').click();
     assert.equal(await page.locator('html').getAttribute('lang'),['ja','en','zh-Hans'][Number(lang)]);
     await click('mode:lab');
     await click('lab:sym');await click('sym:y');await fit();
@@ -53,6 +57,7 @@ const {chromium}=require('playwright');
     await page.locator('#level-select').selectOption('1');
     await page.locator('#length-select').selectOption('5');
     await click('start');
+    if(lang==='1')await click('hint');
     for(let i=0;i<5;i++){
      if(await page.locator('#ax').count()){
       const c=page.locator('#quizgraph circle').first();
@@ -72,10 +77,74 @@ const {chromium}=require('playwright');
     }
     assert.ok(await page.locator('.result').isVisible());
     assert.ok(await page.locator('[data-action="print"]').isVisible());
+    await page.locator('#openCert').click();
+    const key='manaty-proportion-v1.certificates.v1';
+    const getRecords=()=>page.evaluate(k=>localStorage.getItem(k),key);
+    const records=await getRecords();
+    const latest=JSON.parse(records)[0];
+    assert.equal(latest.tier,lang==='1'?'SILVER':'GOLD');
+    assert.equal(latest.scores.problems,5);
+    await page.locator('#certName').fill('PQ-TEST-NAME');
+    await page.locator('#certMake').click();
+    await page.locator('#certSave').waitFor();
+    assert.deepEqual(await page.locator('#certImage').evaluate(async img=>{
+      await img.decode();return [img.naturalWidth,img.naturalHeight];
+    }),[2400,1600]);
+    assert.equal(await getRecords(),records);
+    assert.ok(!records.includes('PQ-TEST-NAME'));
+    await page.locator('#certClose').click();
     await click('mode:challenge');
     await page.locator('#stage-select').selectOption('8');
-    await click('start');await fit();
+    await click('start');await fit();await click('exit');
    }
+   await click('mode:lab');
+   await click('lab:i');
+   await page.locator('#labx').evaluate(e=>{e.value=2;e.dispatchEvent(new Event('input'))});
+   await page.locator('[data-factor="2"]').click();
+   assert.equal(await page.locator('#labx').inputValue(),'4');
+   assert.equal(await page.locator('td.current[data-x="4"]').count(),2);
+   assert.equal(await page.locator('td.previous[data-x="2"]').count(),2);
+   assert.equal(await page.locator('#pqTrace path').count(),1);
+   await page.locator('#labx').evaluate(e=>{e.value=-1;e.dispatchEvent(new Event('input'))});
+   assert.equal(await page.locator('#pqTrace').count(),0);
+   await click('lab:p');
+   await page.locator('.controls td[data-x="-2"] button').click();
+   assert.equal(await page.locator('#labx').inputValue(),'-2');
+   assert.equal(await page.locator('.controls td.current').count(),2);
+   assert.equal(await page.locator('#labgraph .data-point').getAttribute('cx'),'132');
+   await page.locator('#coefficient').selectOption('6');
+   assert.ok(await page.locator('#outside').innerText());
+   await click('mode:train');
+   await page.locator('#stage-select').selectOption('7');
+   await page.locator('#length-select').selectOption('5');
+   await click('start');
+   await page.locator('#n').fill('12');
+   await page.locator('#d').fill('0');
+   await click('submit');
+   assert.equal(await page.locator('#notice').getAttribute('data-state'),'bad');
+   await page.locator('#d').fill('17');
+   await click('hint');
+   await page.locator('#prefs').click();
+   await page.locator('#tone').click();
+   await page.locator('#appearance').click();
+   await page.locator('#lang').selectOption('0');
+   await page.locator('#done').click();
+   assert.equal(await page.locator('#n').inputValue(),'12');
+   assert.equal(await page.locator('#d').inputValue(),'17');
+   assert.equal(await page.locator('#notice').getAttribute('data-state'),'hint');
+   assert.ok((await page.locator('.scorebar').innerText()).includes('0/5'));
+   for(let i=0;i<5;i++){
+     await click('reveal');
+     if(i===4){
+       await page.locator('#prefs').click();
+       await page.locator('#lang').selectOption('1');
+       await page.locator('#done').click();
+       assert.equal(await page.locator('.result').count(),0);
+     }
+     await click('next');
+   }
+   assert.equal(await page.locator('[data-action="print"]').count(),0);
+   assert.ok((await page.locator('#practiceSummary').innerText()).includes('Answer time'));
    assert.deepEqual(errors,[]);
    console.log('PROPORTION QUEST PASS',width,'ja/en/zh');
    await page.close();
