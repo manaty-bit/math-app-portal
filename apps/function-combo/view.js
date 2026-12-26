@@ -3,7 +3,8 @@
  const key='manaty-function-combo-view-v1';
  let pref={};
  if(!fcTeaching)try{pref=JSON.parse(localStorage.getItem(key))||{}}catch{}
- const table=new Map(`通常版|Standard|标准练习
+ const table=new Map(`この分野だけ|Only this topic|只选本单元
+通常版|Standard|标准练习
 サクサク版|Quick|快速练习
 三角関数|Trig|三角函数
 指数関数|Exp|指数函数

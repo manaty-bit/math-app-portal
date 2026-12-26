@@ -1,0 +1,319 @@
+/* FUNCTION COMBO • formula, choices and explanation */
+:root {
+  --fc-accent:#116959; --fc-soft:#e2f3eb; --fc-edge:#a4cfc0;
+  --fc-surface:#fff; --fc-board:#fbfdfb; --fc-dot:#dce9e1; --fc-dim:#4d656a;
+  --fc-key:#edf3f1; --fc-gold:#ffefbf; --fc-count:#7a5005;
+}
+:root[data-tone=dark] {
+  --fc-accent:#97eed7; --fc-soft:#17463f; --fc-edge:#42766e;
+  --fc-surface:#1e2b39; --fc-board:#192735; --fc-dot:#314450; --fc-dim:#c2d3e3;
+  --fc-key:#324658; --fc-gold:#443922; --fc-count:#ffdf8a;
+}
+body .shell {width:100%;max-width:1440px;margin:0 auto;padding:10px clamp(12px,2vw,34px)}
+body.fc-focus .shell {max-width:1650px;padding-top:7px}
+.shell>header#focusAppHeader {
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;
+  gap:8px;margin:0 0 10px;align-items:center
+}
+#focusAppHeader[hidden],#focusNavigation[hidden],#answers[hidden] {display:none!important}
+#focusAppHeader .brand {display:flex;gap:8px;align-items:center}
+#focusAppHeader .brand h1 {font-size:clamp(18px,2vw,25px);letter-spacing:-.04em;margin:0}
+#focusAppHeader .brand svg {width:53px;height:37px}
+#focusAppHeader #fcSettings {grid-column:4;grid-row:1}
+#focusAppHeader #rules {grid-column:2;grid-row:1}
+#focusAppHeader #focusHeader {grid-column:3;grid-row:1}
+#focusHeader,#focusMenu,#focusClose,#focusAppHeader #rules,#focusAppHeader #fcSettingsLabel {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;min-width:44px;padding:6px 13px;line-height:1.25;
+  font-size:14px;font-weight:700;box-shadow:none;border:1px solid var(--line);
+  background:var(--fc-surface);color:var(--ink);border-radius:11px
+}
+#focusHeader {background:var(--fc-soft);color:var(--fc-accent);border-color:var(--fc-edge)}
+#fcSettingsPanel {max-height:calc(100dvh - 85px);overflow-y:auto}
+#focusBar {display:flex;gap:12px;align-items:center;margin:0 0 8px}
+#focusMenu {gap:10px;justify-content:flex-start;min-width:244px;white-space:nowrap}
+#focusMenu svg,#focusHeader svg {flex:none}
+#focusBar .stats {flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+#focusBar .stat {
+  display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;
+  border-radius:11px;min-height:44px;padding:4px 7px;line-height:1.15;min-width:0;
+  border:1px solid var(--line);background:var(--fc-surface)
+}
+#focusBar .stat:first-child {background:var(--fc-gold);border-color:var(--yellow)}
+#focusBar .stat label {font:700 12px/1.2 system-ui;color:var(--fc-dim);letter-spacing:.02em}
+#focusBar .stat b {font:800 23px/1.1 system-ui;color:var(--ink);font-variant-numeric:tabular-nums}
+#focusBar .stat:first-child :is(b,label) {color:var(--fc-count)}
+#focusBar .stat small {display:none}
+.shell>.track {height:5px;margin:0 0 12px;mask-image:repeating-linear-gradient(to right,#000 0 calc(10% - 3px),transparent calc(10% - 3px) 10%)}
+.shell>.track div {background:var(--fc-accent)}
+.shell .layout {display:grid;grid-template-columns:244px minmax(0,1fr);gap:12px;align-items:start}
+.shell .layout.focus-nav-closed {grid-template-columns:minmax(0,1fr)}
+#focusNavigation,.shell .layout .main {
+  min-width:0;max-width:100%;width:100%;margin:0;padding:14px;border-radius:18px;
+  background:var(--fc-surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 3px 8px #172c3605
+}
+#focusNavigation {height:auto;max-height:none;position:static;align-self:start}
+#focusNavigation #stageTitle {display:block;margin:0 0 10px;font-size:12px;color:var(--fc-dim)}
+#focusNavigation .stages {display:grid;grid-template-columns:1fr;gap:6px}
+#focusNavigation .stage {display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 9px}
+#focusNavigation .stage .rec {font-size:12px;color:var(--fc-dim)}
+#focusNavigation .mode {display:grid;grid-template-columns:1fr 1.24fr;margin:12px 0 8px;gap:4px}
+#focusNavigation .mode button {min-height:44px;white-space:normal;padding:5px;font-size:13px}
+#focusNavigation #rangeOpen {min-height:44px;line-height:1.4;font-size:13px;white-space:normal}
+#focusNavigation #sideNote {display:block;margin:12px 0 0;white-space:normal;font-size:12px;line-height:1.55;color:var(--fc-dim)}
+#focusDrawer {
+  position:fixed;inset:0 auto 0 0;width:min(400px,94vw);max-width:none;
+  height:100dvh;max-height:100dvh;margin:0;padding:0 16px max(14px,env(safe-area-inset-bottom));
+  border:0;border-radius:0;background:var(--fc-surface);color:var(--ink);overscroll-behavior:contain;overflow:auto
+}
+#focusDrawer::backdrop {background:rgba(6,24,34,.55)}
+body:has(#focusDrawer[open]) {overflow:hidden}
+#focusDrawerHead {display:flex;align-items:center;justify-content:space-between;gap:6px;position:sticky;top:0;background:var(--fc-surface);padding:10px 0;z-index:2}
+#focusDrawerHead strong {font-size:18px}
+#focusDrawer #focusNavigation {display:block;border:0;padding:2px;box-shadow:none}
+#focusDrawer #stageTitle {display:none}
+#focusDrawer #sideNote {font-size:13px}
+#modalBody .subject-block h3 {display:flex;justify-content:space-between;align-items:center;gap:5px}
+#modalBody .fc-only {min-height:44px;padding:6px 12px;font-size:13px;background:var(--fc-soft);color:var(--fc-accent);border:1px solid var(--fc-edge)}
+
+.shell #play {
+  display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);gap:16px;align-items:stretch;
+  --fc-choice-size:clamp(23px,2.2vw,32px);
+  --fc-formula-size:clamp(33px,3.55vw,54px)
+}
+.fc-focus .shell #play {--fc-formula-size:clamp(40px,4.3vw,70px);--fc-choice-size:clamp(24px,2.5vw,36px)}
+.fc-board,.fc-response {min-width:0;display:flex;flex-direction:column;gap:10px}
+#play .fc-board .question {
+  display:flex;flex-direction:column;flex:1;gap:12px;align-items:stretch;justify-content:center;
+  min-width:0;width:100%;height:auto;min-height:clamp(242px,35vh,460px);padding:18px;
+  background:radial-gradient(var(--fc-dot) .8px,transparent 1px) 0 0/16px 16px,var(--fc-board);
+  border-radius:15px;border:1px solid var(--fc-edge);overflow:visible
+}
+#play .tag {display:flex;gap:9px;align-items:center;justify-content:flex-start;margin-bottom:auto;min-width:0;letter-spacing:.01em;font-size:14px;line-height:1.35;color:var(--fc-dim)}
+#play .tag .fc-topic {color:var(--fc-accent);background:var(--fc-soft);padding:4px 9px;border-radius:7px;font-weight:800;flex:none}
+#play .prompt {font-size:clamp(17px,1.44vw,21px);line-height:1.55;min-width:0;text-wrap:pretty}
+#play .method-cue {font-size:.86em;color:var(--fc-accent);font-weight:600;margin-top:5px}
+#play .formula {
+  width:100%;min-width:0;min-height:0;height:auto;display:grid;grid-template-columns:minmax(0,1fr);
+  place-items:center;font-size:var(--fc-formula-size);padding:.3em 0;margin:0 0 auto;line-height:1.5
+}
+#play .formula>.math,#play .answer>.math {font-size:inherit;display:inline-block;max-width:100%;min-width:0;white-space:nowrap;line-height:1.5}
+#play :is(.formula,.answer) .chunk {white-space:nowrap}
+#play :is(.formula,.answer)>.math.wide-math {display:block;white-space:normal;text-align:center;overflow-x:auto;padding-block:.15em}
+#play :is(.formula,.answer)>.math.wide-math .chunk {white-space:normal}
+#play .fc-answer-title {display:flex;justify-content:space-between;align-items:center;gap:6px;line-height:1.3}
+#answerLabel {font-size:15px}
+#choiceToggle {display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;background:transparent;color:var(--fc-accent);font-size:13px;padding:6px 8px;min-height:38px;flex:none}
+#choiceToggle::before {content:'';width:12px;height:12px;background:linear-gradient(currentColor 0 0) 0 0/5px 5px,linear-gradient(currentColor 0 0) 100% 0/5px 5px,linear-gradient(currentColor 0 0) 0 100%/5px 5px,linear-gradient(currentColor 0 0) 100% 100%/5px 5px;background-repeat:no-repeat}
+#choiceToggle:hover {background:var(--fc-soft)}
+#play #answers {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;flex:1;margin:0}
+#play #answers .answer {
+  justify-content:center;align-items:center;min-width:0;position:relative;
+  min-height:clamp(63px,9.4vh,106px);height:auto;padding:6px 36px;
+  font-size:var(--fc-choice-size);border-radius:13px;box-shadow:none
+}
+#play #answers .answer:not(:disabled):hover {background:var(--fc-soft);border-color:var(--fc-accent)}
+#play #answers .key {
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);min-width:22px;height:24px;
+  border-radius:7px;background:var(--fc-key);color:var(--fc-dim);font:700 13px/24px system-ui;text-align:center
+}
+#play #answers .answer.correct .key {background:var(--fc-accent);color:var(--fc-surface)}
+#play .actions {display:flex;align-items:center;gap:6px;margin:0;min-width:0}
+#play .actions .left {display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:6px;flex:1}
+#play .actions button {padding:7px;min-height:46px;font-size:14px;border-radius:11px;line-height:1.3}
+#play .actions #hint {background:var(--fc-soft);color:var(--fc-accent);border-color:var(--fc-edge)}
+#play .actions #next {flex:1;min-width:0;background:#116451;color:white;border-color:#116451;font-size:17px}
+#play .actions #next:disabled,#play.fc-complete .actions .left,#play.fc-ended .fc-response,#play:not(.fc-notice) .feedback {display:none}
+#play.fc-ended,#play.fc-concealed {grid-template-columns:minmax(0,1fr)}
+#play.fc-ended .question {min-height:170px}
+#play.fc-concealed .fc-response {flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#play.fc-concealed .fc-answer-title {flex:1}
+#play.fc-concealed #answerLabel {display:none}
+#play.fc-concealed #choiceToggle {background:var(--fc-accent);color:var(--fc-surface);padding:8px 16px;min-height:46px}
+#play.fc-concealed #choiceToggle::before {display:none}
+#play.fc-concealed .formula {font-size:calc(var(--fc-formula-size)*1.2)}
+#play .feedback {height:auto;min-height:0;max-height:none;overflow:visible;font-size:15px;line-height:1.5;padding:12px 14px;margin:0}
+#play .feedback :is(h3,p) {margin:2px 0}
+#play .feedback .solution-more {min-height:44px;margin-top:8px}
+#play .feedback :is(.solution-lines,.solution-compare,.solution-result) {min-width:0;max-width:100%}
+#play .feedback .math {max-width:100%;overflow-x:auto;vertical-align:middle}
+#play.fc-complete .fc-response {position:sticky;top:10px;align-self:start}
+#play.fc-complete .question,#play.fc-notice .question {min-height:180px;flex:auto}
+#play.fc-complete .answer:not(.correct):not(.wrong) {opacity:.68}
+.shell .main .bottom {display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;margin:6px 0 0}
+.shell .main .bottom button {font-size:13px;padding:5px 8px;min-height:40px;color:var(--fc-dim)}
+.shell .main .bottom #finishPractice {color:var(--fc-accent);font-weight:750}
+.shell .main #keyboard {margin-right:auto;color:var(--fc-dim);font-size:12px}
+.shell .main #achievementRules {margin:10px 0 0;font-size:13px}
+#achievementRules summary {cursor:pointer;min-height:38px;padding:8px 12px}
+#achievementRules:not([hidden]) {display:block}
+.shell button:focus-visible {outline:3px solid var(--fc-accent);outline-offset:2px}
+@media(max-width:1099px) {
+  body .shell {padding-inline:12px}
+  #focusMenu {min-width:44px}
+  .shell #play {gap:10px}
+}
+@media(max-width:899px) and (min-height:521px), (max-width:639px) {
+  body .shell {padding:6px 9px}
+  .shell #play,.fc-focus .shell #play {display:flex;flex-direction:column;gap:8px;--fc-formula-size:clamp(28px,7.6vw,42px);--fc-choice-size:clamp(21px,5.35vw,28px)}
+  .fc-focus .shell #play {--fc-formula-size:clamp(33px,9.2vw,52px);--fc-choice-size:clamp(22px,5.7vw,32px)}
+  #play .fc-board,#play .fc-response,#play.fc-complete .fc-response {display:contents}
+  #play .fc-board .question {min-height:clamp(136px,21.4dvh,265px);padding:10px 12px;gap:7px}
+  #play .tag {font-size:13px;gap:7px}
+  #play .prompt {font-size:clamp(15px,3.9vw,18px);line-height:1.42}
+  #play .formula {padding:.16em 0}
+  #play .fc-answer-title {order:1}
+  #play #answers {order:2;gap:6px}
+  #play #answers.fc-pairs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #play #answers .answer {min-height:clamp(52px,7.3dvh,80px);padding:5px 14px 5px 30px}
+  #play #answers.fc-pairs .answer {min-height:clamp(67px,10dvh,108px);padding:6px 9px 6px 24px}
+  #play #answers .key {left:5px;min-width:17px;width:17px;height:20px;line-height:20px;font-size:11px}
+  #play .actions {order:3;margin:0}
+  #play .feedback {order:4;font-size:14px;padding:9px 10px}
+  #play .actions button {min-height:44px;font-size:13px}
+  #play.fc-concealed .question {min-height:40dvh}
+  #play.fc-concealed .fc-answer-title {justify-content:center}
+  #play.fc-complete .question {min-height:0}
+  #play.fc-complete .actions {position:sticky;top:3px;z-index:3}
+  .shell .main #keyboard {display:none}
+  .shell .main .bottom {justify-content:space-between;gap:2px}
+  .shell .main .bottom button {font-size:12px;padding-inline:4px}
+}
+@media(max-width:750px) {
+  #focusDrawer {inset:auto 0 0;width:100%;height:auto;max-height:85dvh;border-radius:20px 20px 0 0}
+  #focusBar {gap:6px;margin-bottom:6px}
+  #focusBar .stats {gap:4px}
+  #focusBar .stat {flex-direction:column;gap:1px;padding:4px 1px;flex-wrap:nowrap;min-height:45px;border-radius:9px}
+  #focusBar .stat label {font-size:clamp(9px,2.6vw,12px);letter-spacing:0;line-height:1.15;text-align:center}
+  #focusBar .stat b {font-size:18px}
+  #focusAppHeader .brand svg {width:34px;height:25px}
+  #focusAppHeader .brand h1 {font-size:clamp(13px,3.5vw,18px)}
+  #focusAppHeader .brand {gap:4px}
+  .shell>header#focusAppHeader {gap:4px;margin-bottom:6px}
+  #focusHeader,#focusMenu,#focusAppHeader #rules,#focusAppHeader #fcSettingsLabel {padding:5px;gap:2px;font-size:12px;line-height:1.2}
+  #focusAppHeader #rules {max-width:25vw;white-space:normal;text-wrap:balance}
+  #focusHeader span,#focusMenu span {display:none}
+  .shell>.track {height:4px;margin-bottom:7px}
+  .shell .layout .main {padding:8px;border-radius:15px}
+  #play .fc-answer-title {min-height:34px;padding-inline:3px}
+  #play #answerLabel {font-size:13px}
+  #play #choiceToggle {font-size:12px;min-height:36px;padding:4px 6px}
+  #play .fc-board .question {padding:10px}
+  #play .tag .fc-topic {padding:3px 6px}
+  #play .fc-board .method-cue {margin-top:3px}
+  .shell .main #achievementRules {margin-top:7px}
+}
+@media(max-width:750px) and (max-height:740px) {
+  .shell #play {gap:5px}
+  #play .fc-board .question {min-height:118px;gap:4px;padding:7px}
+  #play #answers .answer {min-height:46px;padding-block:3px}
+  #play #answers.fc-pairs .answer {min-height:65px;padding-block:4px}
+}
+@media(min-width:640px) and (max-height:520px) {
+  body .shell {padding:4px 8px}
+  #focusBar {gap:5px;margin-bottom:3px}
+  .shell>header#focusAppHeader {margin-bottom:3px}
+  #focusAppHeader .brand h1 {font-size:17px}
+  #focusMenu {min-width:44px;padding:5px}
+  #focusMenu span {display:none}
+  #focusBar .stat {padding:3px 4px;gap:4px}
+  #focusBar .stat b {font-size:17px}
+  #focusBar .stat label {font-size:11px}
+  .shell>.track {height:3px;margin-bottom:4px}
+  .shell .layout .main {padding:7px}
+  .shell #play,.fc-focus .shell #play {--fc-choice-size:20px;--fc-formula-size:30px;gap:8px}
+  #play .fc-board .question {min-height:0;padding:9px}
+  #play #answers {gap:4px}
+  #play #answers .answer {min-height:44px;padding:3px 22px 3px 32px}
+  #play .actions button {padding:3px;min-height:42px;font-size:13px}
+  #play .fc-response {gap:4px}
+  #play #answerLabel,#play #choiceToggle {font-size:12px}
+  #play #choiceToggle {min-height:32px;padding:3px}
+}
+#play #choiceToggle[hidden] {display:none}
+#focusMenu,#focusHeader,#focusClose {cursor:pointer}
+@media(max-width:750px),(max-height:520px) {
+  #play .tag:not(:empty)::after {content:attr(data-mode);font:650 11px/1.25 system-ui;color:var(--fc-dim);margin-left:auto;white-space:nowrap}
+  #focusAppHeader #fcSettingsLabel {white-space:normal;max-width:90px;text-align:center}
+  #play .fc-answer-title {min-height:0}
+}
+@media(max-width:399px) {
+  #focusAppHeader .brand h1 {max-width:100%}
+  #focusAppHeader #rules {font-size:11px;max-width:24vw}
+  #focusAppHeader #fcSettingsLabel {max-width:68px}
+  html:not(:lang(ja)) #focusAppHeader .brand h1 {font-size:12px}
+  #play .tag {font-size:12px}
+}
+@media(max-width:639px) and (max-height:740px) {
+  #play #answers:not(.fc-pairs) .answer {font-size:19px;padding:3px 6px 3px 25px}
+  #play #answers:not(.fc-pairs) .answer .math {line-height:1.3}
+  #play #answers {gap:4px}
+  #play .tag {font-size:12px}
+  #play .fc-board .question {padding:6px 8px}
+}
+@media(max-width:360px) and (max-height:610px) {
+  #play #answers:not(.fc-pairs) .answer {font-size:17px;padding-block:2px}
+  #play #answers.fc-pairs .answer {min-height:53px;font-size:19px}
+  #play .fc-board .question {min-height:100px}
+  #play #answers .answer>.math.wide-math {padding-block:0}
+  .shell #play {--fc-formula-size:24px}
+}
+@media(min-width:640px) and (max-height:520px) {
+  body .shell {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:4px 7px}
+  .shell>header#focusAppHeader:not([hidden]) {display:contents}
+  #focusAppHeader .brand {grid-column:1;grid-row:1;gap:3px}
+  #focusAppHeader .brand h1 {font-size:14px}
+  #focusAppHeader .brand svg {width:32px}
+  #focusAppHeader #rules {grid-column:3}
+  #focusAppHeader #focusHeader {grid-column:4}
+  #focusAppHeader #fcSettings {grid-column:5}
+  #focusBar {grid-column:2;grid-row:1;margin:0}
+  .fc-focus #focusBar,.shell>.layout,.shell>.track,.shell>#fcLesson {grid-column:1/-1}
+  .shell>.track {margin-bottom:0}
+  #focusBar .stat {flex-direction:column;gap:0;flex-wrap:nowrap;padding:3px}
+  #focusBar .stat label {font-size:10px;letter-spacing:0}
+  #focusBar .stat b {font-size:16px}
+  #focusHeader span {display:none}
+  #focusAppHeader #rules,#focusAppHeader #fcSettingsLabel,#focusHeader {font-size:12px;padding:5px}
+  .shell #play:not(.fc-concealed,.fc-ended,.fc-complete) {
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.14fr);
+    grid-template-rows:auto 1fr auto;gap:5px 10px
+  }
+  #play:not(.fc-concealed,.fc-ended,.fc-complete) .fc-response {display:contents}
+  #play .fc-board {grid-area:1 / 1 / 3 / 2}
+  #play:not(.fc-concealed,.fc-ended,.fc-complete) .fc-answer-title {grid-area:1 / 2 / 2 / 3}
+  #play:not(.fc-concealed,.fc-ended,.fc-complete) #answers {grid-area:2 / 2 / 4 / 3}
+  #play:not(.fc-concealed,.fc-ended,.fc-complete) .actions {grid-area:3 / 1 / 4 / 2}
+  #play #answers .answer {padding:3px 8px 3px 31px;min-height:44px;font-size:19px}
+  #play .prompt {font-size:15px}
+  #play .tag {font-size:12px}
+  #play .actions button {min-height:44px;font-size:12px}
+  #play .fc-board .question {min-height:0;gap:6px}
+  #play .formula {padding:.1em 0}
+  #play #answers .key {left:5px}
+}
+@media(min-width:640px) and (max-width:760px) and (max-height:520px){
+  #focusAppHeader .brand h1 {max-width:81px;font-size:13px}
+  #focusAppHeader #rules {width:63px;font-size:11px}
+  #focusBar .stat label {font-size:9px}
+  #focusBar .stats {gap:3px}
+}
+@media(max-width:639px) and (max-height:740px) {
+  #play #answers .answer>.math.wide-math {padding-block:0}
+  #play .fc-board .formula {padding-block:.08em}
+  #play:has(.answer>.math.wide-math) {gap:3px}
+}
+/* Keep two lines of fractional endpoints readable on small portrait phones. */
+@media(max-width:360px) and (max-height:610px) {
+  #play #answers .wide-math .frac {font-size:.86em;line-height:1;margin-inline:.06em}
+  #play #answers .wide-math .frac>span {padding:.04em .09em}
+  #play:has(.answer>.math.wide-math) .question {gap:3px;padding-block:4px}
+  #play #answers .answer:has(.wide-math) {padding-block:1px}
+  #play:has(.answer>.math.wide-math) #answers {gap:3px}
+}
+#focusBar:has(.range) #focusMenu {min-width:134px}
+#focusBar .range {margin:0;flex:none}
+#focusBar #rangeOpen {
+  min-height:44px;font-size:13px;color:var(--fc-accent);background:var(--fc-soft);
+  border:1px solid var(--fc-edge);border-radius:11px;box-shadow:none
+}
