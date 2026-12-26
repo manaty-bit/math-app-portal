@@ -110,20 +110,20 @@ header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);li
  #quadTop #focusBar{margin:0;padding:0;max-width:100%;min-width:0}
  #quadTop:has(header[hidden]) #focusBar{margin-left:auto}
  #quadTop:has(header[hidden]):has(#lessonBar[hidden]):not(:has(#focusHeader)){display:none}
- body #focusHeader,#quadTop summary,#game #deskMenu,#game #finish,#game #focusLevel{
+ body #focusHeader,#quadTop summary,#game #finish,#game #focusLevel{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);color:var(--ink);background:var(--white);border-radius:11px;min-height:44px;padding:6px 12px;font-size:14px;font-weight:750;white-space:nowrap
  }
  body #focusHeader:after{content:attr(data-caption)}
  body #focusHeader[aria-expanded=false]{background:var(--desk-wash);border-color:var(--desk-accent);color:var(--desk-accent)}
  #quadTop #quadSettingsPanel{max-height:calc(100dvh - 65px);overflow:auto}
  #quadTop #quadSettingsPanel [aria-pressed=true]{background:var(--desk-cta);color:white}
- #game #deskMenu{padding:0;width:44px;flex:none}
+ #game #focusLevel{padding:0;width:44px;flex:none}
  #game #finish{font-size:13px}
- #game #focusLevel{flex:1}
  #game #deskDrawer{position:fixed;box-sizing:border-box;inset:0 auto 0 0;margin:0;width:min(365px,93vw);max-width:none;max-height:100dvh;height:100dvh;color:var(--ink);background:var(--white);border:none;padding:20px;overscroll-behavior:contain;overflow:auto}
  #deskDrawer::backdrop{background:#111d30a3}
  #deskDrawer .desk-head{display:flex;align-items:center;justify-content:space-between;font-size:19px;margin-bottom:14px}
- #deskDrawer #deskClose{min-height:44px}
+ #deskDrawer .desk-difficulty{font-size:14px;color:var(--muted)}
+ #deskDrawer .game-tools:has(#gameLevels.hide){display:none}
  #deskDrawer .game-tools{display:grid;gap:8px;margin:0;grid-template-columns:minmax(0,1fr);width:100%}
  #game #deskDrawer #gameLevels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  #game #deskDrawer #gameLevels button{padding:5px 2px;min-height:44px;font-size:12px}

@@ -1,5 +1,6 @@
 (()=>{
 const copy=new Map(`学習メニュー|Learning menu|学习菜单
+難易度|Difficulty|难度
 閉じる|Close|关闭
 途中式|Steps|步骤
 解を確認|Check roots|检查解
@@ -1517,12 +1518,28 @@ document.addEventListener('DOMContentLoaded', () => {
   el.innerHTML=tex;
   if(tex)typeset();
  };
- $('deskMenu').onclick=()=>{
-  $('deskMenu').setAttribute('aria-expanded','true');
+ // Keep the level control reachable in focus mode and inside the open modal.
+ const levels=$('focusLevel'), icon=levels.querySelector('svg');
+ const path=icon.querySelector('path'), menuPath=path.getAttribute('d');
+ function menuState(open){
+  levels.setAttribute('aria-expanded',String(open));
+  levels.setAttribute('aria-label',window.quadText(open?'閉じる':'学習メニュー'));
+  levels.title=levels.getAttribute('aria-label');
+  path.setAttribute('d',open?'M6 6L18 18M18 6L6 18':menuPath);
+ }
+ levels.onclick=()=>{
+  if(drawer.open){drawer.close();return}
+  drawer.querySelector('.desk-head').append(levels);
+  menuState(true);
   drawer.showModal();
+  levels.focus({preventScroll:true});
  };
- $('deskClose').onclick=()=>drawer.close();
- drawer.onclose=()=>$('deskMenu').setAttribute('aria-expanded','false');
+ drawer.onclose=()=>{
+  game.querySelector('.gamehead').prepend(levels);
+  menuState(false);
+  if(active())levels.focus({preventScroll:true});
+ };
+ menuState(false);
  drawer.onclick=e=>{
   if(e.target!==drawer)return;
   const r=drawer.getBoundingClientRect();
@@ -1640,7 +1657,7 @@ document.addEventListener('DOMContentLoaded', () => {
  watch.observe($('answerArea'),{childList:true});
  watch.observe($('combo'),{childList:true});
  watch.observe($('next'),{attributes:true,attributeFilter:['class']});
- $('quadLang').addEventListener('change',()=>{focusLayout();updateDesk()});
+ $('quadLang').addEventListener('change',()=>{focusLayout();menuState(drawer.open);updateDesk()});
  focusLayout();
  // Use the same stage button and grading path as the home screen.
  const query=new URLSearchParams(location.search), stage=query.get('stage');

@@ -51,10 +51,10 @@ const sizes = [[320,568],[375,667],[390,844],[844,390],[768,1024],[1024,768],[13
    await click('#focusHeader');
    await page.locator('#focusAppHeader').waitFor({state:'hidden'});
    assert.deepEqual(await read(),current);
-   await click('#deskMenu');
    await click('#focusLevel');
    await click('[data-game-l="1"]');
-   await click('#deskClose');
+   await click('#focusLevel');
+   await page.locator('#deskDrawer').waitFor({state:'hidden'});
    assert.deepEqual(await read(),current);
    await click('#focusHeader');
    await click('#deskNotes');
