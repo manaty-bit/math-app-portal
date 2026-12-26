@@ -311,3 +311,9 @@ body:has(#focusDrawer[open]) {overflow:hidden}
   #play #answers .answer:has(.wide-math) {padding-block:1px}
   #play:has(.answer>.math.wide-math) #answers {gap:3px}
 }
+#focusBar:has(.range) #focusMenu {min-width:134px}
+#focusBar .range {margin:0;flex:none}
+#focusBar #rangeOpen {
+  min-height:44px;font-size:13px;color:var(--fc-accent);background:var(--fc-soft);
+  border:1px solid var(--fc-edge);border-radius:11px;box-shadow:none
+}

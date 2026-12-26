@@ -68,6 +68,17 @@ const url=(process.env.QA_PORTAL_ORIGIN||'http://127.0.0.1:8767')+'/apps/functio
     const current=await state();
     for(const id of ['#focusMenu','#focusHeader','#focusHeader','#focusMenu']) await tap(id);
     assert.equal(await state(),current);
+    // Resizing from mobile starts with the desktop panel closed.
+    assert.ok(await page.locator('#focusBar #rangeOpen').isVisible());
+    await tap('#focusMenu');
+    assert.ok(await page.locator('#focusNavigation #rangeOpen').isVisible());
+    await tap('#focusHeader');
+    assert.ok(await page.locator('#focusNavigation').isHidden());
+    await tap('#focusBar #rangeOpen');
+    await tap('#close');
+    await tap('#focusHeader');
+    assert.ok(await page.locator('#focusNavigation #rangeOpen').isVisible());
+    assert.equal(await state(),current);
     // Select a long typeset example for each stage, using real problem and option markup.
     const count=await page.evaluate(()=>{
       const probe=document.createElement('div');

@@ -4,6 +4,9 @@
   const header = document.querySelector('.shell>header');
   const sidebar = document.querySelector('.layout>.side');
   const layout = sidebar.parentElement;
+  const range = $('rangeOpen').parentElement;
+  const rangeSlot = document.createComment('range');
+  range.before(rangeSlot);
   const settings = $('fcSettings');
   const desktop = matchMedia('(min-width:1100px)');
   const wide = matchMedia('(min-width:900px), (min-width:640px) and (max-height:520px)');
@@ -49,7 +52,7 @@
     title.textContent=name;
     $('tag').dataset.mode=modeName;
     close.setAttribute('aria-label',text('閉じる','Close','关闭'));
-    menu.querySelector('span').textContent=summary;
+    menu.querySelector('span').textContent=range.parentNode===bar?modeName:summary;
     menu.setAttribute('aria-expanded',String(open));
     menu.setAttribute('aria-label',name+' / '+summary);
     menu.title=name;
@@ -72,6 +75,9 @@
       if(focus.parentNode!==bar) bar.append(focus);
     } else if(focus.parentNode!==settings.parentNode) settings.before(focus);
     layout.classList.toggle('focus-nav-closed',!desktop.matches||!open);
+    // Keep the active range accessible while the desktop sidebar is folded.
+    if(desktop.matches && !open) menu.after(range);
+    else if(range.parentNode!==sidebar) rangeSlot.after(range);
     if(desktop.matches) {
       if(drawer.open) drawer.close();
       if(sidebar.parentNode!==layout) layout.prepend(sidebar);
