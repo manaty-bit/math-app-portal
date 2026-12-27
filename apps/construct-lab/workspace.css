@@ -271,3 +271,45 @@ body.focus #drawer #toolRow #quickUndo{display:none}
  body.folded #tools #focusHeader{position:absolute;right:3px;top:54px;background:var(--surface);border:1px solid var(--line)}
  body.folded:not(.focus) #boardViewControls{right:52px}
 }
+
+/* Keep the foundation sequence visible directly after Free draw. */
+#mapGroups .master-group{border-block-start:1px solid var(--line)}
+#mapGroups .master-group summary{color:var(--info);overflow-wrap:anywhere}
+#mapGroups .master-group .map-grid{grid-template-columns:1fr;gap:5px}
+.master-group .map-task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;padding:7px 10px;font-size:14px;overflow-wrap:anywhere}
+.master-group .map-task::before{content:attr(data-step);display:grid;place-items:center;border-radius:50%;width:27px;height:27px;background:var(--info-bg);color:var(--info);font-weight:750}
+.master-group .map-task[data-step="1"]{background:var(--info-bg);border-color:var(--info);color:var(--info)}
+.master-group .map-task[data-step="1"]::before{background:var(--info);color:var(--surface)}
+.master-group .map-task span:last-child{font-size:11px}
+#drawer #exploreControls{display:flex;gap:8px}
+#drawer #exploreControls button{min-height:44px;flex:1}
+#drawer #exploreControls #exploreNext{flex:2}
+#drawer #result{margin:0;line-height:1.65}
+@media(max-width:760px) and (orientation:portrait){
+ #drawer #demo .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ #drawer #demo .actions button{min-width:0;line-height:1.2;white-space:normal;min-height:42px}
+}
+#mapDialog #mapClose{flex:none;white-space:nowrap;align-self:start;min-height:44px}
+#mapDialog #mapSearch::placeholder{color:var(--muted);opacity:1}
+#mapDialog .map-filter :is(input,select){min-height:44px}
+body.master-course #board text[data-label-kind="point"]{font-size:var(--master-point-size)}
+body.master-course #drawerTitle{font-size:14px;text-wrap:balance}
+body.master-course #drawer #demoText{line-height:1.45}
+body.master-course #drawer #demo .actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+body.master-course #demo .actions button{padding:5px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+@media(max-width:760px) and (orientation:portrait){
+ body.master-course #frame{inset:158px 0 calc(36dvh + 66px)}
+}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+ body.master-course #frame{right:calc(32vw + 70px)}
+}
+@media(orientation:landscape){
+ body.master-course #frame{right:430px}
+}
+@media(orientation:landscape) and (max-width:1100px){
+ body.master-course #frame{right:calc(clamp(215px,29vw,305px) + 73px)}
+}
+body.master-course #board text[data-label-kind="point"]{font-family:"Times New Roman","Liberation Serif",serif}
+@media(max-height:610px) and (orientation:portrait){
+ body.master-course #board text[data-label-kind="point"]{font-size:clamp(32px,calc(var(--master-point-size)*.87),46px)}
+}
