@@ -6,6 +6,36 @@
     "graded": false
   },
   {
+    "id": 72,
+    "title": "ひし形を描こう",
+    "group": "教科書基礎マスター講座",
+    "graded": false
+  },
+  {
+    "id": 9,
+    "title": "垂直二等分線",
+    "group": "教科書基礎マスター講座",
+    "graded": true
+  },
+  {
+    "id": 10,
+    "title": "角の二等分線",
+    "group": "教科書基礎マスター講座",
+    "graded": true
+  },
+  {
+    "id": 11,
+    "title": "直線上の点を通る垂線",
+    "group": "教科書基礎マスター講座",
+    "graded": true
+  },
+  {
+    "id": 12,
+    "title": "直線外の点を通る垂線",
+    "group": "教科書基礎マスター講座",
+    "graded": true
+  },
+  {
     "id": 1,
     "title": "はじめての線分",
     "group": "01 道具",
@@ -69,30 +99,6 @@
     "id": 41,
     "title": "正方形",
     "group": "02 図形",
-    "graded": true
-  },
-  {
-    "id": 9,
-    "title": "垂直二等分線",
-    "group": "03 基本作図",
-    "graded": true
-  },
-  {
-    "id": 10,
-    "title": "角の二等分線",
-    "group": "03 基本作図",
-    "graded": true
-  },
-  {
-    "id": 11,
-    "title": "直線上の点を通る垂線",
-    "group": "03 基本作図",
-    "graded": true
-  },
-  {
-    "id": 12,
-    "title": "直線外の点を通る垂線",
-    "group": "03 基本作図",
     "graded": true
   },
   {
