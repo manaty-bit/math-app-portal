@@ -36,7 +36,7 @@
   "ja": {
     "bookNav": "著書のご案内",
     "bookKicker": "BOOK NEWS / 著書のご案内",
-    "bookMeta": "鈴木真人 著 · くろしお出版 · 2026年12月25日発売予定",
+    "bookMeta": "鈴木真人 著 · くろしお出版 · 発売中",
     "bookAction": "Amazonで見る ↗",
     "heroTitle": "数学の学びに、<span class=\"highlight\">新しい選択肢を。</span>",
     "catalogTrust": "無料・登録不要・学習データの外部送信を行わない設計",
@@ -47,7 +47,7 @@
   "en": {
     "bookNav": "Books",
     "bookKicker": "BOOK NEWS",
-    "bookMeta": "Masato Suzuki · Kuroshio Publishers · Scheduled for December 25, 2026 · Japanese edition",
+    "bookMeta": "Masato Suzuki · Kuroshio Publishers · Available now · Japanese edition",
     "bookAction": "View on Amazon ↗",
     "heroTitle": "New possibilities for <span class=\"highlight\">learning math.</span>",
     "catalogTrust": "Free · No account · Designed to keep learning data on-device",
@@ -58,7 +58,7 @@
   "zh": {
     "bookNav": "图书介绍",
     "bookKicker": "BOOK NEWS / 图书介绍",
-    "bookMeta": "铃木真人 著 · Kuroshio 出版社 · 预计2026年12月25日发售（日文版）",
+    "bookMeta": "铃木真人 著 · Kuroshio 出版社 · 现已发售（日文版）",
     "bookAction": "在 Amazon 查看 ↗",
     "heroTitle": "为数学学习带来<span class=\"highlight\">更多新选择。</span>",
     "catalogTrust": "免费 · 无需注册 · 学习数据按设计保留在本机",
