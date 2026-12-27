@@ -129,8 +129,8 @@ header.app-header .app-settings-menu .teacher-controls{gap:6px}
 #boardViewControls button:disabled{opacity:.55;cursor:default}
 #board.view-pan{cursor:grab}#board.view-pan:active{cursor:grabbing}
 @media(max-width:360px){#boardViewControls{gap:2px;padding-inline:3px}#boardViewControls button{padding-inline:4px;font-size:12px}}
-</style><link rel="stylesheet" href="./workspace.css?v=20261227-1"></head><body data-header="a"><header class="app-header" id="focusAppHeader"><a class="official-brand" href="../../" aria-label="MANATY LAB"><img class="official-symbol" src="../../assets/brand/v0.9/manaty-symbol.svg" width="960" height="560" alt="" decoding="async"><img class="official-wordmark" src="../../assets/brand/v0.9/manaty-wordmark.svg" width="1156" height="195" alt="MANATY LAB" decoding="async"></a><div class="app-title"><h1>CONSTRUCT LAB</h1><small>Draw. Discover. Prove. <span id="subtitle">｜ 作図の実験室</span></small></div><details id="appSettings"><summary id="appSettingsLabel">設定</summary><div class="app-settings-menu"><div id="appLanguage" class="language" role="group" aria-label="言語"><span class="settings-caption" aria-hidden="true">言語</span><button id="langJa" lang="ja">日本語</button><button id="langEn" lang="en">English</button><button id="langZh" lang="zh-CN">简体中文</button></div><div class="appearance-controls" id="appearanceControls"><div id="themeGroup" role="group" aria-label="外観"><span class="settings-caption" aria-hidden="true">外観</span><button type="button" id="themeLight" aria-pressed="true">LIGHT</button><button type="button" id="themeDark" aria-pressed="false">DARK</button></div><div id="effectsGroup" role="group" aria-label="演出"><span class="settings-caption" aria-hidden="true">演出</span><button type="button" id="effectSimple" aria-pressed="true">SIMPLE</button><button type="button" id="effectFun" aria-pressed="false">FUN</button></div></div><div id="teacherControls" class="teacher-controls"><a id="teacherStart" href="?teacher=1" target="_blank" rel="noopener" hidden>先生モード</a><button id="teacherRestart" type="button" hidden>先生モードを最初から</button><button id="teacherExit" type="button" hidden>先生モードを終了</button></div></div></details><div class="header-actions"><strong id="teacherLabel" class="teacher-indicator" hidden>先生モード</strong><button id="focus">集中モード</button><button id="full">全画面</button></div></header><main>
-<div id="frame" aria-hidden="true"></div>
+</style><link rel="stylesheet" href="./workspace.css?v=20261227-2"></head><body data-header="a"><header class="app-header" id="focusAppHeader"><a class="official-brand" href="../../" aria-label="MANATY LAB"><img class="official-symbol" src="../../assets/brand/v0.9/manaty-symbol.svg" width="960" height="560" alt="" decoding="async"><img class="official-wordmark" src="../../assets/brand/v0.9/manaty-wordmark.svg" width="1156" height="195" alt="MANATY LAB" decoding="async"></a><div class="app-title"><h1>CONSTRUCT LAB</h1><small>Draw. Discover. Prove. <span id="subtitle">｜ 作図の実験室</span></small></div><details id="appSettings"><summary id="appSettingsLabel">設定</summary><div class="app-settings-menu"><div id="appLanguage" class="language" role="group" aria-label="言語"><span class="settings-caption" aria-hidden="true">言語</span><button id="langJa" lang="ja">日本語</button><button id="langEn" lang="en">English</button><button id="langZh" lang="zh-CN">简体中文</button></div><div class="appearance-controls" id="appearanceControls"><div id="themeGroup" role="group" aria-label="外観"><span class="settings-caption" aria-hidden="true">外観</span><button type="button" id="themeLight" aria-pressed="true">LIGHT</button><button type="button" id="themeDark" aria-pressed="false">DARK</button></div><div id="effectsGroup" role="group" aria-label="演出"><span class="settings-caption" aria-hidden="true">演出</span><button type="button" id="effectSimple" aria-pressed="true">SIMPLE</button><button type="button" id="effectFun" aria-pressed="false">FUN</button></div></div><div id="teacherControls" class="teacher-controls"><a id="teacherStart" href="?teacher=1" target="_blank" rel="noopener" hidden>先生モード</a><button id="teacherRestart" type="button" hidden>先生モードを最初から</button><button id="teacherExit" type="button" hidden>先生モードを終了</button></div></div></details><div class="header-actions"><strong id="teacherLabel" class="teacher-indicator" hidden>先生モード</strong><button id="focus">集中モード</button><button id="full">全画面</button></div></header><main>
+<div id="frame" aria-hidden="true"></div><div id="exampleArea" aria-hidden="true"></div>
 <nav id="rail"><button type="button" id="problem"></button><button type="button" id="focusMenu" aria-haspopup="dialog"></button></nav>
 <div id="notice" role="status" hidden></div>
 <div class="toolbar" id="tools"><div class="toolgroup" id="toolsMain"></div><button id="workspaceOpen" type="button" aria-controls="workspaceOptions" hidden>道具設定</button><div class="toolgroup" id="toolsContext"></div><div class="toolgroup" id="toolsEdit"></div><div class="toolgroup" id="toolsView"></div><div id="styleBar" class="stylebar" hidden><div id="roleWrap" class="line-role"><button id="roleAux" type="button">補助線</button><button id="roleFinal" type="button">完成線</button></div><label id="pointLabelWrap" hidden><span id="pointLabelText">点の名前</span><select id="pointLabel"><option value="auto">自動</option><option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option><option value="O">O</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select></label><div id="dashWrap" class="line-role" role="group" aria-label="線種"><button id="solidLine" type="button" class="on" aria-pressed="true">実線</button><button id="dashedLine" type="button" aria-pressed="false">破線</button></div><div class="palette" id="palette" role="group"></div><label id="customWrap" class="customColor"><input id="customColor" type="color" value="#245c90"><span id="customLabel">色</span></label><label id="weightWrap"><span id="weightLabel">太さ</span><select id="lineWeight"><option value="2">細</option><option value="3" selected>標準</option><option value="5">太</option></select></label><label id="opacityWrap" hidden><span id="opacityLabel">透明度</span><select id="fillOpacity"><option value=".18">18%</option><option value=".32" selected>32%</option><option value=".55">55%</option></select></label></div></div><div class="canvas"><div id="boardViewControls" role="group" aria-label="作図面の表示"><button type="button" id="viewOut" aria-label="縮小" title="縮小">−</button><output id="viewPercent" aria-live="polite">100%</output><button type="button" id="viewIn" aria-label="拡大" title="拡大">＋</button><button type="button" id="viewPan" aria-label="表示位置を移動" aria-pressed="false" disabled>移動</button><button type="button" id="viewReset" aria-label="全体表示" disabled>全体</button></div><svg id="board" viewBox="0 0 1000 600" role="img" aria-label="定規とコンパスを操作する作図面"><defs><pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#e7ede4" stroke-width="1"/></pattern><clipPath id="viewClip"><rect id="viewClipRect" width="1000" height="600"/></clipPath></defs><g id="viewWorld" clip-path="url(#viewClip)"><rect id="boardPaper" width="1000" height="600" fill="#fffef9"/><rect id="gridLayer" width="1000" height="600" fill="url(#grid)" opacity=".6"/><g id="fills"></g><g id="drawing"></g><g id="instrument"></g></g></svg><div id="compDock" class="comp-dock" hidden><div class="dock-title"><strong id="dockTitle">コンパス操作</strong><button id="dockClose" aria-label="操作パネルを閉じる">×</button></div><small id="dockNotice"></small><div class="dock-actions"><button id="dockTurn" class="on">向き調整</button><button id="dockDraw">円弧を描く</button></div><svg id="compDial" viewBox="0 0 160 105" aria-label="コンパスの回転ダイヤル"><circle cx="80" cy="52.5" r="39" fill="#eaf2e8" stroke="#9cb8aa" stroke-width="1.5"/><circle cx="80" cy="52.5" r="4" fill="#256cb3"/><g id="dialHand"><line x1="80" y1="52.5" x2="119" y2="52.5" stroke="#176957" stroke-width="3" stroke-linecap="round"/><circle cx="119" cy="52.5" r="8" fill="#176957" stroke="white" stroke-width="2"/></g></svg><label><span id="widthLabel">開き幅</span><input id="dockRadius" type="range" min="8" max="700" step="1" aria-label="コンパスの開き幅"></label><button id="dockRecover">針を動かさず向き復帰</button></div></div><aside class="panel" id="drawer" hidden aria-labelledby="drawerTitle">
@@ -708,6 +708,175 @@ function pointLabelDirections(p,lines,rings){
  const alternatives=[...primary,...primary.flatMap(a=>[a-Math.PI/12,a+Math.PI/12,a-Math.PI/6,a+Math.PI/6]),...Array.from({length:16},(_,i)=>i*TAU/16)];
  return alternatives.filter((a,i)=>alternatives.findIndex(b=>Math.min(mod(a-b),mod(b-a))<1e-4)===i)
 }
+// For narrated examples, solve the label layout once for the entire sequence.
+// Keep the drawing, snap points, viewport, history and grading in lesson coordinates.
+const exampleLayouts=new WeakMap();
+function exampleView(l){
+ const area=$("exampleArea").getBoundingClientRect(),board=svg.getBoundingClientRect(),normal=board.width/frame.w;
+ const key=[area.x-board.x,area.y-board.y,area.width,area.height,normal,frame.dx,frame.dy,language,document.fonts?.status].join("/");
+ const saved=exampleLayouts.get(l);
+ if(saved?.key===key)return saved;
+ const base=l.demoBase||l.base,steps=l.demoPlan.flatMap(s=>s.shapes),objects=[...base,...steps];
+ const points=objects.filter(s=>s.k==="p"),named=points.filter(s=>s.label);
+ const extent=points.map(s=>s.p);
+ for(const s of objects){
+  if(s.k==="l"&&!s.inf)extent.push(s.a,s.b);
+  if(s.k==="c"&&(base.includes(s)||named.length<3||l.targets.some(t=>matches(t,s))))
+   extent.push(P(s.c.x-s.r,s.c.y-s.r),P(s.c.x+s.r,s.c.y+s.r));
+ }
+ if(!extent.length)extent.push(P(0,0),P(W,H));
+ const xs=extent.map(p=>p.x),ys=extent.map(p=>p.y),left=Math.min(...xs),top=Math.min(...ys);
+ const w=Math.max(...xs)-left,h=Math.max(...ys)-top,origin=P(left+w/2,top+h/2);
+ const font=clamp(Math.min(area.width,area.height)*.044,11.5,19);
+ const padding=Math.min(2.35*font,area.height*.18);
+ const scale=Math.max(.08,Math.min((area.width-2*padding)/Math.max(w,1),(area.height-2*padding)/Math.max(h,1),normal*3.4));
+ const zoom=scale/normal,center=P((area.left-board.left+area.width/2)/normal-frame.dx,(area.top-board.top+area.height/2)/normal-frame.dy);
+ const offset=sub(center,mul(origin,zoom));
+ const view={key,scale,origin,area,font,placements:new Map(),objects,points,
+  transform:"translate("+offset.x+" "+offset.y+") scale("+zoom+")"};
+ // Measure glyphs under the final transform, including device font rounding.
+ drawing.setAttribute("transform",view.transform);
+ const probes=named.map(s=>{
+  const e=pointText(drawing,s.p,s.label,{visibility:"hidden"});
+  styleExampleText(e,view);return {s,e};
+ });
+ const measured=probes.map(({s,e})=>{
+  const b=e.getBBox();return {s,width:b.width,height:b.height};
+ });
+ for(const {e} of probes)e.remove();
+ planExampleLabels(view,measured);
+ if(measured.every(b=>b.height&&b.width))exampleLayouts.set(l,view);
+ return view;
+}
+function styleExampleText(e,view){
+ e.style.fontSize=view.font/view.scale+"px";
+ e.style.fontFamily='"Times New Roman","Liberation Serif",serif';
+ e.style.strokeWidth=2.8/view.scale+"px";
+}
+function planExampleLabels(view,labels){
+ const {scale,area,origin,objects,points,placements}=view;
+ const lines=[],rings=[],placed=[],leaders=[];
+ const reach=Math.hypot(area.width,area.height)/scale;
+ for(const s of objects){
+  if(s.k==="c")rings.push(s);
+  if(s.k==="l"){
+   const extend=s.inf?mul(unit(sub(s.b,s.a)),reach+dist(s.a,origin)):P(0,0);
+   lines.push({a:sub(s.a,extend),b:add(s.b,extend)});
+  }
+ }
+ const edgeX=(area.width/2-3)/scale,edgeY=(area.height/2-3)/scale;
+ const disk=2.9/scale,stroke=1.1/scale;
+ for(const {s,width:w,height:h} of labels){
+  const p=s.p;
+  const dirs=pointLabelDirections(p,lines,rings);
+  const u=dirs.concat(Array.from({length:16},(_,i)=>(i+.5)*TAU/16)).map(a=>P(Math.cos(a),Math.sin(a)));
+  const others=points.filter(x=>dist(x.p,p)>.001);
+  const close=others.some(x=>dist(x.p,p)<1.55*h);
+  let best;
+  for(let t=disk+.5*h+Math.min(w,h)/2;t<4*h;t+=h/12){
+   if(best&&t>best.cost)break;
+   for(const [i,v] of u.entries()){
+    const c=add(p,mul(v,t)),box={x:c.x-w/2,y:c.y-h/2,width:w,height:h};
+    if(Math.abs(c.x-origin.x)+w/2>edgeX||Math.abs(c.y-origin.y)+h/2>edgeY)continue;
+    if(labelPointGap(box,p)<disk+.5*h||others.some(q=>labelPointGap(box,q.p)<disk+.3*h))continue;
+    if(placed.some(b=>labelRectGap(box,b)<.3*Math.max(h,b.height)))continue;
+    if(leaders.some(l=>labelSegmentGap(box,l.a,l.b)<.3*h))continue;
+    const margin=Math.min(Infinity,...others.map(q=>dist(q.p,c)-t));
+    const leader=close||t>1.58*h||margin<.26*h;
+    const stop=t-Math.min(w/2/(Math.abs(v.x)||1e-9),h/2/(Math.abs(v.y)||1e-9))-1.6/scale;
+    const a=add(p,mul(v,disk)),b=add(p,mul(v,stop));
+
+    // A label must stay with its point, even if very dense auxiliary curves need a local knockout.
+    let cost=t+(i ? .11*h : 0)+(margin<0 ? 6*h : 0)+Math.max(0,.2*h-margin)*.4+Math.max(0,t-1.7*h)*3;
+    if(best&&cost>=best.cost)continue;
+    const free=.30*h+stroke;
+    const onLine=lines.some(l=>labelSegmentGap(box,l.a,l.b)<free);
+    const crosses=onLine||rings.some(r=>{
+     const dx=Math.abs(r.c.x-c.x)+w/2,dy=Math.abs(r.c.y-c.y)+h/2;
+     return Math.max(labelPointGap(box,r.c)-r.r,r.r-Math.hypot(dx,dy))<free;
+    });
+    if(crosses)cost+=(onLine ? 1.04 : .82)*h;
+    if((leader||crosses)&&(placed.some(r=>labelSegmentGap(r,a,b)<.30*h)||others.some(q=>labelSegmentGap({x:q.p.x,y:q.p.y,width:0,height:0},a,b)<disk)))continue;
+    if(!best||cost<best.cost)best={c,box,t,cost,leader:leader||crosses,crosses,a,b};
+   }
+  }
+  if(!best)continue;
+  placements.set(s.label,best);placed.push(best.box);
+  if(best.leader)leaders.push(best);
+ }
+}
+function paintExample(view){
+ const {scale,placements,points}=view;
+ const nodes=[...drawing.children];
+ const labels=nodes.filter(e=>e.hasAttribute("data-label-kind"));
+ const dots=nodes.filter(e=>e.localName==="circle"&&e.getAttribute("fill")!=="none");
+ for(const e of nodes){
+  if(e.localName==="line"||e.getAttribute("fill")==="none"){
+   const width=+e.getAttribute("stroke-width");
+   e.setAttribute("stroke-width",clamp(width*.55,.92,2.2)/scale);
+  }
+ }
+ const nearest=p=>Math.min(Infinity,...points.map(q=>dist(q.p,p)).filter(d=>d>.001));
+ const step=demostep>=0?activePlan()[demostep]:null;
+ const highlight=step?.kind==="p"&&instrument.querySelector("circle");
+ if(highlight){
+  const gap=nearest(step.shapes[0].p);
+  highlight.setAttribute("r",Math.min(6.2/scale,.49*gap));
+  highlight.setAttribute("stroke-width",Math.min(1.55/scale,.21*gap));
+ }
+ for(const e of labels){
+  const pos=placements.get(e.textContent);
+  if(!pos?.crosses)continue;
+  const box=pos.box,pad=.30*box.height;
+  node(drawing,"rect",{x:box.x-pad,y:box.y-pad,width:box.width+2*pad,height:box.height+2*pad,
+   rx:pad,fill:"#fffef9","pointer-events":"none","data-label-backing":e.textContent});
+ }
+ for(const e of dots){
+  const p=P(+e.getAttribute("cx"),+e.getAttribute("cy"));
+  e.setAttribute("r",Math.min(2.55/scale,nearest(p)*.38));drawing.append(e);
+ }
+ for(const e of labels){
+  const pos=placements.get(e.textContent);styleExampleText(e,view);
+  if(!pos){e.dataset.labelClearance="unresolved";continue}
+  const b=e.getBBox(),{c,t,a,b:end,leader,crosses}=pos;
+  e.setAttribute("x",+e.getAttribute("x")+c.x-b.x-b.width/2);
+  e.setAttribute("y",+e.getAttribute("y")+c.y-b.y-b.height/2);
+  e.dataset.labelDistance=t.toFixed(3);e.dataset.labelClearance=crosses?"backed":"pass";
+  const selected=highlight&&step.name===e.textContent;
+  if(selected){
+   e.setAttribute("fill","#854c13");
+   e.style.setProperty("--night-fill",nightPalette["#b56b25"]);
+  }
+  if(leader){
+   e.dataset.leader="true";
+   line(drawing,a,end,{stroke:selected?"#b56b25":"#607e77","stroke-width":1.1/scale,"data-label-leader":e.textContent,"pointer-events":"none"});
+  }
+  drawing.append(e);
+ }
+}
+let studentView=null;
+function setExampleView(){
+ const l=L[index],showing=demostep>=0||whyLevel>=0;
+ // A zoomed or panned student drawing must not crop the first explanation.
+ if(showing&&!studentView){
+  studentView={...boardView,panMode};
+  resetBoardView();
+ }else if(!showing&&studentView){
+  const {zoom,x,y,panMode:pan}=studentView;
+  studentView=null;
+  setBoardView(zoom,x,y);setPanMode(pan);
+ }
+ if(!showing||l.master){
+  drawing.removeAttribute("transform");instrument.removeAttribute("transform");
+  if(instrument.nextElementSibling===drawing)drawing.after(instrument);
+  return null;
+ }
+ const view=exampleView(l);
+ drawing.setAttribute("transform",view.transform);instrument.setAttribute("transform",view.transform);
+ if(drawing.previousElementSibling!==instrument)drawing.before(instrument);
+ return view;
+}
+
 function layoutPointLabels(){
  const labels=[...drawing.querySelectorAll('text[data-label-kind="point"]')];if(!labels.length)return;
  const number=(e,k)=>Number(e.getAttribute(k)||0),lines=[],rings=[],dots=[],arcs=[],occupied=[],seen=new Set();
@@ -766,7 +935,7 @@ function layoutPointLabels(){
   const placed=best||fallback;
   if(!placed)continue;const {box,center,t}=placed;e.setAttribute("x",center.x-offset.x);e.setAttribute("y",center.y-offset.y);e.setAttribute("data-label-clearance",best?"pass":"unresolved");e.setAttribute("data-label-distance",t.toFixed(3));
   occupied.push(box);
-  if(t>near){const u=unit(sub(center,p)),start=add(p,mul(u,ownRadius+2)),end=sub(center,mul(u,Math.min(w/2/(Math.abs(u.x)||1e-9),h/2/(Math.abs(u.y)||1e-9))+2));const leader=line(drawing,start,end,{stroke:"#71857c","stroke-width":1,"pointer-events":"none","data-label-leader":"true"});drawing.insertBefore(leader,e)}
+  if(t>near||(guided&&t>1.7*h)){e.dataset.leader="true";const u=unit(sub(center,p)),start=add(p,mul(u,ownRadius+2)),end=sub(center,mul(u,Math.min(w/2/(Math.abs(u.x)||1e-9),h/2/(Math.abs(u.y)||1e-9))+2));const leader=line(drawing,start,end,{stroke:"#71857c","stroke-width":1,"pointer-events":"none","data-label-leader":"true"});drawing.insertBefore(leader,e)}
   drawing.append(e)
  }
 }
@@ -998,12 +1167,12 @@ function moveExploration(dir){
 $("explorePrev").onclick=()=>moveExploration(-1);
 $("exploreNext").onclick=()=>moveExploration(1);
 
-function render(){syncToolVisibility();syncStyleBar();roleRefresh();$("fills").replaceChildren();drawing.replaceChildren();instrument.replaceChildren();$("gridLayer").setAttribute("visibility",showGrid?"visible":"hidden");if(reflection&&demostep<0){$("toolHelp").hidden=true;renderReflection();layoutPointLabels();syncDock();return}if(demostep<0&&whyLevel<0)for(const s of shapes)if(s.k==="f")drawFill(s);(reflection&&demostep>=0?L[index].demoBase:L[index].base).forEach((s,i)=>{const st=demostep<0&&whyLevel<0?shapes.find(x=>x.k==="style"&&x.baseIndex===i):null;drawShape(st?{...s,color:st.color,width:st.width,dash:st.dash}:s,"base")});if(whyLevel>=0){whyDiagram()}else if(demostep>=0){const plan=activePlan();for(let i=0;i<=demostep;i++)for(const s of plan[i].shapes){const final=L[index].targets.some(t=>matches(t,s))||s.k==="l"&&L[index].targets.some(t=>t.k==="l"&&dist(t.a,s.a)<.01&&directionOK(sub(s.b,s.a),sub(t.b,t.a)));drawShape(i===demostep?{...s,color:"#b56b25",width:4}:{...s,color:final||s.k==="p"?"#12795e":"#789c8e",width:final?3.5:1.5},"user")}if(L[index].master)markRhombus(L[index].master.vertices,plan[demostep].marks);
+function render(){syncToolVisibility();syncStyleBar();roleRefresh();$("fills").replaceChildren();drawing.replaceChildren();instrument.replaceChildren();const example=setExampleView();$("gridLayer").setAttribute("visibility",showGrid?"visible":"hidden");if(reflection&&demostep<0){$("toolHelp").hidden=true;renderReflection();layoutPointLabels();syncDock();return}if(demostep<0&&whyLevel<0)for(const s of shapes)if(s.k==="f")drawFill(s);(reflection&&demostep>=0?L[index].demoBase:L[index].base).forEach((s,i)=>{const st=demostep<0&&whyLevel<0?shapes.find(x=>x.k==="style"&&x.baseIndex===i):null;drawShape(st?{...s,color:st.color,width:st.width,dash:st.dash}:s,"base")});if(whyLevel>=0){whyDiagram()}else if(demostep>=0){const plan=activePlan();for(let i=0;i<=demostep;i++)for(const s of plan[i].shapes){const final=L[index].targets.some(t=>matches(t,s))||s.k==="l"&&L[index].targets.some(t=>t.k==="l"&&dist(t.a,s.a)<.01&&directionOK(sub(s.b,s.a),sub(t.b,t.a)));drawShape(i===demostep?{...s,color:"#b56b25",width:4}:{...s,color:final||s.k==="p"?"#12795e":"#789c8e",width:final?3.5:1.5},"user")}if(L[index].master)markRhombus(L[index].master.vertices,plan[demostep].marks);
  demoGhost(plan[demostep])}else{for(const s of shapes)drawShape(s);if(preview)drawShape({...preview,color:inkColor,width:inkWidth,dash:inkDash,aux:roleAux},"user");if(tool==="compass")renderCompass();if(tool==="ruler")renderRuler();if(tool==="point"){for(const p of candidates())circle(instrument,p,3.2,{fill:"#9b8050","fill-opacity":.55,"pointer-events":"none"})}}
 if(index===introId&&lastResult==="explore"&&exploration&&demostep<0&&whyLevel<0){
  markRhombus(exploration.vertices,exploration.complete?exploreMarks[explorePhase]:"sides");
 }
-layoutPointLabels();
+if(example)paintExample(example);else layoutPointLabels();
 for(const id of ["select","point","ruler","compass","style","fill","erase"])$(id).classList.toggle("on",tool===id);$("lock").classList.toggle("on",comp.locked);$("circleNow").disabled=tool!=="compass"||demostep>=0||whyLevel>=0;$("lineKind").textContent=lineInfinite?tr("直線（無限）"):tr("線分");$("lineKind").hidden=tool!=="ruler"||demostep>=0||whyLevel>=0;$("rulerDraw").hidden=tool!=="ruler"||demostep>=0||whyLevel>=0;$("rulerDraw").textContent=lineInfinite?tr("両端を通る直線"):tr("両端を結ぶ");$("rulerDraw").disabled=!!drag;$("undo").disabled=!history.length||whyLevel>=0||demostep>=0;$("redo").disabled=!future.length||whyLevel>=0||demostep>=0;$("quickUndo").disabled=$("undo").disabled||!!drag||!!dialDrag;$("aux").classList.toggle("on",!showAux);$("gridToggle").classList.toggle("on",showGrid);$("status").textContent=demostep>=0?tr("実演中"):tool==="compass"?tr("コンパス｜")+(comp.locked?tr("幅固定"):tr("幅調整")):tool==="ruler"?tr("定規｜")+(lineInfinite?tr("直線"):tr("線分")):tool==="style"?tr("線の変更"):tool==="fill"?tr("塗りつぶし"):tr("作図する");syncDock();$("toolHelp").hidden=demostep>=0||whyLevel>=0;$("toolHelp").textContent={select:tr("道具を選択しよう。点や交点は自動で吸着します。"),point:tr("点・交点をタップすると記録できます。"),ruler:tr("青：定規の両端を点に合わせる。緑：鉛筆の後端をドラッグして描く。橙：描かずに鉛筆を移動。定規本体で全体を移動。線分は両端で止まり、「両端を結ぶ」でも描けます。"),compass:tr("青：中心を移動　橙：幅を調整　緑：円弧を描く　紫：幅を変えずに描かずに回す。上のつまみで全体を移動。「幅を固定」で同じ半径を保つ。画面外では補助ダイヤルを使う。"),style:tr("線を選ぶと色・太さが変わります。"),fill:tr("囲まれた領域をタップして塗りつぶします。"),erase:tr("消したい作図線や点をタップ。問題の初期図形は消えません。")}[tool];}
 function setTool(t){if(reflection||drag||dialDrag||touches.size||panDrag)return;if(deskReady && pane && (lastResult==="explore" || !pinned || whyLevel>=0 || demostep>=0))showPane(null);setPanMode(false);if(demostep>=0)endDemo();if(whyLevel>=0)closeWhy();tool=t;preview=null;render()}
 function push(){candidateCache=null;$("traceResult").hidden=true;history.push(shapes.slice());if(history.length>200)history.shift();future=[]}
@@ -1399,7 +1568,7 @@ star(1200,880,19,G)
 })();
 
 $("check").onclick=()=>{if(index===introId){startExploration();return}const l=L[index];if(!l.targets.length)return;const {ok,total,detail}=resultFor(index,shapes),pass=ok===total;lastResult="check";$("result").className=pass?"ok":"warn";$("result").textContent=pass?tr("クリア！ 問題の完成条件を満たしています。"):tr("完成条件 ")+ok+" / "+total+(language==="en"?". ":"。")+detail;showTrace();saveProgress(pass);if(pass){constructionAwards?.expose();try{let done=JSON.parse(constructStorage.getItem("construct-done")||"[]");if(!done.includes(index)){done.push(index);constructStorage.setItem("construct-done",JSON.stringify(done))}}catch(_){}}};
-function load(i,v=null){document.body.classList.toggle("master-course",!!L[i].master);exploration=null;explorePhase=0;$("exploreControls").hidden=true;$("lessonActions").hidden=false;resetPaper();resetBoardView();whyLevel=-1;document.body.classList.remove("why-active");$("whyPanel").hidden=true;$("traceResult").hidden=true;candidateCache=null;if(variantInfo)L[index]=originals[index];variantInfo=v;if(v)L[i]=makeVariation(i,v.serial);hintLevel=0;assisted=false;roleAux=i!==0&&i!==introId;inkDash=false;$("pointLabel").value="auto";$("hintPanel").hidden=true;document.body.classList.remove("demo-active");lastResult=null;dockOpen=false;dockDismiss=false;dockMode="turn";dialDrag=null;index=i;shapes=[];history=[];future=[];drag=null;preview=null;demostep=-1;tool="select";comp={c:P(390,310),r:140,a:0,locked:false};ruler={a:P(300,350),b:P(700,350)};rulerPenT=0;showAux=true;lineInfinite=false;let l=L[i];reflection=!!l.reflection;reflectShown=false;$("lesson").value=i;setConstructMathText("title",tr(l.title));$("chapter").textContent=tr(l.group);setConstructMathText("prompt",tr(l.prompt));$("extra").hidden=!l.extra||!!l.targets.length;setConstructMathText("extra",tr(l.extra||""));$("demo").hidden=true;$("result").textContent="";$("check").disabled=false;$("check").hidden=!l.targets.length&&i!==introId;$("hint").hidden=!l.demoPlan.length;$("nextLesson").disabled=lessonOrder.indexOf(i)===lessonOrder.length-1;$("reflectionControls").hidden=!reflection;$("qLabel").hidden=l.reflection!==2;$("pSlide").value=500;$("qSlide").value=650;$("toolHelp").hidden=reflection;for(const id of ["select","point","ruler","compass","style","fill","erase","lock","circleNow","lineKind","rulerDraw","undo","redo","aux","reset"])$(id).hidden=reflection;studyRefresh();whyRefresh();render();if(deskReady)showPane(i || pinned ? "problem" : null)}
+function load(i,v=null){studentView=null;document.body.classList.toggle("master-course",!!L[i].master);exploration=null;explorePhase=0;$("exploreControls").hidden=true;$("lessonActions").hidden=false;resetPaper();resetBoardView();whyLevel=-1;document.body.classList.remove("why-active");$("whyPanel").hidden=true;$("traceResult").hidden=true;candidateCache=null;if(variantInfo)L[index]=originals[index];variantInfo=v;if(v)L[i]=makeVariation(i,v.serial);hintLevel=0;assisted=false;roleAux=i!==0&&i!==introId;inkDash=false;$("pointLabel").value="auto";$("hintPanel").hidden=true;document.body.classList.remove("demo-active");lastResult=null;dockOpen=false;dockDismiss=false;dockMode="turn";dialDrag=null;index=i;shapes=[];history=[];future=[];drag=null;preview=null;demostep=-1;tool="select";comp={c:P(390,310),r:140,a:0,locked:false};ruler={a:P(300,350),b:P(700,350)};rulerPenT=0;showAux=true;lineInfinite=false;let l=L[i];reflection=!!l.reflection;reflectShown=false;$("lesson").value=i;setConstructMathText("title",tr(l.title));$("chapter").textContent=tr(l.group);setConstructMathText("prompt",tr(l.prompt));$("extra").hidden=!l.extra||!!l.targets.length;setConstructMathText("extra",tr(l.extra||""));$("demo").hidden=true;$("result").textContent="";$("check").disabled=false;$("check").hidden=!l.targets.length&&i!==introId;$("hint").hidden=!l.demoPlan.length;$("nextLesson").disabled=lessonOrder.indexOf(i)===lessonOrder.length-1;$("reflectionControls").hidden=!reflection;$("qLabel").hidden=l.reflection!==2;$("pSlide").value=500;$("qSlide").value=650;$("toolHelp").hidden=reflection;for(const id of ["select","point","ruler","compass","style","fill","erase","lock","circleNow","lineKind","rulerDraw","undo","redo","aux","reset"])$(id).hidden=reflection;studyRefresh();whyRefresh();render();if(deskReady)showPane(i || pinned ? "problem" : null)}
 function buildLessons(){const sel=$("lesson");sel.replaceChildren();let group,last;lessonOrder.forEach((i,displayIndex)=>{const l=L[i];if(last!==l.group){group=document.createElement("optgroup");group.label=tr(l.group);last=l.group;sel.append(group)}let o=document.createElement("option");o.value=i;o.textContent=(i?String(displayIndex).padStart(2,"0")+"　":"")+tr(l.title);group.append(o)});sel.value=index}buildLessons();$("lesson").onchange=e=>switchTo(Number(e.target.value));$("nextLesson").onclick=()=>switchTo(lessonOrder[Math.min(lessonOrder.length-1,lessonOrder.indexOf(index)+1)]);
 function updateDemo(){const plan=activePlan(),s=plan[demostep];setConstructMathText("demoText",actionText(s));$("demoCount").textContent=demostep===0?tr("最初の図")+" · 0 / "+(plan.length-1):demostep+" / "+(plan.length-1)+(demostep===plan.length-1?" · "+tr("完成！"):"");$("demoProgress").style.width=(100*demostep/Math.max(1,plan.length-1))+"%";$("prevStep").disabled=demostep===0;$("nextStep").disabled=demostep===plan.length-1;$("extra").hidden=true;$("reflectionControls").hidden=true;$("toolHelp").hidden=true;render()}
 $("hint").onclick=()=>{if(!activePlan().length||drag||dialDrag)return;if(whyLevel>=0)closeWhy();markHelp();$("hintPanel").hidden=true;demostep=0;$("demo").hidden=false;$("check").disabled=true;document.body.classList.add("demo-active");updateDemo()};$("prevStep").onclick=()=>{if(demostep>0){demostep--;updateDemo()}};$("nextStep").onclick=()=>{if(demostep>=0&&demostep<activePlan().length-1){demostep++;updateDemo()}};$("restartDemo").onclick=()=>{if(demostep>=0){demostep=0;updateDemo()}};function endDemo(){demostep=-1;document.body.classList.remove("demo-active");$("demo").hidden=true;$("check").disabled=false;$("extra").hidden=!L[index].extra||!!L[index].targets.length;$("reflectionControls").hidden=!reflection;render()}$("exitDemo").onclick=endDemo;

@@ -32,7 +32,7 @@ body.focus{--side:0px;--dock:0px}
 body[data-header] main,body[data-header] main .canvas{
  display:block;position:absolute;inset:0;min-height:0;min-width:0;height:100%;padding:0;margin:0;border:0;border-radius:0;
 }
-#frame{position:absolute;inset:100px 66px 60px 0;pointer-events:none;visibility:hidden}
+#frame,#exampleArea{position:absolute;inset:100px 66px 60px 0;pointer-events:none;visibility:hidden}
 #board{position:absolute;inset:0}
 #focusAppHeader{z-index:10}
 body[data-header] #focusAppHeader{
@@ -166,7 +166,7 @@ body.focus #tools #focus{color:var(--info);background:var(--info-bg)}
 }
 @media(max-height:540px) and (orientation:landscape){
  body:not(.focus){--side:56px}
- #frame{inset:100px 56px 14px 56px}
+ #frame,#exampleArea{inset:100px 56px 14px 56px}
  #rail{gap:0;padding:2px 4px;justify-content:safe center}
  #rail button{min-height:44px;flex:1 0 44px;max-height:62px;gap:1px;padding:1px}
  #rail button span{font-size:10px}
@@ -298,18 +298,23 @@ body.master-course #drawer #demoText{line-height:1.45}
 body.master-course #drawer #demo .actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 body.master-course #demo .actions button{padding:5px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 @media(max-width:760px) and (orientation:portrait){
- body.master-course #frame{inset:158px 0 calc(36dvh + 66px)}
+ body.master-course #frame,#exampleArea{inset:158px 0 calc(36dvh + 66px)}
 }
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
- body.master-course #frame{right:calc(32vw + 70px)}
+ body.master-course #frame,#exampleArea{right:calc(32vw + 70px)}
 }
 @media(orientation:landscape){
- body.master-course #frame{right:430px}
+ body.master-course #frame,#exampleArea{right:430px}
 }
 @media(orientation:landscape) and (max-width:1100px){
- body.master-course #frame{right:calc(clamp(215px,29vw,305px) + 73px)}
+ body.master-course #frame,#exampleArea{right:calc(clamp(215px,29vw,305px) + 73px)}
 }
 body.master-course #board text[data-label-kind="point"]{font-family:"Times New Roman","Liberation Serif",serif}
 @media(max-height:610px) and (orientation:portrait){
  body.master-course #board text[data-label-kind="point"]{font-size:clamp(32px,calc(var(--master-point-size)*.87),46px)}
+}
+
+/* Measure the part clear of the open explanation panel without resizing the student's board. */
+@media(min-width:1101px) and (orientation:portrait){
+ #exampleArea{right:430px}
 }
