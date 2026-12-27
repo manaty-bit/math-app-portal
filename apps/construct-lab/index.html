@@ -288,32 +288,57 @@ L.push(diagonalLesson(false));
   s(angleEnd,null,"angle")
  ],[ln(o,x)],[o,p,x,q],[drawDiamond,angleHint,angleStart],[["arms",equalArms],["sides",fourEqual],["angle",angleEnd]]));
 }
-for(const outside of [false,true]){
- const m=P(500,outside?310:300),p=outside?P(500,155):m;
- const half=outside?150:128,a=add(m,P(-half,0)),b=add(m,P(half,0)),r=outside?dist(p,a):224;
- const [q,t]=intersect(circ(a,r),circ(b,r)).sort((x,y)=>x.y-y.y);
- const u=outside?p:q,upper=outside?"P":"Q",lower=outside?"Q":"R";
- const ab=ln(P(180,m.y),P(820,m.y),true),answer=ln(u,t,true);
- const hint=say(outside?"今度は、Pがひし形の頂点になるように描いてみよう！":"Pがひし形の対角線の交点になるように描いてみよう！",
-  outside?"Make P a vertex of a rhombus. Which diagonal will lie on the given line?":"Make P the intersection of the diagonals. Where should the two other points on the line be?",
-  outside?"把 P 作为菱形的一个顶点。哪条对角线在已知直线上？":"把 P 作为两条对角线的交点。直线上的另两点应该在哪里？");
- const start=outside?say("P に針を置いて、直線 ℓ と2か所で交わる円を描こう。","Draw a circle centered at P that meets line ℓ twice.","以 P 为圆心画圆，让它与直线 ℓ 有两个交点。"):say("P に針を置いて円を描こう。直線 ℓ 上に、P から同じ距離の点が二つできるね。","Draw a circle centered at P. It meets line ℓ at two points equally far from P.","以 P 为圆心画圆。在直线 ℓ 上就有两个到 P 距离相等的点。");
- const fact=outside?say("ひし形の対角線 PQ と AB は垂直だね。直線 PQ が P を通る垂線だよ。","Diagonals PQ and AB are perpendicular, so line PQ is the perpendicular through P.","菱形的对角线 PQ 与 AB 垂直，所以直线 PQ 就是过 P 的垂线。"):say("P は線分 AB の真ん中だね。対角線 QR は P を通り、直線 ℓ と垂直に交わるよ。","P is the midpoint of AB. Diagonal QR passes through P at a right angle to ℓ.","P 是 AB 的中点。对角线 QR 经过 P 且与直线 ℓ 垂直。");
- const s=guideStep;
- const steps=[s(start,circ(p,dist(p,a))),
+const start90=say("O に針を置いて、A を通る円を描いてみよう！","Draw a circle centered at O through A.","以 O 为圆心画经过 A 的圆。");
+const extend90=say("OA を O の反対側に延ばして、O が底辺の真ん中になるようにしよう！","Extend OA past O so O is the midpoint of the base.","反向延长 OA，让 O 成为底边的中点！");
+const drawTriangle=say("二等辺三角形を描こう！","Draw an isosceles triangle!","画一个等腰三角形吧！");
+{
+ const p=P(500,300),a=P(372,300),b=P(628,300),r=224;
+ const [q]=intersect(circ(a,r),circ(b,r)).sort((x,y)=>x.y-y.y);
+ const answer=ln(q,p,true),s=guideStep;
+ const midpointHint=say("点Pが底辺の真ん中になるように、二等辺三角形を描いてみよう！","Make P the midpoint of the base of your isosceles triangle.","试着画一个以 P 为底边中点的等腰三角形！");
+ const start=say("P に針を置いて円を描こう。P の両側に、P から同じ距離の点がとれるね。","Draw a circle centered at P to find two points the same distance from P, one on each side.","以 P 为圆心画圆，在 P 两侧各取一个到 P 距离相等的点。");
+ const baseFact=say("PA＝PB だから、P は底辺 AB の真ん中だね。","PA = PB, so P is the midpoint of base AB.","PA＝PB，所以 P 是底边 AB 的中点。");
+ const legs=say("QA＝QB だから、△QAB は二等辺三角形だね。","QA = QB, so triangle QAB is isosceles.","QA＝QB，所以 △QAB 是等腰三角形。");
+ const fact=say("頂点 Q と底辺の中点 P を結ぶと、底辺に垂直になるね。","The line from the apex of an isosceles triangle to the midpoint of its base is perpendicular to the base. QP is the required line.","等腰三角形的顶点与底边中点的连线垂直于底边。直线 QP 就是所求的垂线。");
+ const congruent=say("QP は共通。3組の辺が等しいから、△QAP≡△QBP だね。","QP is shared. All three pairs of sides match, so △QAP ≅ △QBP.","QP 是公共边。三组对应边都相等，所以 △QAP≌△QBP。");
+ const why=say("∠QPA＝∠QPB。合わせて180°だから、どちらも90°だね。","∠QPA = ∠QPB. They add up to 180°, so both are 90°.","∠QPA＝∠QPB。两角之和为 180°，所以各为 90°。");
+ const steps=[
+  s(start,circ(p,dist(p,a))),
   s(say("円と直線 ℓ の左側の交点を A としよう。","Call the left intersection with ℓ point A.","把圆与直线 ℓ 左边的交点记作 A。"),pt(a.x,a.y,"A")),
   s(say("右側の交点を B としよう。","Call the right intersection B.","把右边的交点记作 B。"),pt(b.x,b.y,"B")),
-  s(outside?say("開きはそのまま。A に針を置いて P を通る円を描こう。","Keep the opening and draw a circle centered at A through P.","保持开口不变，以 A 为圆心画经过 P 的圆。"):say("今度は AP より大きく開いて、A を中心に円を描こう。","Open the compass wider than AP. Draw a circle centered at A.","把圆规开口调到大于 AP，以 A 为圆心画圆。"),circ(a,r),"",outside?p:null),
-  s(say("開きを変えずに、B に針を移して円を描こう。","Keep the same opening. Move the needle to B and draw a circle.","保持开口不变，针尖移到 B，画一个圆。"),circ(b,r),"",outside?p:null)];
- if(!outside)steps.push(s(say("A と B を中心に描いた円の上側の交点を Q としよう。","Call the upper intersection of the circles centered at A and B point Q.","把以 A、B 为圆心的两圆上方的交点记作 Q。"),pt(u.x,u.y,upper)));
- steps.push(s(outside?say("A と B を中心に描いた二つの円の、P 以外の交点を Q としよう。","Call the intersection other than P of the circles centered at A and B point Q.","把以 A、B 为圆心的两圆除了 P 以外的交点记作 Q。"):say("下側の交点を R としよう。","Call the lower intersection R.","把下方的交点记作 R。"),pt(t.x,t.y,lower)));
- for(const [v,w,x,y] of [[a,u,"A",upper],[u,b,upper,"B"],[b,t,"B",lower],[t,a,lower,"A"]]){
+  s(baseFact,null,"baseMid"),
+  s(say("AP より大きく開いて、A を中心に円を描こう。","Open the compass wider than AP. Draw a circle centered at A.","把圆规开口调到大于 AP，以 A 为圆心画圆。"),circ(a,r)),
+  s(say("開きを変えずに、B に針を移して円を描こう。","Keep the same opening. Move the needle to B and draw a circle.","保持开口不变，针尖移到 B，画一个圆。"),circ(b,r)),
+  s(say("二つの円の交点を一つ選ぼう。ここでは上の交点を Q とするよ。","Choose one intersection of the two circles. Here we use the upper one and call it Q.","任选两圆的一个交点。这里选上方的交点，记作 Q。"),pt(q.x,q.y,"Q")),
+  s(say("A と Q を結ぼう。","Join A to Q.","连接 A、Q。"),ln(a,q)),
+  s(say("B と Q も結ぼう。","Join B to Q as well.","再连接 B、Q。"),ln(b,q)),
+  s(legs,null,"equalLegs"),
+  s(say("二等辺三角形の頂点 Q と、底辺の真ん中の点 P を通る直線を引いてみて。","Draw the line through apex Q and the midpoint P of the base.","作经过顶点 Q 和底边中点 P 的直线。"),answer,"altitude"),
+  s(fact,null,"altitude")
+ ];
+ L.push(guidedLesson("直線上の点を通る垂線","直線 ℓ 上の点 P を通る垂線を作図しよう。",
+  [ln(P(180,p.y),P(820,p.y),true),pt(p.x,p.y,"P")],steps,[answer],[a,q,b],[drawTriangle,midpointHint,start],
+  [["baseMid",baseFact],["equalLegs",legs],["congruent",congruent],["altitude",why]]));
+}
+{
+ const p=P(500,155),a=P(350,310),b=P(650,310),r=dist(p,a);
+ const q=intersect(circ(a,r),circ(b,r)).find(x=>dist(x,p)>1e-5);
+ const answer=ln(p,q,true),s=guideStep;
+ const hint=say("今度は、Pがひし形の頂点になるように描いてみよう！","Make P a vertex of a rhombus. Which diagonal will lie on the given line?","把 P 作为菱形的一个顶点。哪条对角线在已知直线上？");
+ const start=say("P に針を置いて、直線 ℓ と2か所で交わる円を描こう。","Draw a circle centered at P that meets line ℓ twice.","以 P 为圆心画圆，让它与直线 ℓ 有两个交点。");
+ const fact=say("ひし形の対角線 PQ と AB は垂直だね。直線 PQ が P を通る垂線だよ。","Diagonals PQ and AB are perpendicular, so line PQ is the perpendicular through P.","菱形的对角线 PQ 与 AB 垂直，所以直线 PQ 就是过 P 的垂线。");
+ const steps=[s(start,circ(p,r)),
+  s(say("円と直線 ℓ の左側の交点を A としよう。","Call the left intersection with ℓ point A.","把圆与直线 ℓ 左边的交点记作 A。"),pt(a.x,a.y,"A")),
+  s(say("右側の交点を B としよう。","Call the right intersection B.","把右边的交点记作 B。"),pt(b.x,b.y,"B")),
+  s(say("開きはそのまま。A に針を置いて P を通る円を描こう。","Keep the opening and draw a circle centered at A through P.","保持开口不变，以 A 为圆心画经过 P 的圆。"),circ(a,r),"",p),
+  s(say("開きを変えずに、B に針を移して円を描こう。","Keep the same opening. Move the needle to B and draw a circle.","保持开口不变，针尖移到 B，画一个圆。"),circ(b,r),"",p),
+  s(say("A と B を中心に描いた二つの円の、P 以外の交点を Q としよう。","Call the intersection other than P of the circles centered at A and B point Q.","把以 A、B 为圆心的两圆除了 P 以外的交点记作 Q。"),pt(q.x,q.y,"Q"))];
+ for(const [v,w,x,y] of [[a,p,"A","P"],[p,b,"P","B"],[b,q,"B","Q"],[q,a,"Q","A"]]){
   steps.push(s(say(x+" と "+y+" を結ぼう。","Join "+x+" to "+y+".","连接 "+x+"、"+y+"。"),ln(v,w)));
  }
- steps.push(s(say("4辺の長さが等しいひし形ができたね。","The four equal sides form a rhombus.","四条边相等，菱形画好了。"),null,"sides"),s(outside?say("ひし形の対角線 PQ に沿って、直線を引いてみて。","Draw a line along diagonal PQ of the rhombus.","沿菱形的对角线 PQ 画直线。"):say("ひし形の対角線 QR に沿って、直線を引いてみて。P を通るかな？","Draw the line along diagonal QR. Does it pass through P?","沿菱形的对角线 QR 画直线。它经过 P 吗？"),answer,"cross"),s(fact,null,"cross"));
- L.push(guidedLesson(outside?"直線外の点を通る垂線":"直線上の点を通る垂線",
-  outside?"直線 ℓ 上にない点 P から垂線をひこう。":"直線 ℓ 上の点 P を通る垂線を作図しよう。",
-  [ab,pt(p.x,p.y,"P")],steps,[answer],[a,u,b,t],[drawDiamond,hint,start],
+ steps.push(s(say("4辺の長さが等しいひし形ができたね。","The four equal sides form a rhombus.","四条边相等，菱形画好了。"),null,"sides"),s(say("ひし形の対角線 PQ に沿って、直線を引いてみて。","Draw a line along diagonal PQ of the rhombus.","沿菱形的对角线 PQ 画直线。"),answer,"cross"),s(fact,null,"cross"));
+ L.push(guidedLesson("直線外の点を通る垂線","直線 ℓ 上にない点 P から垂線をひこう。",
+  [ln(P(180,a.y),P(820,a.y),true),pt(p.x,p.y,"P")],steps,[answer],[a,p,b,q],[drawDiamond,hint,start],
   [["pair",say("A と B は、どちらも P から同じ距離にあるね。","A and B are equally far from P.","A、B 两点到 P 的距离相等。")],["sides",fourEqual],["cross",fact]]));
 }
 {const o=P(340,390),a=P(600,390),p=pol(o,200,-Math.PI/3),m=pol(o,200,-Math.PI/6),rr=200,cs=intersect(circ(P(540,390),rr),circ(p,rr)),x=cs.sort((a,b)=>b.x-a.x)[0];L.push(lesson("04 角度","60° を作図","半直線 OA を一方の辺とする60°の角を作図しよう。O を始点とする線分で表す（長さ自由・上下どちら側でも可）。",[pt(o.x,o.y,"O"),pt(a.x,a.y,"A"),ln(o,a)],[step("O を中心に A を通る円。",circ(o,dist(o,a))),step("A を中心に同じ半径の円。",circ(a,dist(o,a))),step("上の交点 C と O を結ぶ。下の交点でもよい。",pt(pol(o,dist(o,a),-Math.PI/3).x,pol(o,dist(o,a),-Math.PI/3).y,"C"),ln(o,pol(o,dist(o,a),-Math.PI/3)))],[ln(o,p)],"正三角形の内角は60°。"))
@@ -334,6 +359,8 @@ L.push({group:"08 作図不可能問題",title:"円積問題",prompt:"円と同�
 const samePoint=(a,b)=>dist(a,b)<1e-5;
 // The points are in perimeter order. Store the construction separately from the answer test.
 function asDiagonal(line,role,...vertices){return {...line,diamond:{role,vertices}}}
+// A perpendicular erected at a known midpoint only needs one apex.
+function altitudeLine(m,a,v,b,inf=true){return {...ln(m,v,inf),triangle:[a,v,b]}}
 function makeBisSteps(a,b,names="PQ",ratio=.64){
  const r=dist(a,b)*ratio,u=circ(a,r),v=circ(b,r),[p,q]=intersect(u,v);
  return [u,v,named(p,names[0]),named(q,names[1]),asDiagonal(ln(p,q,true),"bisect",a,p,b,q)];
@@ -347,11 +374,14 @@ function makePerpSteps(o,a,b){
  const u=unit(sub(b,a)),m=add(a,mul(u,dot(sub(o,a),u))),h=dist(o,m);
  const half=h>.001?120:70,r=Math.hypot(h,half),p=add(m,mul(u,half)),q=add(m,mul(u,-half));
  const sides=h>.001?r:100,c=circ(p,sides),d=circ(q,sides);
- // Off the line, the given point must itself be a vertex of the rhombus.
- const [v,w]=intersect(c,d).sort((x,y)=>dist(x,o)-dist(y,o));
- const start=h>.001?o:v,extension=[p,q].every(x=>on(ln(a,b),x))?[]:[ln(a,b,true)];
- return [...extension,circ(o,r),named(p,"R"),named(q,"S"),c,d,...(h>.001?[]:[named(v,"U")]),named(w,"V"),
-  asDiagonal(ln(start,w,true),"perp",p,start,q,w)];
+ const extension=[p,q].every(x=>on(ln(a,b),x))?[]:[ln(a,b,true)];
+ const first=[...extension,circ(o,r),named(p,"R"),named(q,"S"),c,d];
+ if(h<=.001){
+  const [v]=intersect(c,d).sort((x,y)=>x.y-y.y);
+  return [...first,named(v,"U"),altitudeLine(o,p,v,q)];
+ }
+ const w=intersect(c,d).find(x=>!samePoint(x,o));
+ return [...first,named(w,"V"),asDiagonal(ln(o,w,true),"perp",p,o,q,w)];
 }
 function pointsOf(l){return l.base.filter(s=>s.k==="p").map(s=>s.p)}
 // Expand formerly abbreviated composite solutions into compass-and-straightedge operations.
@@ -374,10 +404,10 @@ function addAngleLesson(deg,reason,tilt){
  if(t===180){if(!extended){steps.push(step("直線を延長する。",ln(o,a,true)));extended=true}p=mark(intersect(ref,ln(o,a,true)).sort((p,q)=>dist(q,a)-dist(p,a))[0]);}
  else if(t===60||t===120){const u=get(t-60);circle(u,r);p=mark(choose(intersect(ref,circ(u,r)),t));steps.push(step("交点を使って角を作図する。",ln(o,p)));}
  else if(t===90){
-  const b=get(180),w=dist(a,b);circle(a,w);circle(b,w);
-  const xs=intersect(circ(a,w),circ(b,w)),x=mark(choose(xs,90)),y=mark(xs.find(z=>!samePoint(z,x)));
-  steps.push(step("",asDiagonal(ln(x,y),"perp",a,x,b,y)));
-  steps.push(step("",ln(o,x)));p=mark(choose(intersect(ref,ln(o,x)),90));
+  const b=get(180),w=1.75*r;circle(a,w);circle(b,w);
+  const x=mark(choose(intersect(circ(a,w),circ(b,w)),90));
+  steps.push(step("",altitudeLine(o,a,x,b,false)));
+  p=mark(choose(intersect(ref,ln(o,x)),90));
  }
  else{const pair={15:[0,30],30:[0,60],45:[0,90],75:[60,90],105:[90,120],135:[90,180],150:[120,180],22.5:[0,45],67.5:[45,90]}[t];if(!pair)throw Error("unsupported angle "+t);const u=get(pair[0]),v=get(pair[1]);
   for(const center of [u,v])if(!steps.some(step=>step.shapes.some(s=>s.k==="c"&&samePoint(s.c,center)&&Math.abs(s.r-r)<1e-5)))circle(center,r);
@@ -401,15 +431,20 @@ function workshop(group,title,prompt,base,build){
  const mark=(p,preferred)=>{if(label(p))return p;if(!p||p.x<5||p.x>995||p.y<5||p.y>595)throw Error(title+": point outside board "+JSON.stringify(p));if(curves.filter(s=>on(s,p)).length<2)throw Error(title+": not intersection");let name=preferred||names[n++];while(known.some(s=>s.label===name))name=names[n++]||"X"+n;const s=pt(p.x,p.y,name);known.push(s);append(s);return p};
  const closest=(s,t,want)=>{let a=intersect(s,t);if(!a.length)throw Error(title+": no intersection");return a.sort((p,q)=>dist(p,want)-dist(q,want))[0]};
  const ix=(s,t,want,name)=>mark(closest(s,t,want),name);
- const bisector=(a,b,role="bisect")=>{
+ const bisector=(a,b)=>{
   const c=circle(a,a,b),d=circle(b,a,b),[p,q]=intersect(c,d).map(x=>mark(x));
-  return append(asDiagonal(ln(p,q,true),role,a,p,b,q));
+  return append(asDiagonal(ln(p,q,true),"bisect",a,p,b,q));
  };
  const middle=(a,b)=>{const s=line(a,b),t=bisector(a,b);return ix(s,t,mid(a,b))};
+ const altitude=(m,a,b)=>{
+  const r=dist(a,m)*1.75,c=append(circ(a,r)),d=append(circ(b,r));
+  const v=mark(intersect(c,d).sort((x,y)=>x.y-y.y)[0]);
+  return append(altitudeLine(m,a,v,b));
+ };
  const perpendicular=(p,a,b)=>{const s=line(a,b,true),u=unit(sub(b,a)),f=add(a,mul(u,dot(sub(p,a),u)));let t;
  // use a known radius with two intersections, preferring compact, visible points
  for(const q of [a,b,...known.map(x=>x.p)]){let r=dist(p,q);if(r<=dist(p,f)+.01)continue;const c=circ(p,r),xs=intersect(s,c);if(xs.length===2&&xs.every(x=>x.x>8&&x.x<992&&x.y>8&&x.y<592)){t=circle(p,p,q);break}}
- if(!t)throw Error(title+": perpendicular radius");const xs=intersect(s,t),q=mark(xs[0]),z=mark(xs[1]);return bisector(q,z,"perp")};
+ if(!t)throw Error(title+": perpendicular radius");const xs=intersect(s,t),q=mark(xs[0]),z=mark(xs[1]);return altitude(p,q,z)};
  const parallel=(p,a,b)=>{const w=add(p,sub(b,a));const c=circle(p,a,b),d=circle(b,a,p);return line(p,ix(c,d,w),true)};
  const angleBis=(o,a,b)=>{
   const c=circle(o,o,a);
@@ -418,7 +453,7 @@ function workshop(group,title,prompt,base,build){
   return append(asDiagonal(ln(o,v,true),"angle",o,a,v,x));
  };
  const reason=s=>steps.push(step(s));
- const answers=build({line,circle,mark,ix,bisector,middle,perpendicular,parallel,angleBis,reason});
+ const answers=build({line,circle,mark,ix,bisector,middle,altitude,perpendicular,parallel,angleBis,reason});
  const l=lesson(group,title,prompt,base,steps,answers[0],"");l.answers=answers;L.push(l);
 }
 
@@ -431,7 +466,7 @@ const g2="02 図形",g3="03 基本作図",gp="04A 条件を満たす点",gc="04B
 {const a=P(330,350),b=P(500,390),p=P(400,160);workshop(g3,"平行線","点 P を通り、直線 AB に平行な直線を作図しよう。",[...points([a,"A"],[b,"B"],[p,"P"]),ln(a,b,true)],k=>[[k.parallel(p,a,b)]])}
 {const a=P(380,300),b=P(580,300),c=P(380,140);workshop(g2,"二等辺三角形","AB を底辺とし、残りの2辺の長さが AC に等しい二等辺三角形を作図しよう。AB のどちら側でもよい。",[...points([a,"A"],[b,"B"],[c,"C"]),ln(a,b)],k=>{const x=k.circle(a,a,c),y=k.circle(b,a,c),ps=intersect(x,y).sort((p,q)=>p.y-q.y),t=k.mark(ps[0]);k.line(a,t);k.line(b,t);return ps.map(p=>[ln(a,p),ln(b,p)])})}
 {const a=P(400,310),b=P(580,310),d=P(120,100),e=P(260,100),f=P(120,150),g=P(280,150);workshop(g2,"3辺から三角形","AB を1辺とし、AC の長さが DE、BC の長さが FG となる三角形 ABC を作図しよう。C は AB のどちら側でもよい。",[...points([a,"A"],[b,"B"],[d,"D"],[e,"E"],[f,"F"],[g,"G"]),ln(a,b),ln(d,e),ln(f,g)],k=>{const x=k.circle(a,d,e),y=k.circle(b,f,g),ps=intersect(x,y).sort((p,q)=>p.y-q.y),c=k.mark(ps[0],"C");k.line(a,c);k.line(b,c);return ps.map(p=>[ln(a,p),ln(b,p)])})}
-{const a=P(420,330),b=P(550,330);workshop(g2,"正方形","AB を1辺とする正方形を作図しよう。AB のどちら側でもよい。",[...points([a,"A"],[b,"B"]),ln(a,b)],k=>{const ext=k.line(a,b,true),ca=k.circle(a,a,b),op=k.ix(ca,ext,P(290,330)),per=k.bisector(op,b,"perp"),d=k.ix(per,ca,P(420,200)),cb=k.circle(b,a,b),cd=k.circle(d,a,b),c=k.ix(cb,cd,P(550,200));k.line(a,d);k.line(d,c);k.line(c,b);return [-1,1].map(s=>{let v=mul(perp(sub(b,a)),s),p=add(a,v),q=add(b,v);return [ln(a,p),ln(p,q),ln(q,b)]})})}
+{const a=P(420,330),b=P(550,330);workshop(g2,"正方形","AB を1辺とする正方形を作図しよう。AB のどちら側でもよい。",[...points([a,"A"],[b,"B"]),ln(a,b)],k=>{const ext=k.line(a,b,true),ca=k.circle(a,a,b),op=k.ix(ca,ext,P(290,330)),per=k.altitude(a,op,b),d=k.ix(per,ca,P(420,200)),cb=k.circle(b,a,b),cd=k.circle(d,a,b),c=k.ix(cb,cd,P(550,200));k.line(a,d);k.line(d,c);k.line(c,b);return [-1,1].map(s=>{let v=mul(perp(sub(b,a)),s),p=add(a,v),q=add(b,v);return [ln(a,p),ln(p,q),ln(q,b)]})})}
 {const a=P(350,210),b=P(550,290),c=P(230,410),d=P(740,410);workshop(gp,"直線上の等距離点","直線 CD 上で、A、B から等しい距離にある点 P をとろう。",[...points([a,"A"],[b,"B"],[c,"C"],[d,"D"]),ln(c,d,true)],k=>{let s=k.bisector(a,b),p=k.ix(s,ln(c,d,true),P(390,410),"P");k.reason("垂直二等分線上の点は両端から等距離にある。");return [[targetPoint(p)]]})}
 {const a=P(420,300),b=P(580,300),o=P(500,300),c=circ(o,145);workshop(gp,"円周上の等距離点","円周上で、A、B から等距離にある2点を両方ともとろう。",[...points([a,"A"],[b,"B"]),c],k=>{const s=k.bisector(a,b),xs=intersect(c,s);xs.forEach(p=>k.mark(p));return [xs.map(targetPoint)]})}
 {const a=P(400,300),b=P(560,300),c=P(400,170),d=P(560,140);workshop(gp,"距離が指定された2点","A、B からの距離がそれぞれ AC、BD に等しい点をすべてとろう。",points([a,"A"],[b,"B"],[c,"C"],[d,"D"]),k=>{const x=k.circle(a,a,c),y=k.circle(b,b,d),ps=intersect(x,y);ps.forEach(p=>k.mark(p));return [ps.map(targetPoint)]})}
@@ -501,8 +536,8 @@ L[introId].extra=exploreNote;
 Object.assign(DICT,courseTranslations);
 const groupOrder=["FREE DRAW",masterGroup,"01 道具","02 図形","03 基本作図","04 角度","04A 条件を満たす点","04B 円の作図",ratioGroup,"05 三角形の心","05A 図形の移動","06 最短経路","06A 面積の作図","07 高校チャレンジ","08 作図不可能問題"];const areaSequence=["等積変形の準備：平行線","三角形の等積変形","四角形の等積変形","五角形から四角形へ","五角形から三角形へ","三角形の面積二等分","平行四辺形の面積二等分"];const lessonOrder=L.map((l,i)=>i).sort((a,b)=>groupOrder.indexOf(L[a].group)-groupOrder.indexOf(L[b].group)||(L[a].group===masterGroup&&L[b].group===masterGroup?masterPath.indexOf(a)-masterPath.indexOf(b):L[a].group===ga&&L[b].group===ga?areaSequence.indexOf(L[a].title)-areaSequence.indexOf(L[b].title):a-b));
 
-// Only narrated solutions need the four extra sides. Neither grading nor user history depends on them.
-function teachDiagonals(l,raw){
+// Narrate the auxiliary triangle or rhombus without changing grading or user history.
+function teachConstructions(l,raw){
  const observe=l===L[6],plan=[],points=l.base.filter(s=>s.k==="p"),lines=l.base.filter(s=>s.k==="l");
  const name=v=>points.find(s=>samePoint(s.p,v))?.label;
  const covered=(a,b)=>lines.some(s=>on(s,a)&&on(s,b));
@@ -517,13 +552,7 @@ function teachDiagonals(l,raw){
  function join(a,b,words,figure=null,marks=""){
   addStep({kind:"l",shapes:[ln(a,b)],a:name(a),b:name(b),words,figure,marks,outline:!figure});
  }
- function explain(d,action){
-  const {vertices:v,role}=d,[a,p,b,q]=v,[A,B,C,D]=v.map(name);
-  const angle=role==="angle",ab=A+C,pq=B+D,target=angle?ab:pq,figure=A+B+C+D;
-  const goal=angle?words("∠"+B+A+D+" がひし形の1つの角になるように描こう！","Make ∠"+B+A+D+" an angle of a rhombus.","画一个以 ∠"+B+A+D+" 为内角的菱形。"):
-   words("線分"+ab+"が対角線になるように、ひし形を描いてみよう！","Draw a rhombus with diagonal "+ab+".","以 "+ab+" 为对角线画一个菱形。");
-  // Give the goal before opening the compass, once the relevant points are known.
-  const needs=angle?[A,B,D]:[A,C];
+ function announce(goal,needs){
   let pos=plan.length;
   while(pos>1){
    const prior=plan[pos-1];
@@ -532,6 +561,35 @@ function teachDiagonals(l,raw){
   }
   if(pos===1)plan[0].words=goal;
   else plan.splice(pos,0,{kind:"reason",shapes:[],words:goal});
+ }
+ function explainTriangle(vertices,action){
+  const [a,q,b]=vertices,[A,Q,B]=vertices.map(name),P=action.a;
+  const figure={role:"altitude",vertices};
+  announce(words(P+" が底辺 "+A+B+" の真ん中になるように、二等辺三角形を描こう！",
+   "Draw an isosceles triangle with "+P+" at the midpoint of base "+A+B+".",
+   "以 "+P+" 为底边 "+A+B+" 的中点，画一个等腰三角形。"),[A,B,P]);
+  for(const v of [a,b]){
+   const X=name(v);
+   if(!covered(v,q))join(v,q,words(X+" と "+Q+" を結ぼう。","Join "+X+" to "+Q+".","连接 "+X+"、"+Q+"。"));
+  }
+  addStep({kind:"reason",shapes:[],figure,marks:"equalLegs",words:words(
+   Q+A+"＝"+Q+B+" だから、△"+Q+A+B+" は二等辺三角形だね。",
+   Q+A+" = "+Q+B+", so triangle "+Q+A+B+" is isosceles.",
+   Q+A+"＝"+Q+B+"，所以 △"+Q+A+B+" 是等腰三角形。")});
+  addStep({...action,figure,marks:"altitude",altitude:true,words:words(
+   "頂点 "+Q+" と底辺の中点 "+P+(action.inf?" を通る直線を引こう。":" を結ぼう。"),
+   (action.inf?"Draw a line through apex ":"Join apex ")+Q+(action.inf?" and ":" to ")+"midpoint "+P+".",
+   action.inf?"作经过顶点 "+Q+" 和底边中点 "+P+" 的直线。":"连接顶点 "+Q+" 与底边中点 "+P+"。")});
+  addStep({kind:"reason",shapes:[],figure,marks:"altitude",words:words(
+   Q+P+" は底辺 "+A+B+" と垂直に交わるね。",Q+P+" is perpendicular to base "+A+B+".",Q+P+" 垂直于底边 "+A+B+"。")});
+ }
+ function explain(d,action){
+  const {vertices:v,role}=d,[a,p,b,q]=v,[A,B,C,D]=v.map(name);
+  const angle=role==="angle",ab=A+C,pq=B+D,target=angle?ab:pq,figure=A+B+C+D;
+  const goal=angle?words("∠"+B+A+D+" がひし形の1つの角になるように描こう！","Make ∠"+B+A+D+" an angle of a rhombus.","画一个以 ∠"+B+A+D+" 为内角的菱形。"):
+   words("線分"+ab+"が対角線になるように、ひし形を描いてみよう！","Draw a rhombus with diagonal "+ab+".","以 "+ab+" 为对角线画一个菱形。");
+  // Give the goal before opening the compass, once the relevant points are known.
+  announce(goal,angle?[A,B,D]:[A,C]);
   for(let k=0;k<4;k++){
    const u=v[k],w=v[(k+1)%4],x=name(u),y=name(w);
    if(!covered(u,w))join(u,w,words(x+" と "+y+" を結ぼう。","Join "+x+" to "+y+".","连接 "+x+"、"+y+"。"));
@@ -550,8 +608,10 @@ function teachDiagonals(l,raw){
   addStep({kind:"reason",shapes:[],figure:d,marks,words:fact});
  }
  for(const s of raw){
-  const d=s.shapes[0]?.diamond;
-  if(d)explain(d,s);else addStep(s);
+  const shape=s.shapes[0];
+  if(shape?.triangle)explainTriangle(shape.triangle,s);
+  else if(shape?.diamond)explain(shape.diamond,s);
+  else addStep(s);
  }
  if(observe){
   const [a,b,,p,q]=points.map(s=>s.p),d={role:"observe",vertices:[a,p,b,q]};
@@ -564,21 +624,21 @@ function teachDiagonals(l,raw){
  return plan;
 }
 function softenGuides(plan,n){
- const completed=plan.slice(0,n+1).some(s=>s.diagonal);
+ const completed=plan.slice(0,n+1).some(s=>s.diagonal||s.altitude);
  if(!completed)return;
  for(const el of drawing.children){
   if(el.localName==="circle"&&el.getAttribute("fill")==="none"&&el.getAttribute("stroke")==="#789c8e")el.setAttribute("opacity",".22");
   if(el.localName==="line"&&el.hasAttribute("data-outline"))el.setAttribute("stroke-opacity",".46");
  }
 }
-function showDiagonal(s){
+function showConstruction(s){
  if(!s?.figure)return;
- markRhombus(s.figure.vertices,s.marks);
+ markConstruction(s.figure.vertices,s.marks);
 }
 
 function demoPlan(l){
- if(l.master)return [{kind:"start",text:l.master.hints[0]===drawDiamond?drawDiamond:l.prompt,shapes:[]},...l.steps];
- const list=[{kind:"start",shapes:[]}];let known=l.base.filter(s=>s.k==="p"),drawn=l.base.slice(),priorCircle=null;for(const group of l.steps){if(!group.shapes.length){list.push({kind:"reason",text:group.text,shapes:[]});continue}for(const s of group.shapes){if(s.k==="p"&&known.some(p=>samePoint(p.p,s.p)&&p.label===s.label))continue;const label=p=>known.find(q=>samePoint(q.p,p)&&q.label)?.label||"";let action={kind:s.k,shapes:[s],name:s.k==="p"?s.label:"",a:s.k==="l"?label(s.a):"",b:s.k==="l"?label(s.b):"",center:s.k==="c"?label(s.c):"",through:s.k==="c"?known.find(q=>q.label&&Math.abs(dist(q.p,s.c)-s.r)<1e-5)?.label||"":"",pencil:s.k==="c"?known.find(q=>Math.abs(dist(q.p,s.c)-s.r)<1e-5)?.p:null,same:s.k==="c"&&priorCircle&&Math.abs(priorCircle.r-s.r)<1e-5,inf:s.inf,intersection:s.k==="p"&&drawn.filter(q=>q.k!=="p"&&on(q,s.p)).length>=2};if(group.transfer)action.transfer=group.transfer;list.push(action);if(s.k==="p")known.push(s);if(s.k==="c")priorCircle=s;drawn.push(s)}if(/だから|なので|等しい|成り立|合同|中心角|三平方|相似|円周角|重心|外心|内心|正方形|正三角形/.test(group.text))list.push({kind:"reason",text:group.text,shapes:[]})}return teachDiagonals(l,list)}
+ if(l.master)return [{kind:"start",text:[drawDiamond,drawTriangle].includes(l.master.hints[0])?l.master.hints[0]:l.prompt,shapes:[]},...l.steps];
+ const list=[{kind:"start",shapes:[]}];let known=l.base.filter(s=>s.k==="p"),drawn=l.base.slice(),priorCircle=null;for(const group of l.steps){if(!group.shapes.length){list.push({kind:"reason",text:group.text,shapes:[]});continue}for(const s of group.shapes){if(s.k==="p"&&known.some(p=>samePoint(p.p,s.p)&&p.label===s.label))continue;const label=p=>known.find(q=>samePoint(q.p,p)&&q.label)?.label||"";let action={kind:s.k,shapes:[s],name:s.k==="p"?s.label:"",a:s.k==="l"?label(s.a):"",b:s.k==="l"?label(s.b):"",center:s.k==="c"?label(s.c):"",through:s.k==="c"?known.find(q=>q.label&&Math.abs(dist(q.p,s.c)-s.r)<1e-5)?.label||"":"",pencil:s.k==="c"?known.find(q=>Math.abs(dist(q.p,s.c)-s.r)<1e-5)?.p:null,same:s.k==="c"&&priorCircle&&Math.abs(priorCircle.r-s.r)<1e-5,inf:s.inf,intersection:s.k==="p"&&drawn.filter(q=>q.k!=="p"&&on(q,s.p)).length>=2};if(group.transfer)action.transfer=group.transfer;list.push(action);if(s.k==="p")known.push(s);if(s.k==="c")priorCircle=s;drawn.push(s)}if(/だから|なので|等しい|成り立|合同|中心角|三平方|相似|円周角|重心|外心|内心|正方形|正三角形/.test(group.text))list.push({kind:"reason",text:group.text,shapes:[]})}return teachConstructions(l,list)}
 function activePlan(){return L[index].demoPlan}
 function actionText(s){if(s.words)return s.words[language]||s.words.ja;const j=language==="ja",e=language==="en";if(s.kind==="start"&&s.text)return tr(s.text);if(s.kind==="start")return tr("最初の図を確認しよう。次へ進むと1手ずつ作図します。");if(s.kind==="reason"||s.text)return stepText(s.text);if(s.kind==="c"){if(s.transfer&&s.center&&!s.through){const [a,b]=s.transfer;return j?"開き幅を "+a+b+" に合わせ、点 "+s.center+" を中心に円をかく。":e?"Set the compass width to "+a+b+" and draw a circle centered at "+s.center+".":"将圆规开口设为 "+a+b+"，以 "+s.center+" 为圆心画圆。"}if(s.center&&s.through)return j?"点 "+s.center+" に針を置き、点 "+s.through+" を通る円をかく。":e?"Place the needle at "+s.center+" and draw a circle through "+s.through+".":"将针尖放在 "+s.center+"，画经过 "+s.through+" 的圆。";if(s.center)return j?"点 "+s.center+" を中心に"+(s.same?"同じ開き幅で":"図の開き幅で")+"円をかく。":e?"Draw a circle centered at "+s.center+(s.same?" with the same compass width.": " with the indicated width."):"以 "+s.center+" 为圆心，"+(s.same?"保持相同开口":"按图示开口")+"画圆。";return tr(s.same?"同じ開き幅で円をかく。":"コンパスで円をかく。")}if(s.kind==="l"){if(s.a&&s.b)return j?"点 "+s.a+"、"+s.b+" を通る"+(s.inf?"直線":"線分")+"をひく。":e?"Draw the "+(s.inf?"line through ":"segment joining ")+s.a+" and "+s.b+".":"作"+(s.inf?"经过 ":"连接 ")+s.a+" 与 "+s.b+(s.inf?" 的直线。":" 的线段。");return tr(s.inf?"定規で直線をひく。":"定規で線分をひく。")}if(s.kind==="p"&&s.name)return j?(s.intersection?"交点":"図の点")+"を "+s.name+" とする。":e?"Mark "+(s.intersection?"the intersection ":"the indicated point ")+"as "+s.name+".":"将"+(s.intersection?"交点":"图示点")+"标为 "+s.name+"。";return tr(s.intersection?"交点をとる。":"点をとる。")}
 for(const l of L)l.demoPlan=l.steps.length?demoPlan(l):[];
@@ -617,12 +677,12 @@ equalarea:["面積を変えずに頂点を動かすには？","対角線に平�
 path:["折れ線を1本の直線にできないだろうか？","直線に関する対称移動を利用しよう。"]
 };
 const hintIndex={2:"length",3:"length",4:"length",5:"sixty",6:"length",7:"reflect",8:"sixty",9:"equal",10:"angle",11:"equal",12:"equal",13:"sixty",14:"angle",15:"circle",16:"angle",17:"area",18:"path",19:"path",22:"tangent",36:"equal",37:"equal",39:"length",40:"length",42:"equal",43:"equal",44:"length",45:"angle",46:"length",47:"circle",48:"equal",49:"tangent",50:"tangent",51:"length",52:"reflect",53:"equal",54:"equal",55:"length",56:"area",57:"parallelogram",58:"equalarea",59:"circle",60:"circle"};
-function hintsFor(i){const l=L[i];if(l.master)return l.master.hints.map(tr);if(i===6)return [toolHint,diagonalHint,l.steps[0].text].map(tr);if(i===37)return [drawDiamond,diagonalHint,widthHint].map(tr);const p=l.customHints||hintKinds[hintIndex[i]]||(l.angleDegrees!==undefined?["すでに作図できる角を二等分したり、組み合わせたりしよう。",l.steps[l.steps.length-1].text]:["完成図の条件を整理しよう。","まず必要な円や直線を考えよう。"]);const first=l.demoPlan.find(s=>s.shapes.length);return [tr(p[0]),tr(p[1]),first?actionText(first):tr("次の一手を考えよう。")]}
+function hintsFor(i){const l=L[i];if(l.master)return l.master.hints.map(tr);if(i===26)return [drawTriangle,extend90,start90].map(tr);if(i===6)return [toolHint,diagonalHint,l.steps[0].text].map(tr);if(i===37)return [drawDiamond,diagonalHint,widthHint].map(tr);const p=l.customHints||hintKinds[hintIndex[i]]||(l.angleDegrees!==undefined?["すでに作図できる角を二等分したり、組み合わせたりしよう。",l.steps[l.steps.length-1].text]:["完成図の条件を整理しよう。","まず必要な円や直線を考えよう。"]);const first=l.demoPlan.find(s=>s.shapes.length);return [tr(p[0]),tr(p[1]),first?actionText(first):tr("次の一手を考えよう。")]}
 function updateHint(){$("hintCount").textContent=tr("ヒント")+" "+hintLevel+" / 3";setConstructMathText("hintText",hintsFor(index)[Math.max(0,hintLevel-1)]);$("hintNext").disabled=hintLevel>=3}
 function maySwitch(){return !shapes.length||typeof confirm!=="function"||confirm(tr("問題を切り替えると現在の作図は消えます。移動しますか？"))}
 function switchTo(i,v=null){if(drag||dialDrag||!maySwitch()){$("lesson").value=index;return false}load(i,v);return true}
 function variantAllowed(i){return i>=26&&originals[i].targets.length>0}
-function makeVariation(i,serial){const l=originals[i],k=(serial-1)%4,angl=[-18,14,-10,20][k]*Math.PI/180,c=Math.cos(angl),s=Math.sin(angl);const pts=[];const collect=x=>{if(x.k==="p")pts.push(x.p);if(x.k==="l")pts.push(x.a,x.b);if(x.k==="c")pts.push(x.c)};[...l.base,...l.steps.flatMap(x=>x.shapes),...l.targets,...(l.answers||[]).flat()].forEach(collect);const rotate=p=>P(c*(p.x-500)-s*(p.y-300),s*(p.x-500)+c*(p.y-300));const rs=pts.map(rotate);for(const x of [...l.base,...l.targets,...(l.answers||[]).flat()].filter(x=>x.k==="c")){const p=rotate(x.c);rs.push(P(p.x-x.r,p.y-x.r),P(p.x+x.r,p.y+x.r))}const minX=Math.min(...rs.map(p=>p.x)),maxX=Math.max(...rs.map(p=>p.x)),minY=Math.min(...rs.map(p=>p.y)),maxY=Math.max(...rs.map(p=>p.y));const factor=Math.min([.92,.82,.96,.87][k],880/Math.max(1,maxX-minX),490/Math.max(1,maxY-minY));const transform=p=>{const v=rotate(p);return P(500+[-19,26,10,-24][k]+(v.x-(minX+maxX)/2)*factor,300+[12,-10,18,-15][k]+(v.y-(minY+maxY)/2)*factor)};const shape=x=>x.k==="p"?{...x,p:transform(x.p)}:x.k==="l"?{...x,a:transform(x.a),b:transform(x.b),...(x.diamond?{diamond:{...x.diamond,vertices:x.diamond.vertices.map(transform)}}:{})}:{...x,c:transform(x.c),r:x.r*factor,start:x.start+angl};const next={...l,base:l.base.map(shape),steps:l.steps.map(x=>({...x,shapes:x.shapes.map(shape)})),targets:l.targets.map(shape),...(l.answers?{answers:l.answers.map(xs=>xs.map(shape))}:{})};next.demoPlan=demoPlan(next);return next}
+function makeVariation(i,serial){const l=originals[i],k=(serial-1)%4,angl=[-18,14,-10,20][k]*Math.PI/180,c=Math.cos(angl),s=Math.sin(angl);const pts=[];const collect=x=>{if(x.k==="p")pts.push(x.p);if(x.k==="l")pts.push(x.a,x.b);if(x.k==="c")pts.push(x.c)};[...l.base,...l.steps.flatMap(x=>x.shapes),...l.targets,...(l.answers||[]).flat()].forEach(collect);const rotate=p=>P(c*(p.x-500)-s*(p.y-300),s*(p.x-500)+c*(p.y-300));const rs=pts.map(rotate);for(const x of [...l.base,...l.targets,...(l.answers||[]).flat()].filter(x=>x.k==="c")){const p=rotate(x.c);rs.push(P(p.x-x.r,p.y-x.r),P(p.x+x.r,p.y+x.r))}const minX=Math.min(...rs.map(p=>p.x)),maxX=Math.max(...rs.map(p=>p.x)),minY=Math.min(...rs.map(p=>p.y)),maxY=Math.max(...rs.map(p=>p.y));const factor=Math.min([.92,.82,.96,.87][k],880/Math.max(1,maxX-minX),490/Math.max(1,maxY-minY));const transform=p=>{const v=rotate(p);return P(500+[-19,26,10,-24][k]+(v.x-(minX+maxX)/2)*factor,300+[12,-10,18,-15][k]+(v.y-(minY+maxY)/2)*factor)};const shape=x=>x.k==="p"?{...x,p:transform(x.p)}:x.k==="l"?{...x,a:transform(x.a),b:transform(x.b),...(x.triangle?{triangle:x.triangle.map(transform)}:{}),...(x.diamond?{diamond:{...x.diamond,vertices:x.diamond.vertices.map(transform)}}:{})}:{...x,c:transform(x.c),r:x.r*factor,start:x.start+angl};const next={...l,base:l.base.map(shape),steps:l.steps.map(x=>({...x,shapes:x.shapes.map(shape)})),targets:l.targets.map(shape),...(l.answers?{answers:l.answers.map(xs=>xs.map(shape))}:{})};next.demoPlan=demoPlan(next);return next}
 function mapRender(){updateProgress();const filter=$("mapType").value,query=$("mapSearch").value.trim().toLowerCase(),unitFilter=$("mapUnit").value;const box=$("mapGroups");box.replaceChildren();for(const g of groupOrder){const ids=lessonOrder.filter(i=>{const l=originals[i];return l.group===g&&(!unitFilter||unitFilter===g)&&(!query||(tr(l.title)+" "+l.title+" "+tr(l.prompt)).toLowerCase().includes(query))&&(filter!=="point"||l.targets.some(t=>t.k==="p"))&&(filter!=="new"||gradedIds.includes(i)&&stateOf(i)==="new")}),graded=ids.filter(i=>gradedIds.includes(i));if(!ids.length)continue;const sec=document.createElement("details");sec.className="map-group";sec.classList.toggle("master-group",g===masterGroup);sec.open=(g===masterGroup&&index===0)||!!query||!!unitFilter||filter!=="all"||ids.includes(index);const title=document.createElement("summary");title.textContent=tr(g)+(graded.length?" · "+(g===masterGroup?tr("練習")+" ":"")+graded.filter(i=>stateOf(i)!=="new").length+"/"+graded.length:"");sec.append(title);const grid=document.createElement("div");grid.className="map-grid";for(const i of ids){const b=document.createElement("button"),t=document.createElement("span"),v=document.createElement("span"),state=stateOf(i);b.className="map-task";b.setAttribute("data-state",state);b.setAttribute("aria-current",String(i===index));t.textContent=tr(originals[i].title);if(g===masterGroup)b.dataset.step=masterPath.indexOf(i)+1;v.textContent=gradedIds.includes(i)?tr({self:"自力クリア",help:"補助あり",legacy:"以前のクリア",new:"未クリア"}[state]):"";b.append(t,v);b.onclick=()=>{if(switchTo(i))$("mapDialog").close()};grid.append(b)}sec.append(grid);box.append(sec)}}
 function studyRefresh(){const l=L[index];if(deskReady)decorate("check","check",true,index===introId?tr(checkDrawing):word("check"));$("pointAnswer").hidden=!l.targets.some(t=>t.k==="p");$("hintOpen").hidden=!l.demoPlan.length||!l.targets.length&&!l.reflection&&!l.master;$("variantBtn").hidden=!variantAllowed(index);$("originalBtn").hidden=!variantInfo;$("variantLabel").textContent=variantInfo?tr("類題")+" "+variantInfo.serial:"";updateProgress()}
 function roleRefresh(){$("roleFinal").classList.toggle("on",!roleAux);$("roleAux").classList.toggle("on",roleAux);$("roleWrap").hidden=!(tool==="compass"||tool==="ruler"||tool==="style");$("aux").textContent=tr(showAux?"補助線を隠す":"補助線を表示")}
@@ -639,7 +699,7 @@ const reasonSets={
 42:["2点から等距離にある点は垂直二等分線上にある。","指定された直線や円との交点が、2つの条件を満たす点になる。"],
 44:["指定された長さを半径とする円をかく。","円の交点は両方の距離条件を満たす。"],
 49:["接点と中心を結ぶ半径は接線に垂直。","さらに円周上の点から等距離になる条件を使えば、中心を決められる。"],
-50:[say("ひし形の対角線で角を二等分しよう。円の中心は、その二等分線上にあるよ。","Bisect the angle with the diagonal of a rhombus. The center lies on this bisector.","用菱形的对角线平分这个角。圆心在这条角平分线上。"),say("接点 P を通る垂線もひし形の対角線だね。角の二等分線との交点が中心だよ。","The perpendicular through P is also a rhombus diagonal. Its intersection with the angle bisector is the center.","经过切点 P 的垂线也是菱形的对角线。它与角平分线的交点就是圆心。")],
+50:[say("ひし形の対角線で角を二等分しよう。円の中心は、その二等分線上にあるよ。","Bisect the angle with the diagonal of a rhombus. The center lies on this bisector.","用菱形的对角线平分这个角。圆心在这条角平分线上。"),say("二等辺三角形の頂点と底辺の中点 P を通る直線が垂線だね。角の二等分線との交点が中心だよ。","The line through the apex and the midpoint P of the base is perpendicular to the base. It meets the angle bisector at the center.","等腰三角形的顶点与底边中点 P 的连线垂直于底边。它与角平分线的交点就是圆心。")],
 53:["対称な2点から対称軸上の点までの距離は等しい。","対応する2点を結ぶ線分の垂直二等分線が対称軸になる。"],
 54:["回転前後で、中心から各頂点までの距離は変わらない。","対応する2組の点の垂直二等分線の交点が回転の中心。"],
 56:["底辺を半分にすると、2つの三角形の底辺は等しくなる。","高さは共通なので、2つの三角形の面積は等しい。"],
@@ -653,7 +713,7 @@ function reasonLimit(i,level,plan){
  const end=plan.length-1;
  if(level===reasonSets[i].length-1)return end;
  const point=name=>plan.findIndex(s=>s.kind==="p"&&s.name===name);
- const first=plan.findIndex(s=>s.diagonal);
+ const first=plan.findIndex(s=>s.diagonal||s.altitude);
  switch(i){
   case 15:case 59:case 60:return point("O");
   case 16:return level===0?first:point("I");
@@ -671,7 +731,7 @@ for(let i=1;i<=limit;i++)for(const s of plan[i].shapes){
  drawShape({...s,color:helper?"#789c8e":"#176957",width:helper?1.5:3},"user");
  if(plan[i].outline)drawing.lastElementChild.setAttribute("data-outline","");
 }
-softenGuides(plan,limit);showDiagonal(plan[limit])}
+softenGuides(plan,limit);showConstruction(plan[limit])}
 function whyText(){for(const [id,label] of Object.entries({whyOpen:"なぜ？",whyPrev:"← 前",whyNext:"次の一手 →",whyClose:"閉じる"}))$(id).textContent=tr(label);if($("judgeMode").options){$("judgeMode").options[0].textContent=tr("練習");$("judgeMode").options[1].textContent=tr("入試・作図跡")}if(whyLevel>=0)updateWhy()}
 function whyRefresh(){$("whyOpen").hidden=!reasonSets[index];$("judgeMode").hidden=!L[index].targets.length;$("judgeMode").value=judgeMode}
 function bindWhy(){$("whyOpen").onclick=()=>{if(!reasonSets[index]||drag||dialDrag)return;if(demostep>=0)endDemo();markHelp();$("hintPanel").hidden=true;$("check").disabled=true;whyLevel=0;document.body.classList.add("why-active");$("whyPanel").hidden=false;updateWhy()};$("whyPrev").onclick=()=>{if(whyLevel>0){whyLevel--;updateWhy()}};$("whyNext").onclick=()=>{if(whyLevel<reasonSets[index].length-1){whyLevel++;updateWhy()}};$("whyClose").onclick=closeWhy;$("judgeMode").onchange=e=>{judgeMode=e.target.value==="exam"?"exam":"practice";try{constructStorage.setItem("construct-judge",judgeMode)}catch(_){}$("traceResult").hidden=true;if(lastResult==="check")showTrace()}}
@@ -722,20 +782,21 @@ for(const [m,n] of [[1,2],[2,3],[3,2],[2,1]]){
 }
 constructMathFragments.push("AP＋PB","AP+PB","AP + PB","ℓ","∠AOB","∠BOC","∠ABC","AC＝DE","BC＝FG");
 constructMathFragments.push("∠POR","∠QOR","APBQ","OPRQ","AB","PA","PB","PQ","OA","OB","OP","OQ","OR","QR","AP");
+constructMathFragments.push("△QAP≡△QBP","△QAP ≅ △QBP","△QAP≌△QBP","∠QPA＝∠QPB","∠QPA = ∠QPB","△QAB","QP");
 const constructMathNS="http://www.w3.org/1998/Math/MathML";
 function constructMathNode(tag,value){const el=document.createElementNS(constructMathNS,tag);if(value!==undefined)el.textContent=value;return el}
 function constructInlineMath(fragment){
  const math=constructMathNode("math"),row=constructMathNode("mrow");
  math.classList.add("construct-inline-math");math.setAttribute("aria-label",fragment);math.append(row);
  const source=fragment.replace(/\s/g,"").replaceAll("＝","=").replaceAll("＋","+").replaceAll("：",":");
- const tokens=source.match(/cos|[A-Z]+[′″]?|\d+(?:\.\d+)?|[xπℓ]|[√∛²³=+−×⊥≡≌:∠△°]/g)||[];
+ const tokens=source.match(/cos|[A-Z]+[′″]?|\d+(?:\.\d+)?|[xπℓ]|[√∛²³=+−×⊥≡≌≅:∠△°]/g)||[];
  for(let i=0;i<tokens.length;i++){
   const t=tokens[i];let n;
   if(t==="√"||t==="∛"){const v=tokens[++i];n=constructMathNode(t==="√"?"msqrt":"mroot");const r=constructMathNode(/^\d/.test(v)?"mn":"mi",v);n.append(r);if(t==="∛")n.append(constructMathNode("mn","3"))}
   else if(/^\d/.test(t))n=constructMathNode("mn",t);
   else if(/^[A-Z]/.test(t)||t==="cos"||t==="ℓ"){n=constructMathNode("mi",t);n.setAttribute("mathvariant","normal");}
   else if(t==="x"||t==="π")n=constructMathNode("mi",t);
-  else{n=constructMathNode("mo",t);const relation="=⊥≡≌".includes(t),binary="+−×".includes(t),space=relation?"0.2777778em":binary?"0.2222222em":"0em";n.setAttribute("lspace",space);n.setAttribute("rspace",space)}
+  else{n=constructMathNode("mo",t);const relation="=⊥≡≌≅".includes(t),binary="+−×".includes(t),space=relation?"0.2777778em":binary?"0.2222222em":"0em";n.setAttribute("lspace",space);n.setAttribute("rspace",space)}
   if(tokens[i+1]==="²"||tokens[i+1]==="³"||tokens[i+1]==="°"){const s=tokens[++i],sup=constructMathNode("msup");sup.append(n,constructMathNode(s==="°"?"mo":"mn",s==="²"?"2":s==="³"?"3":"°"));n=sup}
   row.append(n);
   if(t==="cos"){const gap=constructMathNode("mspace");gap.setAttribute("width","0.1666667em");row.append(gap)}
@@ -1193,7 +1254,7 @@ function renderRuler(state=ruler,interactive=true,t=rulerPenT){
 }
 // These marks only annotate a completed construction. They are not drawing
 // objects, snap candidates, history entries, or evidence for a certificate.
-function markRhombus(vertices,mode){
+function markConstruction(vertices,mode){
  if(!mode||mode==="plain"||mode==="pair")return;
  const [a,p,b,q]=vertices,m=mid(a,b),size=Math.min(dist(a,m),dist(p,m));
  const ink="#245c90",accent="#b46b25",green="#176957";
@@ -1205,8 +1266,21 @@ function markRhombus(vertices,mode){
    line(drawing,sub(c,tick),add(c,tick),style(color));
   }
  };
+ function rightAngle(){
+  const scale=Math.min(26,size*.25),dx=mul(unit(sub(b,m)),scale),dy=mul(unit(sub(p,m)),scale),corner=add(m,add(dx,dy));
+  line(drawing,add(m,dx),corner,style(accent));line(drawing,corner,add(m,dy),style(accent));
+ }
+ if(mode!=="arms")for(const c of drawing.querySelectorAll('circle[fill="none"]'))c.setAttribute("opacity",".3");
+ if(vertices.length===3){
+  line(drawing,a,b,style(ink));
+  for(const v of [a,b])bar(v,m,2,ink);
+  if(mode==="baseMid")return;
+  for(const v of [a,b]){line(drawing,v,p,style(green));bar(v,p,1,green)}
+  if(mode==="altitude"||mode==="congruent")line(drawing,p,m,style(accent));
+  if(mode==="altitude")rightAngle();
+  return;
+ }
  if(mode!=="arms"){
-  for(const c of drawing.querySelectorAll('circle[fill="none"]'))c.setAttribute("opacity",".3");
   for(const [v,w] of [[a,p],[p,b],[b,q],[q,a]])line(drawing,v,w,style(green));
  }
  if(mode==="sides"||mode==="arms"){
@@ -1214,8 +1288,7 @@ function markRhombus(vertices,mode){
   for(const [v,w] of edges){if(mode==="arms")line(drawing,v,w,style(green));bar(v,w,1,green)}
  }else if(mode==="cross"){
   line(drawing,a,b,style(ink));line(drawing,p,q,style(green));
-  const scale=Math.min(26,size*.25),dx=mul(unit(sub(b,m)),scale),dy=mul(unit(sub(p,m)),scale),corner=add(m,add(dx,dy));
-  line(drawing,add(m,dx),corner,style(accent));line(drawing,corner,add(m,dy),style(accent));
+  rightAngle();
   for(const v of [a,b])bar(v,m,1,ink);
   for(const v of [p,q])bar(v,m,2,green);
  }else if(mode==="angles"||mode==="angle"){
@@ -1239,18 +1312,24 @@ function markRhombus(vertices,mode){
 function showMasterReason(l){
  const mode=l.master.why[whyLevel][0];
  // Start with the two relevant intersections only; keep the same points as in Steps.
- const pairNames=mode==="arms"?["P","Q"]:mode==="pair"?["A","B"]:null;
+ const pairNames=mode==="arms"?["P","Q"]:mode==="pair"||mode==="baseMid"?["A","B"]:null;
  for(const s of l.steps.flatMap(x=>x.shapes)){
   if(s.k==="p"&&(!pairNames||pairNames.includes(s.label)))drawShape(s,"demo");
  }
  const [a,p,b,q]=l.master.vertices;
  if(mode==="pair"){drawShape(l.steps[0].shapes[0],"demo");return}
- if(mode==="arms")drawShape(l.steps[0].shapes[0],"demo");
+ if(l.master.vertices.length===3){
+  if(mode==="baseMid")drawShape(l.steps[0].shapes[0],"demo");
+  else{
+   drawShape(ln(a,p),"demo");drawShape(ln(p,b),"demo");
+   if(mode==="altitude"||mode==="congruent")drawShape(l.targets[0],"demo");
+  }
+ }else if(mode==="arms")drawShape(l.steps[0].shapes[0],"demo");
  else{
   for(const edge of poly(a,p,b,q))drawShape(edge,"demo");
   if(mode!=="sides")drawShape(l.targets[0]||ln(p,q),"demo");
  }
- markRhombus(l.master.vertices,mode);
+ markConstruction(l.master.vertices,mode);
 }
 // Recognize a rhombus at any scale from the student's segments. A and B
 // are opposite vertices. The two other vertices are reflections in AB.
@@ -1300,10 +1379,10 @@ function moveExploration(dir){
 $("explorePrev").onclick=()=>moveExploration(-1);
 $("exploreNext").onclick=()=>moveExploration(1);
 
-function render(){syncToolVisibility();syncStyleBar();roleRefresh();$("fills").replaceChildren();drawing.replaceChildren();instrument.replaceChildren();const example=setExampleView();$("gridLayer").setAttribute("visibility",showGrid?"visible":"hidden");if(reflection&&demostep<0){$("toolHelp").hidden=true;renderReflection();layoutPointLabels();syncDock();return}if(demostep<0&&whyLevel<0)for(const s of shapes)if(s.k==="f")drawFill(s);(reflection&&demostep>=0?L[index].demoBase:L[index].base).forEach((s,i)=>{const st=demostep<0&&whyLevel<0?shapes.find(x=>x.k==="style"&&x.baseIndex===i):null;drawShape(st?{...s,color:st.color,width:st.width,dash:st.dash}:s,"base")});if(whyLevel>=0){whyDiagram()}else if(demostep>=0){const plan=activePlan();for(let i=0;i<=demostep;i++)for(const s of plan[i].shapes){const final=L[index].targets.some(t=>matches(t,s))||s.k==="l"&&L[index].targets.some(t=>t.k==="l"&&dist(t.a,s.a)<.01&&directionOK(sub(s.b,s.a),sub(t.b,t.a)));drawShape(i===demostep?{...s,color:"#b56b25",width:4}:{...s,color:final||s.k==="p"?"#12795e":"#789c8e",width:final?3.5:1.5},"user");if(plan[i].outline)drawing.lastElementChild.setAttribute("data-outline","")}softenGuides(plan,demostep);if(L[index].master)markRhombus(L[index].master.vertices,plan[demostep].marks);else showDiagonal(plan[demostep]);
+function render(){syncToolVisibility();syncStyleBar();roleRefresh();$("fills").replaceChildren();drawing.replaceChildren();instrument.replaceChildren();const example=setExampleView();$("gridLayer").setAttribute("visibility",showGrid?"visible":"hidden");if(reflection&&demostep<0){$("toolHelp").hidden=true;renderReflection();layoutPointLabels();syncDock();return}if(demostep<0&&whyLevel<0)for(const s of shapes)if(s.k==="f")drawFill(s);(reflection&&demostep>=0?L[index].demoBase:L[index].base).forEach((s,i)=>{const st=demostep<0&&whyLevel<0?shapes.find(x=>x.k==="style"&&x.baseIndex===i):null;drawShape(st?{...s,color:st.color,width:st.width,dash:st.dash}:s,"base")});if(whyLevel>=0){whyDiagram()}else if(demostep>=0){const plan=activePlan();for(let i=0;i<=demostep;i++)for(const s of plan[i].shapes){const final=L[index].targets.some(t=>matches(t,s))||s.k==="l"&&L[index].targets.some(t=>t.k==="l"&&dist(t.a,s.a)<.01&&directionOK(sub(s.b,s.a),sub(t.b,t.a)));drawShape(i===demostep?{...s,color:"#b56b25",width:4}:{...s,color:final||s.k==="p"?"#12795e":"#789c8e",width:final?3.5:1.5},"user");if(plan[i].outline)drawing.lastElementChild.setAttribute("data-outline","")}softenGuides(plan,demostep);if(L[index].master)markConstruction(L[index].master.vertices,plan[demostep].marks);else showConstruction(plan[demostep]);
  demoGhost(plan[demostep])}else{for(const s of shapes)drawShape(s);if(preview)drawShape({...preview,color:inkColor,width:inkWidth,dash:inkDash,aux:roleAux},"user");if(tool==="compass")renderCompass();if(tool==="ruler")renderRuler();if(tool==="point"){for(const p of candidates())circle(instrument,p,3.2,{fill:"#9b8050","fill-opacity":.55,"pointer-events":"none"})}}
 if(index===introId&&lastResult==="explore"&&exploration&&demostep<0&&whyLevel<0){
- markRhombus(exploration.vertices,exploration.complete?exploreMarks[explorePhase]:"sides");
+ markConstruction(exploration.vertices,exploration.complete?exploreMarks[explorePhase]:"sides");
 }
 if(example)paintExample(example);else layoutPointLabels();
 for(const id of ["select","point","ruler","compass","style","fill","erase"])$(id).classList.toggle("on",tool===id);$("lock").classList.toggle("on",comp.locked);$("circleNow").disabled=tool!=="compass"||demostep>=0||whyLevel>=0;$("lineKind").textContent=lineInfinite?tr("直線（無限）"):tr("線分");$("lineKind").hidden=tool!=="ruler"||demostep>=0||whyLevel>=0;$("rulerDraw").hidden=tool!=="ruler"||demostep>=0||whyLevel>=0;$("rulerDraw").textContent=lineInfinite?tr("両端を通る直線"):tr("両端を結ぶ");$("rulerDraw").disabled=!!drag;$("undo").disabled=!history.length||whyLevel>=0||demostep>=0;$("redo").disabled=!future.length||whyLevel>=0||demostep>=0;$("quickUndo").disabled=$("undo").disabled||!!drag||!!dialDrag;$("aux").classList.toggle("on",!showAux);$("gridToggle").classList.toggle("on",showGrid);$("status").textContent=demostep>=0?tr("実演中"):tool==="compass"?tr("コンパス｜")+(comp.locked?tr("幅固定"):tr("幅調整")):tool==="ruler"?tr("定規｜")+(lineInfinite?tr("直線"):tr("線分")):tool==="style"?tr("線の変更"):tool==="fill"?tr("塗りつぶし"):tr("作図する");syncDock();$("toolHelp").hidden=demostep>=0||whyLevel>=0;$("toolHelp").textContent={select:tr("道具を選択しよう。点や交点は自動で吸着します。"),point:tr("点・交点をタップすると記録できます。"),ruler:tr("青：定規の両端を点に合わせる。緑：鉛筆の後端をドラッグして描く。橙：描かずに鉛筆を移動。定規本体で全体を移動。線分は両端で止まり、「両端を結ぶ」でも描けます。"),compass:tr("青：中心を移動　橙：幅を調整　緑：円弧を描く　紫：幅を変えずに描かずに回す。上のつまみで全体を移動。「幅を固定」で同じ半径を保つ。画面外では補助ダイヤルを使う。"),style:tr("線を選ぶと色・太さが変わります。"),fill:tr("囲まれた領域をタップして塗りつぶします。"),erase:tr("消したい作図線や点をタップ。問題の初期図形は消えません。")}[tool];}
@@ -1354,7 +1433,7 @@ function suggestedPointName(q,used){
   }else if(index===11||index===12){
    const axis=l.base.find(s=>s.k==="l");
    if(on(axis,q))preferred=q.x<v.x?"A":"B";
-   else if(Math.abs(q.x-v.x)<.01)preferred=index===11&&q.y>v.y?"R":"Q";
+   else if(Math.abs(q.x-v.x)<.01)preferred="Q";
   }
   if(preferred&&!used.has(preferred))return preferred;
  }

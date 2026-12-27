@@ -69,10 +69,23 @@ module.exports = async function testRhombus(){
       const require=(condition,problem)=>{if(!condition)issues.push([lang,i,demostep,whyLevel,problem])};
       const elements=plan.flatMap(s=>s.shapes);
       const pts=Object.fromEntries([...l.base,...elements].filter(s=>s.k==='p').map(s=>[s.label,s.p]));
-      const names={72:'APBQ',9:'APBQ',10:'OPRQ',11:'AQBR',12:'APBQ'}[i];
-      const corners=Array.from(names,key=>pts[key]);
-      const lengths=corners.map((p,k)=>{const q=corners[(k+1)%4];return Math.hypot(q.x-p.x,q.y-p.y)});
-      require(Math.min(...lengths)>0&&Math.max(...lengths)-Math.min(...lengths)<1e-6,'unequal rhombus sides');
+      if(i===11){
+       const {A,B,P,Q,R}=pts;
+       require(!!Q&&!R&&Object.keys(pts).length===4,'one apex only');
+       require(dist(mid(A,B),P)<1e-6&&Math.abs(dist(A,Q)-dist(B,Q))<1e-6,'invalid midpoint or legs');
+       const n=plan.findIndex(s=>s.marks==='equalLegs');
+       const first=plan.slice(0,n).flatMap(s=>s.shapes).filter(s=>s.k==='l');
+       require(n>0&&first.length===2&&[A,B].every(v=>first.some(s=>on(s,v)&&on(s,Q))),'join both legs first');
+       const [height]=plan[n+1].shapes;
+       require(height.inf&&on(height,P)&&on(height,Q)&&Math.abs(dot(sub(B,A),sub(Q,P)))<1e-6,'wrong perpendicular');
+       require(![...hintsFor(i),...plan.map(actionText),...reasonSets[i].map(tr)].some(t=>/ひし形|対角線|rhombus|diagonal|菱形|对角线/i.test(t)),'rhombus in on-line explanation');
+       if(lang==='ja')require(hintsFor(i)[0].includes('二等辺三角形')&&actionText(plan[0])===hintsFor(i)[0],'missing isosceles introduction');
+      }else{
+       const names={72:'APBQ',9:'APBQ',10:'OPRQ',12:'APBQ'}[i];
+       const corners=Array.from(names,key=>pts[key]);
+       const lengths=corners.map((p,k)=>{const q=corners[(k+1)%4];return Math.hypot(q.x-p.x,q.y-p.y)});
+       require(Math.min(...lengths)>0&&Math.max(...lengths)-Math.min(...lengths)<1e-6,'unequal rhombus sides');
+      }
       if(i===10){
        const radii=elements.filter(s=>s.k==='c').map(s=>s.r);
        require(radii.length===3&&new Set(radii).size===1,'compass width changed');
@@ -82,6 +95,10 @@ module.exports = async function testRhombus(){
       if(lang!=='ja')require(![...hintsFor(i),...plan.map(actionText),...reasonSets[i].map(tr)].some(t=>/[ぁ-ヿ]/.test(t)),'missing translation');
       const check=()=>{
        count++;
+       if(i===11){
+        const mode=whyLevel>=0?l.master.why[whyLevel][0]:plan[demostep]?.marks;
+        if(mode)require(drawing.querySelectorAll('[data-property="'+mode+'"]').length===({baseMid:5,equalLegs:9,congruent:10,altitude:12})[mode],'midpoint, leg or right angle marks');
+       }
        const labels=[...drawing.querySelectorAll('[data-label-kind="point"]')];
        for(const e of labels){
         const b=e.getBBox(),name=e.textContent,p=pts[name],cx=b.x+b.width/2,cy=b.y+b.height/2;
@@ -103,7 +120,9 @@ module.exports = async function testRhombus(){
       $('hint').click();check();
       for(let n=1;n<plan.length;n++){$('nextStep').click();check()}
       if(i===10){$('prevStep').click();check();$('restartDemo').click();check()}
-      $('whyOpen').click();check();$('whyNext').click();check();$('whyNext').click();check();$('dismiss').click();
+      $('whyOpen').click();check();
+      for(let n=1;n<reasonSets[i].length;n++){$('whyNext').click();check()}
+      $('dismiss').click();
       require(!shapes.length,'guide changed drawing');
      }
     }
