@@ -318,3 +318,13 @@ body.master-course #board text[data-label-kind="point"]{font-family:"Times New R
 @media(min-width:1101px) and (orientation:portrait){
  #exampleArea{right:430px}
 }
+
+/* On short phone screens use the tool strip for zoom during answer playback.
+   Return the drawing tools immediately when the learner closes the solution. */
+@media(max-height:650px) and (orientation:portrait){
+ body:not(.master-course):not(.focus):is(.demo-active,.why-active) main #tools{display:none}
+ body:not(.master-course):not(.focus):is(.demo-active,.why-active) #boardViewControls{
+  top:var(--bar);left:50%;right:auto;transform:translateX(-50%);width:max-content
+ }
+ #exampleArea{top:104px}
+}
