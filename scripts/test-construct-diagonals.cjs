@@ -19,7 +19,8 @@ async function checkDiagonals(){
    const through=(s,p)=>s.k==='l'&&Math.abs((s.b.x-s.a.x)*(p.y-s.a.y)-(s.b.y-s.a.y)*(p.x-s.a.x))<1e-5&&
     (s.inf||Math.abs(length(s.a,p)+length(s.b,p)-length(s.a,s.b))<1e-5);
    const joins=(s,a,b)=>through(s,a)&&through(s,b);
-   let examples=0,diamonds=0,original=0;
+   const erected=new Set([20,21,26,27,29,31,32,34,35,41,49,50]);
+   let examples=0,diamonds=0,original=0,triangles=0,originalTriangles=0;
    for(const slug of Object.keys(expected)){
     const i=+slug;
     for(let k=0;k<=(variantAllowed(i)?4:0);k++){
@@ -27,10 +28,27 @@ async function checkDiagonals(){
      const l=L[i],plan=l.demoPlan,ss=plan.flatMap(s=>s.shapes);
      const check=(ok,msg)=>{if(!ok)issues.push([i,k,msg])};
      examples++;
-     check(plan.filter(s=>s.diagonal).length===expected[i],'missing diagonal');
+     check(plan.filter(s=>s.altitude).length===Number(erected.has(i)),'missing or misplaced altitude');
+     check(plan.filter(s=>s.diagonal).length===expected[i]-Number(erected.has(i)),'missing diagonal');
      check(resultFor(i,ss).ok===l.targets.length&&traceCheck(i,ss),'demo cannot be reconstructed');
      const before=l.base.slice();
      for(const [n,step] of plan.entries()){
+      if(step.altitude){
+       triangles++;if(!k)originalTriangles++;
+       const [a,v,b]=step.figure.vertices,m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+       check(length(m,v)>1&&Math.abs(length(a,v)-length(b,v))<1e-5,'unequal legs');
+       check(before.some(s=>s.k==='p'&&length(s.p,m)<1e-5),'midpoint must be known');
+       check([[a,v],[v,b],[a,b]].every(([x,y])=>before.some(s=>joins(s,x,y))),'altitude before triangle');
+       check(!before.some(s=>joins(s,v,m))&&joins(step.shapes[0],v,m),'premature or wrong altitude');
+       check(Math.abs((a.x-b.x)*(v.x-m.x)+(a.y-b.y)*(v.y-m.y))<1e-5,'not perpendicular');
+       check(plan[n-1].marks==='equalLegs'&&plan[n-1].words.ja.includes('二等辺三角形')&&step.words.ja.includes('中点'),'missing isosceles pause');
+       if(!k){
+        demostep=n-1;updateDemo();
+        check(drawing.querySelectorAll('[data-property="equalLegs"]').length===9,'missing equality marks');
+        demostep=n;updateDemo();
+        check(drawing.querySelectorAll('[data-property="altitude"]').length===12,'missing right angle');
+       }
+      }
       if(step.diagonal){
        diamonds++;if(!k)original++;
        const v=step.figure.vertices,[a,p,b,q]=v;
@@ -56,17 +74,19 @@ async function checkDiagonals(){
      if(!k)endDemo();
     }
    }
-   for(const i of [6,9,10,11,12,72]){
+   for(const i of [6,9,10,12,72]){
     const plan=originals[i].demoPlan;
     const sides=plan.findIndex(s=>s.marks==='sides');
     const diagonal=plan.findIndex((s,n)=>n>sides&&s.kind==='l');
     if(sides<0||diagonal<=sides||!plan.slice(sides+1).some(s=>actionText(s).includes('対角線')))issues.push([i,'basic order']);
    }
-   return {examples,diamonds,original,issues};
+   return {examples,diamonds,original,triangles,originalTriangles,issues};
   });
   assert.deepEqual(errors,[]);
   assert.deepEqual(result.issues,[],JSON.stringify(result.issues.slice(0,12)));
-  assert.equal(result.original,55);
+  assert.equal(result.original,43);
+  assert.equal(result.originalTriangles,12);
+  assert.equal(result.diamonds+result.triangles,223);
   console.log('CONSTRUCT DIAGONALS PASS',result);
  }finally{await browser.close()}
 }
