@@ -1,0 +1,25 @@
+/* Keep the original MathJax equation and semantic MathML together when positioning. */
+#game :is(#sideContent .step .math,#deskWork>div):not(#quadLabWork *) mjx-container[jax="SVG"]{
+ position:relative;left:var(--qn-shift,0);font-size:calc(1em * var(--qn-scale,1))
+}
+#game #answerArea :is(.pad-expr,.pad-comma,.pad-slot,.pad-op,.pad-external,.cross-slot,.cross-product):not(#quadLabWork *){
+ font-family:"ML Latin Modern Math","Latin Modern Math",MLInlineCM,"Cambria Math",math,serif!important;
+ font-weight:400!important;font-style:normal;font-synthesis:none;letter-spacing:normal
+}
+#game #answerArea .pad-expr[style*="--qn-slot-size"]:not(#quadLabWork *) .pad-slot{
+ font-size:var(--qn-slot-size)
+}
+#game #answerArea .pad-expr:not(#quadLabWork *) .pad-op{
+ min-width:1.15em;padding-inline:.12em;color:var(--desk-accent);text-align:center
+}
+#game #answerArea .pad-frac:not(#quadLabWork *){
+ flex:none;align-items:stretch;line-height:1.15
+}
+#game #answerArea .pad-num:not(#quadLabWork *){border-bottom-color:currentColor}
+#game #answerArea .pad-root:not(#quadLabWork *){gap:0;align-items:stretch}
+#game #answerArea .pad-root:not(#quadLabWork *) .pad-root-sign{align-self:stretch;flex-shrink:0}
+#game #answerArea .pad-root:not(#quadLabWork *) .pad-radicand{border-top-color:currentColor}
+#game #answerArea .pad-external:not(#quadLabWork *){background:transparent!important}
+#game #answerArea .pad-keys [data-pad="√"]:not(#quadLabWork *){
+ font-family:"Segoe UI Symbol","DejaVu Sans",system-ui,sans-serif!important;line-height:1
+}

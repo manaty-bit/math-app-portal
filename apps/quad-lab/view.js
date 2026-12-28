@@ -1580,8 +1580,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const radix=mix||e.form.startsWith('rad');
   const sign=s=>s==='±'?'\\pm ':s;
   if(e.pending||!(radix?e.r:e.p)||(frac&&!e.d))return '';
-  const n=sign(e.sign)+(mix?e.p+sign(e.op):'')+(radix?e.q+'\\sqrt{'+e.r+'}':e.p);
-  return frac?'\\frac{'+n+'}{'+e.d+'}':n;
+  const n=(mix?sign(e.sign)+e.p+sign(e.op):'')+(radix?e.q+'\\sqrt{'+e.r+'}':e.p);
+  return (mix?'':sign(e.sign))+(frac?'\\frac{'+n+'}{'+e.d+'}':n);
  }
  function updatePreview(){
   const preview=$('deskPreview');

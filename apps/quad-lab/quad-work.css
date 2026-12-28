@@ -1,0 +1,138 @@
+#game #quadLabWork[hidden],#game .ql-controls[hidden],
+#game[data-ql] #deskWork,#game[data-ql] #question .chunkline,
+#game[data-ql=balance] :is(#answerArea,#submit,#deskTrack,#feedback,#deskPreview),
+#game .ql-controls[data-solved=false] .ql-next,
+#game .ql-controls[data-solved=true] .ql-apply{display:none!important}
+#game .ql-controls[data-solved=true] :is(.ql-ops,.ql-keys){pointer-events:none;visibility:hidden}
+
+#game #quadLabWork {position:relative;min-width:0;width:100%;background:none;border:0;margin:0;padding:0}
+#game[data-ql] #question {min-height:60px;font-size:clamp(26px,4dvh,42px);padding:2px 0;gap:0}
+#game .ql-equation {display:flex;align-items:center;justify-content:center;min-height:clamp(76px,12dvh,125px);
+ padding:3px 0;line-height:1.1;background:transparent!important;font-size:clamp(21px,3.1dvh,34px);color:var(--ink)}
+#game #quadLabWork .ql-picked{box-shadow:0 0 0 2px currentColor}
+#game #quadLabWork .ql-checked{opacity:.68}
+#game #quadLabWork .ql-checked:after{content:" ✓";font-size:12px}
+#game :is(#quadLabWork,.ql-controls) mjx-container{max-width:100%;margin:0;min-width:0!important}
+#game :is(#quadLabWork,.ql-controls) mjx-container>svg{max-width:100%;height:auto;overflow:visible}
+#game .ql-scale {display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;padding-bottom:22px}
+#game .ql-scale .pan {display:flex;position:relative;flex-direction:column;justify-content:end;height:clamp(80px,13dvh,132px);
+ padding:4px;gap:3px;border-radius:0 0 14px 14px;border-bottom:4px solid var(--desk-accent)}
+#game .ql-beam{position:absolute;bottom:13px;height:11px;left:23.5%;right:23.5%;border:2px solid var(--desk-accent);border-top:0}
+#game .ql-beam:after{position:absolute;content:"";top:100%;left:50%;transform:translateX(-50%);border:solid transparent;border-width:0 10px 12px;border-bottom-color:var(--desk-accent)}
+#game .ql-scale .pan-row{display:flex;justify-content:center;min-height:0;gap:3px}
+#game .ql-weight{background:#ffd585;color:#56360c;height:clamp(30px,5dvh,47px);min-width:0;min-height:0;
+ display:flex;align-items:center;justify-content:center;border-radius:9px;padding:3px 4px 5px;box-shadow:inset 0 -2px 0 #54200825;
+ flex:0 1 44px;font-size:clamp(14px,2.3dvh,23px)}
+#game .ql-weight:only-child{flex-basis:auto;min-width:38px;padding-inline:6px}
+#game .ql-weight mjx-container>svg{max-height:clamp(23px,4dvh,38px)}
+#game .ql-var{background:#126450;color:white}
+#game .ql-neg{background:#ffc3d4;color:#5f1937}
+#game .ql-controls{display:grid;align-content:center;flex:1;grid-template-columns:minmax(0,1fr);gap:7px;
+ --ql-key:clamp(44px,6.2dvh,62px)}
+#game .ql-tools,#game .ql-links {display:flex;gap:6px;justify-content:space-between;align-items:center}
+#game .ql-title {font-size:clamp(14px,1.95dvh,20px);font-weight:750;line-height:1.35;text-wrap:balance}
+#game .ql-ops,#game .ql-keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#game .ql-keys{grid-template-columns:repeat(5,minmax(0,1fr))}
+#game .ql-controls button{min-width:0;margin:0;border-radius:12px;padding:3px 4px;
+ font-size:clamp(14px,1.9dvh,18px);min-height:var(--ql-key);border:1.5px solid var(--desk-rule);color:var(--ink);background:var(--white);box-shadow:none;line-height:1.1;touch-action:manipulation}
+#game .ql-controls .ql-op {height:var(--ql-key)}
+#game .ql-controls .ql-op[aria-pressed=true]{background:var(--desk-wash)!important;border-color:var(--desk-accent);color:var(--desk-accent);box-shadow:inset 0 0 0 1px var(--desk-accent)}
+#game .ql-keys button{font:600 22px/1 Cambria,serif;background:var(--desk-wash)}
+#game .ql-keys :is([data-key='/'],[data-key='C'],[data-key='⌫']){font:700 15px/1 system-ui,sans-serif;color:var(--desk-accent)}
+#game .ql-controls .primary {color:white!important;font-size:17px;background:var(--desk-cta)!important;border:none}
+#game .ql-controls .primary:disabled{background:var(--desk-wash)!important;color:var(--muted)!important;opacity:1}
+#game .ql-controls .quiet,#game .ql-skip {flex:none;font-size:14px;min-height:40px;border-color:transparent;padding:4px 8px;color:var(--desk-accent);background:var(--desk-wash)}
+#game .ql-controls[aria-busy]{pointer-events:none}
+#game .ql-controls[aria-busy] .ql-title{font-size:14px;color:var(--desk-accent)}
+#game[data-ql=visual] .ql-skip {display:block;margin:3px auto 0;font-size:12px;min-height:34px}
+#game[data-ql=balance] .actions {margin-top:6px}
+#game[data-ql=balance] .actions button {min-height:40px}
+#game .ql-controls .ql-op mjx-container>svg{max-height:calc(var(--ql-key) - 10px)}
+#game .ql-controls .primary mjx-container>svg{max-height:30px}
+@media (max-width:820px), (max-height:540px){
+ #game .ql-controls{--ql-key:44px;gap:4px}
+ #game .ql-ops,#game .ql-keys{gap:4px}
+ #game .ql-controls .ql-op{font-size:13px}
+ #game .ql-controls .quiet {font-size:12px;min-height:36px;padding:3px 6px}
+ #game[data-ql] .workspace>.panel {padding:8px!important}
+ #game[data-ql] #question{min-height:46px!important;font-size:26px!important}
+ #game[data-ql] #deskTrack,#game[data-ql] .feedback:not(.wrong):not(.correct){display:none}
+ #game[data-ql] .qb-work{padding:2px 0;gap:3px}
+ #game[data-ql=visual] .ql-skip{position:absolute;right:0;top:-43px;background:none;padding:2px;max-width:54px}
+ #game[data-ql=balance] .ql-scale .pan{height:clamp(74px,11.5dvh,98px)}
+ #game[data-ql=balance] .ql-equation{min-height:clamp(64px,10dvh,86px);padding:0}
+ #game[data-ql] .qb-split{min-height:0}
+ #game[data-ql] .qb-path{height:17px;margin-block:2px}
+ #game[data-ql] .desk-prompt{position:absolute;left:5px;top:7px;z-index:2}
+ #game[data-ql] #prompt{display:none}
+ #game[data-ql] #deskNotes{margin:0;padding:2px 4px;min-height:36px;max-width:50px}
+ #game[data-ql] #question{padding-inline:48px}
+ #game[data-ql] .qb-leaf{padding:5px 2px}
+ #game[data-ql=balance] .actions{display:none}
+ #game[data-ql] .desk-formula{position:relative}
+ #game[data-ql=visual] #question{padding-inline:54px}
+ #game[data-ql=balance] .actions{margin-top:3px}
+ #game[data-ql=balance] .actions button{min-height:36px;font-size:13px}
+}
+@media (max-height:740px) and (max-width:820px), (max-height:540px){
+ #game[data-ql] #deskPreview {display:none}
+ #game[data-ql] #question {min-height:36px!important;font-size:22px!important}
+ #game[data-ql] .qb-work{font-size:16px}
+ #game[data-ql] .qb-path{height:12px;margin-block:1px}
+ #game[data-ql=balance] .workspace>.panel{padding:4px 7px!important}
+ #game[data-ql=balance] .ql-scale{padding-bottom:16px}
+ #game[data-ql=balance] .ql-beam{bottom:9px}
+ #game[data-ql=balance] .ql-equation{min-height:60px}
+ #game[data-ql=balance] .qb-split{gap:1px}
+ #game[data-ql] .desk-prompt{top:4px}
+ #game[data-ql] .ql-equation{min-height:68px;font-size:20px}
+ #game[data-ql] .ql-scale .pan{height:74px}
+ #game[data-ql=balance] .actions{display:none}
+ #game .ql-controls{gap:3px}
+ #game .ql-controls .quiet{min-height:33px}
+ #game[data-ql=visual] .ql-skip{top:-37px}
+}
+@media (max-height:630px) and (max-width:620px){
+ #game[data-ql] .qb-start,#game[data-ql] .qb-path,#game[data-ql] .qb-coeff{display:none}
+ #game[data-ql] .gamehead{margin-block:3px}
+ #game[data-ql] .workspace{gap:4px}
+ #game[data-ql] .workspace>.panel{padding:4px 6px!important}
+ #game[data-ql=balance] .ql-equation{min-height:55px;font-size:18px}
+ #game[data-ql=balance] .ql-scale .pan{height:62px}
+ #game[data-ql=balance] .ql-weight{height:26px}
+ #game[data-ql=balance] .ql-equation{min-height:48px}
+ #game[data-ql=balance] .ql-title{font-size:12px}
+ #game[data-ql=balance] .ql-scale{padding-bottom:17px}
+ #game[data-ql=balance] .ql-beam{bottom:9px}
+}
+@media(min-width:620px) and (max-height:540px){
+ #game .ql-controls {--ql-key:clamp(37px,10.4dvh,44px)}
+ #game .ql-controls .quiet{min-height:30px}
+ #game[data-ql=balance] .workspace>.panel{min-height:0}
+}
+#game .ql-controls .ql-recap{display:none}
+#game .ql-controls[data-solved=true] .ql-ops{grid-area:2/1/3/-1}
+#game .ql-controls[data-solved=true] .ql-keys{grid-area:3/1/4/-1}
+#game .ql-controls[data-solved=true] .ql-recap{
+ grid-area:2/1/4/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ color:var(--desk-accent);background:var(--desk-wash);border-radius:12px;gap:12px;min-width:0
+}
+#game .ql-controls .ql-recap div{min-width:0;max-width:94%;font-size:clamp(21px,3.5dvh,32px)}
+@media (max-height:740px) and (max-width:619px){
+ #game[data-ql=balance] .ql-controls{grid-template-columns:minmax(0,1fr) auto auto auto;gap:3px}
+ #game[data-ql=balance] .ql-controls :is(.ql-links,.ql-tools){display:contents}
+ #game[data-ql=balance] .ql-controls .quiet{grid-row:1;min-height:34px;padding:2px;font-size:11px;max-width:77px}
+ #game[data-ql=balance] .ql-controls .ql-undo{grid-column:2}
+ #game[data-ql=balance] .ql-controls .ql-replay{grid-column:3}
+ #game[data-ql=balance] .ql-controls .ql-skip{grid-column:4}
+ #game[data-ql=balance] .ql-title{grid-area:1/1;font-size:12px;line-height:1.2}
+ #game[data-ql=balance] :is(.ql-ops,.ql-keys,.ql-apply,.ql-next){grid-column:1/-1}
+ #game[data-ql=balance] #stageLabel{font-size:14px}
+ #game[data-ql=balance] .ql-scale:not(:has(.pan-row:nth-child(2))) .pan{height:48px}
+ #game[data-ql=balance] .ql-ops,#game[data-ql=balance] .ql-keys{gap:3px}
+}
+@media(max-height:630px) and (max-width:619px){
+ #game[data-ql=balance] .ql-controls{--ql-key:39px}
+ #game[data-ql=balance] .ql-controls .quiet{font-size:10px}
+ #game[data-ql=balance] .ql-scale:not(:has(.pan-row:nth-child(2))) .pan{height:40px}
+}

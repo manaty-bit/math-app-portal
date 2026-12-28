@@ -570,7 +570,7 @@ if(quadLesson){
  $('lessonReset').onclick=()=>{if(confirm(window.quadText('この授業だけを最初からやり直しますか？')))location.reload()};
  $('lessonEnd').onclick=()=>{window.close();setTimeout(()=>alert(window.quadText('この授業用タブを閉じてください。通常の記録は変わりません。')),150)};
 }else $('lessonOpen').onclick=()=>{const u=new URL(location.href);u.searchParams.set('teacher','1');u.hash='';window.open(u.href,'_blank','noopener')};
-</script><link rel="stylesheet" href="./view.css?v=desk1"><script src="./view.js?v=desk1"></script><script src="../../tools/manaty-engine/achievement-v1.js"></script><script src="./awards.js"></script><script>(() => {
+</script><link rel="stylesheet" href="./view.css?v=desk1"><script src="./view.js?v=desk1"></script><script src="../../tools/manaty-engine/achievement-v1.js"></script><script src="./awards.js"></script><link rel="stylesheet" href="./branches.css"><link rel="stylesheet" href="./balance-motion.css"><link rel="stylesheet" href="./quad-work.css"><link rel="stylesheet" href="./quad-notation.css"><script src="./branches.js"></script><script src="./balance-motion.js"></script><script src="./quad-work.js"></script><script src="./quad-notation.js"></script><script>(() => {
 'use strict';
 const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
 const header=q("#quadTop>header");
