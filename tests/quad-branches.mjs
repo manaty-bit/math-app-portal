@@ -57,6 +57,7 @@ async function start(stage,shape,level=0,mode='learn'){
       const D=b*b-4*a*c;
       const suitable={
         basic:stage===0||stage===10,
+        decimal:stage===7&&e.q.startsWith('0.1x^2')&&e.q.length>=17,
         shifted:b<0&&D===36,
         surd:b===4&&D===8,
         radical:b===0&&D===8,
@@ -298,6 +299,14 @@ try{
     await click('#next');
     assert.equal(await board.count(),0);
     assert.equal(await page.evaluate(()=>state.index),1);
+  }
+  // The visually hidden MathML copy of a long decimal must not widen the page.
+  await start(7,'decimal',2,'practice');
+  await click('#hint');
+  for(const width of [320,390]){
+    await page.setViewportSize({width,height:780});
+    await layout();
+    assert.equal(await find('#question mjx-assistive-mml').count(),1);
   }
   assert.deepEqual(errors,[]);
   console.log('PASS QUAD LAB',cases,'courses and',solvedBranches,'single-variable branches');

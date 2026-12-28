@@ -23,3 +23,6 @@
 #game #answerArea .pad-keys [data-pad="√"]:not(#quadLabWork *){
  font-family:"Segoe UI Symbol","DejaVu Sans",system-ui,sans-serif!important;line-height:1
 }
+/* The clipped accessibility copy must shrink with the visible SVG.
+   Keep the full MathML for screen readers without extending the viewport. */
+#game mjx-container[jax="SVG"]>mjx-assistive-mml{max-width:100%!important}
