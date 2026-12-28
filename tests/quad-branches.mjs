@@ -98,6 +98,10 @@ async function guide(){
       assert.equal(await find('[data-guide] mjx-container svg').count(),await choices.count(),
         'Each TeX choice must be typeset as a complete expression');
       assert.equal(await find('[data-guide] math.ml-inline').count(),0);
+      if(await page.evaluate(()=>[5,6].includes(state.Q.stage)&&state.guideAt===1)){
+        assert.equal(await find('.guide-prompt mjx-container svg').count(),1,
+          'The expression under the radical must use the same math typesetting as the question');
+      }
     }
     assert.equal(await board.count(),0,'branch screen interrupted the guide');
     await click('[data-guide="'+choice+'"]');
@@ -175,7 +179,21 @@ async function equationAt(a,b,c){
   }
   await layout();
 }
+const fields=()=>page.evaluate(()=>[state.answerMode,state.padIndex,state.pad]);
+async function openHint(){
+  assert.equal(await board.count(),0,'no visual aid before explicitly requesting a hint');
+  assert.ok(await find('#answerArea [data-am="1"]').isVisible());
+  const before=await fields();
+  await click('#hint');
+  await board.waitFor();
+  assert.equal(await page.evaluate(()=>state.hintUsed),true);
+  assert.deepEqual(await fields(),before);
+  assert.equal(await page.evaluate(()=>state.records.length),0);
+  await layout();
+  return before;
+}
 async function branches(q,detour=false,animate=false){
+  const before=await openHint();
   const {a,b,c}=q;
   const D=b*b-4*a*c;
   const expected=[...new Set([(-b+Math.sqrt(D))/(2*a),(-b-Math.sqrt(D))/(2*a)])];
@@ -224,7 +242,11 @@ async function branches(q,detour=false,animate=false){
   }
   await board.waitFor({state:'hidden'});
   assert.ok(await find('.pad-answer').isVisible(),'branch work must return to the original answer pad');
+  assert.deepEqual(await fields(),before,'the hint cannot fill the answer or select the root count');
+  if(Number.isInteger(Math.sqrt(D)))await pad(rationalRoots(q));
+  else await pad([(-b/2)+'±√'+(D/4)]);
   await grade();
+  assert.equal(await page.evaluate(()=>state.records[0].assisted),true);
 }
 async function skipAndAnswer(q){
   await board.waitFor();await skip();
@@ -237,7 +259,7 @@ async function skipAndAnswer(q){
 
 try{
   await start(2,'shifted');await guide();
-  await skipAndAnswer(await page.evaluate(()=>state.Q.extra));
+  await openHint();await skipAndAnswer(await page.evaluate(()=>state.Q.extra));
   for(const [s,shape,level,width,height] of [
     [2,'shifted',0,390,844],[2,'surd',0,375,667],[2,'double',1,390,844],
     [4,'factors',0,320,568],[4,'zero',0,844,390],[4,'double',1,768,1024],
@@ -254,19 +276,21 @@ try{
   const negative=await start(8,'cross',1);
   const {m,p,u,t}=negative;
   await cross({m:-m,p:-p,u:-u,t:-t});
+  await openHint();
   assert.equal(await equation.getAttribute('data-a'),String(-u),'use the submitted factor order and signs');
+  await skip();
   await branches(negative);
   await page.setViewportSize({width:390,height:844});
   for(const [stage,shape] of [[5,'formula'],[6,'double'],[5,'none'],[1,'none'],[2,'none'],[7,'formulaNone']]){
     const q=await start(stage,shape,stage===7?2:1);await guide();
-    if([5,6,7].includes(stage))assert.ok(await board.locator('.qb-formula').isVisible());
+    await openHint();if([5,6,7].includes(stage))assert.ok(await board.locator('.qb-formula').isVisible());
     await skipAndAnswer(q);
   }
-  await start(1,'radical');await guide();
+  await start(1,'radical');await guide();await openHint();
   await board.waitFor();
   assert.ok(await find('.pad-keys').isVisible());
   await skip();await pad(['±√2']);await grade();
-  await start(5,'formulaSurd');await guide();
+  await start(5,'formulaSurd');await guide();await openHint();
   assert.ok(await board.locator('.qb-formula').isVisible());
   await pad(['-1±√5/2']);
   assert.ok(await board.isVisible(),'typing on the original keypad must not close the formula');
@@ -300,6 +324,27 @@ try{
     assert.equal(await board.count(),0);
     assert.equal(await page.evaluate(()=>state.index),1);
   }
+  // A full answer must be possible without hints, including in learning mode.
+  const direct=await start(4,'factors');
+  await guide();
+  await pad(rationalRoots(direct));await grade();
+  assert.equal(await page.evaluate(()=>state.hintUsed),false);
+  await click('#next');assert.equal(await board.count(),0);
+  // A hint before the guided step must not automatically trigger a second one.
+  await start(2,'surd');
+  await click('#hint');
+  assert.equal(await board.count(),0);
+  await guide();
+  await pad(['-2±√2']);
+  const typed=await openHint();
+  await apply('subtract','2');
+  await equationAt(1,0,Math.sqrt(2)-2);
+  await skip();assert.deepEqual(await fields(),typed);
+  await openHint();await equationAt(1,0,Math.sqrt(2)-2);
+  await click('#deskNotes');assert.equal(await find('#deskSide').isVisible(),true);
+  await skip();assert.deepEqual(await fields(),typed);
+  await grade();
+  await click('#next');assert.equal(await board.count(),0);
   // The visually hidden MathML copy of a long decimal must not widen the page.
   await start(7,'decimal',2,'practice');
   await click('#hint');

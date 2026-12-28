@@ -37,7 +37,7 @@
  font-size:clamp(14px,1.9dvh,18px);min-height:var(--ql-key);border:1.5px solid var(--desk-rule);color:var(--ink);background:var(--white);box-shadow:none;line-height:1.1;touch-action:manipulation}
 #game .ql-controls .ql-op {height:var(--ql-key)}
 #game .ql-controls .ql-op[aria-pressed=true]{background:var(--desk-wash)!important;border-color:var(--desk-accent);color:var(--desk-accent);box-shadow:inset 0 0 0 1px var(--desk-accent)}
-#game .ql-keys button{font:600 22px/1 Cambria,serif;background:var(--desk-wash)}
+#game .ql-keys button{font:400 22px/1 "ML Latin Modern Math","Latin Modern Math",MLInlineCM,"Cambria Math",math,serif;font-synthesis:none;background:var(--desk-key)}
 #game .ql-keys :is([data-key='/'],[data-key='C'],[data-key='⌫']){font:700 15px/1 system-ui,sans-serif;color:var(--desk-accent)}
 #game .ql-controls .primary {color:white!important;font-size:17px;background:var(--desk-cta)!important;border:none}
 #game .ql-controls .primary:disabled{background:var(--desk-wash)!important;color:var(--muted)!important;opacity:1}

@@ -1567,11 +1567,25 @@ document.addEventListener('DOMContentLoaded', () => {
  function disclosure(open){
   side.hidden=!open;
   notes.setAttribute('aria-expanded',String(open));
-  text(notes,window.quadText(open?'閉じる':state.hintUsed&&!state.guideAt?'ヒントを表示':'途中式'));
+  const explanation=state.hintUsed&&$('sideTitle').dataset.containsHint==='yes';
+  notes.toggleAttribute('data-tip',explanation&&!open);
+  text(notes,open?window.quadText('閉じる'):explanation?tr('考え方','Tip','思路'):window.quadText('途中式'));
   if(open)side.scrollTop=0;
  }
  notes.onclick=()=>disclosure(side.hidden);
- $('hint').addEventListener('click',()=>{if(!state.answered){notes.hidden=false;disclosure(true)}});
+ $('hint').addEventListener('click',()=>{
+  if(state.answered)return;
+  notes.hidden=false;
+  $('sideTitle').dataset.containsHint='yes';
+  // Existing hint text and the worked example remain available via Notes.
+  // Opening notes again must never count as a new hint or reveal a root.
+  const assisted=window.QuadHint?.open();
+  if(assisted&&state.guideNotes.length){
+   $('sideContent').insertAdjacentHTML('beforeend',state.guideNotes.map(n=>'<div class="step"><p>'+n+'</p></div>').join(''));
+   typeset();
+  }
+  disclosure(!assisted);
+ });
  $('moreStep').addEventListener('click',()=>requestAnimationFrame(()=>{side.scrollTop=side.scrollHeight}));
  $('exampleBtn').addEventListener('click',()=>{side.scrollTop=0});
  // Mirror the student's actual terms, without simplifying the answer before checking.
@@ -1630,6 +1644,13 @@ document.addEventListener('DOMContentLoaded', () => {
    count.append(combo);
   }
   game.dataset.phase=done?'review':cross?'cross':guiding?'guide':Q.kind;
+  // Translate the full sentence before separating TeX from prose.
+  if(formula&&guiding){
+   const prompt=$('answerArea').querySelector('.guide-prompt');
+   const inline={'b′²−ac':"b'^2-ac",'b²−4ac':'b^2-4ac','b′':"b'",x:'x'};
+   const message=window.quadText(state.guide[step].prompt);
+   if(prompt)setMath(prompt,message.replace(/b′²−ac|b²−4ac|b′|\bx\b/g,key=>T(inline[key])));
+  }
   if(!done&&!guiding&&!$('submit').classList.contains('hide')){
    text($('submit'),window.quadText(cross?'たすき掛けを確認':Q.kind==='factor'?'積を確認':'解を確認'));
   }
@@ -1639,7 +1660,10 @@ document.addEventListener('DOMContentLoaded', () => {
    disclosure(true);
   }else{
    if(side.parentNode!==board)board.append(side);
-   if(changed)disclosure(false);
+   if(changed){
+    delete $('sideTitle').dataset.containsHint;
+    disclosure(false);
+   }
   }
   // Only carry forward values that have already been chosen correctly.
   const history=[];
@@ -1657,7 +1681,10 @@ document.addEventListener('DOMContentLoaded', () => {
  watch.observe($('answerArea'),{childList:true});
  watch.observe($('combo'),{childList:true});
  watch.observe($('next'),{attributes:true,attributeFilter:['class']});
- $('quadLang').addEventListener('change',()=>{focusLayout();menuState(drawer.open);updateDesk()});
+ $('quadLang').addEventListener('change',()=>{
+  focusLayout();menuState(drawer.open);updateDesk();
+  if(active())disclosure(!side.hidden);
+ });
  focusLayout();
  // Use the same stage button and grading path as the home screen.
  const query=new URLSearchParams(location.search), stage=query.get('stage');

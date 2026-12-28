@@ -61,16 +61,6 @@
      return root(p*m,q*m,r,t*l);
    });
  }
- function pad([p,q,r,d]){
-   const e=makePad();
-   e.form=q?p?'mix':'rad':'int';
-   e.sign=(p||q)<0?'-':'';
-   if(p||!q)e.p=String(Math.abs(p));
-   if(q){e.op=q<0?'-':'+';e.q=Math.abs(q)===1?'':String(Math.abs(q));e.r=String(r)}
-   if(d!==1){e.form=e.form==='int'?'frac':e.form+'frac';e.d=String(d)}
-   e.slot=d!==1?'d':q?'r':'p';
-   return e;
- }
  const asNum=raw=>{
    if(!/^-?\d{1,4}(?:\/\d{1,4}|\.\d{1,4})?$/.test(raw))return null;
    if(raw.includes('.'))return root(Number(raw.replace('.','')),0,1,10**raw.split('.')[1].length);
@@ -193,7 +183,7 @@
    }else if(raw&&s.op<0){
      cmd.innerHTML=tr('計算を選ぼう','Choose an operation','选择运算')+' <span></span>';math(cmd.querySelector('span'),tex);
    }else cmd.textContent=s.op<0?tr('計算を選ぼう','Choose an operation','选择运算'):tr('数を入力しよう','Enter a number','输入数字');
-   controls.querySelector('.ql-next').textContent=s.index+1<s.rows.length?tr('もう一方の式を解く','Solve the other equation','解另一个方程'):tr('求めた解を解答欄に入れる','Put the roots in the answer boxes','把求出的解填入答案栏');
+   controls.querySelector('.ql-next').textContent=s.index+1<s.rows.length?tr('もう一方の式を解く','Solve the other equation','解另一个方程'):tr('解答欄に戻って入力する','Go back and enter the roots','返回并填写答案');
  }
  function animate(s,move,replay){
    const {eq,op,n,next}=move;
@@ -234,21 +224,25 @@
    };
    requestAnimationFrame(frame);
  }
- function openPad(s,fill){
-   s.dismissed=true;
-   if(fill){
-     const results=s.found;
-     state.answerMode=results.length;state.padIndex=0;
-     state.pad=[pad(results[0]),results[1]?pad(results[1]):makePad()];
-     renderRootPad();
-   }
-   $('feedback').textContent='';
-   sync();
+ // The hint is a separate scratchpad. Keep the student's entries, cursor
+ // and answer mode untouched, even after they finish both equations.
+ function closeHint(){
+   panel.hidden=controls.hidden=true;
+   delete game.dataset.ql;
+   controls.removeAttribute('aria-busy');
+   panel.replaceChildren();controls.replaceChildren();
+   controls.onclick=null;
+ }
+ function openPad(){
+   if(!$('deskSide').hidden)$('deskNotes').click();
+   closeHint();
+   $('hint').disabled=false;
+   ($('answerArea').querySelector('.pad-slot.active')||$('answerArea').querySelector('[data-am].on')||$('hint')).focus({preventScroll:true});
  }
  function advance(s){
    if(!solved(s.eq))return;
+   if(s.index+1===s.rows.length)return openPad();
    s.found.push(s.eq[2]);
-   if(s.index+1===s.rows.length)return openPad(s,true);
    s.index++;s.eq=s.rows[s.index];s.undo=[];reset(s);draw(s);
  }
  function template(s){
@@ -257,18 +251,18 @@
    panel.hidden=false;controls.hidden=!active;
    panel.innerHTML=QuadBranches.render(s.q)+(active?
       '<div class="ql-equation math"></div><div class="ql-scale" aria-hidden="true"><div class="pan"></div><div class="pan"></div><div class="ql-beam"></div></div>':
-      '<button class="ql-skip quiet">'+tr('図を閉じる','Hide steps','收起图示')+'</button>');
+      '<button class="ql-skip quiet">'+tr('図を隠す','Hide','收起图示')+'</button>');
    if(active && /^(?:x?\()/.test(s.q.q) && !s.q.q.includes('^')){
      panel.querySelector('.qb-start')?.remove();
    }
    typeset();
-   if(!active){panel.querySelector('.ql-skip').onclick=()=>openPad(s,false);return}
+   if(!active){panel.querySelector('.ql-skip').onclick=openPad;return}
    controls.innerHTML='<div class="ql-tools"><strong class="ql-title" role="status" aria-live="polite"></strong><button class="ql-undo quiet">'+tr('1手戻す','Undo','撤销')+'</button></div>'+
      '<div class="ql-ops">'+ops.map((o,i)=>'<button class="ql-op" data-op="'+o+'" aria-label="'+buttons()[i]+'"></button>').join('')+'</div>'+
      '<div class="ql-keys">'+['7','8','9','±','⌫','4','5','6','0','C','1','2','3','/','.'].map(k=>'<button data-key="'+k+'"'+(k==='⌫'?' aria-label="'+tr('1文字消す','Backspace','退格')+'"':'')+'>'+(k==='/'?tr('分数','Fraction','分数'):k)+'</button>').join('')+'</div>'+
      '<div class="ql-recap"><strong></strong><div></div></div>'+
      '<button class="ql-apply primary"></button><button class="ql-next primary"></button>'+
-     '<div class="ql-links"><button class="ql-replay quiet">'+tr('もう一度見る','Replay','重播')+'</button><button class="ql-skip quiet">'+tr('直接入力','Enter roots directly','直接输入')+'</button></div>';
+     '<div class="ql-links"><button class="ql-replay quiet">'+tr('もう一度見る','Replay','重播')+'</button><button class="ql-skip quiet">'+tr('入力に戻る','Back to input','返回输入')+'</button></div>';
    controls.onclick=e=>{
      const target=e.target.closest('button');
      if(!target||target.disabled||s.busy||s!==current)return;
@@ -286,38 +280,49 @@
      else if(target.matches('.ql-replay'))return animate(s,s.undo.at(-1),true);
      else if(target.matches('.ql-undo')){
        s.eq=s.undo.pop().eq;reset(s);return draw(s);
-     }else if(target.matches('.ql-skip'))return openPad(s,false);
+     }else if(target.matches('.ql-skip'))return openPad();
      draw(s,false);
    };
    draw(s);
  }
- function sync(){
+ function eligible(){
    const q=state.Q;
-   const eligible=!game.classList.contains('hide')&&state.session==='learn'&&state.guided&&
+   return !game.classList.contains('hide')&&state.session==='learn'&&state.guided&&
      typeof state.mode==='number'&&q?.kind==='roots'&&[1,2,4,5,6,7,8].includes(q.stage)&&
      !state.answered&&state.guideAt===state.guide.length&&(q.stage!==8||state.crossDone);
-   if(!eligible||current?.q===q&&current.dismissed){
-     if(!eligible)current=null;
-     if(panel.hidden)return;
-     panel.hidden=controls.hidden=true;
-     delete game.dataset.ql;
-     controls.removeAttribute('aria-busy');
-     panel.replaceChildren();controls.replaceChildren();return;
+ }
+ function sync(){
+   // A hint used in an earlier guide must never open the balance or lock
+   // the Hint button once the learner reaches the final input screen.
+   const ready=eligible();
+   if(!ready||current?.q!==state.Q){
+     current=null;
+     if(!panel.hidden)closeHint();
    }
-   if(current?.q===q)return;
-   const rows=equations(q);
-   current={q,rows,index:0,eq:rows[0],found:[],undo:[],raw:'',op:-1};
+   if(ready&&panel.hidden)$('hint').disabled=false;
+ }
+ function open(){
+   if(!eligible())return false;
+   const q=state.Q;
+   if(current?.q!==q){
+     const rows=equations(q);
+     current={q,rows,index:0,eq:rows[0],found:[],undo:[],raw:'',op:-1};
+   }
    template(current);
+   const focus=game.querySelector('#quadLabWork .ql-skip,.ql-controls .ql-op:not(:disabled),.ql-controls .ql-next');
+   focus?.focus({preventScroll:true});
+   return true;
  }
  function boot(){
    if(!window.QuadBranches)return;
+   window.QuadHint={open};
    const observe=new MutationObserver(sync);
    observe.observe($('answerArea'),{childList:true});
    observe.observe($('next'),{attributes:true,attributeFilter:['class']});
    observe.observe(game,{attributes:true,attributeFilter:['class']});
    $('quadLang').addEventListener('change',()=>{
      configure();
-     if(current&&!current.dismissed&&!current.busy)template(current);
+     if(current&&!panel.hidden&&!current.busy)template(current);
    });
    sync();
  }
