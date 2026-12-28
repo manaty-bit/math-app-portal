@@ -1530,9 +1530,9 @@ for(const row of [
   "实数的平方能是负数吗？"
  ],
  [
-  "2乗して右辺の数になる値をすべて示したのはどれ？",
-  "Choose all possible values of the group in one option.",
-  "选择列出整体所有可能值的一项。"
+  "□に入る数をすべて示したのはどれ？",
+  "Which option shows all possible values of □?",
+  "哪一项列出了□的所有可能值？"
  ],
  [
   "左辺を",
@@ -1560,9 +1560,24 @@ for(const row of [
   "只有一个解。选择单框输入。"
  ],
  [
-  "＋と−に分けて計算し、2つの解を入力しよう。",
-  "Calculate both signs and enter the two roots.",
-  "分别计算正负两种情况，输入两个解。"
+  "2つの解を入力しよう。順番はどちらでもいいよ。",
+  "Enter both roots in either order.",
+  "输入两个解，顺序不限。"
+ ],
+ [
+  "それぞれ計算しよう。",
+  "Calculate each expression.",
+  "分别计算这两个式子。"
+ ],
+ [
+  "根号のまま入力しよう。",
+  "Keep the radicals.",
+  "保留根号。"
+ ],
+ [
+  "実数の2乗と、右辺の符号を比べよう。",
+  "Compare the sign of a real square with the sign on the right.",
+  "比较实数的平方与右边的正负。"
  ],
  [
   "それぞれの因数が0になる値を入力しよう。同じ解は1枠で入力しよう。",
@@ -1730,7 +1745,7 @@ document.addEventListener('DOMContentLoaded', () => {
  function disclosure(open){
   side.hidden=!open;
   notes.setAttribute('aria-expanded',String(open));
-  text(notes,window.quadText(open?'閉じる':state.hintUsed&&!state.guideAt?'ヒントを表示':'途中式'));
+  text(notes,window.quadText(open?'閉じる':state.hintUsed&&(!state.guideAt||state.Q.stage===2&&$('hint').disabled)?'ヒントを表示':'途中式'));
   if(open)side.scrollTop=0;
  }
  notes.onclick=()=>disclosure(side.hidden);
