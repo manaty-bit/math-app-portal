@@ -1438,6 +1438,169 @@ for(const row of [
  ['この授業だけを最初からやり直しますか？','Restart this lesson only?','只重新开始本次授课？']
 ])copy.set(row[0],row);
 copy.set('で次の値を確認しよう',['で次の値を確認しよう',': identify', '，请找出']);
+for(const row of [
+ [
+  "平方根を求める",
+  "Find roots",
+  "求平方根"
+ ],
+ [
+  "両辺の操作",
+  "Isolate x",
+  "等式变形"
+ ],
+ [
+  "積に注目",
+  "Product",
+  "看积"
+ ],
+ [
+  "和を確認",
+  "Sum",
+  "看和"
+ ],
+ [
+  "まず積に注目しよう。必ず成り立つのはどれ？",
+  "Look at the product. Which statement must be true?",
+  "先看积。哪项一定成立？"
+ ],
+ [
+  "少なくとも一方が0",
+  "At least one is zero",
+  "至少一个为零"
+ ],
+ [
+  "同じ符号",
+  "Same signs",
+  "同号"
+ ],
+ [
+  "異なる符号",
+  "Opposite signs",
+  "异号"
+ ],
+ [
+  "必ず両方とも0",
+  "Both must be zero",
+  "两个数一定都为零"
+ ],
+ [
+  "積が0なら、少なくとも一方は0。",
+  "A zero product needs at least one zero.",
+  "积为零时，至少一个数为零。"
+ ],
+ [
+  "積が正なら、2数は同じ符号。",
+  "A positive product means the signs match.",
+  "积为正时，两数同号。"
+ ],
+ [
+  "積が負なら、2数は異なる符号。",
+  "A negative product means the signs differ.",
+  "积为负时，两数异号。"
+ ],
+ [
+  "次は和も確かめよう。両方の条件に合う組を選ぼう。",
+  "Now check the sum. Choose the pair that meets both conditions.",
+  "再看和。选出同时满足两个条件的数对。"
+ ],
+ [
+  "0にどんな整数をかけても、積は0になるよ。",
+  "Zero times any integer is zero.",
+  "零乘任何整数都得零。"
+ ],
+ [
+  "同じ符号の積と、異なる符号の積を比べよう。",
+  "Compare products with matching and opposite signs.",
+  "比较同号与异号两数的积。"
+ ],
+ [
+  "。和を確かめよう。",
+  ". Check the sum.",
+  "。检查和。"
+ ],
+ [
+  "。積を確かめよう。",
+  ". Check the product.",
+  "。检查积。"
+ ],
+ [
+  "2乗して負の数になる実数はあるかな？",
+  "Can the square of a real number be negative?",
+  "实数的平方能是负数吗？"
+ ],
+ [
+  "2乗して右辺の数になる値をすべて示したのはどれ？",
+  "Choose all possible values of the group in one option.",
+  "选择列出整体所有可能值的一项。"
+ ],
+ [
+  "左辺を",
+  "Leave",
+  "让左边"
+ ],
+ [
+  "だけにする操作を選ぼう。",
+  "alone on the left. Choose the operation.",
+  "只剩这一项。请选择操作。"
+ ],
+ [
+  "両辺を2でわる。",
+  "Divide both sides by 2.",
+  "两边同除以2。"
+ ],
+ [
+  "実数の範囲で解があるかを判断し、入力方法を選ぼう。",
+  "Decide if real roots exist and choose an input mode.",
+  "判断有无实数解，再选择输入方式。"
+ ],
+ [
+  "解は1つ。「1枠」を選んで入力しよう。",
+  "One root. Select one field and enter it.",
+  "只有一个解。选择单框输入。"
+ ],
+ [
+  "＋と−に分けて計算し、2つの解を入力しよう。",
+  "Calculate both signs and enter the two roots.",
+  "分别计算正负两种情况，输入两个解。"
+ ],
+ [
+  "それぞれの因数が0になる値を入力しよう。同じ解は1枠で入力しよう。",
+  "Set each factor to zero. Enter a repeated root once.",
+  "令每个因式等于零。重根只输入一次。"
+ ],
+ [
+  "根号の中の符号を確かめ、解の公式で実数解を求めよう。",
+  "Check the sign under the radical, then use the formula.",
+  "检查根号内的正负，再用求根公式求实数解。"
+ ],
+ [
+  "定数とたして0になる数を、両辺にたそう。",
+  "Add the opposite of the constant to both sides.",
+  "两边同加常数项的相反数。"
+ ],
+ [
+  "正の数と負の数をそれぞれ2乗してみよう。",
+  "Square a positive and a negative number.",
+  "试着分别把正数和负数平方。"
+ ],
+ [
+  "2乗して0になる数を考えよう。",
+  "Which number squares to zero?",
+  "哪个数的平方为零？"
+ ],
+ [
+  "実数を2乗すると必ず0以上になるよ。",
+  "A real square is always nonnegative.",
+  "实数的平方非负。"
+ ],
+ [
+  "かけて定数項、たして1次の項の係数になる2数を入力しよう。",
+  "Enter two numbers whose product is the constant and whose sum is the linear coefficient.",
+  "输入两数，使积等于常数项，和等于一次项系数。"
+ ]
+])copy.set(row[0],row);
+copy.set('左辺の定数に注目しよう。',['左辺の定数に注目しよう。','Look at the constant on the left.','观察左边的常数项。']);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
 const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c)).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
@@ -1616,11 +1779,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const formula=[5,6].includes(Q.stage)&&state.guide.length>0;
   const changed=previous!==Q||step!==state.guideAt;
   previous=Q;step=state.guideAt;
-  const track=done?['答えの確認']:formula?['係数','根号の中','解の入力']:
+  const path=state.guide.length&&Q.stage===2?(state.guide.length===2?['平方根を求める','両辺の操作','解の入力']:['平方根を求める','解の入力']):
+    Q.stage===10&&guiding?['積に注目','和を確認']:null;
+  const track=done?['答えの確認']:path|| (formula?['係数','根号の中','解の入力']:
     guiding?state.guide.map((_,i)=>'STEP '+(i+1)):
     [cross||Q.kind==='factor'?'整数の入力':Q.kind==='method'?'解法を選択':Q.kind==='error'?'間違いを選択':
-      isFourChoice()?Q.kind==='radical'?'式を選択':'解を選択':'解の入力'];
-  updateTrack(track.join('/')+step,track,(formula||guiding)&&!done?step:0);
+      isFourChoice()?Q.kind==='radical'?'式を選択':'解を選択':'解の入力']);
+  updateTrack(track.join('/')+step,track,(path||formula||guiding)&&!done?step:0);
   const count=$('deskCount'), no=state.index+1;
   count.textContent=tr('第'+no+'問','Q'+no,'第'+no+'题');
   if(state.combo){

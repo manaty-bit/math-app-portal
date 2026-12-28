@@ -490,3 +490,15 @@ header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);li
  #game[data-phase=cross] .actions #submit{font-size:11px}
  #game .guide-prompt{margin-bottom:4px}
 }
+#game .pad-keys button[data-pad="√"]{display:grid;place-items:center;padding:0}
+#game [data-pad="√"] svg{display:block;position:static;transform:none;pointer-events:none}
+#game .guide-choices .choice.math{display:flex;align-items:center;justify-content:center}
+#game .guide-choices .choice.math mjx-container{margin:0!important}
+#game .guide-choices .choice:not(.math){line-height:1.4;text-wrap:pretty}
+#game[data-phase=guide] :is(.guide-choices:has(.choice:not(.math))) .choice:not(.math){font-size:clamp(14px,4vw,17px);font-weight:650;padding-inline:17px 8px;text-wrap:balance}
+#game #stageLabel{text-wrap:balance}
+@media(max-width:430px){html[lang=ja] #game #stageLabel{font-size:clamp(13px,3.8vw,16px)}}
+@media (min-height:740px) and (max-width:760px){
+ #game #question:has(.chunkline+.chunkline){min-height:155px;justify-content:flex-start}
+ #game .desk-board:has(.chunkline) .desk-prompt{min-height:28px}
+}
