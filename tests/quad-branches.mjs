@@ -91,6 +91,13 @@ async function guide(){
     });
     if(choice===null)break;
     assert.ok(choice>=0);
+    if(await page.evaluate(()=>state.guide[state.guideAt].math)){
+      await page.evaluate(async()=>{await mathChain});
+      const choices=find('[data-guide]');
+      assert.equal(await find('[data-guide] mjx-container svg').count(),await choices.count(),
+        'Each TeX choice must be typeset as a complete expression');
+      assert.equal(await find('[data-guide] math.ml-inline').count(),0);
+    }
     assert.equal(await board.count(),0,'branch screen interrupted the guide');
     await click('[data-guide="'+choice+'"]');
   }
