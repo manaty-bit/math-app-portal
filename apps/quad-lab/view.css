@@ -696,8 +696,8 @@ html[data-quad-tone=dark] #game .pair-1{--pair-line:#92ccff;--pair-fill:#163855}
 #game .cross-puzzle .cross-total.match span:before{content:"✓ ";font-weight:900}
 #game .cross-puzzle+.factor-keys{margin-top:4px}
 @media(min-width:821px) and (max-height:800px){
- #game:has(.cross-puzzle) .factor-keys button{min-height:46px}
- #game:has(.cross-puzzle) .actions{margin-top:8px}
+ #game[data-phase=cross] .factor-keys button{min-height:46px}
+ #game[data-phase=cross] .actions{margin-top:8px}
 }
 @media(max-width:820px) and (max-height:610px){
  #game:has(.cross-puzzle) .workspace>.panel{padding-block:3px}
