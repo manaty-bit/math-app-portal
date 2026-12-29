@@ -33,7 +33,8 @@ const near=(x,y)=>Math.abs(x-y)<1e-9;
 const layout=async()=>{
   await page.evaluate(async()=>{await document.fonts.ready;await mathChain});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'page wider than viewport');
-  assert.equal(await find('#quadLabWork [data-mjx-error],#quadLabWork mjx-merror').count(),0);
+  assert.equal(await find('#game [data-mjx-error],#game mjx-merror,#game [data-mml-node="merror"]').count(),0);
+  assert.doesNotMatch(await find('#game').innerText(),/\\[()a-zA-Z]|NaN|undefined/);
   assert.deepEqual(errors,[]);
 };
 const scheme=async()=>page.evaluate(()=>({
@@ -66,6 +67,7 @@ async function start(stage,shape,level=0,mode='learn'){
         double:D===0,
         none:D<0,
         formula:D>0&&Number.isInteger(Math.sqrt(D)),
+        negativeEven:b<0&&D>0&&Number.isInteger(Math.sqrt(D)),
         formulaSurd:a===1&&b===1&&c===-1,
         cross:m>1&&u>1&&p*t<0,
         formulaNone:[5,6].includes(form)&&D<0,
@@ -84,26 +86,83 @@ async function start(stage,shape,level=0,mode='learn'){
   cases++;
   return q;
 }
+async function fillFactors({b,c}){
+  // Enter the larger number first to check that the balance follows the
+  // learner's order even if it differs from the sorted factor pair.
+  const d=Math.sqrt(b*b-4*c), factors=[(b+d)/2,(b-d)/2];
+  for(const [i,n] of factors.entries()){
+    const targets=find('[data-pair-slot="'+i+'"]');
+    assert.equal(await targets.count(),2);
+    await click('[data-factor-slot="'+i+'"]');
+    await keys('data-factor-key',String(n));
+    await layout();
+    const expected=n<0?'(−'+Math.abs(n)+')':String(n);
+    for(const target of await targets.all()){
+      assert.equal((await target.innerText()).replace(/\s/g,''),expected);
+    }
+    assert.equal((await scheme()).records,0);
+  }
+}
+async function fillCoefficients(stage,step,{a,b,c}){
+  const values={a,b,c,half:b/2};
+  const fields=step?['half']:['a','b','c'];
+  assert.deepEqual(await find('[data-coef-slot]').evaluateAll(nodes=>nodes.map(n=>n.dataset.coefSlot)),fields);
+  for(const field of fields){
+    await click('[data-coef-slot="'+field+'"]');
+    await keys('data-coef-key',String(values[field]));
+    await layout();
+    if(stage===6&&field==='b')continue; // The even formula waits for b/2.
+    const expected=values[field]<0?'(−'+Math.abs(values[field])+')':String(values[field]);
+    const boxes=find('.fm-equation [data-coef="'+field+'"]');
+    assert.equal(await boxes.count(),field==='c'?1:2);
+    for(const box of await boxes.all()){
+      assert.ok(await box.evaluate(n=>n.classList.contains('fm-active')));
+      const digits=await box.locator('use').evaluateAll(glyphs=>
+        glyphs.map(g=>String.fromCodePoint(parseInt(g.dataset.c,16))).join(''));
+      assert.equal(digits,expected);
+    }
+  }
+  await click('#submit');
+  assert.equal((await scheme()).guideAt,step+1);
+}
 async function guide(){
+  const {stage,extra}=await page.evaluate(()=>state.Q);
+  if(stage===2){
+    assert.ok(await find('.square-blank').isVisible());
+    const strokes=await find('#question [data-mml-node="menclose"]>rect')
+      .evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).stroke));
+    assert.equal(strokes.length,2);
+    assert.equal(strokes[0],strokes[1]);
+  }
   for(let i=0;i<5;i++){
-    const choice=await page.evaluate(()=>{
-      const g=state.guide[state.guideAt];
-      return g?g.choices.indexOf(g.correct):null;
-    });
-    if(choice===null)break;
+    const g=await page.evaluate(()=>state.guide[state.guideAt]);
+    if(!g)break;
+    assert.equal(await board.count(),0,'branch screen interrupted the guide');
+    if(g.kind==='factor-entry'){
+      await fillFactors(extra);
+      await click('#submit');
+      assert.ok(await find('.pair-work').isVisible());
+      continue;
+    }
+    if(g.kind==='coefficients'){
+      await fillCoefficients(stage,i,extra);
+      continue;
+    }
+    const choice=g.choices.indexOf(g.correct);
     assert.ok(choice>=0);
-    if(await page.evaluate(()=>state.guide[state.guideAt].math)){
+    if(g.math){
       await page.evaluate(async()=>{await mathChain});
       const choices=find('[data-guide]');
       assert.equal(await find('[data-guide] mjx-container svg').count(),await choices.count(),
         'Each TeX choice must be typeset as a complete expression');
       assert.equal(await find('[data-guide] math.ml-inline').count(),0);
-      if(await page.evaluate(()=>[5,6].includes(state.Q.stage)&&state.guideAt===1)){
-        assert.equal(await find('.guide-prompt mjx-container svg').count(),1,
+      if([5,6].includes(stage)){
+        assert.equal(await find('.fm-inner mjx-container svg').count(),1,
           'The expression under the radical must use the same math typesetting as the question');
+        const {a,b,c}=extra;
+        assert.equal(Number(g.correct),(b*b-4*a*c)/(stage===6?4:1));
       }
     }
-    assert.equal(await board.count(),0,'branch screen interrupted the guide');
     await click('[data-guide="'+choice+'"]');
   }
   const s=await scheme();
@@ -199,6 +258,9 @@ async function branches(q,detour=false,animate=false){
   const expected=[...new Set([(-b+Math.sqrt(D))/(2*a),(-b-Math.sqrt(D))/(2*a)])];
   await board.waitFor();
   assert.equal(await board.locator('[data-branch-index]').count(),expected.length);
+  if(await page.evaluate(()=>state.Q.stage===4&&state.guideAt>0)){
+    await equationAt(1,(b+Math.sqrt(D))/2,0);
+  }
   while(expected.length){
     await equation.first().waitFor();
     let [A,B,C]=await equation.first().evaluate(n=>[n.dataset.a,n.dataset.b,n.dataset.c].map(Number));
@@ -281,7 +343,7 @@ try{
   await skip();
   await branches(negative);
   await page.setViewportSize({width:390,height:844});
-  for(const [stage,shape] of [[5,'formula'],[6,'double'],[5,'none'],[1,'none'],[2,'none'],[7,'formulaNone']]){
+  for(const [stage,shape] of [[5,'formula'],[6,'double'],[6,'negativeEven'],[5,'none'],[1,'none'],[2,'none'],[7,'formulaNone']]){
     const q=await start(stage,shape,stage===7?2:1);await guide();
     await openHint();if([5,6,7].includes(stage))assert.ok(await board.locator('.qb-formula').isVisible());
     await skipAndAnswer(q);
@@ -292,27 +354,45 @@ try{
   await skip();await pad(['±√2']);await grade();
   await start(5,'formulaSurd');await guide();await openHint();
   assert.ok(await board.locator('.qb-formula').isVisible());
-  await pad(['-1±√5/2']);
+  await pad(['-1±√5/']);
+  const unfinished=await fields();
+  assert.equal(unfinished[2][0].slot,'d');
+  await skip();
+  assert.deepEqual(await fields(),unfinished,'an empty denominator must survive closing the hint');
+  await openHint();
+  await keys('data-pad','2');
   assert.ok(await board.isVisible(),'typing on the original keypad must not close the formula');
   await skip();await grade();
   const q=await start(3,'factors');
   assert.equal(await board.count(),0);
-  const factors=rationalRoots(q).map(n=>-Number(n));
-  for(const [i,n] of factors.entries()){
-    await click('[data-factor-slot="'+i+'"]');await keys('data-factor-key',String(n));
-  }
+  await fillFactors(q);
   await grade();
   await cross(await start(9,'cross'),true);
   await start(0,'basic');
   const radical=await page.evaluate(()=>state.choices.findIndex(([v])=>v.join()===state.Q.ans[0].join()));
   assert.ok(radical>=0);
   await grade('[data-choice="'+radical+'"]');
-  await start(10,'basic');
-  const factorPair=await page.evaluate(()=>state.guide[0].choices.indexOf(state.guide[0].correct));
+  const prep=await start(10,'basic');
+  const sign=await page.evaluate(()=>state.guide[0].choices.indexOf(state.guide[0].correct));
+  assert.ok(sign>=0);
+  await click('[data-guide="'+sign+'"]');
+  assert.equal((await scheme()).records,0);
+  assert.equal((await scheme()).guideAt,1);
+  await layout();
+  const pairs=find('[data-guide] .pair-choice');
+  assert.equal(await pairs.count(),4);
+  for(const pair of await pairs.all()){
+    assert.equal(await pair.locator('.pair-box mjx-container svg').count(),2);
+    assert.equal(await pair.locator('math.ml-inline').count(),0);
+  }
+  const factorPair=await page.evaluate(()=>state.guide[1].choices.indexOf(state.guide[1].correct));
   assert.ok(factorPair>=0);
+  const values=await pairs.nth(factorPair).locator('.pair-box').allInnerTexts();
+  const [first,second]=values.map(v=>Number(v.replace(/\s/g,'').replace('−','-')));
+  assert.ok(first*second===prep.c&&first+second===prep.b);
   await grade('[data-guide="'+factorPair+'"]');
 
-  for(const [s,shape,level] of [[2,'shifted',0],[4,'factors',0],[5,'none',1],[8,'cross',0]]){
+  for(const [s,shape,level] of [[2,'shifted',0],[4,'factors',0],[5,'none',1],[6,'negativeEven',1],[8,'cross',0]]){
     const practice=await start(s,shape,level,'practice');
     assert.equal((await scheme()).guideCount,0);
     if(s===8)await cross(practice);

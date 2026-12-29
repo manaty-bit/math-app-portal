@@ -1438,6 +1438,239 @@ for(const row of [
  ['この授業だけを最初からやり直しますか？','Restart this lesson only?','只重新开始本次授课？']
 ])copy.set(row[0],row);
 copy.set('で次の値を確認しよう',['で次の値を確認しよう',': identify', '，请找出']);
+for(const row of [
+ [
+  "平方根を求める",
+  "Find roots",
+  "求平方根"
+ ],
+ [
+  "両辺の操作",
+  "Isolate x",
+  "等式变形"
+ ],
+ [
+  "積に注目",
+  "Product",
+  "看积"
+ ],
+ [
+  "和を確認",
+  "Sum",
+  "看和"
+ ],
+ [
+  "まず積に注目しよう。必ず成り立つのはどれ？",
+  "Look at the product. Which statement must be true?",
+  "先看积。哪项一定成立？"
+ ],
+ [
+  "少なくとも一方が0",
+  "At least one is zero",
+  "至少一个为零"
+ ],
+ [
+  "同じ符号",
+  "Same signs",
+  "同号"
+ ],
+ [
+  "異なる符号",
+  "Opposite signs",
+  "异号"
+ ],
+ [
+  "必ず両方とも0",
+  "Both must be zero",
+  "两个数一定都为零"
+ ],
+ [
+  "積が0なら、少なくとも一方は0。",
+  "A zero product needs at least one zero.",
+  "积为零时，至少一个数为零。"
+ ],
+ [
+  "積が正なら、2数は同じ符号。",
+  "A positive product means the signs match.",
+  "积为正时，两数同号。"
+ ],
+ [
+  "積が負なら、2数は異なる符号。",
+  "A negative product means the signs differ.",
+  "积为负时，两数异号。"
+ ],
+ [
+  "次は和も確かめよう。両方の条件に合う組を選ぼう。",
+  "Now check the sum. Choose the pair that meets both conditions.",
+  "再看和。选出同时满足两个条件的数对。"
+ ],
+ [
+  "0にどんな整数をかけても、積は0になるよ。",
+  "Zero times any integer is zero.",
+  "零乘任何整数都得零。"
+ ],
+ [
+  "同じ符号の積と、異なる符号の積を比べよう。",
+  "Compare products with matching and opposite signs.",
+  "比较同号与异号两数的积。"
+ ],
+ [
+  "。和を確かめよう。",
+  ". Check the sum.",
+  "。检查和。"
+ ],
+ [
+  "。積を確かめよう。",
+  ". Check the product.",
+  "。检查积。"
+ ],
+ [
+  "2乗して負の数になる実数はあるかな？",
+  "Can the square of a real number be negative?",
+  "实数的平方能是负数吗？"
+ ],
+ [
+  "□に入る数をすべて示したのはどれ？",
+  "Which option shows all possible values of □?",
+  "哪一项列出了□的所有可能值？"
+ ],
+ [
+  "左辺を",
+  "Leave",
+  "让左边"
+ ],
+ [
+  "だけにする操作を選ぼう。",
+  "alone on the left. Choose the operation.",
+  "只剩这一项。请选择操作。"
+ ],
+ [
+  "両辺を2でわる。",
+  "Divide both sides by 2.",
+  "两边同除以2。"
+ ],
+ [
+  "実数の範囲で解があるかを判断し、入力方法を選ぼう。",
+  "Decide if real roots exist and choose an input mode.",
+  "判断有无实数解，再选择输入方式。"
+ ],
+ [
+  "解は1つ。「1枠」を選んで入力しよう。",
+  "One root. Select one field and enter it.",
+  "只有一个解。选择单框输入。"
+ ],
+ [
+  "2つの解を入力しよう。順番はどちらでもいいよ。",
+  "Enter both roots in either order.",
+  "输入两个解，顺序不限。"
+ ],
+ [
+  "それぞれ計算しよう。",
+  "Calculate each expression.",
+  "分别计算这两个式子。"
+ ],
+ [
+  "根号のまま入力しよう。",
+  "Keep the radicals.",
+  "保留根号。"
+ ],
+ [
+  "実数の2乗と、右辺の符号を比べよう。",
+  "Compare the sign of a real square with the sign on the right.",
+  "比较实数的平方与右边的正负。"
+ ],
+ [
+  "それぞれの因数が0になる値を入力しよう。同じ解は1枠で入力しよう。",
+  "Set each factor to zero. Enter a repeated root once.",
+  "令每个因式等于零。重根只输入一次。"
+ ],
+ [
+  "根号の中の符号を確かめ、解の公式で実数解を求めよう。",
+  "Check the sign under the radical, then use the formula.",
+  "检查根号内的正负，再用求根公式求实数解。"
+ ],
+ [
+  "定数とたして0になる数を、両辺にたそう。",
+  "Add the opposite of the constant to both sides.",
+  "两边同加常数项的相反数。"
+ ],
+ [
+  "正の数と負の数をそれぞれ2乗してみよう。",
+  "Square a positive and a negative number.",
+  "试着分别把正数和负数平方。"
+ ],
+ [
+  "2乗して0になる数を考えよう。",
+  "Which number squares to zero?",
+  "哪个数的平方为零？"
+ ],
+ [
+  "実数を2乗すると必ず0以上になるよ。",
+  "A real square is always nonnegative.",
+  "实数的平方非负。"
+ ],
+ [
+  "かけて定数項、たして1次の項の係数になる2数を入力しよう。",
+  "Enter two numbers whose product is the constant and whose sum is the linear coefficient.",
+  "输入两数，使积等于常数项，和等于一次项系数。"
+ ]
+])copy.set(row[0],row);
+copy.set('左辺の定数に注目しよう。',['左辺の定数に注目しよう。','Look at the constant on the left.','观察左边的常数项。']);
+for(const row of [
+ ['縦にかけて下の数に。斜めの積は右でたそう。','Match the products in each column. Add the diagonal products on the right.','竖着相乘得到下方的数。将两个对角线上的积在右侧相加。'],
+ ['左の縦の積を見直そう。','Check the product in the left column.','检查左列的积。'],
+ ['右の縦の積を見直そう。','Check the product in the right column.','检查右列的积。'],
+ ['縦の積は合っているよ。右列の上下を入れ替えて和を確かめよう。','Both column products match. Try swapping the entries on the right and check the sum.','两列的积都正确。试着交换右列的两个数，再检查和。'],
+ ['積と和から因数分解','Factor using product and sum','用积与和分解因式'],
+ ['因数分解を確認','Check factors','检查因式分解'],
+ ['定数項','Constant','常数项'],
+ ['の係数',' coefficient',' 的系数'],
+ ['同じ色の枠には、同じ整数を入れよう。','Use the same integer in boxes of the same color.','同色框内填相同的整数。'],
+ ['負の数は「−」から入力。順番は自由。','Start negatives with −. Either order works.','负数先按「−」。顺序不限。'],
+ ['空いている枠に整数を入れよう。','Fill each blank with an integer.','请在空框中填入整数。'],
+ ['積は合っているよ。和を見直そう。','The product is right. Check the sum.','积正确。再检查一下和。'],
+ ['和は合っているよ。積を見直そう。','The sum is right. Check the product.','和正确。再检查一下积。'],
+ ['まず、かけた答えを定数項に合わせよう。','First match the product to the constant.','先让积等于常数项。'],
+ ['符号をつける前の組','Pairs before choosing signs','先不看符号的数对'],
+ ['片方を0にして、和を確かめよう。','Try zero for one number and check the sum.','一个数填0，再检查和。'],
+ ['同じ符号にして、和を確かめよう。','Use like signs. Check the sum.','取同号，再检查和。'],
+ ['違う符号にして、和を確かめよう。','Use opposite signs. Check the sum.','取异号，再检查和。'],
+ ['積が0なら、少なくとも一方の因数が0。','A zero product means at least one factor is zero.','积为0时，至少一个因式为0。'],
+ ['同じ因数なので、解は1つだけ入力しよう。','Both factors are the same. Enter one root.','两个因式相同，只需输入一个解。'],
+ ['式ごとに、','Solve each equation. Enter both values of ','分别解方程，输入'],
+ ['の値を入力しよう。','.','的两个值。'],
+ ['両辺に同じ数をたすか、ひこう。','Add or subtract the same number on both sides of each equation.','每个方程两边同时加上或减去相同的数。']
+])copy.set(row[0],row);
+for(const row of [
+ ['係数と定数項を読み取ろう。','Identify the coefficients and the constant.','找出各项系数和常数项。'],
+ ['符号ごと公式に代入する。','Substitute each value with its sign.','将各数连同符号代入公式。'],
+ ['分子と分母を計算する。','Evaluate the numerator and denominator.','计算分子和分母。'],
+ ['半分にする','Halve b','取一半'],
+ ['中央の係数を半分にしよう。','Halve the middle coefficient.','把一次项系数除以2。'],
+ ['根号の中を計算しよう。','Calculate the value under the square root.','计算根号内的值。'],
+ ['係数を確認','Check values','检查系数'],
+ ['代入を確認','Check substitution','检查代入'],
+ ['の係数を入れよう。','— Enter its coefficient.',' 的系数是多少？'],
+ ['の係数を符号ごと入れよう。','— Enter its coefficient with its sign.',' 的系数是多少？注意符号。'],
+ ['定数項を符号ごと入れよう。','Enter the constant with its sign.','输入常数项，注意符号。'],
+ ['省略された数も、符号を含めて入れよう。','Enter the omitted coefficient with its sign.','补上省略的系数，注意符号。'],
+ ['。符号はそのままにしよう。','. Keep the sign.','。符号不变。'],
+ ['文字のない項を、符号ごと根号の中に入れよう。','Put the constant under the radical with its sign.','将常数项连同符号填在根号内。'],
+ ['その項がないとき、係数は 0 だよ。','A missing term has coefficient 0.','缺项的系数为0。'],
+ ['。省略された 1 に注目しよう。','. Remember the unwritten 1.','。注意省略的1。'],
+ ['の前の数を、根号の中と分母に入れよう。','— Put its coefficient under the radical and in the denominator.',' 的系数要填在根号内和分母中。'],
+ ['の前の数を符号ごと読もう。次に半分にするよ。','— Read its signed coefficient. Next, halve it.',' 的系数要包括符号。下一步再除以2。'],
+ ['の前の数を、符号ごと根号の前と中に入れよう。','— Put its signed coefficient before and under the radical.',' 的系数连同符号填在根号前和根号内。'],
+ ['左の計算結果から、右の計算結果をひこう。','Subtract the right result from the left.','用左边的结果减去右边的结果。'],
+ ['実数を2乗して、負の数になるかな？','Can a real square be negative?','实数的平方可能是负数吗？'],
+ ['。解は1つになるよ。','. There is one root.','。只有一个解。'],
+ ['たす場合とひく場合に分けよう。','Try the plus and minus cases separately.','分加号和减号两种情况计算。'],
+ ['を見直そう。','— Check this value.',' 的值需要再检查。'],
+ ['は正の数だよ。',' is positive.',' 是正数。'],
+ ['負の数をひくと、たし算になるよ。','Subtracting a negative means adding.','减去一个负数相当于加上它的相反数。'],
+ ['2乗と積を先に計算してから、ひこう。','Calculate the square and the product before subtracting.','先算平方和乘积，再相减。'],
+ ['分子と分母を整理して、解を入力しよう。','Simplify the numerator and denominator, then enter the roots.','化简分子和分母，输入方程的解。']
+])copy.set(row[0],row);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
 const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c)).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
@@ -1627,14 +1860,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if(!active()||!state.Q)return;
   const Q=state.Q, done=state.answered, guiding=state.guideAt<state.guide.length;
   const cross=[8,9].includes(Q.stage)&&!state.crossDone;
-  const formula=[5,6].includes(Q.stage)&&state.guide.length>0;
+  const formula=formulaLesson();
   const changed=previous!==Q||step!==state.guideAt;
   previous=Q;step=state.guideAt;
-  const track=done?['答えの確認']:formula?['係数','根号の中','解の入力']:
+  const path=formula?(Q.stage===6?['係数','半分にする','根号の中','解の入力']:['係数','根号の中','解の入力']):
+    factorLesson()&&Q.stage===4&&state.guide.length?['因数分解','解の入力']:
+    factorLesson()&&Q.stage===3?['積と和から因数分解']:state.guide.length&&Q.stage===2?(state.guide.length===2?['平方根を求める','両辺の操作','解の入力']:['平方根を求める','解の入力']):
+    Q.stage===10&&guiding?['積に注目','和を確認']:null;
+  const track=done?['答えの確認']:path|| (
     guiding?state.guide.map((_,i)=>'STEP '+(i+1)):
     [cross||Q.kind==='factor'?'整数の入力':Q.kind==='method'?'解法を選択':Q.kind==='error'?'間違いを選択':
-      isFourChoice()?Q.kind==='radical'?'式を選択':'解を選択':'解の入力'];
-  updateTrack(track.join('/')+step,track,(formula||guiding)&&!done?step:0);
+      isFourChoice()?Q.kind==='radical'?'式を選択':'解を選択':'解の入力']);
+  updateTrack(track.join('/')+step,track,(path||guiding)&&!done?step:0);
   const count=$('deskCount'), no=state.index+1;
   count.textContent=tr('第'+no+'問','Q'+no,'第'+no+'题');
   if(state.combo){
@@ -1643,15 +1880,12 @@ document.addEventListener('DOMContentLoaded', () => {
    combo.textContent=state.combo+tr('コンボ',' combo','连击');
    count.append(combo);
   }
-  game.dataset.phase=done?'review':cross?'cross':guiding?'guide':Q.kind;
-  // Translate the full sentence before separating TeX from prose.
-  if(formula&&guiding){
-   const prompt=$('answerArea').querySelector('.guide-prompt');
-   const inline={'b′²−ac':"b'^2-ac",'b²−4ac':'b^2-4ac','b′':"b'",x:'x'};
-   const message=window.quadText(state.guide[step].prompt);
-   if(prompt)setMath(prompt,message.replace(/b′²−ac|b²−4ac|b′|\bx\b/g,key=>T(inline[key])));
-  }
-  if(!done&&!guiding&&!$('submit').classList.contains('hide')){
+  game.dataset.phase=done?'review':coefficientEntry()?'coefficient':factorEntry()?'factor':cross?'cross':guiding?'guide':Q.kind;
+  if(!done&&coefficientEntry()){
+   text($('submit'),window.quadText(step?'代入を確認':'係数を確認'));
+  }else if(!done&&factorEntry()){
+   text($('submit'),window.quadText('因数分解を確認'));
+  }else if(!done&&!guiding&&!$('submit').classList.contains('hide')){
    text($('submit'),window.quadText(cross?'たすき掛けを確認':Q.kind==='factor'?'積を確認':'解を確認'));
   }
   notes.hidden=done||!(step||state.hintUsed||state.crossDone);
@@ -1667,12 +1901,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   // Only carry forward values that have already been chosen correctly.
   const history=[];
-  if(formula){
-   history.push(Q.steps[1].math);
-   if(step>=1)history.push(Q.steps[0].math);
-   if(step>=2)history.push(Q.steps[2].math);
-  }else if(Q.stage===4&&step)history.push(state.guide[0].correct);
-  else if(Q.stage===7&&step)history.push(Q.steps[0].math);
+  if(Q.stage===7&&step)history.push(Q.steps[0].math);
   setMath($('deskWork'),history.map(eq=>'<div>'+T(eq)+'</div>').join(''));
   updatePreview();
   if(changed||done)window.scrollTo(0,0);

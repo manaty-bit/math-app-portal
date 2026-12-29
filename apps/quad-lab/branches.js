@@ -12,7 +12,8 @@
       }
       return [[m,p],[u,t]];
     }
-    if (Q.stage !== 4 && (Q.stage !== 7 || [4,5,6].includes(form))) return [];
+    if (Q.stage === 4) return chosenPair(Q).map(n => [1,n]);
+    if (Q.stage !== 7 || [4,5,6].includes(form)) return [];
     const d = Math.sqrt(b*b-4*a*c);
     if (a !== 1 || !Number.isInteger(d)) return [];
     const pair = [[1,(b-d)/2],[1,(b+d)/2]];

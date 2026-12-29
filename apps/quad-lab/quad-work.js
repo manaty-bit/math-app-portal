@@ -266,6 +266,7 @@
    controls.onclick=e=>{
      const target=e.target.closest('button');
      if(!target||target.disabled||s.busy||s!==current)return;
+     if(!$('deskSide').hidden)$('deskNotes').click();
      const {op,key:k}=target.dataset;
      if(op){s.op=ops.indexOf(op);s.info=''}
      else if(k)input(s,k);

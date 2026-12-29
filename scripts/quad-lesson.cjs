@@ -130,11 +130,17 @@ async function checkAwards(b,errors,mobile){
  const audit=await b.newPage({viewport:{width:320,height:720},hasTouch:true});
  audit.on("pageerror",e=>errors.push(e.message));
  await audit.goto(p.url());await setting(audit,()=>audit.selectOption('#quadLang','en'));await setting(audit,()=>audit.tap('#quadDark'));
- await audit.evaluate(()=>{state.session='learn';start(2)});
- for(const [lang,label] of [['en','group'],['zh','整体'],['ja','かたまり'],['en','group']]){
+ await audit.evaluate(()=>{state.session='learn';state.level=0;start(2)});
+ const prompt={en:'Which option shows all possible values of □?',zh:'哪一项列出了□的所有可能值？',ja:'□に入る数をすべて示したのはどれ？'};
+ for(const lang of ['en','zh','ja','en']){
   await setting(audit,()=>audit.selectOption('#quadLang',lang));
   await audit.evaluate(()=>mathChain);
-  assert.ok(await audit.evaluate(label=>Array.from(MathJax.startup.document.math).some(m=>m.math.includes(label)),label),label);
+  assert.equal(await audit.locator('.guide-prompt').innerText(),prompt[lang]);
+  for(const box of ['.square-original','.square-blank']){
+   const frame=audit.locator(box+' mjx-container svg [data-mml-node="menclose"]');
+   assert.equal(await frame.count(),1);
+   assert.ok(await frame.isVisible());
+  }
  }
  const issues=new Set();
  for(const width of [320,390,1366]){

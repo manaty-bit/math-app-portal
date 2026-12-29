@@ -45,6 +45,15 @@ jobs:
               await phone.locator('#next').tap();
               await phone.reload();
               await phone.locator('#stages [data-stage="5"]').tap();
+              // STAGE 5 starts with the a, b, c blanks before the four choices.
+              await phone.locator('[data-coef-slot="a"]').waitFor({state:'visible'});
+              await fit('#submit');
+              const coeffs=await phone.evaluate(()=>state.Q.extra);
+              for(const k of ['a','b','c']){
+                await phone.locator('[data-coef-slot="'+k+'"]').tap();
+                for(const v of String(coeffs[k]).replace('-','−')) await phone.locator('[data-coef-key="'+v+'"]').tap();
+              }
+              await phone.locator('#submit').tap();
               await phone.waitForFunction(()=>document.querySelector('[data-guide] mjx-container'));
               await fit('[data-guide="3"]');
               assert.ok(await phone.locator('[data-guide]').evaluateAll(list=>list.every(el=>el.scrollWidth<=el.clientWidth+1)));

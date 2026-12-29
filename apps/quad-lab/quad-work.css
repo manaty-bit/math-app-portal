@@ -136,3 +136,32 @@
  #game[data-ql=balance] .ql-controls .quiet{font-size:10px}
  #game[data-ql=balance] .ql-scale:not(:has(.pan-row:nth-child(2))) .pan{height:40px}
 }
+
+/* Show each line only once when switching from the puzzle to a visual hint. */
+#game[data-ql] #question :is(.fm-equation,.fm-negative),
+#game[data-ql] #question .pair-original+.pair-work,
+#game[data-ql] #question .pair-work>div+div {display:none!important}
+#game[data-ql] #question:has(.fm-board) .fm-board{gap:0}
+#game[data-ql=balance] #question:has(.pair-original){font-size:clamp(20px,5vw,30px)}
+
+/* Use the existing diagram area for notes so the action keys stay in place. */
+#game[data-ql] .desk-board #deskSide:not([hidden]){
+ position:absolute;z-index:1;inset:68px 8px 5px;max-height:none!important;display:block;
+ margin:0;overflow:auto;background:var(--white)!important;border-top:1px solid var(--desk-rule);padding:4px 6px
+}
+#game[data-ql] .desk-board:has(#deskSide:not([hidden])) :is(.qb-work,.ql-scale,.ql-equation,#deskPreview){visibility:hidden}
+#game[data-ql] .desk-board #deskSide #exampleBtn{display:block;margin:6px auto;min-height:38px}
+#game[data-ql] .desk-board #deskSide #exampleBtn.hide{display:none}
+@media(max-width:820px),(max-height:540px){
+ #game[data-ql] .desk-board #deskSide:not([hidden]){inset:56px 6px 4px}
+ #game[data-ql=visual] .desk-board #quadLabWork{position:static}
+ #game[data-ql=visual] .desk-board .ql-skip{top:0;right:-3px}
+ #game[data-ql=visual] .desk-board #question{padding-inline:56px!important}
+ #game[data-ql=visual] .desk-board #question .fm-source{display:flex!important;min-height:34px}
+ #game[data-ql] .desk-board #deskSide .step{padding:2px 5px}
+}
+@media(max-width:620px) and (max-height:630px){
+ #game[data-ql] .desk-board #deskSide:not([hidden]){inset:44px 5px 4px}
+ #game[data-phase=roots]:has(.fm-board):has(.pad-frac) #question .fm-line:not(.fm-original){min-height:0;font-size:14px}
+ #game[data-phase=roots]:has(.fm-board):has(.pad-frac) .pad-answer{margin-block:1px}
+}

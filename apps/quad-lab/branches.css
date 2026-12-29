@@ -1,6 +1,6 @@
 /* Color and position link the two factors, or each coefficient, across steps. */
 .qb-work {
-  --qb-a:#1d598e;--qb-b:#9b3260;--qb-c:#12624d;
+  --qb-a:#974703;--qb-b:#165b9c;--qb-c:#753591;
   --qb-ink:var(--ink,#202f3d);--qb-line:var(--desk-rule,#c5d4d6);
   --qb-time:calc(1s * var(--ql-rate,1));
   display:grid;justify-items:stretch;align-items:center;gap:5px;
@@ -9,7 +9,7 @@
   font-size:clamp(16px,4.9vw,20px)
 }
 html[data-quad-tone=dark] .qb-work {
-  --qb-a:#a8d1ff;--qb-b:#ffb6dc;--qb-c:#8de0b5;--qb-ink:#e8edf5
+  --qb-a:#ffce85;--qb-b:#95ccff;--qb-c:#e1b2ff;--qb-ink:#e8edf5
 }
 .qb-work > div {min-width:0}
 .qb-work mjx-container[jax=SVG] {max-width:100%;min-width:0!important}
