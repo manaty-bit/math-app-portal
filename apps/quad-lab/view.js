@@ -1616,6 +1616,31 @@ for(const row of [
  ]
 ])copy.set(row[0],row);
 copy.set('左辺の定数に注目しよう。',['左辺の定数に注目しよう。','Look at the constant on the left.','观察左边的常数项。']);
+for(const row of [
+ ['縦にかけて下の数に。斜めの積は右でたそう。','Match the products in each column. Add the diagonal products on the right.','竖着相乘得到下方的数。将两个对角线上的积在右侧相加。'],
+ ['左の縦の積を見直そう。','Check the product in the left column.','检查左列的积。'],
+ ['右の縦の積を見直そう。','Check the product in the right column.','检查右列的积。'],
+ ['縦の積は合っているよ。右列の上下を入れ替えて和を確かめよう。','Both column products match. Try swapping the entries on the right and check the sum.','两列的积都正确。试着交换右列的两个数，再检查和。'],
+ ['積と和から因数分解','Factor using product and sum','用积与和分解因式'],
+ ['因数分解を確認','Check factors','检查因式分解'],
+ ['定数項','Constant','常数项'],
+ ['の係数',' coefficient',' 的系数'],
+ ['同じ色の枠には、同じ整数を入れよう。','Use the same integer in boxes of the same color.','同色框内填相同的整数。'],
+ ['負の数は「−」から入力。順番は自由。','Start negatives with −. Either order works.','负数先按「−」。顺序不限。'],
+ ['空いている枠に整数を入れよう。','Fill each blank with an integer.','请在空框中填入整数。'],
+ ['積は合っているよ。和を見直そう。','The product is right. Check the sum.','积正确。再检查一下和。'],
+ ['和は合っているよ。積を見直そう。','The sum is right. Check the product.','和正确。再检查一下积。'],
+ ['まず、かけた答えを定数項に合わせよう。','First match the product to the constant.','先让积等于常数项。'],
+ ['符号をつける前の組','Pairs before choosing signs','先不看符号的数对'],
+ ['片方を0にして、和を確かめよう。','Try zero for one number and check the sum.','一个数填0，再检查和。'],
+ ['同じ符号にして、和を確かめよう。','Use like signs. Check the sum.','取同号，再检查和。'],
+ ['違う符号にして、和を確かめよう。','Use opposite signs. Check the sum.','取异号，再检查和。'],
+ ['積が0なら、少なくとも一方の因数が0。','A zero product means at least one factor is zero.','积为0时，至少一个因式为0。'],
+ ['同じ因数なので、解は1つだけ入力しよう。','Both factors are the same. Enter one root.','两个因式相同，只需输入一个解。'],
+ ['式ごとに、','Solve each equation. Enter both values of ','分别解方程，输入'],
+ ['の値を入力しよう。','.','的两个值。'],
+ ['両辺に同じ数をたすか、ひこう。','Add or subtract the same number on both sides of each equation.','每个方程两边同时加上或减去相同的数。']
+])copy.set(row[0],row);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
 const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c)).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
@@ -1745,7 +1770,7 @@ document.addEventListener('DOMContentLoaded', () => {
  function disclosure(open){
   side.hidden=!open;
   notes.setAttribute('aria-expanded',String(open));
-  text(notes,window.quadText(open?'閉じる':state.hintUsed&&(!state.guideAt||state.Q.stage===2&&$('hint').disabled)?'ヒントを表示':'途中式'));
+  text(notes,window.quadText(open?'閉じる':state.hintUsed&&(!state.guideAt||(state.Q.stage===2||factorLesson())&&$('hint').disabled)?'ヒントを表示':'途中式'));
   if(open)side.scrollTop=0;
  }
  notes.onclick=()=>disclosure(side.hidden);
@@ -1794,7 +1819,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const formula=[5,6].includes(Q.stage)&&state.guide.length>0;
   const changed=previous!==Q||step!==state.guideAt;
   previous=Q;step=state.guideAt;
-  const path=state.guide.length&&Q.stage===2?(state.guide.length===2?['平方根を求める','両辺の操作','解の入力']:['平方根を求める','解の入力']):
+  const path=factorLesson()&&Q.stage===4&&state.guide.length?['因数分解','解の入力']:
+    factorLesson()&&Q.stage===3?['積と和から因数分解']:state.guide.length&&Q.stage===2?(state.guide.length===2?['平方根を求める','両辺の操作','解の入力']:['平方根を求める','解の入力']):
     Q.stage===10&&guiding?['積に注目','和を確認']:null;
   const track=done?['答えの確認']:path|| (formula?['係数','根号の中','解の入力']:
     guiding?state.guide.map((_,i)=>'STEP '+(i+1)):
@@ -1809,8 +1835,10 @@ document.addEventListener('DOMContentLoaded', () => {
    combo.textContent=state.combo+tr('コンボ',' combo','连击');
    count.append(combo);
   }
-  game.dataset.phase=done?'review':cross?'cross':guiding?'guide':Q.kind;
-  if(!done&&!guiding&&!$('submit').classList.contains('hide')){
+  game.dataset.phase=done?'review':factorEntry()?'factor':cross?'cross':guiding?'guide':Q.kind;
+  if(!done&&factorEntry()){
+   text($('submit'),window.quadText('因数分解を確認'));
+  }else if(!done&&!guiding&&!$('submit').classList.contains('hide')){
    text($('submit'),window.quadText(cross?'たすき掛けを確認':Q.kind==='factor'?'積を確認':'解を確認'));
   }
   notes.hidden=done||!(step||state.hintUsed||state.crossDone);
@@ -1827,8 +1855,7 @@ document.addEventListener('DOMContentLoaded', () => {
    history.push(Q.steps[1].math);
    if(step>=1)history.push(Q.steps[0].math);
    if(step>=2)history.push(Q.steps[2].math);
-  }else if(Q.stage===4&&step)history.push(state.guide[0].correct);
-  else if(Q.stage===7&&step)history.push(Q.steps[0].math);
+  }else if(Q.stage===7&&step)history.push(Q.steps[0].math);
   setMath($('deskWork'),history.map(eq=>'<div>'+T(eq)+'</div>').join(''));
   updatePreview();
   if(changed||done)window.scrollTo(0,0);
