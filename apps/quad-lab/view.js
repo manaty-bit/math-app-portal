@@ -1641,6 +1641,36 @@ for(const row of [
  ['の値を入力しよう。','.','的两个值。'],
  ['両辺に同じ数をたすか、ひこう。','Add or subtract the same number on both sides of each equation.','每个方程两边同时加上或减去相同的数。']
 ])copy.set(row[0],row);
+for(const row of [
+ ['係数と定数項を読み取ろう。','Identify the coefficients and the constant.','找出各项系数和常数项。'],
+ ['符号ごと公式に代入する。','Substitute each value with its sign.','将各数连同符号代入公式。'],
+ ['分子と分母を計算する。','Evaluate the numerator and denominator.','计算分子和分母。'],
+ ['半分にする','Halve b','取一半'],
+ ['中央の係数を半分にしよう。','Halve the middle coefficient.','把一次项系数除以2。'],
+ ['根号の中を計算しよう。','Calculate the value under the square root.','计算根号内的值。'],
+ ['係数を確認','Check values','检查系数'],
+ ['代入を確認','Check substitution','检查代入'],
+ ['の係数を入れよう。','— Enter its coefficient.',' 的系数是多少？'],
+ ['の係数を符号ごと入れよう。','— Enter its coefficient with its sign.',' 的系数是多少？注意符号。'],
+ ['定数項を符号ごと入れよう。','Enter the constant with its sign.','输入常数项，注意符号。'],
+ ['省略された数も、符号を含めて入れよう。','Enter the omitted coefficient with its sign.','补上省略的系数，注意符号。'],
+ ['。符号はそのままにしよう。','. Keep the sign.','。符号不变。'],
+ ['文字のない項を、符号ごと根号の中に入れよう。','Put the constant under the radical with its sign.','将常数项连同符号填在根号内。'],
+ ['その項がないとき、係数は 0 だよ。','A missing term has coefficient 0.','缺项的系数为0。'],
+ ['。省略された 1 に注目しよう。','. Remember the unwritten 1.','。注意省略的1。'],
+ ['の前の数を、根号の中と分母に入れよう。','— Put its coefficient under the radical and in the denominator.',' 的系数要填在根号内和分母中。'],
+ ['の前の数を符号ごと読もう。次に半分にするよ。','— Read its signed coefficient. Next, halve it.',' 的系数要包括符号。下一步再除以2。'],
+ ['の前の数を、符号ごと根号の前と中に入れよう。','— Put its signed coefficient before and under the radical.',' 的系数连同符号填在根号前和根号内。'],
+ ['左の計算結果から、右の計算結果をひこう。','Subtract the right result from the left.','用左边的结果减去右边的结果。'],
+ ['実数を2乗して、負の数になるかな？','Can a real square be negative?','实数的平方可能是负数吗？'],
+ ['。解は1つになるよ。','. There is one root.','。只有一个解。'],
+ ['たす場合とひく場合に分けよう。','Try the plus and minus cases separately.','分加号和减号两种情况计算。'],
+ ['を見直そう。','— Check this value.',' 的值需要再检查。'],
+ ['は正の数だよ。',' is positive.',' 是正数。'],
+ ['負の数をひくと、たし算になるよ。','Subtracting a negative means adding.','减去一个负数相当于加上它的相反数。'],
+ ['2乗と積を先に計算してから、ひこう。','Calculate the square and the product before subtracting.','先算平方和乘积，再相减。'],
+ ['分子と分母を整理して、解を入力しよう。','Simplify the numerator and denominator, then enter the roots.','化简分子和分母，输入方程的解。']
+])copy.set(row[0],row);
 const phrases=[...copy.keys()].filter(k=>k.length>=2).sort((a,b)=>b.length-a.length);
 const matcher=new RegExp(phrases.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,c=>'\\'+c)).join('|'),'g');
 function localize(k,idx=['ja','en','zh'].indexOf(lang.value)){
@@ -1770,7 +1800,7 @@ document.addEventListener('DOMContentLoaded', () => {
  function disclosure(open){
   side.hidden=!open;
   notes.setAttribute('aria-expanded',String(open));
-  text(notes,window.quadText(open?'閉じる':state.hintUsed&&(!state.guideAt||(state.Q.stage===2||factorLesson())&&$('hint').disabled)?'ヒントを表示':'途中式'));
+  text(notes,window.quadText(open?'閉じる':state.hintUsed&&(!state.guideAt||(state.Q.stage===2||factorLesson()||formulaLesson())&&$('hint').disabled)?'ヒントを表示':'途中式'));
   if(open)side.scrollTop=0;
  }
  notes.onclick=()=>disclosure(side.hidden);
@@ -1816,17 +1846,18 @@ document.addEventListener('DOMContentLoaded', () => {
   if(!active()||!state.Q)return;
   const Q=state.Q, done=state.answered, guiding=state.guideAt<state.guide.length;
   const cross=[8,9].includes(Q.stage)&&!state.crossDone;
-  const formula=[5,6].includes(Q.stage)&&state.guide.length>0;
+  const formula=formulaLesson();
   const changed=previous!==Q||step!==state.guideAt;
   previous=Q;step=state.guideAt;
-  const path=factorLesson()&&Q.stage===4&&state.guide.length?['因数分解','解の入力']:
+  const path=formula?(Q.stage===6?['係数','半分にする','根号の中','解の入力']:['係数','根号の中','解の入力']):
+    factorLesson()&&Q.stage===4&&state.guide.length?['因数分解','解の入力']:
     factorLesson()&&Q.stage===3?['積と和から因数分解']:state.guide.length&&Q.stage===2?(state.guide.length===2?['平方根を求める','両辺の操作','解の入力']:['平方根を求める','解の入力']):
     Q.stage===10&&guiding?['積に注目','和を確認']:null;
-  const track=done?['答えの確認']:path|| (formula?['係数','根号の中','解の入力']:
+  const track=done?['答えの確認']:path|| (
     guiding?state.guide.map((_,i)=>'STEP '+(i+1)):
     [cross||Q.kind==='factor'?'整数の入力':Q.kind==='method'?'解法を選択':Q.kind==='error'?'間違いを選択':
       isFourChoice()?Q.kind==='radical'?'式を選択':'解を選択':'解の入力']);
-  updateTrack(track.join('/')+step,track,(path||formula||guiding)&&!done?step:0);
+  updateTrack(track.join('/')+step,track,(path||guiding)&&!done?step:0);
   const count=$('deskCount'), no=state.index+1;
   count.textContent=tr('第'+no+'問','Q'+no,'第'+no+'题');
   if(state.combo){
@@ -1835,8 +1866,10 @@ document.addEventListener('DOMContentLoaded', () => {
    combo.textContent=state.combo+tr('コンボ',' combo','连击');
    count.append(combo);
   }
-  game.dataset.phase=done?'review':factorEntry()?'factor':cross?'cross':guiding?'guide':Q.kind;
-  if(!done&&factorEntry()){
+  game.dataset.phase=done?'review':coefficientEntry()?'coefficient':factorEntry()?'factor':cross?'cross':guiding?'guide':Q.kind;
+  if(!done&&coefficientEntry()){
+   text($('submit'),window.quadText(step?'代入を確認':'係数を確認'));
+  }else if(!done&&factorEntry()){
    text($('submit'),window.quadText('因数分解を確認'));
   }else if(!done&&!guiding&&!$('submit').classList.contains('hide')){
    text($('submit'),window.quadText(cross?'たすき掛けを確認':Q.kind==='factor'?'積を確認':'解を確認'));
@@ -1851,11 +1884,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   // Only carry forward values that have already been chosen correctly.
   const history=[];
-  if(formula){
-   history.push(Q.steps[1].math);
-   if(step>=1)history.push(Q.steps[0].math);
-   if(step>=2)history.push(Q.steps[2].math);
-  }else if(Q.stage===7&&step)history.push(Q.steps[0].math);
+  if(Q.stage===7&&step)history.push(Q.steps[0].math);
   setMath($('deskWork'),history.map(eq=>'<div>'+T(eq)+'</div>').join(''));
   updatePreview();
   if(changed||done)window.scrollTo(0,0);

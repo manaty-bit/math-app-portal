@@ -342,7 +342,18 @@ function equation(stage,l,demo=false){if(stage===10){let Q=equation(3,l,demo);re
 if(stage===0){let k=ri(2,l+4),r=pick([2,3,5,6,7,10,11,13].slice(0,4+2*l));let v=k*k*r;q='\\sqrt{'+v+'}';kind='radical';ans=[root(0,1,v)];hint='根号の中から、平方数の因数を探そう。';steps=[st('平方数と残りの数の積にする。','\\sqrt{'+k*k+'\\times '+r+'}'),st('平方数の平方根を根号の外へ。',rootTex(ans[0]))];return {stage,l,q,kind,ans,hint,steps}}
 if(stage===1||stage===2){let h=demo?-3:stage===2?nz(n):0;let r=demo?16:l===0?pick([1,4,9,16,25,2,3,5,7]):l===1?pick([0,2,3,8,12,18,20,27,45,-4]):pick([0,5,12,28,48,72,75,-9,-3,49]);let base=h?fac(1,h):'x';a=1;b=2*h;c=h*h-r;q=base+'^2='+r;hint=stage===2?'かっこの中を1つのかたまりとして見よう。':'2乗して右辺になる数を考えよう。';let final=answerTex(roots(a,b,c));if(r<0){steps=[st('数の2乗は0以上。',base+'^2\\geqq 0'),st('右辺が負なので、実数の解はない。',final)]}else{let rr=r===0?'0':'\\pm'+rootTex(root(0,1,r));let raw=r===0?'0':'\\pm\\sqrt{'+r+'}';if(h)steps.push(st('かっこの中を1つのかたまりと見る。',base+'^2='+r));steps.push(st('平方根を利用する。',lin(1,h)+'='+raw));if(raw!==rr)steps.push(st('根号を簡単にする。',lin(1,h)+'='+rr));if(h)steps.push(st(h>0?'両辺から'+h+'を引く。':'両辺に'+(-h)+'をたす。',final));else if(steps.at(-1).math!==final)steps.push(st('解を整理する。',final));else if(r>1&&raw===rr)steps.at(-1).text+=' 根号の中はこれ以上簡単にできないので、これが答え。'}}
 if(stage===3||stage===4){let p=nz(n),t=ri(-n,n);if(stage===3&&Math.random()<.18)t=0;if(l>0&&Math.random()<(l===1?.15:.25))t=p;else if(l===0&&t===p)t=-p;if(demo){p=3;t=-2}a=1;b=p+t;c=p*t;extra={p,t};kind=stage===3?'factor':'roots';q=poly(a,b,c)+(stage===4?'=0':'');if(!demo&&stage===4&&l===0&&Math.random()<.35)q=(t===0?'x'+fac(1,p):fac(1,p)+fac(1,t))+'=0';if(stage===4&&t===0&&Math.random()<.5)q='x'+fac(1,p)+'=0';hint=stage===3?'かけて定数項、たしてxの係数になる2数を探そう。':'左辺を積の形にしよう。代入して0になる値を考えると見通しが立つよ。';let product=t===0?'x'+fac(1,p):fac(1,p)+fac(1,t);steps=[st('かけて '+c+'、たして '+b+' になる2つの整数を見つける。',p+',\\;'+t),st('因数分解する。',product+(stage===4?'=0':''))];if(stage===4&&q===product+'=0')steps=[st('すでに積が0の形になっている。',product+'=0')];if(stage===4)steps.push(st('積が0なので、少なくとも一方の因数が0。',lin(1,p)+'=0\\quad\\text{または}\\quad '+lin(1,t)+'=0'),st('等式の性質を使って解を求める。',answerTex(roots(a,b,c))));else return {stage,l,q,kind,ans:[root(p),root(t)],hint,steps,extra:{p,t,a,b,c}}}
-if(stage===5||stage===6){let target=l===0?'irr':pick(l===1?['irr','irr','irr','rat','none','double']:['irr','irr','rat','none','double']);if(stage===5&&target==='double')target='rat';let tries=0;do{a=ri(1,l===0?2:l===1?4:5)*(l===2&&Math.random()<.15?-1:1);b=stage===6?2*nz(l+2):pick(Array.from({length:2*(l+2)},(_,i)=>2*i-2*(l+2)+1));c=nz(l===0?4:l===1?7:10);tries++;let d=b*b-4*a*c, d0=stage===6?d/4:d, type=d<0?'none':d===0?'double':Number.isInteger(Math.sqrt(d))?'rat':'irr';if(gcd(gcd(a,b),c)===1&&type===target&&Math.abs(d0)<=(l===0?40:l===1?100:180))break}while(tries<400);if(tries===400){[a,b,c]=stage===6?(target==='double'?[1,2,1]:target==='none'?[1,2,3]:target==='rat'?[1,2,-3]:[1,2,-1]):(target==='double'?[4,4,1]:target==='none'?[1,1,1]:target==='rat'?[2,1,-1]:[1,1,-1]);if(stage===5&&target==='double')[a,b,c]=[1,2,1];}q=poly(a,b,c)+'=0';let even=stage===6,B=b/2,D=even?B*B-a*c:b*b-4*a*c;hint=even?'xの係数が偶数なので、その半分を使う公式が便利。':T('ax^2+bx+c=0')+' の '+T('a,\\;b,\\;c')+' を確認しよう。';let formula=even?'x=\\frac{-b\'\\pm\\sqrt{b\'^2-ac}}{a}':'x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}';let inner=even?'('+B+')^2-('+a+')('+c+')':'('+b+')^2-4('+a+')('+c+')';let num=even?-B:-b,den=even?a:2*a;steps=[st('係数を確認する。',even?'a='+a+',\\; b\'='+B+',\\; c='+c:'a='+a+',\\;b='+b+',\\;c='+c),st('解の公式を使う。',formula),st('根号の中の値を計算する。',inner+'='+D),st(D<0?'根号の中が負なので、実数の解はない。':'公式に代入する。',D<0?'\\text{実数解なし}':'x=\\frac{'+num+(D===0?'':'\\pm\\sqrt{'+D+'}')+'}{'+den+'}'),st('解を整理する。',answerTex(roots(a,b,c)))];}
+if(stage===5||stage===6){let target=l===0?'irr':pick(l===1?['irr','irr','irr','rat','none','double']:['irr','irr','rat','none','double']);if(stage===5&&target==='double')target='rat';let tries=0;do{a=ri(1,l===0?2:l===1?4:5)*(l===2&&Math.random()<.15?-1:1);b=stage===6?2*nz(l+2):pick(Array.from({length:2*(l+2)},(_,i)=>2*i-2*(l+2)+1));c=nz(l===0?4:l===1?7:10);tries++;let d=b*b-4*a*c, d0=stage===6?d/4:d, type=d<0?'none':d===0?'double':Number.isInteger(Math.sqrt(d))?'rat':'irr';if(gcd(gcd(a,b),c)===1&&type===target&&Math.abs(d0)<=(l===0?40:l===1?100:180))break}while(tries<400);if(tries===400){[a,b,c]=stage===6?(target==='double'?[1,2,1]:target==='none'?[1,2,3]:target==='rat'?[1,2,-3]:[1,2,-1]):(target==='double'?[4,4,1]:target==='none'?[1,1,1]:target==='rat'?[2,1,-1]:[1,1,-1]);if(stage===5&&target==='double')[a,b,c]=[1,2,1];}
+ if(demo)[a,b,c]=stage===5?[2,-3,-1]:[2,-6,1];
+ q=poly(a,b,c)+'=0';
+ const problem={stage,extra:{a,b,c}}, parts=formulaParts(problem);
+ const {even,B,D}=parts;
+ hint=even?'xの係数が偶数なので、その半分を使う公式が便利。':T('ax^2+bx+c=0')+' の '+T('a,\\;b,\\;c')+' を確認しよう。';
+ const formula=formulaMath(problem,{}).tex, inner=formulaMath(problem,parts,false,'inner').tex;
+ let num=even?-B:-b,den=even?a:2*a;steps=[st('係数を確認する。','a='+a+',\\;b='+b+',\\;c='+c)];
+ if(even)steps.push(st('中央の係数を半分にしよう。',"b'="+signedTerm(b)+'\\div 2='+B));
+ steps.push(st('解の公式を使う。',formula),
+   st('符号ごと公式に代入する。',formulaMath(problem,parts).tex),
+   st('根号の中の値を計算する。',inner+'='+D),st(D<0?'根号の中が負なので、実数の解はない。':'分子と分母を計算する。',D<0?'\\text{実数解なし}':'x=\\frac{'+num+(D===0?'':'\\pm\\sqrt{'+D+'}')+'}{'+den+'}'),st('解を整理する。',answerTex(roots(a,b,c))));}
 if(stage===7){let p=nz(n),t=nz(n);a=1;b=p+t;c=p*t;let form=ri(0,l===0?1:l===1?4:7);extra.form=form;let base=poly(a,b,c);hint='まず、両辺に同じ式をたしたり引いたりして、右辺を0にしよう。';if(form===0){let k=nz(n);q=poly(a,b,c+k)+'='+k;steps=[st(k>0?'両辺から'+k+'を引く。':'両辺に'+(-k)+'をたす。',base+'=0')]}else if(form===1){let k=nz(n);q='x'+fac(1,b+k)+'='+lin(k,-c);steps=[st('左辺を展開する。',poly(1,b+k,0)+'='+lin(k,-c)),st('両辺から右辺の式を引き、整理する。',base+'=0')]}else if(form===2){let m=ri(2,5);q='\\frac{'+poly(a,b,0)+'}{'+m+'}=\\frac{'+(-c)+'}{'+m+'}';steps=[st('両辺に'+m+'をかけ、分母をなくす。',poly(a,b,0)+'='+(-c)),st('両辺に定数項をたす、または引いて整理する。',base+'=0')]}else if(form===3){let k=ri(2,4);q=poly(k,k*b,k*c)+'=0';steps=[st('両辺を'+k+'でわり、係数を小さくする。',base+'=0')]}else if(form===4){let h=nz(5),k=ri(2,5);a=1;b=2*h;c=h*h-k;hint='かたまりの2乗だけが左辺に残るようにしよう。';q=fac(1,h)+'^2+'+k+'='+2*k;steps=[st('両辺から'+k+'を引く。',fac(1,h)+'^2='+k),st('かたまりのまま平方根を利用する。',lin(1,h)+'=\\pm\\sqrt{'+k+'}'),st('等式の性質でxを求める。',answerTex(roots(a,b,c)))];return {stage,l,q,kind,ans:roots(a,b,c),hint,steps,extra:{...extra,a,b,c}}}else if(form===6){let B=nz(3),h=nz(3),t=nz(4);a=3;b=3*B-2*h;c=2*t;q='\\frac{'+poly(1,B,0)+'}{2}=\\frac{'+lin(h,-t)+'}{3}';steps=[st('両辺に6をかけて分母をなくす。',poly(3,3*B,0)+'='+lin(2*h,-2*t)),st('両辺から右辺の式を引く。',poly(a,b,c)+'=0'),st('根号の中の値を確認する。','('+b+')^2-4('+a+')('+c+')='+(b*b-4*a*c)),st(b*b-4*a*c<0?'実数の解はない。':'解の公式を利用する。',b*b-4*a*c<0?'\\text{実数解なし}':'x=\\frac{-('+b+')'+(b*b-4*a*c===0?'':'\\pm\\sqrt{'+(b*b-4*a*c)+'}')+'}{2('+a+')}'),st('計算して解を求める。',answerTex(roots(a,b,c)))];return {stage,l,q,kind,ans:roots(a,b,c),hint:'まず両辺に分母の最小公倍数をかけよう。',steps,extra:{...extra,a,b,c}}}else if(form===7){const dec=n=>String(n/10),dt=(n,v,first=false)=>n===0?'':(n<0?'-':first?'':'+')+dec(Math.abs(n))+v;q='0.1x^2'+dt(b,'x')+dt(c,'')+'=0';steps=[st('両辺に10をかけ、係数を整数にする。',base+'=0')]}else{a=2;b=nz(7);c=nz(8);let k=nz(5);q=poly(a,b,c+k)+'='+k;steps=[st('両辺から右辺の数を引く。',poly(a,b,c)+'=0'),st('根号の中の値を確認する。','('+b+')^2-4('+a+')('+c+')='+(b*b-4*a*c)),st(b*b-4*a*c<0?'実数の解はない。':'解の公式を利用する。',b*b-4*a*c<0?'\\text{実数解なし}':'x=\\frac{-('+b+')'+(b*b-4*a*c===0?'':'\\pm\\sqrt{'+(b*b-4*a*c)+'}')+'}{2('+a+')}'),st('計算して解を求める。',answerTex(roots(a,b,c)))];return {stage,l,q,kind,ans:roots(a,b,c),hint,steps,extra:{...extra,a,b,c}}}steps.push(st('因数分解して積の形にする。',fac(1,p)+fac(1,t)+'=0'),st('積が0なので、一方ずつ0とおく。',lin(1,p)+'=0\\quad\\text{または}\\quad '+lin(1,t)+'=0'),st('等式の性質で解を求める。',answerTex(roots(a,b,c))))}
 if(stage===8||stage===9){let m=ri(2,l+3),u=ri(1,l+3),p=nz(5),t=nz(5);while(gcd(m,p)>1)p=nz(5);while(gcd(u,t)>1)t=nz(5);a=m*u;b=m*t+u*p;c=p*t;extra={m,p,u,t};q=poly(a,b,c)+(stage===8?'=0':'');hint='2次の係数と定数項をそれぞれ積に分け、斜めにかけた2つの数の和がxの係数になる組を探そう。';steps=[st('2次の係数と定数項を積に分ける。',a+'='+m+'\\times '+u+' ,\\;'+c+'=('+p+')\\times('+t+')'),st('たすき掛け：斜めにかけた2つの積をたす。',m+'\\times('+t+')+'+u+'\\times('+p+')='+b),st('因数分解する。',fac(m,p)+fac(u,t)+'=0'),st('各因数を0として解く。',lin(m,p)+'=0\\quad\\text{または}\\quad '+lin(u,t)+'=0'),st('等式の性質を使い、解を求める。',answerTex(roots(a,b,c)))];steps.splice(1,0,st('たすき掛けの組を確認する。',`\\begin{array}{cc|c}${m} & ${p} & ${u*p}\\\\${u} & ${t} & ${m*t}\\\\\\hline & & ${b}\\end{array}`));if(stage===9){kind='crossfactor';ans=[m,p,u,t].map(v=>root(v));steps=steps.slice(0,4);steps[3]=st('因数分解する。',fac(m,p)+fac(u,t));return {stage,l,q,kind,ans,hint,steps,extra:{m,p,u,t,a,b,c}}}}
 ans=roots(a,b,c);return {stage,l,q,kind,ans,hint,steps,extra:{...extra,a,b,c}}}
@@ -386,8 +397,8 @@ function start(mode){
 function chooseStage(){if(state.mode==='method')return 1;if(typeof state.mode==='number')return state.mode;if(state.mode==='weak')return weakStage();if(!state.queue.length)state.queue=shuffle([1,2,4,5,7]);return state.queue.pop()}
 function newQ(){$('levelPending').textContent='';const fixed=quadAwards.question();
  const exampleName=new URLSearchParams(location.search).get('example');
- const openExample=state.guided&&state.index===0&&((state.mode===2&&exampleName==='box')||([3,4,10].includes(state.mode)&&exampleName==='factor'));
- let stage=fixed?.stage??chooseStage(),level=fixed?.l??(state.mode==='rapid'?0:state.level),Q=fixed??(state.mode==='error'?errorQ():state.mode==='method'?methodQ():equation(stage,level,openExample));if(!fixed&&!['method','error'].includes(state.mode))for(let i=0;i<12&&Q.q===state.prev;i++)Q=equation(stage,level);if(quadPractice){quadClock.checkpoint();quadPractice.begin(quadId(),Q.stage);}Object.assign(state,{Q,prev:Q.q,answered:false,hintUsed:false,step:0,example:null,lastInput:null,answerMode:Q.kind==='roots'?2:1,pad:[makePad(),makePad()],padIndex:0});$('modeLabel').textContent=(state.session==='learn'?'学習 / ':'演習 / ')+(typeof state.mode==='number'?'STAGE '+(state.mode===8?'EX 2':state.mode===9?'EX 1':state.mode===10?'3 / 準備':state.mode):state.mode==='method'?'METHOD / 解法選択':state.mode==='rapid'?'QUICK / サクサク版':'MIX / ランダム演習')+' · '+levelNames[level];$('stageLabel').textContent=typeof state.mode==='number'?stageNames[stage]:state.mode==='method'?'解法選択トレーニング':state.mode==='rapid'?'ランダム演習 サクサク版':'ランダム演習';$('prompt').textContent=Q.kind==='method'?'最初の一手として最も効率のよいものを選ぼう。':Q.kind==='pair'?'条件に合う2つの整数の組は？':(Q.kind==='factor'||Q.kind==='crossfactor')?'次の式を因数分解しなさい。':Q.kind==='radical'?'次の根号を簡単にしなさい。':'次の2次方程式の実数解を求めよう。' ;$('question').innerHTML=Q.stage===10?'<div class="pairhead"><span class="prod">かけて '+T(String(Q.extra.c))+'</span><span class="sum">たして '+T(String(Q.extra.b))+'</span></div>':T(Q.q);$('feedback').textContent='';$('feedback').className='feedback';$('sideTitle').textContent='解き方のヒント';$('sideContent').innerHTML=Q.stage===10?'<p>かけて '+Q.extra.c+' になる組から考えよう。<br>そのあと、たして '+Q.extra.b+' になるか確かめよう。</p>':'<p>困ったときはヒントを使おう。<br>まずは式の形に注目。</p>';$('exampleBtn').classList.add('hide');$('moreStep').classList.add('hide');$('hint').disabled=false;$('skip').disabled=false;$('next').classList.add('hide');$('submit').textContent='答え合わせ';$('submit').classList.toggle('hide',isFourChoice()||['method','error'].includes(state.mode));state.guide=makeGuide(Q);state.guideAt=0;state.guideMistake=false;state.guideNotes=[];state.stepLog=[];state.factorPad=['',''];state.factorIndex=0;state.cross=['','','',''];state.crossIndex=0;state.crossDone=false;$('gameLevels').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.gameL===state.level));$('gameLevels').classList.toggle('hide',['rapid','method','error'].includes(state.mode));if(fixed)quadAwards.label();if(state.mode==='weak')$('stageLabel').textContent='弱点復習｜'+stageNames[Q.stage];if(state.mode==='error'){$('modeLabel').textContent='ERROR HUNTER';$('stageLabel').textContent='間違い探し';$('prompt').textContent='最初に間違えた行を選ぼう。';$('question').innerHTML=T(Q.q)}if(Q.stage===2&&state.guide.length)renderSquareStep();if(factorLesson())renderFactorQuestion();if(state.guide.length){renderGuide()}else renderAnswer();updateScore();typeset()}
+ const openExample=state.guided&&state.index===0&&((state.mode===2&&exampleName==='box')||([3,4,10].includes(state.mode)&&exampleName==='factor')||([5,6].includes(state.mode)&&exampleName==='formula'));
+ let stage=fixed?.stage??chooseStage(),level=fixed?.l??(state.mode==='rapid'?0:state.level),Q=fixed??(state.mode==='error'?errorQ():state.mode==='method'?methodQ():equation(stage,level,openExample));if(!fixed&&!['method','error'].includes(state.mode))for(let i=0;i<12&&Q.q===state.prev;i++)Q=equation(stage,level);if(quadPractice){quadClock.checkpoint();quadPractice.begin(quadId(),Q.stage);}Object.assign(state,{Q,prev:Q.q,answered:false,hintUsed:false,step:0,example:null,lastInput:null,answerMode:Q.kind==='roots'?2:1,pad:[makePad(),makePad()],padIndex:0});$('modeLabel').textContent=(state.session==='learn'?'学習 / ':'演習 / ')+(typeof state.mode==='number'?'STAGE '+(state.mode===8?'EX 2':state.mode===9?'EX 1':state.mode===10?'3 / 準備':state.mode):state.mode==='method'?'METHOD / 解法選択':state.mode==='rapid'?'QUICK / サクサク版':'MIX / ランダム演習')+' · '+levelNames[level];$('stageLabel').textContent=typeof state.mode==='number'?stageNames[stage]:state.mode==='method'?'解法選択トレーニング':state.mode==='rapid'?'ランダム演習 サクサク版':'ランダム演習';$('prompt').textContent=Q.kind==='method'?'最初の一手として最も効率のよいものを選ぼう。':Q.kind==='pair'?'条件に合う2つの整数の組は？':(Q.kind==='factor'||Q.kind==='crossfactor')?'次の式を因数分解しなさい。':Q.kind==='radical'?'次の根号を簡単にしなさい。':'次の2次方程式の実数解を求めよう。' ;$('question').innerHTML=Q.stage===10?'<div class="pairhead"><span class="prod">かけて '+T(String(Q.extra.c))+'</span><span class="sum">たして '+T(String(Q.extra.b))+'</span></div>':T(Q.q);$('feedback').textContent='';$('feedback').className='feedback';$('sideTitle').textContent='解き方のヒント';$('sideContent').innerHTML=Q.stage===10?'<p>かけて '+Q.extra.c+' になる組から考えよう。<br>そのあと、たして '+Q.extra.b+' になるか確かめよう。</p>':'<p>困ったときはヒントを使おう。<br>まずは式の形に注目。</p>';$('exampleBtn').classList.add('hide');$('moreStep').classList.add('hide');$('hint').disabled=false;$('skip').disabled=false;$('next').classList.add('hide');$('submit').textContent='答え合わせ';$('submit').classList.toggle('hide',isFourChoice()||['method','error'].includes(state.mode));state.guide=makeGuide(Q);state.guideAt=0;state.coefficients={a:'',b:'',c:'',half:''};state.guideMistake=false;state.guideNotes=[];state.stepLog=[];state.factorPad=['',''];state.factorIndex=0;state.cross=['','','',''];state.crossIndex=0;state.crossDone=false;$('gameLevels').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.gameL===state.level));$('gameLevels').classList.toggle('hide',['rapid','method','error'].includes(state.mode));if(fixed)quadAwards.label();if(state.mode==='weak')$('stageLabel').textContent='弱点復習｜'+stageNames[Q.stage];if(state.mode==='error'){$('modeLabel').textContent='ERROR HUNTER';$('stageLabel').textContent='間違い探し';$('prompt').textContent='最初に間違えた行を選ぼう。';$('question').innerHTML=T(Q.q)}if(Q.stage===2&&state.guide.length)renderSquareStep();if(factorLesson())renderFactorQuestion();if(state.guide.length){renderGuide()}else renderAnswer();updateScore();typeset()}
 function isFourChoice(){return state.mode==='rapid'||state.Q?.kind==='radical'}
 function renderAnswer(){let Q=state.Q,A=$('answerArea');if(Q.kind==='error'){renderError();return}if((Q.stage===8||Q.stage===9)&&!state.crossDone){renderCross();return}if(Q.kind==='factor'){renderFactorPad();return}if(state.mode==='method'){A.innerHTML='<div class="choices">'+methods.map((m,i)=>`<button class="choice" data-choice="${i}">${m}</button>`).join('')+'</div><p class="note">他の解法でも解ける場合があります。ここでは最初に選ぶと効率のよい方法を考えます。</p>';A.querySelectorAll('[data-choice]').forEach(e=>e.onclick=()=>judge(+e.dataset.choice===Q.method,+e.dataset.choice));return}if(isFourChoice()){state.choices=optionsFor(Q);A.innerHTML='<div class="choices">'+state.choices.map((v,i)=>`<button class="choice math math-tex" data-choice="${i}">${T(answerTex(v,Q.kind))}</button>`).join('')+'</div><p class="note">'+(Q.kind==='radical'?'最も簡単な形を1つ選ぼう。':Q.kind==='crossfactor'?'たすき掛けで積を確かめ、正しい因数分解を選ぼう。':'正しい解の組を1つ選ぼう。')+'</p>';A.querySelectorAll('[data-choice]').forEach(e=>e.onclick=()=>{if(!state.answered)judge(answerKey(state.choices[+e.dataset.choice],Q.kind)===answerKey(Q.ans,Q.kind),+e.dataset.choice)});return}
 if(Q.kind==='roots'){renderRootPad();return}
@@ -423,7 +434,7 @@ case 2:{
    [h>0?'両辺に'+h+'をたす。':'両辺から'+(-h)+'を引く。','両辺を2乗する。','両辺を2でわる。'],action);
  return [rootsStep,inverse];
 }
-case 5:case 6:{let even=Q.stage===6,B=even?b/2:b,D=even?B*B-a*c:b*b-4*a*c;let coef=(a,B,c)=>`a=${a},\\;${even?"b'":"b"}=${B},\\;c=${c}`;return [guideStep(even?'偶数版に使う係数を選ぼう（b′はxの係数の半分）。':'解の公式に使う係数を選ぼう。',coef(a,B,c),[coef(a,-B,c),coef(a,B,-c),coef(-a,B,c),coef(a,B+1,c)],T(coef(a,B,c))+'。符号も含めて読み取ろう。',true),guideStep(even?'根号の中 b′²−ac の値は？':'根号の中 b²−4ac の値は？',String(D),[String(D+2*a*c),String(D+1),String(D-1),String(-D),String(D+2)],'根号の中の値は '+D+'。先に計算すると整理しやすい。',true)]}
+case 5:case 6:return formulaGuide(Q);
 case 7:{let first=Q.steps[0];return [guideStep('まず、どんな式変形をするとよい？',first.text,['両辺をxでわる。','両辺を2乗する。','右辺だけを0に書きかえる。'],'最初の式変形：'+first.text),guideStep('式変形したら、次に何を意識する？','平方・積・公式を利用できる形か確認する',['必ずたすき掛けをする','必ず両辺の平方根をとる','解を1つに決める'],'見たことのある形にすればよい。')]}
 case 8:case 9:return [];
 default:return []}}
@@ -473,11 +484,19 @@ function nextInstruction(){
    return '2つの解を入力しよう。順番はどちらでもいいよ。';
  }
  if(Q.stage===4)return 'それぞれの因数が0になる値を入力しよう。同じ解は1枠で入力しよう。';
- if(Q.stage===5||Q.stage===6)return '根号の中の符号を確かめ、解の公式で実数解を求めよう。';
+ if(formulaLesson()){
+   const {D}=formulaParts(Q);
+   return D<0?'実数の範囲で解があるかを判断し、入力方法を選ぼう。':!D?'解は1つ。「1枠」を選んで入力しよう。':'分子と分母を整理して、解を入力しよう。';
+ }
  return '手順を確認できたね。最後の答えを求めよう。';
 }
 function retryGuide(g,v){
  const Q=state.Q;
+ if(formulaLesson()){
+   const f=formulaParts(Q);
+   if(f.B<0&&Number(v)===Number(g.correct)-2*f.B*f.B)return T(signedTerm(f.B)+'^2')+'<span> は正の数だよ。</span>';
+   return f.a*f.c<0?'負の数をひくと、たし算になるよ。':'2乗と積を先に計算してから、ひこう。';
+ }
  if(Q.stage===10){
    if(!state.guideAt)return Q.extra.c===0?'0にどんな整数をかけても、積は0になるよ。':'同じ符号の積と、異なる符号の積を比べよう。';
    const [p,t]=v.split(',\\;').map(Number);
@@ -649,14 +668,244 @@ function factorReview(Q){
  }
  return {steps,answer:Q.stage===10?numbers:Q.stage===3?factors:answerTex(Q.ans,Q.kind)};
 }
-function renderGuide(){let g=state.guide[state.guideAt];if(g.kind==='factor-entry'){renderFactorPad();return}$('submit').classList.add('hide');$('answerArea').innerHTML=`<div class="guide-top"><span class="kicker">手順トレーニング ${state.guideAt+1} / ${state.guide.length}</span><span class="small">${state.Q.stage===10?'積と和を練習':'最後に答えを入力・選択'}</span></div><p class="guide-prompt">${g.prompt}</p><div class="choices guide-choices">${g.choices.map((v,i)=>`<button class="choice math-tex ${g.math?'math':''}" data-guide="${i}">${factorLesson()&&state.Q.stage===10&&state.guideAt?pairChoice(v):g.math?T(v):v}</button>`).join('')}</div>`;$('answerArea').querySelectorAll('[data-guide]').forEach(btn=>btn.onclick=()=>{if(state.answered)return;let v=g.choices[+btn.dataset.guide];if(v!==g.correct){state.guideMistake=true;state.stepLog.push({prompt:g.prompt,correct:false});state.combo=0;updateScore();btn.classList.add('bad');btn.disabled=true;$('feedback').className='feedback wrong';const retry=retryGuide(g,v);if(retry){$('feedback').classList.add('math-tex');$('feedback').innerHTML=retry;typeset();return}$('feedback').textContent='もう一度考えよう。'+(g.prompt.includes('かけて')?'選んだ2数の積を計算し、和の条件があればそれも確認。':g.prompt.includes('係数')?'x²、x、定数項の符号を確認。':g.prompt.includes('根号の中')?'かっこをつけ、2乗と積を先に計算しよう。':g.prompt.includes('2乗して')?'正の数・0・負の数の2乗を考えてみよう。':'今の式と選んだ操作を照らし合わせよう。');return}state.stepLog.push({prompt:g.prompt,correct:true});state.guideNotes.push(g.note);state.guideAt++;$('feedback').textContent='';$('feedback').className='feedback';$('sideTitle').textContent='ここまでの手順';$('sideContent').innerHTML=state.guideNotes.map((n,i)=>`<div class="step"><b>STEP ${i+1} ✓</b><p>${n}</p></div>`).join('');if(state.Q.stage===2){
+// Use the same substitution rules in the live formula, the hint and the worked solution.
+function formulaParts(Q){
+ const {a,b,c}=Q.extra, even=Q.stage===6, half=b/2;
+ const mid=even?'half':'b', B=even?half:b;
+ return {a,b,c,half,even,mid,B,D:B*B-(even?1:4)*a*c};
+}
+const coefLetter={a:'a',b:'b',c:'c',half:"b'"};
+const signedTerm=n=>n<0?'('+n+')':String(n);
+function formulaMath(Q,values,framed=false,stage='full'){
+ const {even,mid,D}=formulaParts(Q);
+ const fields=[];
+ function term(key){
+   fields.push(key);
+   const val=values[key], s=val==null?coefLetter[key]:signedTerm(val);
+   return framed?'\\boxed{'+s+'}':s;
+ }
+ const product=values.a==null&&!framed?'':framed?'\\!\\times\\!':'\\times ';
+ const inner=()=>(even&&!framed&&values[mid]==null?'('+term(mid)+')':term(mid))+'^2-'+(even?'':'4'+product)+term('a')+product+term('c');
+ const fraction=()=>{
+   const numerator='-'+term(mid)+'\\pm\\sqrt{'+(stage==='result'?D:inner())+'}';
+   return 'x=\\dfrac{'+numerator+'}{'+(even?'':'2'+product)+term('a')+'}';
+ };
+ const tex=stage==='inner'?inner():fraction();
+ return {tex,fields};
+}
+function formulaGuide(Q){
+ const f=formulaParts(Q), {a,b,c,half,even,D}=f;
+ const coefficientStep={kind:'coefficients',keys:['a','b','c'],prompt:'係数と定数項を読み取ろう。',
+   note:T('a='+a+',\\;b='+b+',\\;c='+c)};
+ const steps=[coefficientStep];
+ if(even)steps.push({kind:'coefficients',keys:['half'],prompt:'中央の係数を半分にしよう。',
+   note:T("b'="+signedTerm(b)+'\\div 2='+half)});
+ const inner=formulaMath(Q,f,false,'inner').tex;
+ steps.push(guideStep('根号の中を計算しよう。',String(D),
+   [D+2*(even?1:4)*a*c,f.B<0?D-2*f.B*f.B:D+1,D+1,D-1,-D,D+2,D-2].map(String),T(inner+'='+D),true));
+ return steps;
+}
+function formulaLesson(){
+ return [5,6].includes(state.Q.stage)&&state.guide[0]?.kind==='coefficients';
+}
+function coefficientEntry(){return state.guide[state.guideAt]?.kind==='coefficients'}
+function coefficientValues(){
+ const values={};
+ for(const [key,raw] of Object.entries(state.coefficients)){
+   if(/^[-+]?\d+$/.test(raw))values[key]=Number(raw);
+ }
+ return values;
+}
+function formulaLine(cls,tex,keys){
+ return '<div class="fm-line '+cls+'" data-fields="'+keys.join(' ')+'">'+T(tex)+'</div>';
+}
+// MathJax places the numerator before the denominator. The TeX builder records
+// every box in that order, including repeated uses of a and b.
+function markFormulaFields(board){
+ board.querySelectorAll('[data-fields]').forEach(line=>{
+   const keys=line.dataset.fields.split(' ');
+   line.querySelectorAll('[data-mml-node="menclose"]').forEach((node,i)=>{
+     const key=keys[i];
+     node.dataset.coef=key;
+     const related=key===state.coefFocus||(['half','b'].includes(key)&&['half','b'].includes(state.coefFocus));
+     node.classList.toggle('fm-active',coefficientEntry()&&related&&!state.answered);
+   });
+ });
+}
+function renderFormulaBoard(){
+ const Q=state.Q, f=formulaParts(Q), {a,b,c,even,D}=f;
+ const values=state.answered?f:coefficientValues();
+ if(values.a===0)delete values.a; // Do not preview a division by zero.
+ const solved=state.answered||state.guideAt===state.guide.length;
+ // The signs belong to the coefficients. The x and x² stay outside their frames.
+ const keys=[];
+ function sourceTerm(key,n,power){
+   if(!n)return '';
+   keys.push(key);
+   const sign=n<0?'-':key==='a'?'':'+';
+   const implicit=power&&Math.abs(n)===1&&state.guideAt===0&&!state.answered;
+   const magnitude=implicit?'\\phantom{1}':String(Math.abs(n));
+   return '\\overset{'+key+'}{\\boxed{'+sign+magnitude+'}}'+(power?'\\,'+power:'');
+ }
+ const source=sourceTerm('a',a,'x^2')+'\\,'+sourceTerm('b',b,'x')+'\\,'+sourceTerm('c',c,'')+'=0';
+ const board=$('question');
+ let work;
+ if(solved&&D<0){
+   const inner=formulaMath(Q,f,true,'inner');
+   work=formulaLine('fm-negative',inner.tex+'='+D+'<0',inner.fields);
+ }else{
+   const line=formulaMath(Q,values,true,solved?'result':'full');
+   work=formulaLine('fm-equation',line.tex,line.fields);
+ }
+ const half=even?'<span class="fm-half">'+T("b'="+(state.guideAt>1||state.answered?f.half:'b\\div 2'))+'</span>':'';
+ const html='<div class="fm-board math-tex"><div class="fm-source">'+formulaLine('fm-original',source,keys)+half+'</div>'+work+'</div>';
+ if(board.querySelector('.fm-board')?.dataset.content!==html){
+   window.MathJax?.typesetClear?.([board]);
+   board.innerHTML=html;
+   const panel=board.firstElementChild;
+   panel.dataset.content=html;
+   panel.onclick=e=>{
+     const field=e.target.closest('[data-coef]')?.dataset.coef;
+     if(field&&coefficientEntry()&&!state.answered){
+       const key=['half','b'].includes(field)?(state.guideAt===0?'b':'half'):field;
+       if(state.guide[state.guideAt].keys.includes(key))selectCoefficient(key);
+     }
+   };
+   typeset();
+   mathChain=mathChain.then(()=>{if(panel.isConnected)markFormulaFields(panel)});
+ }else markFormulaFields(board);
+}
+function coefficientPrompt(key){
+ const n=state.Q.extra[key];
+ if((key==='a'||key==='b')&&Math.abs(n)===1)return '<span>省略された数も、符号を含めて入れよう。</span>';
+ if(key==='a')return T('x^2')+'<span> の係数を入れよう。</span>';
+ if(key==='b')return T('x')+'<span> の係数を符号ごと入れよう。</span>';
+ if(key==='c')return '<span>定数項を符号ごと入れよう。</span>';
+ return '<span>中央の係数を半分にしよう。</span>';
+}
+function coefficientAdvice(key){
+ const {a,b,even}=formulaParts(state.Q);
+ if(key==='half')return T("b'=b\\div2")+'<span>。符号はそのままにしよう。</span>';
+ if(key==='c')return '<span>文字のない項を、符号ごと根号の中に入れよう。</span>';
+ const n=key==='a'?a:b, letter=key==='a'?'x^2':'x';
+ if(n===0)return '<span>その項がないとき、係数は 0 だよ。</span>';
+ if(Math.abs(n)===1)return T((n<0?'-':'')+letter+'='+n+letter)+'<span>。省略された 1 に注目しよう。</span>';
+ if(key==='a')return T(letter)+'<span> の前の数を、根号の中と分母に入れよう。</span>';
+ if(even)return T(letter)+'<span> の前の数を符号ごと読もう。次に半分にするよ。</span>';
+ return T(letter)+'<span> の前の数を、符号ごと根号の前と中に入れよう。</span>';
+}
+function formulaHint(){
+ const Q=state.Q, f=formulaParts(Q);
+ if(coefficientEntry())return '<div class="fm-clue math-tex">'+coefficientAdvice(state.coefFocus)+'</div>';
+ if(state.guideAt<state.guide.length){
+   const square=signedTerm(f.B)+'^2', product=(f.even?'':'4\\times ')+signedTerm(f.a)+'\\times '+signedTerm(f.c);
+   return '<div class="fm-clue math-tex"><span>左の計算結果から、右の計算結果をひこう。</span><div class="fm-split">'+
+     T(square)+T(product)+'</div></div>';
+ }
+ if(f.D<0)return '<div class="fm-clue">実数を2乗して、負の数になるかな？</div>';
+ if(!f.D)return '<div class="fm-clue math-tex">'+T('\\sqrt{0}=0')+'<span>。解は1つになるよ。</span></div>';
+ const top='-'+signedTerm(f.B), bottom=f.even?String(f.a):'2\\times '+signedTerm(f.a);
+ const branch=sign=>T('\\dfrac{'+top+sign+'\\sqrt{'+f.D+'}}{'+bottom+'}');
+ return '<div class="fm-clue math-tex"><span>たす場合とひく場合に分けよう。</span><div class="fm-split">'+branch('+')+branch('-')+'</div></div>';
+}
+function renderCoefficientEntry(g){
+ $('submit').classList.remove('hide');
+ state.coefFocus=g.keys[0];
+ const slots=g.keys.map(key=>{
+   const label=key==='half'?"b'="+signedTerm(state.Q.extra.b)+'\\div2=':key+'=';
+   return '<button type="button" data-coef-slot="'+key+'" class="fm-field" aria-label="'+coefLetter[key]+'">'+
+       T(label)+'<span class="fm-value"></span></button>';
+ });
+ const pad=['7','8','9','−','⌫','4','5','6','+','クリア','1','2','3','0'];
+ if(g.keys.length>1)pad.push('次の枠');
+ const keys=pad.map(k=>'<button type="button" data-coef-key="'+k+'">'+
+   (/^\d$/.test(k)||k==='+'||k==='−'?T(k==='−'?'-':k):k)+'</button>');
+ const A=$('answerArea');
+ A.innerHTML='<div class="fm-entry math-tex"><p class="fm-task"></p><div class="fm-fields">'+slots.join('')+
+   '</div><div class="fm-keys">'+keys.join('')+'</div></div>';
+ A.querySelectorAll('[data-coef-slot]').forEach(btn=>btn.onclick=()=>selectCoefficient(btn.dataset.coefSlot));
+ A.querySelectorAll('[data-coef-key]').forEach(btn=>btn.onclick=()=>pressCoefficient(btn.dataset.coefKey));
+ refreshCoefficients();
+}
+function refreshCoefficients(){
+ const A=$('answerArea'), key=state.coefFocus;
+ A.querySelector('.fm-task').innerHTML=coefficientPrompt(key);
+ A.querySelectorAll('[data-coef-slot]').forEach(btn=>{
+   const k=btn.dataset.coefSlot,v=state.coefficients[k];
+   btn.setAttribute('aria-pressed',String(key===k));
+   const value=btn.querySelector('.fm-value');
+   btn.setAttribute('aria-label',coefLetter[k]+' = '+(v||'□'));
+   if(value.dataset.raw!==v){
+     window.MathJax?.typesetClear?.([value]);
+     value.innerHTML=T(v?v+(/^[-+]$/.test(v)?'\\square':''):'\\square');
+     value.dataset.raw=v;
+   }
+ });
+ if($('hint').disabled&&!state.example)$('sideContent').innerHTML=formulaHint();
+ renderFormulaBoard();
+ typeset();
+}
+function selectCoefficient(key){
+ if(state.answered||!coefficientEntry())return;
+ state.coefFocus=key;
+ $('feedback').textContent='';
+ $('feedback').className='feedback';
+ refreshCoefficients();
+}
+function pressCoefficient(k){
+ if(state.answered||!coefficientEntry())return;
+ const slots=state.guide[state.guideAt].keys, key=state.coefFocus;
+ let v=state.coefficients[key];
+ if(k==='次の枠'){selectCoefficient(slots[(slots.indexOf(key)+1)%slots.length]);return}
+ if(k==='クリア')v='';
+ else if(k==='⌫')v=v.slice(0,-1);
+ else if(k==='−'||k==='+')v=(k==='−'?'-':'+')+v.replace(/^[-+]/,'');
+ else if(/^\d$/.test(k)&&v.replace(/^[-+]/,'').length<2)v+=k;
+ state.coefficients[key]=v;
+ selectCoefficient(key);
+}
+function checkCoefficients(){
+ const g=state.guide[state.guideAt], actual=coefficientValues(), expected=formulaParts(state.Q);
+ const empty=g.keys.find(k=>actual[k]==null), wrong=g.keys.find(k=>actual[k]!==expected[k]);
+ if(wrong){
+   selectCoefficient(empty||wrong);
+   const feedback=$('feedback');
+   feedback.className='feedback math-tex wrong';
+   if(empty)feedback.textContent='空いている枠に整数を入れよう。';
+   else{
+     state.guideMistake=true;
+     state.stepLog.push({prompt:g.prompt,correct:false});
+     state.combo=0;
+     updateScore();
+     feedback.innerHTML=T(coefLetter[wrong])+'<span> を見直そう。</span> '+coefficientAdvice(wrong);
+   }
+   typeset();
+   return;
+ }
+ completeGuideStep(g);
+}
+function formulaInnerQuestion(){
+ const Q=state.Q;
+ return '<div class="fm-inner math-tex">'+T(formulaMath(Q,formulaParts(Q),false,'inner').tex+'=\\square')+'</div>';
+}
+function renderGuide(){let g=state.guide[state.guideAt];
+ if(coefficientEntry()){renderCoefficientEntry(g);return}
+ if(formulaLesson())renderFormulaBoard();
+if(g.kind==='factor-entry'){renderFactorPad();return}$('submit').classList.add('hide');$('answerArea').innerHTML=`<div class="guide-top"><span class="kicker">手順トレーニング ${state.guideAt+1} / ${state.guide.length}</span><span class="small">${state.Q.stage===10?'積と和を練習':'最後に答えを入力・選択'}</span></div><p class="guide-prompt">${g.prompt}</p>${formulaLesson()?formulaInnerQuestion():''}<div class="choices guide-choices">${g.choices.map((v,i)=>`<button class="choice math-tex ${g.math?'math':''}" data-guide="${i}">${factorLesson()&&state.Q.stage===10&&state.guideAt?pairChoice(v):g.math?T(v):v}</button>`).join('')}</div>`;$('answerArea').querySelectorAll('[data-guide]').forEach(btn=>btn.onclick=()=>{if(state.answered)return;let v=g.choices[+btn.dataset.guide];if(v!==g.correct){state.guideMistake=true;state.stepLog.push({prompt:g.prompt,correct:false});state.combo=0;updateScore();btn.classList.add('bad');btn.disabled=true;$('feedback').className='feedback wrong';const retry=retryGuide(g,v);if(retry){$('feedback').classList.add('math-tex');$('feedback').innerHTML=retry;typeset();return}$('feedback').textContent='もう一度考えよう。'+(g.prompt.includes('かけて')?'選んだ2数の積を計算し、和の条件があればそれも確認。':g.prompt.includes('係数')?'x²、x、定数項の符号を確認。':g.prompt.includes('根号の中')?'かっこをつけ、2乗と積を先に計算しよう。':g.prompt.includes('2乗して')?'正の数・0・負の数の2乗を考えてみよう。':'今の式と選んだ操作を照らし合わせよう。');return}completeGuideStep(g)});typeset()}
+function completeGuideStep(g){
+ state.stepLog.push({prompt:g.prompt,correct:true});state.guideNotes.push(g.note);state.guideAt++;$('feedback').textContent='';$('feedback').className='feedback';$('sideTitle').textContent='ここまでの手順';$('sideContent').innerHTML=state.guideNotes.map((n,i)=>`<div class="step"><b>STEP ${i+1} ✓</b><p>${n}</p></div>`).join('');if(formulaLesson())resetStepHint();
+ if(state.Q.stage===2){
  resetStepHint();
  renderSquareStep();
 }
 if(state.guideAt<state.guide.length){
  renderGuide();
  if(state.Q.stage===10){if(factorLesson())resetStepHint();$('feedback').classList.add('math-tex');$('feedback').innerHTML=g.note;}
-}else if(state.Q.stage===10)judge(true);else{$('submit').classList.toggle('hide',isFourChoice());renderAnswer();$('feedback').textContent=nextInstruction();$('feedback').className='feedback math-tex';typeset()}});typeset()}
+}else if(state.Q.stage===10)judge(true);else{
+ if(formulaLesson())renderFormulaBoard();
+ $('submit').classList.toggle('hide',isFourChoice());renderAnswer();$('feedback').textContent=nextInstruction();$('feedback').className='feedback math-tex';typeset()
+}
+}
 function renderFactorPad(){let A=$('answerArea');let show=(v,i)=>`<button class="math-tex factor-slot ${state.factorIndex===i?'active':''}" data-factor-slot="${i}" aria-label="${i+1}つ目の定数">${v?T(v.startsWith('-')||v.startsWith('+')?v:'+'+v):'□'}</button>`;A.innerHTML=(factorEntry()?factorBoxes():`<p class="small">かけて定数項、たして1次の項の係数になる2数を入力しよう。</p><div class="factor-entry"><span>${T('(x')}</span>${show(state.factorPad[0],0)}<span>${T(')(x')}</span>${show(state.factorPad[1],1)}<span>${T(')')}</span></div>`)+`<div class="factor-keys">${['7','8','9','−','4','5','6','+','1','2','3','⌫','0','次の枠','クリア'].map(k=>`<button data-factor-key="${k}">${k}</button>`).join('')}</div><p class="note">${factorEntry()?'負の数は「−」から入力。順番は自由。':'＋・−を選んで数字を入力。かっこの順序は自由。'}</p>`;A.querySelectorAll('[data-factor-slot]').forEach(e=>e.onclick=()=>{state.factorIndex=+e.dataset.factorSlot;renderFactorPad()});A.querySelectorAll('[data-factor-key]').forEach(e=>e.onclick=()=>factorPress(e.dataset.factorKey));typeset()}
 function factorPress(k){if(state.answered)return;let i=state.factorIndex,v=state.factorPad[i];if(/^\d$/.test(k)){if(v.replace(/^[-+]/,'').length<3)v+=k}else if(k==='−'||k==='+'){v=(k==='−'?'-':'+')+v.replace(/^[-+]/,'')}else if(k==='⌫')v=v.slice(0,-1);else if(k==='クリア')v='';else if(k==='次の枠')state.factorIndex=1-i;if(factorEntry()&&state.factorPad[i]!==v){$('feedback').textContent='';$('feedback').className='feedback'}state.factorPad[i]=v;renderFactorPad()}
 
@@ -718,7 +967,7 @@ function padPress(k){
 }
 function inputAnswer(){let Q=state.Q;if(Q.kind==='factor'){if(state.factorPad.some(v=>!/^[-+]?\d+$/.test(v)))throw Error('blank');return state.factorPad.map(v=>root(Number(v)))}if(Q.kind==='roots'){if(state.answerMode===0)return [];let vals=state.pad.slice(0,state.answerMode===2?2:1).map(padRaw);let out=parseValues(vals);if(state.answerMode===2&&out.length!==2)throw Error('count');return out}let vals=[$('a1')?.value,$('a2')?.value].filter(v=>v!==undefined);if(Q.kind==='roots'&&state.answerMode===0)return [];if(vals.some(v=>!v.trim()))throw Error('blank');let out=parseValues(vals);if(Q.kind==='factor'&&(out.length!==2||out.some(v=>v[1]||v[3]!==1)))throw Error('integer');if(Q.kind==='radical'&&out.length!==1)throw Error('one');if(Q.kind==='radical'){let raw=vals[0].normalize('NFKC').replace(/\s/g,'').replace(/sqrt/gi,'√');let m=raw.match(/^(?:([1-9]\d*)\*?)?√(?:\(([1-9]\d*)\)|([1-9]\d*))$/);if(m){let n=Number(m[2]||m[3]);for(let k=2;k*k<=n;k++)if(n%(k*k)===0)throw Error('simplify')}else throw Error('simplify')}if(Q.kind==='roots'&&((state.answerMode===2&&out.length!==2)||(state.answerMode===1&&out.length>2)))throw Error('count');return out}
 function preview(){let el=$('preview');if(!el||state.answered)return;try{let a=inputAnswer();el.innerHTML=T(answerTex(a,state.Q.kind));typeset()}catch{el.textContent=''}}
-function submit(){if(state.answered)return;if(factorEntry()){checkFactorEntry();return}if((state.Q.stage===8||state.Q.stage===9)&&!state.crossDone){checkCross();return}if(state.guideAt<state.guide.length||state.answered||isFourChoice()||state.mode==='method')return;try{let a=inputAnswer(),Q=state.Q;let correct=answerKey(a,Q.kind)===answerKey(Q.ans,Q.kind);if(Q.kind==='roots'&&a.length!==Q.ans.length)correct=false;judge(correct)}catch(e){$('feedback').textContent=e.message==='simplify'?'根号の中に平方数が残っていないか確認しよう。':'入力を確認しよう。空欄や式の形をチェックしてね。';$('feedback').className='feedback wrong'}}
+function submit(){if(state.answered)return;if(coefficientEntry()){checkCoefficients();return}if(factorEntry()){checkFactorEntry();return}if((state.Q.stage===8||state.Q.stage===9)&&!state.crossDone){checkCross();return}if(state.guideAt<state.guide.length||state.answered||isFourChoice()||state.mode==='method')return;try{let a=inputAnswer(),Q=state.Q;let correct=answerKey(a,Q.kind)===answerKey(Q.ans,Q.kind);if(Q.kind==='roots'&&a.length!==Q.ans.length)correct=false;judge(correct)}catch(e){$('feedback').textContent=e.message==='simplify'?'根号の中に平方数が残っていないか確認しよう。':'入力を確認しよう。空欄や式の形をチェックしてね。';$('feedback').className='feedback wrong'}}
 function updateScore(){
  if(quadPractice){
   const score=quadPractice.snapshot();
@@ -750,8 +999,8 @@ function judge(correct,choice=-1,skipped=false){
  }
  const finalCorrect=correct;
  const firstTry=correct&&(attempt?!attempt.wrong:!state.guideMistake);
- const assisted=attempt?attempt.hint:state.hintUsed||state.guide.length>0||(state.guided&&state.Q.stage===8);state.answered=true;let Q=state.Q;const review=factorLesson()?factorReview(Q):null;if(review&&Q.stage!==4)renderFactorQuestion();state.records.push({stage:Q.stage,correct:finalCorrect,firstTry,assisted,skipped,steps:state.stepLog.slice()});if(!quadPractice){state.combo=firstTry?(state.hintUsed?state.combo:state.combo+1):0;state.best=Math.max(state.best,state.combo);}saveAttempt(Q,finalCorrect,firstTry,assisted);$('feedback').className='feedback math-tex '+(finalCorrect?'correct':'wrong');$('feedback').innerHTML=(finalCorrect?((state.guideMistake||attempt?.wrong)?'正解！ 考え直して解けたね。':(factorLesson()?state.hintUsed:assisted)?'正解！（ヒントあり）':'正解！'):(skipped?'解き方を確認しよう。':'もう一歩。解き方を確認しよう。'))+'　'+(Q.kind==='method'?methods[Q.method]:Q.kind==='error'?(Q.bad+1)+'行目':T(review?review.answer:answerTex(Q.ans,Q.kind)));$('answerArea').querySelectorAll('input,button').forEach(e=>e.disabled=true);if(state.mode==='method')$('answerArea').querySelectorAll('[data-choice]').forEach(e=>{let i=+e.dataset.choice;if(i===Q.method)e.classList.add('good');else if(i===choice)e.classList.add('bad')});if(Q.kind==='error')$('answerArea').querySelectorAll('[data-error]').forEach(e=>{if(+e.dataset.error===Q.bad)e.classList.add('good');else if(+e.dataset.error===choice)e.classList.add('bad')});if(isFourChoice())$('answerArea').querySelectorAll('[data-choice]').forEach(e=>{let i=+e.dataset.choice;if(answerKey(state.choices[i],Q.kind)===answerKey(Q.ans,Q.kind))e.classList.add('good');else if(i===choice)e.classList.add('bad')});$('submit').textContent='答え合わせ';$('submit').classList.add('hide');$('next').classList.remove('hide');$('next').textContent='次の問題へ';$('hint').disabled=true;$('skip').disabled=true;$('exampleBtn').classList.add('hide');$('moreStep').classList.add('hide');$('sideTitle').textContent='解答・解説';showSteps(review?review.steps:Q.steps);updateScore();quadAwards.complete();typeset()}
-function showHint(){if(state.answered)return;quadPractice?.hint(quadId());state.hintUsed=true;updateScore();$('sideTitle').textContent='ヒント 1 · 考え方';$('sideContent').innerHTML=factorLesson()?pairHint():state.Q.stage===2&&state.guide.length?squareHint():'<p>'+state.Q.hint.replace(' の '+T('a,\\;b,\\;c')+' を確認しよう。',' <span>で次の値を確認しよう</span> '+T('a,\\;b,\\;c'))+'</p>';$('exampleBtn').classList.remove('hide');$('moreStep').classList.add('hide');$('hint').disabled=true;typeset()}
+ const assisted=attempt?attempt.hint:state.hintUsed||state.guide.length>0||(state.guided&&state.Q.stage===8);state.answered=true;let Q=state.Q;if(formulaLesson())renderFormulaBoard();const review=factorLesson()?factorReview(Q):null;if(review&&Q.stage!==4)renderFactorQuestion();state.records.push({stage:Q.stage,correct:finalCorrect,firstTry,assisted,skipped,steps:state.stepLog.slice()});if(!quadPractice){state.combo=firstTry?(state.hintUsed?state.combo:state.combo+1):0;state.best=Math.max(state.best,state.combo);}saveAttempt(Q,finalCorrect,firstTry,assisted);$('feedback').className='feedback math-tex '+(finalCorrect?'correct':'wrong');$('feedback').innerHTML=(finalCorrect?((state.guideMistake||attempt?.wrong)?'正解！ 考え直して解けたね。':((factorLesson()||formulaLesson())?state.hintUsed:assisted)?'正解！（ヒントあり）':'正解！'):(skipped?'解き方を確認しよう。':'もう一歩。解き方を確認しよう。'))+'　'+(Q.kind==='method'?methods[Q.method]:Q.kind==='error'?(Q.bad+1)+'行目':T(review?review.answer:answerTex(Q.ans,Q.kind)));$('answerArea').querySelectorAll('input,button').forEach(e=>e.disabled=true);if(state.mode==='method')$('answerArea').querySelectorAll('[data-choice]').forEach(e=>{let i=+e.dataset.choice;if(i===Q.method)e.classList.add('good');else if(i===choice)e.classList.add('bad')});if(Q.kind==='error')$('answerArea').querySelectorAll('[data-error]').forEach(e=>{if(+e.dataset.error===Q.bad)e.classList.add('good');else if(+e.dataset.error===choice)e.classList.add('bad')});if(isFourChoice())$('answerArea').querySelectorAll('[data-choice]').forEach(e=>{let i=+e.dataset.choice;if(answerKey(state.choices[i],Q.kind)===answerKey(Q.ans,Q.kind))e.classList.add('good');else if(i===choice)e.classList.add('bad')});$('submit').textContent='答え合わせ';$('submit').classList.add('hide');$('next').classList.remove('hide');$('next').textContent='次の問題へ';$('hint').disabled=true;$('skip').disabled=true;$('exampleBtn').classList.add('hide');$('moreStep').classList.add('hide');$('sideTitle').textContent='解答・解説';showSteps(review?review.steps:Q.steps);updateScore();quadAwards.complete();typeset()}
+function showHint(){if(state.answered)return;quadPractice?.hint(quadId());state.hintUsed=true;updateScore();$('sideTitle').textContent='ヒント 1 · 考え方';$('sideContent').innerHTML=formulaLesson()?formulaHint():factorLesson()?pairHint():state.Q.stage===2&&state.guide.length?squareHint():'<p>'+state.Q.hint.replace(' の '+T('a,\\;b,\\;c')+' を確認しよう。',' <span>で次の値を確認しよう</span> '+T('a,\\;b,\\;c'))+'</p>';$('exampleBtn').classList.remove('hide');$('moreStep').classList.add('hide');$('hint').disabled=true;typeset()}
 function example(){if(state.Q.kind==='error'){if(quadPractice){judge(false,-1,true);return;}showSteps(state.Q.steps);$('exampleBtn').classList.add('hide');return}if(state.Q.kind==='method'){let Q=state.Q,r=pick(methodBank.filter(r=>r[1]===Q.method&&r[2]!==Q.q));state.example={q:r[2],steps:[st(r[3],'\\text{'+methods[r[1]]+'}')]};state.step=1;$('sideTitle').textContent='ヒント 2 · 類題';renderExample();$('exampleBtn').classList.add('hide');$('moreStep').classList.add('hide');return}let Q=state.Q,e=equation(Q.stage,Q.l);for(let i=0;i<150&&(e.q===Q.q||(Q.extra?.form!==undefined&&e.extra?.form!==Q.extra.form));i++)e=equation(Q.stage,Q.l);if(quadPractice&&e.q===Q.q){$('exampleBtn').classList.add('hide');return;}
 state.example=e;state.step=1;$('sideTitle').textContent='ヒント 2 · 類題';renderExample();$('exampleBtn').classList.add('hide');$('moreStep').classList.toggle('hide',e.steps.length<=1)}
 function renderExample(){let e=state.example;$('sideContent').innerHTML='<p>別の問題で、解き方を確認しよう。</p><div class="math" style="font-size:22px;margin:8px 0">'+T(e.q)+'</div>'+e.steps.slice(0,state.step).map((s,i)=>`<div class="step"><b>STEP ${i+1}</b><p>${s.text}</p><div class="math">${T(s.math)}</div></div>`).join('');typeset()}
@@ -868,7 +1117,7 @@ if(quadLesson){
  $('lessonReset').onclick=()=>{if(confirm(window.quadText('この授業だけを最初からやり直しますか？')))location.reload()};
  $('lessonEnd').onclick=()=>{window.close();setTimeout(()=>alert(window.quadText('この授業用タブを閉じてください。通常の記録は変わりません。')),150)};
 }else $('lessonOpen').onclick=()=>{const u=new URL(location.href);u.searchParams.set('teacher','1');u.hash='';window.open(u.href,'_blank','noopener')};
-</script><link rel="stylesheet" href="./view.css?v=pair4"><script src="./view.js?v=pair4"></script><script src="../../tools/manaty-engine/achievement-v1.js"></script><script src="./awards.js"></script><script>(() => {
+</script><link rel="stylesheet" href="./view.css?v=coef5"><script src="./view.js?v=coef5"></script><script src="../../tools/manaty-engine/achievement-v1.js"></script><script src="./awards.js"></script><script>(() => {
 'use strict';
 const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
 const header=q("#quadTop>header");
