@@ -1076,7 +1076,7 @@ function errorQ(){let k=ri(2,8),h=ri(2,7),p=ri(2,6),t=p+ri(1,3),r=pick([2,3,5,7]
 [6,poly(a,b,c)+'=0',[poly(a,b,c)+'=0','b\u0027='+b],1,'偶数版の b′ は x の係数の半分。','b\u0027='+h],
 [7,'\\frac{x^2+x}{2}='+k,['\\frac{x^2+x}{2}='+k,'x^2+x='+k],1,'両辺に2をかけるので右辺も2倍になる。','x^2+x='+2*k]
 ];let z=pick(bank),lines=z[2].slice(),bad=z[3];if(z[0]===5){lines.splice(1,0,'a='+a+',\\;b='+p+',\\;c='+(-t));bad++}if(z[0]===2){lines.push('x='+(-h-k)+',\\;'+(-h+k))}else if(z[0]===4&&z[2].length===3){lines.push('x='+(-p))}else if(z[0]===7){lines.push(poly(1,1,-k)+'=0')}else if(z[0]===3){lines.push(poly(1,-(p+t),p*t))}else if(z[0]===1&&z[2].length===2){lines.push('x^2='+k*k)}if(lines.length>2){lines=lines.slice(1);bad--}return {stage:z[0],l:0,q:z[1],kind:'error',bad,lines,ans:[],hint:'各行が直前の式から正しく変形されているか確認しよう。',steps:[st(z[4],z[5])]};}
-function renderError(){let Q=state.Q;$('submit').classList.add('hide');$('answerArea').innerHTML='<div class="errorlines">'+Q.lines.map((f,i)=>`<button class="choice" data-error="${i}"><small>${i+1}行目</small>${T(f)}</button>`).join('')+'</div>';$('answerArea').querySelectorAll('[data-error]').forEach(b=>b.onclick=()=>judge(+b.dataset.error===Q.bad,+b.dataset.error));typeset();}
+function renderError(){let Q=state.Q;$('submit').classList.add('hide');$('answerArea').innerHTML='<div class="errorlines">'+Q.lines.map((f,i)=>`<button class="choice math-tex" data-error="${i}"><small>${i+1}行目</small>${T(f)}</button>`).join('')+'</div>';$('answerArea').querySelectorAll('[data-error]').forEach(b=>b.onclick=()=>judge(+b.dataset.error===Q.bad,+b.dataset.error));typeset();}
 // Only anonymous daily aggregates, not raw answers. Browser storage may be unavailable in file:// or private mode.
 const RECORD_KEY='manaty.quad.v2.daily', PRACTICE_RECORD_KEY='manaty.quad.practice-v1.daily', PREF_KEY='manaty.quad.v2.save';let storeOK=true;
 function getLocal(k){try{return quadStorage().getItem(k)}catch(e){storeOK=false;return null}}
@@ -1117,7 +1117,20 @@ if(quadLesson){
  $('lessonReset').onclick=()=>{if(confirm(window.quadText('この授業だけを最初からやり直しますか？')))location.reload()};
  $('lessonEnd').onclick=()=>{window.close();setTimeout(()=>alert(window.quadText('この授業用タブを閉じてください。通常の記録は変わりません。')),150)};
 }else $('lessonOpen').onclick=()=>{const u=new URL(location.href);u.searchParams.set('teacher','1');u.hash='';window.open(u.href,'_blank','noopener')};
-</script><link rel="stylesheet" href="./view.css?v=coef5"><script src="./view.js?v=coef5"></script><script src="../../tools/manaty-engine/achievement-v1.js"></script><script src="./awards.js"></script><script>(() => {
+</script>
+<link rel="stylesheet" href="./view.css?v=hint6">
+<script src="./view.js?v=hint6"></script>
+<script src="../../tools/manaty-engine/achievement-v1.js"></script>
+<script src="./awards.js"></script>
+<link rel="stylesheet" href="./branches.css">
+<link rel="stylesheet" href="./balance-motion.css">
+<link rel="stylesheet" href="./quad-work.css">
+<link rel="stylesheet" href="./quad-notation.css">
+<script src="./branches.js"></script>
+<script src="./balance-motion.js"></script>
+<script src="./quad-work.js"></script>
+<script src="./quad-notation.js"></script>
+<script>(() => {
 'use strict';
 const q=s=>document.querySelector(s), id=s=>document.getElementById(s);
 const header=q("#quadTop>header");

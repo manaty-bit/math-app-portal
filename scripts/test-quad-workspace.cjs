@@ -34,15 +34,26 @@ const sizes = [[320,568],[375,667],[390,844],[844,390],[768,1024],[1024,768],[13
   };
   for(const [width,height] of sizes){
    await page.setViewportSize({width,height});
-   await page.goto(url+'?stage=5');
+   await page.goto(url+'?stage=5&example=formula');
    await fit('Formula');
-   assert.equal(await page.locator('#deskWork mjx-container').count(),1);
-   await guide();
+   const formula=page.locator('.fm-equation');
+   assert.ok(await formula.isVisible());
+   assert.equal(await formula.locator('[data-coef]').count(),5);
+   for (const [k,raw] of [['a','2'],['b','−3'],['c','−1']]) {
+    await click('[data-coef-slot="'+k+'"]');
+    for (const v of raw) await click('[data-coef-key="'+v+'"]');
+    await page.evaluate(()=>mathChain);
+    assert.equal(await formula.locator('[data-coef="'+k+'"].fm-active').count(),k==='c'?1:2);
+   }
+   await click('#submit');
    await fit('Radicand');
-   assert.equal(await page.locator('#deskWork mjx-container').count(),2);
+   assert.equal(await page.locator('.fm-inner mjx-container').count(),1);
+   assert.equal(await page.evaluate(()=>state.guide[state.guideAt].correct),'17');
    await guide();
    await fit('Input');
-   assert.equal(await page.locator('#deskWork mjx-container').count(),3);
+   assert.ok(await formula.isVisible());
+   assert.deepEqual(await page.evaluate(()=>state.guideNotes.length),2);
+   assert.equal(await formula.locator('[data-coef]').count(),2);
    assert.equal(await page.locator('[data-am="0"]').innerText(),'実数解なし');
    for(const k of ['3','±','2','√','5','分数','7'])await click('[data-pad="'+k+'"]');
    await fit('Fraction');

@@ -1800,11 +1800,25 @@ document.addEventListener('DOMContentLoaded', () => {
  function disclosure(open){
   side.hidden=!open;
   notes.setAttribute('aria-expanded',String(open));
-  text(notes,window.quadText(open?'閉じる':state.hintUsed&&(!state.guideAt||(state.Q.stage===2||factorLesson()||formulaLesson())&&$('hint').disabled)?'ヒントを表示':'途中式'));
+  const explanation=state.hintUsed&&$('sideTitle').dataset.containsHint==='yes';
+  notes.toggleAttribute('data-tip',explanation&&!open);
+  text(notes,open?window.quadText('閉じる'):explanation?tr('考え方','Tip','思路'):window.quadText('途中式'));
   if(open)side.scrollTop=0;
  }
  notes.onclick=()=>disclosure(side.hidden);
- $('hint').addEventListener('click',()=>{if(!state.answered){notes.hidden=false;disclosure(true)}});
+ $('hint').addEventListener('click',()=>{
+  if(state.answered)return;
+  notes.hidden=false;
+  $('sideTitle').dataset.containsHint='yes';
+  // Existing hint text and the worked example remain available via Notes.
+  // Opening notes again must never count as a new hint or reveal a root.
+  const assisted=window.QuadHint?.open();
+  if(assisted&&state.guideNotes.length){
+   $('sideContent').insertAdjacentHTML('beforeend',state.guideNotes.map(n=>'<div class="step"><p>'+n+'</p></div>').join(''));
+   typeset();
+  }
+  disclosure(!assisted);
+ });
  $('moreStep').addEventListener('click',()=>requestAnimationFrame(()=>{side.scrollTop=side.scrollHeight}));
  $('exampleBtn').addEventListener('click',()=>{side.scrollTop=0});
  // Mirror the student's actual terms, without simplifying the answer before checking.
@@ -1813,8 +1827,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const radix=mix||e.form.startsWith('rad');
   const sign=s=>s==='±'?'\\pm ':s;
   if(e.pending||!(radix?e.r:e.p)||(frac&&!e.d))return '';
-  const n=sign(e.sign)+(mix?e.p+sign(e.op):'')+(radix?e.q+'\\sqrt{'+e.r+'}':e.p);
-  return frac?'\\frac{'+n+'}{'+e.d+'}':n;
+  const n=(mix?sign(e.sign)+e.p+sign(e.op):'')+(radix?e.q+'\\sqrt{'+e.r+'}':e.p);
+  return (mix?'':sign(e.sign))+(frac?'\\frac{'+n+'}{'+e.d+'}':n);
  }
  function updatePreview(){
   const preview=$('deskPreview');
@@ -1880,7 +1894,10 @@ document.addEventListener('DOMContentLoaded', () => {
    disclosure(true);
   }else{
    if(side.parentNode!==board)board.append(side);
-   if(changed)disclosure(false);
+   if(changed){
+    delete $('sideTitle').dataset.containsHint;
+    disclosure(false);
+   }
   }
   // Only carry forward values that have already been chosen correctly.
   const history=[];
@@ -1893,7 +1910,10 @@ document.addEventListener('DOMContentLoaded', () => {
  watch.observe($('answerArea'),{childList:true});
  watch.observe($('combo'),{childList:true});
  watch.observe($('next'),{attributes:true,attributeFilter:['class']});
- $('quadLang').addEventListener('change',()=>{focusLayout();menuState(drawer.open);updateDesk()});
+ $('quadLang').addEventListener('change',()=>{
+  focusLayout();menuState(drawer.open);updateDesk();
+  if(active())disclosure(!side.hidden);
+ });
  focusLayout();
  // Use the same stage button and grading path as the home screen.
  const query=new URLSearchParams(location.search), stage=query.get('stage');

@@ -1,0 +1,63 @@
+/* Color and position link the two factors, or each coefficient, across steps. */
+.qb-work {
+  --qb-a:#974703;--qb-b:#165b9c;--qb-c:#753591;
+  --qb-ink:var(--ink,#202f3d);--qb-line:var(--desk-rule,#c5d4d6);
+  --qb-time:calc(1s * var(--ql-rate,1));
+  display:grid;justify-items:stretch;align-items:center;gap:5px;
+  box-sizing:border-box;width:100%;min-width:0;padding:5px 0;
+  text-align:center;color:var(--qb-ink);line-height:1.2;
+  font-size:clamp(16px,4.9vw,20px)
+}
+html[data-quad-tone=dark] .qb-work {
+  --qb-a:#ffce85;--qb-b:#95ccff;--qb-c:#e1b2ff;--qb-ink:#e8edf5
+}
+.qb-work > div {min-width:0}
+.qb-work mjx-container[jax=SVG] {max-width:100%;min-width:0!important}
+.qb-work mjx-container[jax=SVG]>svg {max-width:100%;height:auto;overflow:visible}
+.qb-coeff,.qb-sub,.qb-end {display:flex;align-items:center;justify-content:center;gap:7px}
+.qb-coeff > span,.qb-leaf,.qb-sub mjx-container {min-width:0}
+.qb-coeff > span,.qb-leaf {
+  border-radius:8px;padding:4px 7px;
+  background:color-mix(in srgb,currentColor 9%,transparent);
+  box-shadow:inset 0 -2px color-mix(in srgb,currentColor 36%,transparent)
+}
+.qb-coeff > :first-child,.qb-leaf:first-child,
+.qb-start [data-mml-node=math]>[data-mml-node=TeXAtom],
+.qb-inner [data-mml-node=math]>[data-mml-node=TeXAtom],
+.qb-sub [data-mml-node=mfrac]>:nth-child(2) [data-mml-node=TeXAtom],
+.qb-sub [data-mml-node=mfrac]>[data-mml-node=TeXAtom]:nth-child(2) {color:var(--qb-a)}
+.qb-coeff > :nth-child(2),.qb-leaf:nth-child(3),
+.qb-split[data-count="2"] .qb-start [data-mml-node=TeXAtom]+[data-mml-node=TeXAtom],
+.qb-inner [data-mml-node=msup]>[data-mml-node=TeXAtom],
+.qb-sub [data-mml-node=mfrac]>:first-child [data-mml-node=TeXAtom] {color:var(--qb-b)}
+.qb-coeff > :last-child,.qb-inner [data-mml-node=TeXAtom]+[data-mml-node=TeXAtom] {color:var(--qb-c)}
+.qb-coeff {font-size:.93em}
+.qb-sub {min-height:2.35em}
+.qb-label {flex:none;color:var(--qb-ink);font:700 13px/1.4 system-ui,sans-serif}
+.qb-split {gap:0;min-height:102px}
+.qb-start {font-size:1.12em}
+.qb-leaf {padding:7px 4px}
+.qb-split[data-count="2"] .qb-end {
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px
+}
+.qb-path {position:relative;height:23px;margin-block:4px;width:100%}
+.qb-path::before,.qb-split[data-count="2"] .qb-path::after {
+  content:"";position:absolute;left:50%;height:100%;border-left:2px solid var(--desk-accent)
+}
+.qb-split[data-count="2"] .qb-path::before {height:45%}
+.qb-split[data-count="2"] .qb-path::after {
+  box-sizing:border-box;top:45%;height:55%;left:22%;width:56%;
+  border:2px solid var(--desk-accent);border-bottom:none;border-radius:7px 7px 0 0
+}
+@media (prefers-reduced-motion:no-preference) {
+  .qb-coeff > span {animation:qb-in calc(.45 * var(--qb-time)) ease-out backwards}
+  .qb-coeff > :nth-child(2) {animation-delay:calc(.18 * var(--qb-time))}
+  .qb-coeff > :last-child {animation-delay:calc(.36 * var(--qb-time))}
+  .qb-inner {animation:qb-in calc(.6 * var(--qb-time)) ease-out calc(.9 * var(--qb-time)) backwards}
+  .qb-sub {animation:qb-in calc(.6 * var(--qb-time)) ease-out calc(2.15 * var(--qb-time)) backwards}
+  .qb-path {transform-origin:top;animation:qb-line calc(.62 * var(--qb-time)) ease-out calc(.5 * var(--qb-time)) backwards}
+  .qb-end {animation:qb-in calc(.55 * var(--qb-time)) ease-out calc(1.05 * var(--qb-time)) backwards}
+  [data-ql-motion=off] .qb-work * {animation:none!important}
+}
+@keyframes qb-in {from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes qb-line {from{transform:scale(0,0)}35%{transform:scale(.02,.54)}to{transform:scale(1)}}
