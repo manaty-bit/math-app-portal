@@ -1,0 +1,254 @@
+/* Shared stage and study controls. The diagrams carry their own mathematical colours. */
+body,body.fun{
+  --page:#f3f5f7;--paper:#fff;--ink:#213243;--muted:#516476;--accent:#116759;
+  --primary:#285a91;--soft:#e9f5f1;--line:#cbd7df;--bg:var(--page);--panel:var(--paper);
+  --focus:#2467a7;--slate:#edf2f7;--rim:#8093a6;
+  font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  background:var(--page);color:var(--ink);font-variant-numeric:tabular-nums;
+}
+body.dark{
+  color-scheme:dark;--page:#181d24;--paper:#252d38;--ink:#e8edf5;--muted:#bcc9d8;--accent:#8de0cb;
+  --primary:#315f96;--soft:#193f3d;--line:#465364;--slate:#2d3948;--rim:#8295aa;--focus:#a8d1ff;
+}
+body:not([data-mode=lessons]){height:auto;min-height:100dvh;display:block}
+body.fun{--primary:#185f85}
+:where(button,select,summary){touch-action:manipulation}
+button,select{transition:border-color .15s,background-color .15s,color .15s}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:not(:disabled):active{transform:translateY(1px)}
+@media(hover:hover){button:not(:disabled):hover,select:hover,.preferences summary:hover{border-color:var(--accent)}}
+.top{
+  width:100%;max-width:none;min-height:68px;display:flex;gap:16px;flex-wrap:nowrap;
+  margin:0;position:relative;z-index:6;align-items:center;padding:9px max(20px,calc((100vw - 1460px)/2));background:var(--paper);
+}
+.top .brand{padding-right:14px;gap:4px;border-right:1px solid var(--line);height:36px}
+.top .brand img{object-fit:contain}
+.top .brand span{font-size:10px;font-weight:850;color:var(--ink)}
+.top .heading{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0}
+.top .heading h1{font-size:clamp(18px,1.74vw,26px);line-height:1.1;white-space:nowrap}
+.top .heading h1 button{color:var(--ink);font-weight:830;letter-spacing:-.035em;min-height:44px}
+.beta{font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;width:23px;height:23px;
+  border-radius:7px;background:var(--soft);color:var(--accent);font-weight:750}
+.top svg,#browse svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.modes,.preferences,.modes button,#browse,.preferences summary,.preferences .icon{display:flex;align-items:center;justify-content:center}
+.modes{gap:6px;margin-inline:auto}
+.modes button{min-height:44px;gap:8px;padding:7px clamp(10px,1.45vw,23px);background:transparent;color:var(--muted);font-size:15px;font-weight:720;border-color:transparent}
+.modes button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:transparent;box-shadow:inset 0 -3px 0 var(--accent)}
+.preferences{gap:8px}
+.preferences .icon,.preferences summary{min-width:44px;height:44px;border:1px solid var(--line);border-radius:11px;list-style:none;cursor:pointer;background:var(--paper)}
+.preferences summary{padding:6px 12px;gap:7px;font-size:14px;font-weight:650}
+.preferences summary::-webkit-details-marker{display:none}
+#appSettings{position:relative}
+#appSettings[open]>summary{background:var(--soft);color:var(--accent)}
+.app-settings-menu{width:min(285px,calc(100vw - 24px));position:absolute;right:0;top:calc(100% + 7px);z-index:12;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 34px #152b4224}
+.app-settings-menu>div{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:14px;color:var(--muted);font-weight:620}
+.app-settings-menu :is(select,button){font-size:14px;min-width:114px;min-height:44px}
+.app-settings-menu button[aria-pressed=true],#workspace button.primary,#workspace button[aria-pressed=true],.lab-dialog .primary{background:var(--primary);color:white;border-color:var(--primary)}
+#workspace{width:100%;max-width:1500px;margin:0 auto}
+.topicRow{display:flex;align-items:center;gap:14px;margin:4px 0 10px;flex:none}
+#browse{gap:8px;color:var(--accent);font-size:14px;padding:6px 14px;font-weight:700;flex:none}
+#levels{flex:1;min-width:0;margin:0;gap:4px}
+#levels button{font-weight:600;border:1px solid transparent;background:transparent;color:var(--muted)}
+#levels button[aria-current=true],#stageList button[aria-current=true]{background:var(--soft);border-color:var(--accent);color:var(--accent);font-weight:750}
+#levels button:hover{color:var(--accent)}
+#workspace .panel{border-radius:17px;box-shadow:0 2px 4px #192f4512}
+#workspace .visual{padding:12px}
+#workspace .explain{padding:14px}
+#workspace .visualHead{min-height:38px}
+#workspace .viewOptions button{min-height:38px;background:var(--slate);border-color:transparent;color:var(--ink);padding:5px 10px}
+#workspace .viewOptions button[aria-pressed=true]{background:var(--primary);color:white}
+#stageId,#stepStatus,#stageLabel{color:var(--accent);letter-spacing:.04em;font-size:12px;font-weight:760}
+#stageList{gap:8px}
+#stageList button{line-height:1.45;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:12px}
+#stageList .stage-code{font-size:12px;color:var(--accent);font-weight:760;letter-spacing:.04em}
+#routeNote{margin-top:16px;font-size:12px;color:var(--muted);font-weight:700}
+#routeNote button{background:none;text-align:left;color:var(--accent);border:none;padding:6px 2px;font-size:13px}
+#stageTitle,#explainTitle{font-size:clamp(18px,1.5vw,24px);line-height:1.35;letter-spacing:-.015em}
+#description{font-size:16px;line-height:1.7}
+#workspace #diagram{background:#f6f9fa;border:1px solid #e1e9ee}
+#reason .math-block{line-height:1.6}
+#workspace .progress-dock{box-shadow:none}
+#stepRail{display:flex;gap:4px;padding:1px 0 6px}
+#stepRail button{flex:1 1 0;min-width:0;background:var(--slate);border-radius:6px;min-height:32px;padding:0;font-size:12px;color:var(--muted);font-weight:650;border-color:transparent}
+#stepRail button.past{background:var(--soft);color:var(--accent)}
+#stepRail button.prediction{box-shadow:inset 0 -3px 0 #d99a32}
+#stepRail button[aria-current=step]{background:var(--primary);color:white}
+#stepRail button:disabled{opacity:.55}
+#workspace #motionNext:disabled{background:var(--slate);color:var(--muted);border-color:var(--line);opacity:1}
+#workspace #toPractice{padding:10px 12px;min-height:44px;color:var(--accent);background:var(--soft);border-color:var(--accent);font-size:15px}
+#workspace #motionControls .sr{width:1px;height:1px;min-height:0}
+#workspace .explain-scroll>*{flex:none}
+#workspace .note{line-height:1.6}
+#workspace .bottom button{font-size:13px;min-height:40px;padding:5px 11px}
+#workspace .bottom button.primary{color:var(--accent);background:var(--paper);border-color:var(--line)}
+#workspace footer{display:none}
+body.presentation :is(.topicRow,.modes){display:none}
+body.presentation .preferences{margin-left:auto}
+body.presentation #description{font-size:clamp(17px,1.5vw,24px)}
+body.presentation .explain-scroll .math-block{font-size:clamp(19px,1.65vw,25px)}
+body.fun #workspace #explainTitle{color:var(--accent)}
+body.fun #stepRail [aria-current=step],body.fun .pd-eq,body.fun .pr-success{animation:stepIn .25s ease-out}
+@media(prefers-reduced-motion:reduce){
+ body.fun #stepRail [aria-current=step],body.fun .pd-eq,body.fun .pr-success{animation:none}
+}
+@keyframes stepIn{from{transform:scale(.87)}}
+body.dark #workspace .diagram{--ink:#213243;--panel:#fff;--line:#cbd7df;--muted:#516476;--accent:#116759;--soft:#e9f5f1;color:var(--ink);color-scheme:light}
+body.dark .j01-correspondence [class^=vertex],body.dark .awaiting-prediction .prediction-options{color:#25303c}
+body.dark .awaiting-prediction .prediction-options{background:#392f21}
+body.dark #workspace .math-block:not([class*=area-]){color:var(--ink)}
+body.dark .app-settings-menu button{color:var(--ink)}
+.lab-dialog{max-height:90dvh;max-width:calc(100vw - 20px);width:950px;border-radius:18px;box-shadow:0 20px 80px #1327384d;border:1px solid var(--line);padding:0 20px 20px;color:var(--ink);background:var(--paper);overscroll-behavior:contain}
+.lab-dialog::backdrop{background:#0c23347a}
+.dialog-top{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;padding:12px 0;background:var(--paper);border-bottom:1px solid var(--line)}
+.dialog-top .dismiss{font-size:24px;line-height:1;width:44px;background:var(--slate);padding:0;border:0;border-radius:50%}
+.lab-dialog h3{margin:16px 0 8px;font-size:15px}
+.topic-list,.starter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.starter{grid-template-columns:repeat(4,minmax(0,1fr))}
+:is(.topic-list,.starter) button{display:grid;grid-template-columns:auto 1fr;align-items:baseline;text-align:left;gap:4px 10px;padding:10px;font-size:15px}
+:is(.topic-list,.starter) button small{font-variant-numeric:tabular-nums;font-weight:750;color:var(--accent)}
+:is(.topic-list,.starter) button span{grid-column:2;font-weight:450;font-size:13px;line-height:1.5;color:var(--muted)}
+:is(.topic-list,.starter) button[aria-current=true]{background:var(--soft);color:var(--accent);border-color:var(--accent)}
+#shareSheet{width:400px;text-align:center}
+#qr{max-width:100%;width:min(245px,42dvh);display:block;margin:8px auto;image-rendering:pixelated}
+#shareURL{width:100%;background:var(--slate);color:var(--ink);border:1px solid var(--line);font:inherit;font-size:16px;padding:10px;border-radius:9px}
+#shareTopic{font-weight:700;margin:12px 0 6px;overflow-wrap:anywhere}
+#shareNotice{color:var(--muted);font-size:13px}
+#copyUrl{width:100%;margin:9px auto}
+@media(min-width:1200px) and (min-height:680px){
+  #workspace .layout{gap:12px}
+  #workspace .motion-actions{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+  #workspace .explain{overflow:visible}
+  #workspace .speed-label{font-size:0}
+  .speed-label select{font-size:13px}
+  .explain-scroll{padding-bottom:7px}
+  #workspace #diagram:not(:has(.research-work)){padding:6px}
+}
+@media(max-width:1190px){
+ #routeNote{display:none}
+ #workspace .visual,#workspace .explain{padding:10px}
+ .top{gap:10px;padding:6px 12px;min-height:58px}
+ .top .brand span{display:none}
+ .modes button{font-size:14px;padding-inline:11px;gap:5px}
+ .preferences summary span{display:none}
+ #appSettings summary{padding:0}
+ #workspace .diagram{min-height:240px}
+ .top .brand{padding-right:8px}
+ #workspace .layout{min-height:0}
+ #workspace .viewOptions button{padding:5px 7px}
+ #levels button{font-size:13px}
+}
+@media(min-width:761px) and (max-width:1190px){
+ #workspace .layout{grid-template-columns:minmax(0,1.3fr) minmax(310px,1fr)}
+ #workspace .layout.flipped{grid-template-columns:minmax(310px,1fr) minmax(0,1.3fr)}
+ #workspace .diagram:not(:has(.research-work,.e03-work))>svg{max-height:56dvh}
+ #workspace .visual{align-self:start;position:sticky;top:6px}
+}
+@media(max-width:860px){
+ .top .heading h1{font-size:17px}
+ .top .brand img{width:34px}
+ .beta{display:none}
+ .modes{gap:1px}
+ .modes button{padding:7px 9px;font-size:13px}
+}
+@media(max-width:760px){
+ .top{display:grid;grid-template-columns:auto 1fr auto;padding:4px 10px 5px;gap:0 9px}
+ .top .brand{height:30px;padding-right:8px}
+ .top .heading h1{font-size:clamp(15px,4.6vw,19px)}
+ .top .heading h1 button{min-height:40px}
+ .preferences{gap:4px}
+ .preferences .icon,.preferences summary{height:40px;min-height:40px;min-width:40px;border:none;padding:6px}
+ .modes{grid-column:1/-1;grid-row:2;display:grid;width:100%;grid-template-columns:1fr 1fr .78fr;gap:4px}
+ .modes button{gap:5px;min-height:42px;font-size:13px;padding:4px 2px;letter-spacing:-.01em}
+ .modes svg{width:16px;height:16px}
+ .top .brand img{width:31px}
+ .topicRow{gap:5px;margin:0}
+ #browse{font-size:12px;gap:3px;padding:5px 7px}
+ #browse svg{width:16px;height:16px}
+ #levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ #levels button{font-size:11px;padding:4px 1px;line-height:1.2}
+ .sidebar{margin-top:5px;flex:none}
+ .lab-dialog{padding:0 12px 12px}
+ .starter{grid-template-columns:1fr 1fr}
+ .topic-list{grid-template-columns:1fr}
+ :is(.topic-list,.starter) button{font-size:13px;gap:4px 6px}
+ #workspace{padding-block:6px}
+ #workspace .motion-actions{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+ #workspace .speed-label{font-size:0}
+ #workspace .speed-label select{font-size:13px}
+ #workspace .motion-actions #motionNext{min-height:44px}
+ #workspace .motion-actions button{min-height:38px}
+ #workspace .explain{padding:10px}
+ #workspace .bottom{position:static}
+ #workspace .progress-dock{background:var(--paper);padding:6px 0 0}
+ #stepRail button{min-height:30px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .topicRow{display:initial}
+ #levels{display:none}
+ #workspace .sidebar{padding-left:100px;height:44px;min-height:44px;margin:0}
+ #stageLabel{display:none}
+ #browse{position:absolute;width:94px;min-height:44px}
+ #stagePicker{font-size:14px;padding:4px}
+ #workspace .layout,#workspace .layout.flipped{display:flex;flex-direction:column;gap:7px}
+ #workspace .visual{padding:7px;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr;align-items:center;gap:4px}
+ #workspace .visualHead{grid-row:1;grid-column:2;justify-content:flex-end;min-height:34px}
+ #workspace .visualHead #stageId{display:none}
+ #workspace #stageTitle{grid-row:1;grid-column:1;font-size:15px;padding-left:4px}
+ #workspace .diagram{grid-column:1/-1;min-height:165px;align-self:stretch}
+ #workspace .diagram>svg{height:clamp(165px,28dvh,290px);max-width:100%;max-height:none}
+ #workspace .diagram>svg:is(.e02-diagram,.j02-diagram){height:auto;max-height:clamp(320px,41dvh,500px)}
+ #workspace .diagram>div>svg{max-height:32dvh}
+ #workspace #description{font-size:15px;line-height:1.5}
+ #workspace #explainTitle{font-size:18px}
+ #workspace .explain-scroll{gap:6px}
+ #workspace .viewOptions button{font-size:11px;min-height:34px}
+ #workspace .panel{border-radius:12px}
+ #workspace .progress-dock{position:sticky;bottom:0;padding-bottom:env(safe-area-inset-bottom);z-index:3}
+ #workspace #flip{display:none}
+ body.presentation #workspace .topicRow,body.presentation #workspace .sidebar{display:none}
+}
+@media(max-width:360px){
+ .top{gap:0 5px;padding-inline:7px}
+ .top .brand img{width:25px}
+ .modes button{font-size:12px}
+ .modes button svg{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .top{display:flex;padding:3px 8px;min-height:48px;gap:6px}
+ .top .brand,.modes svg,.beta{display:none}
+ .modes{display:flex;width:auto;gap:2px}
+ .modes button{font-size:12px;padding-inline:7px;min-height:36px}
+ .top .heading h1{font-size:15px}
+ #workspace .topicRow{margin:0 0 4px;display:flex}
+ #levels button{min-height:36px;font-size:11px}
+ #workspace #browse{min-height:36px;padding:4px 7px}
+ #workspace .sidebar{display:none}
+ #workspace .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(270px,1fr);grid-template-rows:minmax(0,1fr);height:calc(100dvh - 150px);min-height:220px}
+ #workspace .layout.flipped{grid-template-columns:minmax(270px,1fr) minmax(0,1.15fr)}
+ #workspace .layout .visual,#workspace .layout .explain{min-height:0;height:100%;position:static;padding:6px;gap:4px;grid-row:1}
+ #workspace .visual{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr)}
+ #workspace .visualHead{grid-area:1/2;min-height:30px}
+ #workspace #stageId{display:none}
+ #workspace #stageTitle{grid-area:1/1;font-size:14px}
+ #workspace .diagram{grid-column:1/-1;min-height:0;overflow:auto;align-self:stretch}
+ #workspace .diagram>svg{max-height:100%;height:100%}
+ #workspace .explain-scroll{min-height:0;flex:1 1 0;overflow-y:auto}
+ #workspace .progress-dock{position:static;padding:3px 0}
+ #workspace .motion-actions{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+ #workspace .speed-label{font-size:0}
+ #workspace .speed-label select{font-size:12px}
+ #workspace .motion-actions button,#workspace .motion-actions #motionNext{min-height:32px;font-size:12px;padding:3px}
+ #workspace .viewOptions button,#workspace .bottom button{min-height:32px}
+ #workspace #stepRail{display:none}
+ #workspace .progress-dock #predictionCue{margin:0;padding:3px;font-size:11px;flex-wrap:nowrap}
+ #workspace .progress-dock #predictionJump{min-height:29px;font-size:11px}
+ body.presentation #workspace .layout{height:calc(100dvh - 108px)}
+}
+@media(max-width:540px) and (orientation:landscape){.top .heading{display:none}.modes{flex:1}}
+@media(prefers-reduced-motion:reduce){button,select{transition:none}}
+@media(max-width:760px) and (orientation:portrait){
+ body.presentation #workspace .diagram>svg:is(.e02-diagram,.j02-diagram){max-height:64dvh}
+}
+@media(max-width:760px) and (max-height:740px) and (orientation:portrait){
+ #workspace .progress-dock{position:static}
+}
