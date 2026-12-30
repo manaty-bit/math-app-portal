@@ -8,17 +8,19 @@
       drag: '2つの丸を動かして、辺の長さを変えよう。', legs: ['たて', 'よこ'],
       choose: '面積を予想して選ぼう。', other: '別の三角形', reset: '最初に戻す',
       proof: '図で確かめる', practice: '問題を解く', correct: '正解！',
-      wrong: '青と緑の面積をたして、もう一度選ぼう。', after: '青と緑の面積をたすと、黄色の面積に等しくなります。',
+      wrong: '青と緑の面積をたしてみよう。', after: '青と緑の面積の和が、黄色の面積です。',
+      definition: '直角の向かい側の辺を斜辺といいます。',
       hyp: '斜辺の長さ', change: '辺の長さを変えると、どうなる？', tried: 'この三角形でも同じ！',
       read: (a,b,c) => '直角三角形。正方形の面積は、左の青が'+a+'、下の緑が'+b+'、斜辺側の黄色は'+(c??'はてな')+'。'
     },
     en: {
-      title: 'What is the area of the yellow square?', intro: 'Each side of this right triangle forms a square.',
-      drag: 'Drag the two dots to change the side lengths.', legs: ['Height', 'Base'],
-      choose: 'Predict the area and choose a number.', other: 'New triangle', reset: 'Reset',
+      title: 'Area of the yellow square?', intro: 'A square on each side of a right triangle.',
+      drag: 'Drag the dots to change the lengths.', legs: ['Height', 'Base'],
+      choose: 'Predict the area and choose.', other: 'New triangle', reset: 'Reset',
       proof: 'See why', practice: 'Practice', correct: 'Correct!',
-      wrong: 'Add the blue and green areas. Try again.', after: 'The blue and green areas add up to the yellow area.',
-      hyp: 'Hypotenuse', change: 'What if you change the side lengths?', tried: 'It works again!',
+      wrong: 'Add the blue and green areas.', after: 'The yellow area is their sum.',
+      definition: 'The hypotenuse faces the right angle.',
+      hyp: 'Hypotenuse', change: 'What if the lengths change?', tried: 'It works again!',
       read: (a,b,c) => 'Right triangle. Square areas: blue on the left '+a+', green below '+b+', yellow on the hypotenuse '+(c??'unknown')+'.'
     }
   };
@@ -166,11 +168,13 @@
     function render(){
       const {areas:[blue,green,total],choices}=model(...lengths);
       $('.pd-copy h2').textContent=solved?(tried?t.tried:t.correct):t.title;
-      $('.pd-copy p').textContent=solved?t.after:t.intro;
-      $('.pd-drag').textContent=t.drag;
+      $('.pd-copy p').textContent=solved?t.definition:t.intro;
+      $('.pd-drag').textContent=solved?t.change:t.drag;
       $('.pd-reset').setAttribute('aria-label',t.reset);
       $('.pd-reset').title=t.reset;
       $('.pd-shuffle span').textContent=t.other;
+      $('.pd-shuffle').setAttribute('aria-label',t.other);
+      $('.pd-shuffle').title=t.other;
       $('.pd-proof span').textContent=t.proof;
       $('.pd-practice span').textContent=t.practice;
       sliders.forEach((s,i)=>{
@@ -182,7 +186,7 @@
       });
       answers.hidden=solved;
       equation.hidden=!solved;
-      $('.pd-prompt').textContent=solved?t.change:incorrect===null?t.choose:t.wrong;
+      $('.pd-prompt').textContent=solved?t.after:incorrect===null?t.choose:t.wrong;
       if(solved){
         // Relate the area of the square to its side without rounding.
         const root='<msqrt>'+number(total)+'</msqrt>';
@@ -196,6 +200,7 @@
           const btn=answers.children[i];
           btn.innerHTML=math(number(choices[idx]));
           btn.dataset.choice=idx;
+          btn.setAttribute('aria-label',String(choices[idx]));
           btn.classList.toggle('pd-again',incorrect===idx);
         });
       }

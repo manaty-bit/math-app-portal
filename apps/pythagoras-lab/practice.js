@@ -10,12 +10,23 @@
   };
   // Only internally generated integers and restricted keypad tokens reach MathML.
   const math = s => '<math display="inline"><mrow>'+s+'</mrow></math>';
-  const op = x => '<mo>'+x+'</mo>';
+  // Only binary operations and relations occur in these positive-length equations.
+  const op = symbol => {
+    const spacing = (symbol==='=' || symbol==='≠' ? 5 : 4)/18+'em';
+    return '<mo lspace="'+spacing+'" rspace="'+spacing+'">'+symbol+'</mo>';
+  };
   const x = '<mi>x</mi>';
   const num = v => v==='x' ? x : '<mn>'+v+'</mn>';
   const squared = v => '<msup>'+num(v)+num(2)+'</msup>';
   const radical = v => '<msqrt>'+(v ? num(v) : '<mo>□</mo>')+'</msqrt>';
   const equal = op('=');
+  // A long calculation can break only before a relation. Keep each radical
+  // and its coefficient in the same MathML fragment.
+  function workLine(line) {
+    const parts=line.split(equal);
+    const terms=parts.map((term,i)=>math((i?equal:'')+term));
+    return '<div class="pr-line">'+terms.join('')+'</div>';
+  }
   function expr(s) {
     if (!s) return '<mo>□</mo>';
     const [k,r] = s.split('√');
@@ -25,9 +36,9 @@
     return '<button type="button" class="'+cls+'" data-pr="'+action+'" '+attrs+'>'+label+'</button>';
   }
   function description(q,t) {
-    if (q.kind==='converse') return t('この三角形は直角三角形ですか？','Is this triangle right-angled?');
-    if (q.kind==='rect') return t('長方形の対角線 '+math(x)+' の長さを求めよう。','Find diagonal '+math(x)+' of the rectangle.');
-    return t('直角三角形の辺 '+math(x)+' の長さを求めよう。','Find side '+math(x)+' of the right triangle.');
+    if (q.kind==='converse') return t('この三角形は<wbr>直角三角形<wbr>ですか？','Is this triangle right-angled?');
+    if (q.kind==='rect') return t('長方形の<wbr>対角線 '+math(x)+' の長さ<wbr>を求めよう。','Find diagonal '+math(x)+' of the rectangle.');
+    return t('直角三角形の<wbr>辺 '+math(x)+' の長さ<wbr>を求めよう。','Find side '+math(x)+' of the right triangle.');
   }
 
   function reasoning(q,t) {
@@ -36,7 +47,7 @@
       return {
         hints:[
           t('いちばん長い辺を見つけよう。','Find the longest side.'),
-          t('短い2辺の長さの2乗の和と、最長辺の長さの2乗を比べよう。','Compare the sum of the two smaller squares with the largest square.'),
+          t('短い2辺の長さの2乗の和と、最長辺の長さの2乗を比べよう。','Compare the two smaller squares’ sum with the largest square.'),
           math(sum)+t(' と ',' and ')+math(longest)+t(' をそれぞれ計算しよう。',' — calculate both.')
         ],
         why:t('最も長い辺の長さは ','The longest side has length ')+math(num(q.c))+t('。','.'),
@@ -54,7 +65,7 @@
     const rearranged=squared('x')+equal+squared(p)+sign+squared(r);
     const why=leg ? t('斜辺は直角の向かい側。長さは ','The hypotenuse faces the right angle. Its length is ')+math(num(p))+t('。','.'):
       rect ? t('対角線で分けた直角三角形を使います。','The diagonal divides the rectangle into two right triangles.'):
-      t('直角の向かい側の辺が斜辺です。','The side opposite the right angle is the hypotenuse.');
+      t('直角の向かい側の辺が斜辺です。','The hypotenuse faces the right angle.');
     const lines=[setup];
     if (leg) lines.push(rearranged);
     lines.push(squared('x')+equal+num(sq(p))+sign+num(sq(r))+equal+num(q.n));
@@ -68,8 +79,8 @@
         t('直角の向かい側にある斜辺を探そう。','Find the side opposite the right angle.'),
         t('三平方の定理を使うと ','Use the theorem. ')+math(setup),
         math(squared('x')+equal+num(sq(p))+sign+num(sq(r)))+
-        t('。計算したら、正の平方根をとろう。','. Then take the positive square root.')],
-      why, lines, conclusion:t('辺の長さなので、正の平方根をとります。','Take the positive square root because a length is positive.')
+        t('。正の平方根をとろう。','. Take the positive root.')],
+      why, lines, conclusion:t('辺の長さなので、正の平方根をとります。','Use the positive root for a length.')
     };
   }
 
@@ -98,7 +109,9 @@
     const points=[[0,0],[q.a,0],[offset,h],[q.a,h]];
     const width=420*scale,height=256*scale;
     svg.setAttribute('viewBox','0 0 '+width+' '+height);
-    const map=G.fit(points,width,height,48*scale).map;
+    // Keep labels legible when the diagram shares a short screen with the keypad.
+    const compact = Math.min(svg.clientWidth/width,svg.clientHeight/height) < .63;
+    const map=G.fit(points,width,height,(compact?64:48)*scale).map;
     const [O,A,B,D]=points.map(map);
     const legs=[[O,A,'a'],[O,B,'b'],[B,A,'c']];
     const label=k=>q.target===k?'x':String(q[k]);
@@ -128,14 +141,14 @@
     svg.innerHTML=art;
     const labels=legs.map(([a,b,k])=>{
       const text=document.createElementNS(svg.namespaceURI,'text');
-      text.textContent=label(k);
+      text.textContent=k===q.target?'𝑥':label(k); // Latin Modern Math's italic x also used by MathML.
       text.setAttribute('class',k===q.target?'pr-unknown':'pr-known');
       svg.append(text);
       const other = k==='a'?B:k==='b'?A:O;
       const prefer=-Math.sign(G.cross(G.sub(b,a),G.sub(other,a)));
       return {text,a,b,prefer};
     });
-    for (const size of [28,25,22,19]) {
+    for (const size of (compact?[44,40,36,32,28,25]:[28,25,22,19])) {
       const scene={segments,labels:[],bounds:{x:2,y:2,w:width-4,h:height-4}};
       for (const {text,a,b,prefer} of labels) {
         text.setAttribute('font-size',size);
@@ -187,7 +200,7 @@
         '<dl>'+[[t('初回に自力で正解','Unaided first try'),s.own],[t('ヒントを使って初回正解','With a hint on first try'),s.helped],
         [t('再挑戦で正解','Correct after retry'),s.retry],[t('誤答があった問題','Problems with errors'),s.wrong],
         [t('解答を見た問題','Solutions viewed'),s.shown]].map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl>'+
-        (errors?button('retry',t('間違えた問題・解答を見た問題を解き直す','Retry mistakes and viewed solutions')+' ('+errors+')','pr-primary'):'')+
+        (errors?button('retry',t('誤答・解答を見た問題を解き直す','Retry mistakes and viewed solutions')+' ('+errors+')','pr-primary'):'')+
         '<div class="pr-pair">'+button('back',t('問題に戻る','Back to practice'))+
         button('restart',t('新しく始める','Start over'),errors?'':'pr-primary')+'</div>'+
         '<p>'+t('解き直し・新しい演習では記録をリセットします。','Retrying a set or starting over begins a new record.')+'</p></div>';
@@ -198,7 +211,7 @@
       const title=seen?t('解答と解説','Worked solution'):item.result==='own'?t('正解！','Correct!'):
         item.result==='retry'?t('解き直して正解！','Correct on retry!'):t('ヒントを使って正解！','Correct with a hint!');
       return '<div class="pr-explanation"><h3 class="'+(seen?'':'pr-success')+'" role="status">'+title+'</h3>'+
-        '<p>'+why.why+'</p><div class="pr-work">'+why.lines.map(m=>math(m)).join('')+'</div><p>'+why.conclusion+'</p>'+
+        '<p>'+why.why+'</p><div class="pr-work">'+why.lines.map(workLine).join('')+'</div><p>'+why.conclusion+'</p>'+
         (!seen && q.answer && item.input!==q.answer?'<p>'+t('入力した ','Your answer ')+math(expr(item.input))+t(' も同じ値です。',' has the same value.')+'</p>':'')+
         '</div>'+button('next',last?t('結果を見る','Results'):t('次の問題へ','Next problem')+' →','pr-primary');
     }
@@ -207,9 +220,10 @@
       if (!box) return;
       const err=feedback[item.feedback];
       box.classList.toggle('pr-warn',!!err);
-      box.innerHTML=err?t(...err):item.hints?reasoning(q,t).hints[(item.hintView || item.hints)-1]:
+      const content=err?t(...err):item.hints?reasoning(q,t).hints[(item.hintView || item.hints)-1]:
         q.kind==='converse'?t('3辺の長さを使って判断しよう。','Use the three lengths to decide.'):
           t('整数または根号を使って答えよう。','Enter an integer or use a square root.');
+      box.innerHTML='<span>'+content+'</span>';
     }
     function form(item) {
       const choice=item.q.kind==='converse';
@@ -242,8 +256,16 @@
         '<div class="pr-columns"><div class="pr-problem"><h2 tabindex="-1">'+description(q,t)+'</h2>'+
         '<div class="pr-canvas"><svg viewBox="0 0 420 256" role="img"></svg></div></div>'+
         '<div class="pr-controls">'+(item.result?solution(q,item,reasoning(q,t)):form(item))+'</div></div>';
+      const previous=find('.pr-canvas');
+      if(previous) observer.unobserve(previous);
       host.innerHTML='<div class="pr-root" lang="'+lang+'">'+body+'</div>';
-      if(!summary){updateInput();paint();}
+      if(!summary){updateInput();paint();observer.observe(find('.pr-canvas'));}
+      // Keep the question and keypad in view when a long worked solution ends.
+      if(focus && host.getClientRects().length) {
+        if(summary || focus==='h2') window.scrollTo(0,0);
+        else if(item.result) find('.pr-controls').scrollIntoView({block:'nearest'});
+        else find('.pr-message')?.scrollIntoView({block:'nearest'});
+      }
       const el=focus && find(focus);
       if (el) el.focus({preventScroll:true});
     }
@@ -310,8 +332,16 @@
       if(e.key!=='Enter') find('output')?.focus({preventScroll:true});
       e.preventDefault();
     }
-    const observer=new ResizeObserver(paint);
-    observer.observe(host);
+    const header=document.querySelector('.top');
+    function fitHeader(){
+      if(header) host.style.setProperty('--pr-header',Math.ceil(header.getBoundingClientRect().height)+'px');
+    }
+    const observer=new ResizeObserver(entries=>{
+      if (entries.some(e=>e.target===header)) fitHeader();
+      paint();
+    });
+    fitHeader();
+    if(header) observer.observe(header);
     host.addEventListener('click',click);
     host.addEventListener('change',change);
     document.addEventListener('keydown',keyboard);

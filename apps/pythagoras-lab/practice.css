@@ -18,7 +18,8 @@ body.dark .pr-root {
   background:var(--pr-paper);color:var(--ink);border:1px solid var(--line);
   border-radius:12px;padding:6px 9px;min-height:44px;font-size:15px;font-weight:700;touch-action:manipulation;
 }
-.pr-root math,.pr-canvas text{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math}
+.pr-root math,.pr-canvas text{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math;
+  font-weight:400;font-style:normal;font-synthesis:none;letter-spacing:normal;font-variant-numeric:normal}
 .pr-root math{white-space:nowrap;font-size:1.14em}
 .pr-root .pr-primary{background:var(--pr-cta);color:var(--pr-on);border-color:var(--pr-cta);font-size:17px;min-height:50px}
 .pr-root button:active{transform:translateY(1px)}
@@ -47,16 +48,16 @@ body.dark .pr-root {
 .pr-canvas .pr-longest{stroke:var(--pr-other)}
 .pr-canvas .pr-target{stroke:var(--pr-ask);stroke-width:5;stroke-dasharray:10 8}
 .pr-canvas .pr-right{stroke-width:2;stroke:var(--pr-edge)}
-.pr-canvas text{fill:var(--pr-edge);font-weight:500}
-.pr-canvas .pr-unknown{font-style:italic;fill:var(--pr-ask)}
+.pr-canvas text{fill:var(--pr-edge)}
+.pr-canvas .pr-unknown{fill:var(--pr-ask)}
 .pr-controls{justify-content:center;gap:clamp(7px,1.2dvh,14px)}
 .pr-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pr-message{
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;align-content:center;
-  font-size:15px;font-weight:600;height:5.3em;line-height:1.4;border-radius:12px;
-  background:var(--soft);color:var(--ink);padding:4px 10px;overflow-y:auto;text-align:center
+  display:grid;place-items:center;
+  font-size:15px;font-weight:600;min-height:5.3em;line-height:1.4;border-radius:12px;
+  background:var(--soft);color:var(--ink);padding:4px 10px;text-align:center
 }
-.pr-message math{margin-inline:.25em}
+.pr-message math{vertical-align:baseline}
 .pr-message.pr-warn{background:var(--pr-wash);color:var(--pr-warn)}
 .pr-entry{display:flex;align-items:center;gap:5px;border-radius:12px;border:2px solid var(--pr-cta);padding:3px 5px}
 .pr-entry output{flex:1;display:grid;place-items:center;min-height:54px;font-size:clamp(22px,2.15vw,32px)}
@@ -70,6 +71,8 @@ body.dark .pr-root {
 .pr-explanation h3{font-size:clamp(20px,2vw,27px);margin:0}
 .pr-success{color:var(--pr-cta)}
 .pr-work{display:grid;justify-items:center;gap:10px;border-radius:14px;background:var(--soft);padding:18px 3px;font-size:clamp(18px,1.6vw,25px)}
+.pr-line{display:flex;flex-wrap:wrap;max-width:100%;justify-content:center;align-items:baseline;row-gap:.2em}
+.pr-line math{flex:none}
 .pr-results{width:min(100%,650px);margin:auto;gap:16px}
 .pr-results p{color:var(--muted);font-size:13px}
 .pr-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -82,60 +85,128 @@ body.dark .pr-root {
   body.fun .pr-success{animation:pr-correct .3s ease-out}
   @keyframes pr-correct{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
 }
-@media(max-width:740px) and (orientation:portrait),(max-width:640px){
-  .pr-root{--pr-max:10px;gap:7px;min-height:0;padding:7px 10px}
-  .pr-bar{gap:8px;font-size:12px}
-  .pr-bar select{width:42%;font-size:13px;padding-inline:4px}
+/* Let the diagram use the room left by the actual header and controls.
+   At large text sizes the document can still grow, without nested scrolling. */
+@media(max-width:740px) and (orientation:portrait),(max-width:519px){
+  .pr-root{
+    --pr-max:clamp(5px,calc(3dvh - 15px),10px);--pr-gap:clamp(4px,calc(2dvh - 9px),7px);
+    min-height:calc(100dvh - var(--pr-header,92px));gap:var(--pr-gap);
+    padding:var(--pr-gap) clamp(6px,2.2vw,10px) max(var(--pr-gap),env(safe-area-inset-bottom));
+  }
+  .pr-bar{gap:7px;font-size:12px;line-height:1.3}
+  .pr-bar select{width:42%;font-size:14px;padding-inline:4px}
   .pr-bar button{padding-inline:8px;font-size:13px}
   .pr-bar b{display:block;font-size:15px;text-align:center}
-  .pr-columns{display:flex;flex-direction:column;gap:7px}
-  .pr-problem,.pr-controls{border-radius:14px;gap:7px}
-  .pr-problem h2{font-size:clamp(15px,4.55vw,20px);text-align:center;line-height:1.35}
-  .pr-canvas{flex:none;height:clamp(155px,calc(100dvh - 657px),300px);min-height:0}
-  .pr-message{font-size:13px;height:4.4em}
-  .pr-entry output{min-height:42px}
+  .pr-columns{display:flex;flex-direction:column;gap:var(--pr-gap)}
+  .pr-problem,.pr-controls{border-radius:14px;gap:var(--pr-gap)}
+  .pr-problem{flex:1}
+  .pr-problem h2{font-size:clamp(15px,4.4vw,20px);text-align:center;line-height:1.35}
+  .pr-canvas{min-height:116px}
+  .pr-message{font-size:14px;line-height:1.35;min-height:3.6em;padding:3px 6px}
+  .pr-entry{padding:0 4px}
+  .pr-entry output{min-height:44px;font-size:clamp(21px,5.6vw,26px)}
   .pr-root button{font-size:14px}
-  .pr-pad{gap:6px}
-  .pr-pad .pr-key{min-height:clamp(44px,6dvh,53px);font-size:20px}
-  .pr-work{font-size:18px}
+  .pr-pad,.pr-pair{gap:var(--pr-gap)}
+  .pr-pad .pr-key{min-height:clamp(44px,6dvh,54px);font-size:20px}
+  .pr-root .pr-primary{min-height:clamp(44px,6dvh,52px)}
+  .pr-work{font-size:clamp(16px,4.7vw,20px);gap:7px;padding:12px 3px}
   .pr-choices{min-height:0}
   .pr-choices button{min-height:56px}
   .pr-totals{grid-template-columns:1fr 1fr}
   .pr-explanation,.pr-results{gap:10px;font-size:14px}
 }
-@media(max-height:740px) and (max-width:640px){
-  .pr-root{--pr-max:7px;padding:5px 7px;gap:5px}
-  .pr-columns,.pr-controls,.pr-problem,.pr-pad{gap:5px}
-  .pr-message{font-size:12px;height:3.65em}
-  .pr-canvas{height:clamp(132px,calc(100dvh - 540px),180px)}
-  .pr-root .pr-pair button{min-height:40px}
-  .pr-problem h2{font-size:15px}
-  .pr-entry{padding:0 4px}
-  .pr-root .pr-primary,.pr-pad .pr-key{min-height:44px}
-  .pr-bar button,.pr-bar select{min-height:38px}
+@media(max-width:740px) and (max-height:740px) and (orientation:portrait){
+  .pr-message{min-height:44px;font-size:13px}
+  .pr-problem h2{font-size:16px}
+  .pr-explanation{gap:6px;font-size:14px;line-height:1.35}
+  .pr-work{padding:9px 2px;gap:6px}
+  .pr-results{gap:7px}
+  .pr-results h2{font-size:19px}
+  .pr-totals div{padding:5px 2px;font-size:13px}
+  .pr-totals strong{font-size:20px}
+  .pr-results dl div{padding:3px 0}
+  .pr-results .pr-primary{font-size:14px}
+  .pr-results p{font-size:12px}
 }
-@media(max-height:620px) and (min-width:641px){
-  .pr-root{--pr-max:8px;gap:6px;min-height:0}
-  .pr-columns{grid-template-columns:minmax(0,1fr) minmax(310px,1fr)}
-  .pr-controls,.pr-pad{gap:5px}
-  .pr-problem h2{font-size:17px}
-  .pr-canvas{min-height:160px}
-  .pr-message{height:4.6em;font-size:12px}
-  .pr-bar button,.pr-bar select{min-height:34px}
-  .pr-entry output,.pr-entry button,.pr-root button,.pr-root .pr-key,.pr-root .pr-primary{min-height:36px}
-  .pr-pad .pr-key{font-size:18px}
-  .pr-explanation{gap:5px}
+@media(max-width:740px) and (max-height:678px) and (orientation:portrait){
+  .pr-controls:has(.pr-pad){
+    display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);
+    padding:0;background:transparent;border:0;
+  }
+  .pr-controls:has(.pr-pad)>:is(.pr-message,.pr-entry,.pr-pad){grid-column:1/-1}
+  .pr-controls:has(.pr-pad) .pr-pair{grid-area:4/1}
+  .pr-controls:has(.pr-pad) .pr-primary{grid-area:4/2;font-size:15px}
+  .pr-controls button{padding-inline:4px;line-height:1.25}
+  .pr-controls .pr-pair button{font-size:13px}
+  .pr-entry,.pr-controls .pr-key{background:var(--pr-paper)}
+  .pr-controls .pr-special{background:var(--soft)}
+  .pr-explanation{gap:4px}
+  .pr-work{padding:7px 2px;gap:5px}
 }
-
-@media(max-height:500px) and (min-width:641px){
-  .pr-root{--pr-max:6px;gap:4px}
+@media(max-width:740px) and (max-height:623px) and (orientation:portrait){
+  .pr-problem{display:grid;grid-template-columns:1fr 1.65fr;padding:3px}
+  .pr-problem h2{font-size:15px;align-self:center;word-break:keep-all;overflow-wrap:anywhere}
+  .pr-canvas{min-height:100px}
+}
+@media(max-height:620px) and (min-width:520px) and (orientation:landscape){
+  .pr-root{
+    --pr-max:clamp(5px,1.55dvh,8px);gap:5px;min-height:calc(100dvh - var(--pr-header,52px));
+    padding:5px max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));
+  }
+  .pr-columns{grid-template-columns:minmax(0,1fr) minmax(270px,1fr)}
+  .pr-controls,.pr-pad,.pr-problem,.pr-pair{gap:5px}
+  .pr-problem h2{font-size:16px;line-height:1.3}
+  .pr-canvas{min-height:127px}
+  .pr-message{min-height:48px;font-size:14px;line-height:1.35;padding:3px 6px}
+  .pr-choices{min-height:0;gap:6px}
+  .pr-bar{gap:7px;font-size:12px;line-height:1.25}
+  .pr-bar b{font-size:16px}
+  .pr-bar select{font-size:14px;width:43%;padding-inline:4px}
+  .pr-root button{font-size:14px;padding:3px 5px;line-height:1.25}
+  .pr-bar button{font-size:13px;padding-inline:7px}
+  .pr-entry{background:var(--pr-paper);padding:0 4px}
+  .pr-entry output,.pr-entry button,.pr-root .pr-key,.pr-root .pr-primary{min-height:44px}
+  .pr-pad .pr-key{font-size:20px;background:var(--pr-paper)}
+  .pr-pad .pr-special{background:var(--soft)}
+  .pr-explanation{gap:5px;font-size:14px;line-height:1.32}
+  .pr-explanation h3,.pr-results h2{font-size:18px;line-height:1.3}
+  .pr-work{font-size:17px;gap:5px;padding:7px 2px}
+  .pr-results{display:grid;grid-template-columns:1fr 1.15fr;width:min(100%,820px);gap:7px;font-size:13px;align-items:center}
+  .pr-results h2{grid-column:1/-1}
+  .pr-results dl div{padding:2px 3px}
+  .pr-results .pr-totals{grid-template-columns:1fr 1fr}
+  .pr-totals div{padding:5px 1px;font-size:13px}
+  .pr-totals strong{font-size:19px}
+  .pr-results [data-pr=retry]{grid-column:1/-1;font-size:14px}
+  .pr-results p{font-size:12px}
+}
+@media(max-height:500px) and (min-width:520px) and (orientation:landscape){
+  .pr-root:has(.pr-columns){display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,1fr);grid-template-rows:auto 1fr}
+  .pr-columns{display:contents}
+  .pr-bar{grid-area:1/1}
+  .pr-bar b{display:block;text-align:center}
+  .pr-problem{grid-area:2/1}
+  .pr-controls{grid-area:1/2/3}
+  .pr-root:has(.pr-pad){grid-template-rows:auto auto 1fr auto}
   .pr-columns:has(.pr-pad) .pr-controls{display:contents}
-  .pr-columns:has(.pr-pad){grid-template-rows:auto auto 1fr auto}
-  .pr-columns:has(.pr-pad) .pr-problem{grid-row:1/4;grid-column:1}
-  .pr-columns:has(.pr-pad) .pr-pair{grid-row:4;grid-column:1}
-  .pr-columns:has(.pr-pad) .pr-controls>:not(.pr-pair){grid-column:2}
-  .pr-message{height:3.8em}
-  .pr-entry{background:var(--pr-paper);padding-block:0}
-  .pr-controls .pr-key{background:var(--pr-paper)}
-  .pr-canvas{min-height:136px}
+  .pr-columns:has(.pr-pad) .pr-problem{grid-area:2/1/4}
+  .pr-columns:has(.pr-pad) .pr-pair{grid-area:4/1}
+  .pr-columns:has(.pr-pad) .pr-message{grid-area:1/2}
+  .pr-columns:has(.pr-pad) .pr-entry{grid-area:2/2}
+  .pr-columns:has(.pr-pad) .pr-pad{grid-area:3/2}
+  .pr-columns:has(.pr-pad) .pr-primary{grid-area:4/2}
+}
+@media(max-height:359px) and (min-width:520px) and (orientation:landscape){
+  .pr-root{gap:4px;padding-block:3px}
+  .pr-bar select,.pr-bar button{min-height:42px;font-size:13px}
+  .pr-bar select{width:41%}
+  .pr-message{font-size:13px;min-height:42px;padding:3px}
+  .pr-pad{gap:4px}
+  .pr-entry output,.pr-entry button,.pr-root .pr-key{min-height:38px}
+  .pr-canvas{min-height:112px}
+  .pr-problem h2{font-size:15px}
+  .pr-explanation{gap:3px;line-height:1.25}
+  .pr-work{gap:4px;padding-block:4px;font-size:16px}
+  .pr-results{gap:4px}
+  .pr-results dl div{padding:1px 0}
 }

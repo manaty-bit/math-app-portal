@@ -9,7 +9,7 @@ function mount(host,reason,locale,state,onState,ui){
  const w=copy[locale];let s=state,x=m.build(...m.cases[s.index]),drag=null,animation=null,raf=null,disposed=false,layout=null,feedback='';
  const wrap=document.createElement('div');wrap.className='e03-work';host.append(wrap);
  const bar=document.createElement('div');bar.className='e03-bar';wrap.append(bar);
- const lab=document.createElement('label');lab.textContent=w.caseLabel+' ';const picker=document.createElement('select');m.cases.forEach(([a,b],i)=>{const op=document.createElement('option');op.value=i;op.textContent=a+' / '+b;picker.append(op)});picker.value=s.index;lab.append(picker);bar.append(lab);
+ const lab=document.createElement('label');lab.textContent=w.caseLabel+' ';const picker=document.createElement('select');m.cases.forEach(([a,b],i)=>{const op=document.createElement('option');op.value=i;op.textContent='('+a+', '+b+')';picker.append(op)});picker.classList.add('math-annotation');picker.value=s.index;lab.append(picker);bar.append(lab);
  function btn(parent,text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);parent.append(b);return b}
  const cut=btn(bar,w.cut,()=>change({type:'cut'})),undo=btn(bar,w.undo,()=>change({type:'undo'})),reset=btn(bar,w.reset,()=>change({type:'reset'})),hint=btn(bar,w.hint,()=>change({type:'hint'}));
  const svg=node('svg',{role:'img','aria-label':w.target});svg.classList.add('e03-svg');wrap.append(svg);

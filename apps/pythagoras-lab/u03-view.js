@@ -4,23 +4,58 @@ function node(tag,attrs={},s){const e=document.createElementNS(ns,tag);for(const
 function fmt(x){return String(Math.round((Math.abs(x)<1e-9?0:x)*1000)/1000)}
 function mount(host,index,locale,parameters={}){const z=m.model(index),w=copy[locale],wrap=document.createElement('div');wrap.className='u03-work';host.append(wrap);const svg=node('svg',{viewBox:'0 0 480 290',role:'img','aria-label':w.diagram,class:'u03-diagram'});wrap.append(svg);const legend=document.createElement('p');legend.className='u03-legend';wrap.append(legend);const l=document.createElement('label'),s=document.createElement('span'),input=document.createElement('input'),output=document.createElement('output'),reset=document.createElement('button');l.className='u03-range';s.textContent=w.limit;input.type='range';input.min=0;input.max=100;input.step=1;input.value=parameters.manual??100;reset.type='button';reset.textContent=w.reset;l.append(s,input,output);wrap.append(l,reset);const metrics=document.createElement('div');metrics.className='u03-metrics';wrap.append(metrics);const vals=Array.from({length:3},()=>{const d=document.createElement('div'),cap=document.createElement('span'),v=document.createElement('strong');d.append(cap,v);metrics.append(d);return {cap,v}});let last,key='',manual=parameters.manual??100,previous=parameters.previous??-1;
 input.addEventListener('input',()=>{manual=Number(input.value);if(last)update(last,true)});reset.addEventListener('click',()=>{manual=100;input.value=100;if(last)update(last,true)});
-function update(f,force=false){last=f;const step=f.step;if(step!==previous&&step===3){manual=100;input.value=100}previous=step;Object.assign(parameters,{manual,previous});const k=f.cursor.toFixed(4)+':'+manual;if(!force&&k===key)return;key=k;const fr=m.frame(index,f.cursor),product=step>=1&&step<=3,norm=step>=4,showArea=step>=2,limit=step===2?fr.end:step===3?-pi+2*pi*manual/100:pi;l.hidden=step!==3;reset.hidden=step!==3;metrics.hidden=step<3&&!(step===2&&f.cursor>2);output.textContent=fmt(limit/pi)+'π';svg.replaceChildren();
-const max=product?Math.max(1,Math.abs(z.A*z.B)/2*1.18):Math.max(1,Math.abs(z.A),Math.abs(z.B),norm?Math.hypot(z.A,z.B):0)*1.17,px=x=>42+(x+pi)/(2*pi)*420,py=y=>134-y/max*107,point=(x,y)=>[px(x),py(y)].join(' ');
-function text(x,y,s,attrs={}){svg.append(node('text',{x,y,fill:'#526c61','font-size':13,'text-anchor':'middle',...attrs},s))}
-for(const [x,lab]of [[-pi,'−π'],[-pi/2,'−π/2'],[0,'0'],[pi/2,'π/2'],[pi,'π']]){svg.append(node('line',{x1:px(x),y1:22,x2:px(x),y2:246,stroke:x===0?'#8aa39a':'#d2ded8','stroke-width':x===0?1.3:1}));text(px(x),263,lab)}svg.append(node('line',{x1:42,y1:py(0),x2:462,y2:py(0),stroke:'#718b80','stroke-width':1.3}));text(470,py(0)+4,'x');
-for(const y of [-max/2,max/2]){svg.append(node('line',{x1:42,y1:py(y),x2:462,y2:py(y),stroke:'#d2ded8','stroke-width':1}));text(35,py(y)+4,fmt(y),{'text-anchor':'end','font-size':11})}
-function curve(fn,color,dash=false){svg.append(node('polyline',{points:Array.from({length:257},(_,i)=>{const x=-pi+2*pi*i/256;return point(x,fn(x))}).join(' '),fill:'none',stroke:color,'stroke-width':2.5,...(dash?{'stroke-dasharray':'6 4'}:{})}))}
-if(product){if(showArea)for(const r of m.signedRegions(z,limit)){const points=[point(r.l,0),...Array.from({length:65},(_,i)=>{const x=r.l+(r.r-r.l)*i/64;return point(x,z.product(x))}),point(r.r,0)];svg.append(node('polygon',{points:points.join(' '),fill:r.sign>=0?'#b5ddc2':'#d8c8ed','fill-opacity':.8}));if(r.r-r.l>pi/4&&Math.abs(r.area)>1e-6){const x=(r.l+r.r)/2;text(px(x),py(z.product(x)/2)+4,r.sign>0?'+':'−',{'font-size':19,fill:r.sign>0?'#296a46':'#65458b'})}}
-curve(z.product,'#7553a1');if(showArea)svg.append(node('line',{x1:px(limit),y1:22,x2:px(limit),y2:246,stroke:'#a6742a','stroke-width':1.5,'stroke-dasharray':'4 3'}));legend.textContent=w.product;
-const regions=m.signedRegions(z,limit),pos=regions.filter(r=>r.area>0).reduce((s,r)=>s+r.area,0),neg=regions.filter(r=>r.area<0).reduce((s,r)=>s+r.area,0);[w.positive,w.negative,w.integral].forEach((s,i)=>{vals[i].cap.textContent=s;vals[i].v.textContent=fmt([pos,neg,pos+neg][i])});
-}else{curve(z.f,'#4778b2');curve(z.g,'#4c9870',true);if(norm)curve(z.sum,'#b48032');legend.textContent=[w.f,w.g,...(norm?[w.sum]:[])].join('　');[w.normF,w.normG,w.normSum].forEach((s,i)=>{vals[i].cap.textContent=s;const a=[z.A*z.A,z.B*z.B,z.A*z.A+z.B*z.B][i];vals[i].v.textContent=a===0?'0':(a===1?'':fmt(a))+'π'});}
+function update(f,force=false){last=f;const step=f.step;if(step!==previous&&step===3){manual=100;input.value=100}previous=step;Object.assign(parameters,{manual,previous});const k=f.cursor.toFixed(4)+':'+manual;if(!force&&k===key)return;key=k;const fr=m.frame(index,f.cursor),product=step>=1&&step<=3,norm=step>=4,showArea=step>=2,limit=step===2?fr.end:step===3?-pi+2*pi*manual/100:pi;l.hidden=step!==3;reset.hidden=step!==3;metrics.hidden=step<3&&!(step===2&&f.cursor>2);const coefficient=Number(fmt(limit/pi));root.PythagorasLabels.value(output,coefficient===0?'0':(coefficient===1?'':coefficient===-1?'−':fmt(coefficient))+'π');svg.replaceChildren();
+const max=product?Math.max(1,Math.abs(z.A*z.B)/2*1.18):Math.max(1,Math.abs(z.A),Math.abs(z.B),norm?Math.hypot(z.A,z.B):0)*1.17,left=62,right=451,top=16,bottom=229,
+ px=x=>left+(x+pi)/(2*pi)*(right-left),py=y=>(bottom+top)/2-y/max*((bottom-top)/2-4),point=(x,y)=>[px(x),py(y)].join(' ');
+const labels=root.PythagorasLabels;
+function glyph(parent,s,attrs={}){
+ const el=labels.svg(node('text',{fill:'#3c5249','font-size':17,...attrs},s));
+ parent.append(el);
+ return el;
 }
-return {update,dispose(){}}}
+function text(x,y,s,attrs={}){
+ labels.center(glyph(svg,s,attrs),x,y);
+}
+// Half-period labels are real stacked fractions. Measure the whole expression
+// (including a possible leading minus) before centring it under its tick.
+function halfPi(negative){
+ const group=node('g',{'aria-label':negative?'−π/2':'π/2'});
+ svg.append(group);
+ const numerator=glyph(group,'π',{'font-size':15}),denominator=glyph(group,'2',{'font-size':15});
+ const n=numerator.getBBox(),d=denominator.getBBox(),half=Math.max(n.width,d.width)/2+2;
+ labels.center(numerator,0,-n.height/2-1);
+ labels.center(denominator,0,d.height/2+1);
+ group.append(node('line',{x1:-half,x2:half,y1:0,y2:0,stroke:'#3c5249','stroke-width':1}));
+ if(negative){
+  const sign=glyph(group,'−');
+  labels.center(sign,-half-2-sign.getBBox().width/2,0);
+ }
+ return group;
+}
+for(const x of [-pi,-pi/2,0,pi/2,pi]){
+ svg.append(node('line',{x1:px(x),y1:top,x2:px(x),y2:bottom,stroke:x===0?'#8aa39a':'#d2ded8','stroke-width':x===0?1.3:1}));
+ const tick=Math.abs(x)===pi/2?halfPi(x<0):glyph(svg,x<0?'−π':x>0?'π':'0');
+ labels.center(tick,px(x),265);
+}
+svg.append(node('line',{x1:left,y1:py(0),x2:right,y2:py(0),stroke:'#718b80','stroke-width':1.3}));
+text(right+15,py(0),'x');
+for(const y of [-max/2,max/2]){
+ svg.append(node('line',{x1:left,y1:py(y),x2:right,y2:py(y),stroke:'#d2ded8','stroke-width':1}));
+ const tick=glyph(svg,fmt(y),{'font-size':15}),box=tick.getBBox();
+ labels.center(tick,left-.4*box.height-box.width/2,py(y));
+}
+function curve(fn,color,dash=false){svg.append(node('polyline',{points:Array.from({length:257},(_,i)=>{const x=-pi+2*pi*i/256;return point(x,fn(x))}).join(' '),fill:'none',stroke:color,'stroke-width':2.5,...(dash?{'stroke-dasharray':'6 4'}:{})}))}
+if(product){if(showArea)for(const r of m.signedRegions(z,limit)){const points=[point(r.l,0),...Array.from({length:65},(_,i)=>{const x=r.l+(r.r-r.l)*i/64;return point(x,z.product(x))}),point(r.r,0)];svg.append(node('polygon',{points:points.join(' '),fill:r.sign>=0?'#b5ddc2':'#d8c8ed','fill-opacity':.8}));if(r.r-r.l>pi/4&&Math.abs(r.area)>1e-6){const x=(r.l+r.r)/2;text(px(x),py(z.product(x)/2),r.sign>0?'+':'−',{'font-size':19,fill:r.sign>0?'#296a46':'#65458b'})}}
+curve(z.product,'#7553a1');if(showArea)svg.append(node('line',{x1:px(limit),y1:top,x2:px(limit),y2:bottom,stroke:'#a6742a','stroke-width':1.5,'stroke-dasharray':'4 3'}));root.PythagorasLabels.legend(legend,[w.product],locale);
+const regions=m.signedRegions(z,limit),pos=regions.filter(r=>r.area>0).reduce((s,r)=>s+r.area,0),neg=regions.filter(r=>r.area<0).reduce((s,r)=>s+r.area,0);[w.positive,w.negative,w.integral].forEach((s,i)=>{root.PythagorasMath.inlineText(vals[i].cap,s,locale);root.PythagorasLabels.value(vals[i].v,fmt([pos,neg,pos+neg][i]))});
+}else{curve(z.f,'#4778b2');curve(z.g,'#4c9870',true);if(norm)curve(z.sum,'#b48032');root.PythagorasLabels.legend(legend,[w.f,w.g,...(norm?[w.sum]:[])],locale);[w.normF,w.normG,w.normSum].forEach((s,i)=>{root.PythagorasMath.inlineText(vals[i].cap,s,locale);const a=[z.A*z.A,z.B*z.B,z.A*z.A+z.B*z.B][i];root.PythagorasLabels.value(vals[i].v,a===0?'0':(a===1?'':fmt(a))+'π')});}
+}
+document.fonts?.ready.then(()=>{if(last&&svg.isConnected)update(last,true)});return {update,dispose(){}}}
 function explain(target,index,step,guess,locale,onGuess){const w=copy[locale],M=root.PythagorasMath,V=M.mi,N=M.mn,O=M.mo,R=M.row,U=M.upright,eq=O('='),plus=O('+'),f=V('f'),g=V('g'),x=V('x'),p=V('π'),sq=s=>M.sup(s,N(2)),norm=s=>sq(R(O('‖'),s,O('‖'))),inner=(a,b)=>R(O('⟨'),a,O(','),b,O('⟩')),integral=(expr)=>R({tag:'msubsup',children:[O('∫'),R(O('−'),p),p]},expr,U('d'),x),fn=name=>R(name,O('('),x,O(')')),sin=R(U('sin'),x),cos=R(U('cos'),x);
 target.replaceChildren();function line(parts,tex){const d=document.createElement('div');M.render(d,[R(...parts)],{tex});target.append(d)}function para(s){const e=document.createElement('p');e.textContent=s;target.append(e)}
 if(step===0){line([fn(f),eq,V('A'),sin],'f(x)=A\\sin x');line([fn(g),eq,V('B'),cos],'g(x)=B\\cos x');line([inner(f,g),eq,integral(R(fn(f),fn(g)))],'\\langle f,g\\rangle=\\int_{-\\pi}^{\\pi}f(x)g(x)\\,dx')}
 if(step===1||step===2){line([fn(f),fn(g),eq,V('A'),V('B'),sin,cos],'f(x)g(x)=AB\\sin x\\cos x');line([eq,M.frac(R(V('A'),V('B')),N(2)),U('sin'),N(2),x],'=\\frac{AB}{2}\\sin 2x')}
-if(step===2){const row=document.createElement('div');row.className='prediction-options';['zero','positive','negative'].forEach((k,i)=>{const e=document.createElement('button');e.type='button';e.textContent=w.guess[i];e.setAttribute('aria-pressed',String(k===guess));e.addEventListener('click',()=>onGuess(k));row.append(e)});target.append(row);if(m.validGuess(guess))para(guess==='zero'?w.yes:w.no)}
+if(step===2){const row=document.createElement('div');row.className='prediction-options';['zero','positive','negative'].forEach((k,i)=>{const e=document.createElement('button');e.type='button';root.PythagorasLabels.choice(e,w.guess[i],locale);e.setAttribute('aria-pressed',String(k===guess));e.addEventListener('click',()=>onGuess(k));row.append(e)});target.append(row);if(m.validGuess(guess))para(guess==='zero'?w.yes:w.no)}
 if(step===3){para(w.full);line([inner(f,g),eq,integral(R(V('A'),V('B'),sin,cos)),eq,N(0)],'\\langle f,g\\rangle=\\int_{-\\pi}^{\\pi}AB\\sin x\\cos x\\,dx=0');line([f,O('⊥'),g],'f\\perp g')}
 if(step===4){line([norm(f),eq,integral(sq(fn(f))),eq,p,sq(V('A'))],'\\|f\\|^2=\\int_{-\\pi}^{\\pi}f(x)^2\\,dx=\\pi A^2');line([norm(g),eq,p,sq(V('B'))],'\\|g\\|^2=\\pi B^2')}
 if(step>=5){if(step===5){line([norm(R(f,plus,g)),eq,norm(f),plus,norm(g),plus,N(2),inner(f,g)],'\\|f+g\\|^2=\\|f\\|^2+\\|g\\|^2+2\\langle f,g\\rangle');line([N(2),inner(f,g),eq,N(0)],'2\\langle f,g\\rangle=0');para(w.zero)}line([norm(R(f,plus,g)),eq,norm(f),plus,norm(g)],'\\|f+g\\|^2=\\|f\\|^2+\\|g\\|^2');line([norm(R(f,plus,g)),eq,p,O('('),sq(V('A')),plus,sq(V('B')),O(')')],'\\|f+g\\|^2=\\pi(A^2+B^2)');}}

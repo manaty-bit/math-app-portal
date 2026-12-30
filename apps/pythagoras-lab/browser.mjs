@@ -36,6 +36,11 @@ for(const [name,engine] of engines){
  await page.locator('.pd-eq').waitFor();
  assert.equal(await page.locator('.pd-length msqrt').count(),1);
  await page.locator('.pd-practice').click();
+ assert.ok(await page.locator('#practice [data-key="5"] math mn').count(),'math digits on keypad');
+ if(width<=600||height<=500){
+   const check=await page.locator('#practice [data-pr=check]').boundingBox();
+   assert.ok(check&&check.y>=0&&check.y+check.height<=height+1,'check button fits phone');
+ }
  await page.locator('#practice [data-key="5"]').click();
  await page.locator('#practice [data-pr=check]').click();
  await page.locator('#practice .pr-success').waitFor();
@@ -65,6 +70,28 @@ for(const [name,engine] of engines){
  try{
  assert.ok((await page.locator('#stageId').innerText()).endsWith(id));assert.equal(await page.locator('#diagramPlaceholder').isVisible(),false);assert.equal(await page.locator('#position').innerText(),(i+1)+' / '+stages.length);
  await measure(prefix+' initial');
+ if(id==='E01'){
+   assert.ok(await page.locator('#casePicker math mn').count(),'typeset example');
+   await page.locator('#casePicker').click();
+   await page.locator('#exampleList button[aria-pressed=true] math').first().waitFor();
+   await page.locator('#exampleList button[aria-pressed=true]').click();
+   if(width<=600&&height>width){
+     await page.locator('#readMode').click();
+     assert.equal(await page.locator('#diagram').isVisible(),false);
+     await page.locator('#readMode').click();
+     assert.ok(await page.locator('#diagram').isVisible());
+   }
+ }
+ if(id==='E02'||id==='J02'){
+   assert.equal(await page.locator('#sideControls output math mn').count(),2,'typeset slider values');
+ }
+ if(id==='H01')assert.ok(await page.locator('#anglePresets button math mn').count(),'typeset angles');
+ if((width<=600||height<=500)&&await page.locator('#motionControls').isVisible()){
+   const [scroll,bar,next]=await Promise.all(['#explainScroll','#progressDock','#motionNext'].map(s=>page.locator(s).boundingBox()));
+   assert.ok(scroll.height>0&&scroll.y+scroll.height<=bar.y+1,'explanation above controls');
+   assert.ok(next.y>=0&&next.y+next.height<=height+1&&next.height>=43,'next step fits phone');
+ }
+
  await changeTheme();await measure(prefix+' theme');
  await page.locator('#present').click();await measure(prefix+' presentation');if(await page.locator('#flip').isVisible()){await page.locator('#flip').click();await measure(prefix+' swapped')}else{assert.ok(width<=600&&height>width,'swap unexpectedly hidden');report.push({name,width,height,context:prefix+' swapped',notApplicable:'portrait single-column layout'})}await page.keyboard.press('Escape');
  assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('presentation')),false);

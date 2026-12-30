@@ -4,11 +4,16 @@ const fmt=x=>String(Math.round(x*1000)/1000);
 function el(tag,s,cls){const e=document.createElement(tag);if(s!==undefined)e.textContent=s;if(cls)e.className=cls;return e}
 function svgNode(tag,attrs,s){const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs||{}))e.setAttribute(k,v);if(s!==undefined)e.textContent=s;return e}
 function mount(host,index,locale,params={}){const z=m.model(index),w=copy[locale],wrap=el('div',undefined,'norm-work'),svg=svgNode('svg',{viewBox:'0 0 460 300',role:'img','aria-label':w.diagram,class:'norm-diagram'}),choice=el('div',undefined,'norm-choices'),metrics=el('div',undefined,'norm-metrics'),summary=el('p',undefined,'norm-summary');wrap.append(svg,choice,metrics,summary);host.append(wrap);let last=0,k=params.norm??'l2';const buttons={};
-for(const id of ['l2','l1','linf']){const b=el('button',w[id]);b.type='button';b.dataset.norm=id;b.addEventListener('click',()=>{k=id;params.norm=id;paint(last)});choice.append(b);buttons[id]=b}
+for(const id of ['l2','l1','linf']){const b=el('button');root.PythagorasLabels.norm(b,w[id]);b.type='button';b.dataset.norm=id;b.addEventListener('click',()=>{k=id;params.norm=id;paint(last)});choice.append(b);buttons[id]=b}
 const vals=[w.lhs,w.rhs,w.parL,w.parR].map(s=>{const d=el('div'),label=el('span',s),value=el('strong');d.append(label,value);metrics.append(d);return value});
 function paint(step){last=step;const mode=step<2?'l2':k,q=m.compare(z.u,z.v,mode);choice.hidden=step<2;metrics.hidden=step<2;summary.hidden=step<2;for(const id of Object.keys(buttons))buttons[id].setAttribute('aria-pressed',String(id===k));svg.replaceChildren();
 const line=(A,B,color,width,dash='')=>svg.append(svgNode('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],stroke:color,'stroke-width':width,'stroke-dasharray':dash}));
-const txt=(P,s,color='#355d51',size=15,italic=false)=>svg.append(svgNode('text',{x:P[0],y:P[1],fill:color,'font-size':size,'font-family':'Latin Modern Math, serif','font-style':italic?'italic':'normal','text-anchor':'middle'},s));
+const txt=(P,s,color='#355d51',size=15,variable=false)=>{
+ const text=svgNode('text',{x:P[0],y:P[1],fill:color,'font-size':size,'text-anchor':'middle'},s);
+ if(variable)root.PythagorasLabels.svg(text);
+ if(s===w[mode])root.PythagorasLabels.normCaption(text,s);
+ svg.append(text);
+};
 const O=[45,240],scale=155/Math.max(z.a,z.b),A=[O[0]+z.a*scale,O[1]],B=[O[0],O[1]-z.b*scale],C=[A[0],B[1]];
 for(let x=0;x<=z.a;x++)line([O[0]+x*scale,O[1]],[O[0]+x*scale,B[1]-12],'#c3d8cc',.8);
 for(let y=0;y<=z.b;y++)line([O[0],O[1]-y*scale],[A[0]+12,O[1]-y*scale],'#c3d8cc',.8);
@@ -16,7 +21,7 @@ line(O,A,'#4778b2',4);line(O,B,'#4c9870',4);line(A,C,'#4c9870',2,'5 4');line(B,C
 const center=[345,135],r=74;line([center[0]-87,center[1]],[center[0]+87,center[1]],'#91aaa1',1.2);line([center[0],center[1]-87],[center[0],center[1]+87],'#91aaa1',1.2);
 if(mode==='l2')svg.append(svgNode('circle',{cx:center[0],cy:center[1],r,fill:'#b5ddc2','fill-opacity':.75,stroke:'#355d51','stroke-width':2.5}));
 else svg.append(svgNode('polygon',{points:(mode==='l1'?[[0,-r],[r,0],[0,r],[-r,0]]:[[-r,-r],[r,-r],[r,r],[-r,r]]).map(p=>[center[0]+p[0],center[1]+p[1]].join(',')).join(' '),fill:'#b5ddc2','fill-opacity':.75,stroke:'#355d51','stroke-width':2.5}));txt([345,38],w.ball,undefined,15);txt([345,235],w[mode],undefined,13);
-[q.squared,q.parts,q.left,q.right].forEach((v,i)=>vals[i].textContent=fmt(v));metrics.children[2].hidden=metrics.children[3].hidden=step<3;summary.textContent=(Math.abs(q.squared-q.parts)<1e-8?w.equal:w.unequal)+(step===3?' / '+(Math.abs(q.left-q.right)<1e-8?w.equal:w.unequal):'');}
+[q.squared,q.parts,q.left,q.right].forEach((v,i)=>root.PythagorasLabels.value(vals[i],fmt(v)));metrics.children[2].hidden=metrics.children[3].hidden=step<3;summary.textContent=(Math.abs(q.squared-q.parts)<1e-8?w.equal:w.unequal)+(step===3?' / '+(Math.abs(q.left-q.right)<1e-8?w.equal:w.unequal):'');}
 return {update(f){paint(f.step)},dispose(){}}}
 function explain(target,index,step,guess,locale,onGuess){const w=copy[locale],M=root.PythagorasMath,V=M.mi,N=M.mn,O=M.mo,R=M.row,S=x=>M.sup(x,N(2)),norm=(x,k)=>({tag:'msub',children:[R(O('‖'),x,O('‖')),M.upright(k)]}),u=V('u'),v=V('v'),x=V('x'),y=V('y'),eq=O('='),plus=O('+'),minus=O('−');target.replaceChildren();const line=(a,tex)=>{const d=el('div');M.render(d,[R(...a)],{tex});target.append(d)};const p=s=>{const d=el('p');M.inlineText(d,s,locale);target.append(d)};const pair=R(O('('),x,O(','),y,O(')'));
 if(step===0){line([norm(pair,'2'),eq,M.sqrt(R(S(x),plus,S(y)))],'L2');line([norm(pair,'1'),eq,O('|'),x,O('|'),plus,O('|'),y,O('|')],'L1');line([norm(pair,'∞'),eq,M.upright('max'),O('('),O('|'),x,O('|'),O(','),O('|'),y,O('|'),O(')')],'L∞');}
