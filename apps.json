@@ -40,6 +40,27 @@
         "en": "Add one group of dots at a time to see how multiplication works. Practise times tables and multiplication grids.",
         "zh": "一组一组地增加圆点，理解乘法的含义，再练习乘法口诀和方格题。"
       }
+    },
+    {
+      "id": "kuku-blaster",
+      "title": {
+        "ja": "九九ブラスター",
+        "en": "Times Tables Blaster",
+        "zh": "九九乘法大作战"
+      },
+      "grades": [
+        "e2",
+        "e3"
+      ],
+      "languages": [
+        "ja"
+      ],
+      "url": "https://manaty-kuku-blaster.honedcello64.chatgpt.site/",
+      "description": {
+        "ja": "九九に こたえて ビームを うとう！ むしくいもんだいで バリアを はって、ボスを たおそう。100マスアタックも あるよ！",
+        "en": "Solve times tables to fire beams and find missing numbers to power your shield. Take on the boss or try the 100-square challenge!",
+        "zh": "答对乘法题就能发射光束，填对空格就能开启护盾。打败首领，或挑战百格计算！"
+      }
     }
   ],
   "units": [
@@ -3101,6 +3122,74 @@
         "en": "Calculus drills calculus practice formula quiz",
         "zh": "微积分速练 高中 数学 练习"
       }
+    },
+    {
+      "id": "pythagoras-lab",
+      "title": "PYTHAGORAS LAB",
+      "status": "available",
+      "url": "https://manaty-bit.github.io/math-app-portal/apps/pythagoras-lab/",
+      "sourceUrl": "https://github.com/manaty-bit/math-app-portal/tree/main/apps/pythagoras-lab",
+      "description": {
+        "ja": "直角三角形の３辺に描いた正方形を半円に変えても、面積の関係は成り立つ？ 図を動かしながら、三平方の定理の証明とその広がりを探ろう。",
+        "en": "What happens if you replace the squares on the sides of a right triangle with semicircles? Explore the Pythagorean theorem and its proofs with interactive diagrams.",
+        "zh": "把直角三角形三边上的正方形换成半圆，面积关系还成立吗？通过动态图形探索勾股定理的证明与推广。"
+      },
+      "grades": [
+        "j3",
+        "high"
+      ],
+      "units": [
+        "j3-pythagoras",
+        "j3-similarity",
+        "geometry-measurement",
+        "vectors"
+      ],
+      "purposes": [
+        "intro",
+        "proof",
+        "interactive",
+        "inquiry",
+        "advanced"
+      ],
+      "languages": [
+        "ja",
+        "en"
+      ],
+      "thumbnail": {
+        "accent": "mint",
+        "illustration": "blocks"
+      },
+      "details": {
+        "learning": {
+          "ja": "４枚の合同な直角三角形を並べ替え、面積の関係を確かめます。相似や文字式による証明を比べ、余弦定理やベクトルの内積とのつながりを考えます。",
+          "en": "Rearrange four congruent right triangles to compare areas. Contrast proofs using similarity and algebra, then connect the theorem to the law of cosines and the dot product.",
+          "zh": "重新排列四个全等的直角三角形，比较面积。对照相似证明和代数证明，再探究勾股定理与余弦定理、向量内积的联系。"
+        },
+        "stage": {
+          "ja": "算数から発展数学まで全17テーマ。好きなテーマを選び、アニメーションを止めたり、１手順ずつ進めたりできます。",
+          "en": "Choose from 17 topics, from elementary geometry to advanced mathematics. Pause the animation or explore one step at a time.",
+          "zh": "从小学几何到高等数学，共17个主题。可以自由选题，暂停动画或逐步查看。"
+        },
+        "classroom": {
+          "ja": "「中学数学」のJ04を２人１台で開きます。各辺を直径とする半円でも、２つの小さい半円の面積の和は大きい半円の面積と等しくなるか、予想と理由を伝え合ってから確かめましょう。",
+          "en": "Open J04 under Junior high in pairs. Draw a semicircle on each side as diameter. Will the two smaller areas add up to the largest? Explain your predictions before checking.",
+          "zh": "两人一组打开初中数学的J04。分别以三边为直径作半圆，两个较小半圆的面积之和是否等于最大半圆的面积？先交流预测和理由，再验证。"
+        },
+        "certificate": false,
+        "nameInput": false
+      },
+      "publishedAt": "2026-12-31",
+      "updatedAt": "2026-12-31",
+      "version": null,
+      "history": [],
+      "variants": [],
+      "keywords": {
+        "ja": "ピタゴラス ピタゴラスの定理 ぴたごらす 三平方 三平方の定理 さんへいほう 直角三角形 正方形 半円 面積 証明 相似 余弦定理 内積",
+        "en": "Pythagoras Pythagorean theorem right triangle similarity proof area semicircle cosine dot product",
+        "zh": "勾股定理 毕达哥拉斯定理 直角三角形 相似 证明 面积 半圆 余弦定理 内积"
+      },
+      "displayPriority": 27,
+      "releaseTier": "beta"
     }
   ]
 }

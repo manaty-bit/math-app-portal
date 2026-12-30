@@ -352,5 +352,16 @@
     "languages": [
       "ja"
     ]
+  },
+  {
+    "id": "pythagoras-lab",
+    "status": "available",
+    "url": "https://manaty-bit.github.io/math-app-portal/apps/pythagoras-lab/",
+    "releaseTier": "beta",
+    "displayPriority": 27,
+    "languages": [
+      "ja",
+      "en"
+    ]
   }
 ]
