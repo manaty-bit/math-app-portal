@@ -29,9 +29,11 @@ function mount(host,index,locale){
  function drawLabels(f){
   labels.replaceChildren();const jobs=[];if((f.step>=1&&f.cursor<=2)||f.step>=7)jobs.push([x.central,'c²','#795019']);
   if(f.step>=7)x.remaining.forEach((p,i)=>jobs.push([p.map(q=>g.add(q,offset)),['a²','b²'][i],['#315c91','#296a46'][i]]));
-  const bounds=svg.viewBox.baseVal,placed=[],failures=[];
+  const bounds=svg.viewBox.baseVal,placed=[...svg.querySelectorAll('text')].map(el=>{const b=el.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}}),failures=[];
+  const faces=[x.outer.map(project),x.outer.map(q=>project(g.add(q,offset)))];
   jobs.forEach(([p,s,color])=>{const el=node('text',{'font-size':18,'font-style':'italic',class:'e02-math-label',fill:color},s);labels.append(el);const pp=p.map(project);let q,bb;
    for(const size of [18,16,14,12]){el.setAttribute('font-size',size);bb=el.getBBox();q=g.place({kind:'region',poly:pp,stroke:1.5},{w:bb.width,h:bb.height},{bounds:{x:0,y:0,w:bounds.width,h:bounds.height},labels:placed});if(q)break}
+   if(!q){el.setAttribute('font-size',15);bb=el.getBBox();q=g.drawAreaLeader(el,pp,bb,{bounds:{x:1,y:1,w:bounds.width-2,h:bounds.height-2},labels:placed},faces)}
    if(!q){el.remove();failures.push(s);return}el.setAttribute('transform','translate('+(q.center[0]-bb.x-bb.width/2)+' '+(q.center[1]-bb.y-bb.height/2)+')');placed.push(q.box);
   });
   host.dataset.labelFailures=failures.join(',');let warning=host.querySelector('.geometry-warning');if(warning)warning.remove();

@@ -24,7 +24,27 @@ for(const [name,engine] of engines){
  page.setDefaultTimeout(6000);page.setDefaultNavigationTimeout(12000);
  const errors=[],requests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push({url:r.url(),method:r.method(),resource:r.resourceType(),hasBody:!!r.postData()}));
  try{
- await page.goto(url);await page.locator('#position').waitFor();await page.evaluate(async()=>{await document.fonts.load('18px "Latin Modern Math"');await document.fonts.ready});
+ const openSettings=async()=>{await page.locator('#appSettings summary').click()};
+ const chooseLocale=async value=>{await openSettings();await page.locator('#locale').selectOption(value);await page.locator('#appSettings:not([open])').waitFor({state:'attached'})};
+ const changeTheme=async()=>{await openSettings();await page.locator('#theme').click()};
+ await page.goto(url);
+ await page.locator('#discovery .pd-explore').waitFor();
+ assert.equal(await page.locator('.pd-tile').count(),3);
+ await page.locator('.pd-answers button').filter({hasText:'49'}).click();
+ assert.equal(await page.locator('.pd-again').count(),1);
+ await page.locator('.pd-answers button').filter({hasText:'25'}).click();
+ await page.locator('.pd-eq').waitFor();
+ assert.equal(await page.locator('.pd-length msqrt').count(),1);
+ await page.locator('.pd-practice').click();
+ await page.locator('#practice [data-key="5"]').click();
+ await page.locator('#practice [data-pr=check]').click();
+ await page.locator('#practice .pr-success').waitFor();
+ await page.locator('#share').click();
+ assert.equal(new URL(await page.locator('#shareURL').inputValue()).searchParams.get('mode'),'practice');
+ assert.ok(await page.locator('#qr').isVisible(),'QR code is available');
+ await page.keyboard.press('Escape');
+ await page.locator('#lessonsTab').click();
+ await page.locator('#position').waitFor();await page.evaluate(async()=>{await document.fonts.load('18px "Latin Modern Math"');await document.fonts.ready});
  const measure=async context=>{
   const m=await page.evaluate(()=>{
    const d=document.querySelector('#diagram'),b=d.getBoundingClientRect();
@@ -39,13 +59,13 @@ for(const [name,engine] of engines){
   if(m.formulaOverflow.length)fail(context,'math overflow: '+m.formulaOverflow.join(' / '));
  };
  for(const locale of ['ja','en']){
- await page.locator('#locale').selectOption(locale);await page.locator('#home').click();
+ await chooseLocale(locale);await page.locator('#home').click();await page.locator('#lessonsTab').click();
  for(const [i,id] of stages.entries()){
  const prefix=[name,width+'x'+height,locale,id].join('-');console.log('CHECK '+prefix);
  try{
  assert.ok((await page.locator('#stageId').innerText()).endsWith(id));assert.equal(await page.locator('#diagramPlaceholder').isVisible(),false);assert.equal(await page.locator('#position').innerText(),(i+1)+' / '+stages.length);
  await measure(prefix+' initial');
- await page.locator('#theme').click();await measure(prefix+' theme');
+ await changeTheme();await measure(prefix+' theme');
  await page.locator('#present').click();await measure(prefix+' presentation');if(await page.locator('#flip').isVisible()){await page.locator('#flip').click();await measure(prefix+' swapped')}else{assert.ok(width<=600&&height>width,'swap unexpectedly hidden');report.push({name,width,height,context:prefix+' swapped',notApplicable:'portrait single-column layout'})}await page.keyboard.press('Escape');
  assert.equal(await page.locator('body').evaluate(el=>el.classList.contains('presentation')),false);
  if(await page.locator('#motionControls').isVisible()){
@@ -70,7 +90,7 @@ for(const [name,engine] of engines){
    }
    if(id==='E04')assert.equal(await page.locator('#reason details').getAttribute('open'),'','general algebra visible by default');
    if(id==='H01'){const tex=await page.locator('#reason .math-block').evaluateAll(xs=>xs.map(x=>x.dataset.tex));assert.ok(tex.includes('c^2=(b-a\\cos C)^2+(a\\sin C)^2'),'cosine law general derivation');}
-   if(id==='X03'){const norms=page.locator('.norm-choices button');assert.equal(await norms.count(),3);await norms.nth(1).click();assert.equal(await norms.nth(1).getAttribute('aria-pressed'),'true');await measure(prefix+' L1 norm');await norms.nth(2).click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await measure(prefix+' max norm');await page.locator('#theme').click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await norms.first().click();}
+   if(id==='X03'){const norms=page.locator('.norm-choices button');assert.equal(await norms.count(),3);await norms.nth(1).click();assert.equal(await norms.nth(1).getAttribute('aria-pressed'),'true');await measure(prefix+' L1 norm');await norms.nth(2).click();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await measure(prefix+' max norm');await changeTheme();assert.equal(await norms.nth(2).getAttribute('aria-pressed'),'true');await norms.first().click();}
    if(id==='U01'||id==='U02'||id==='U03'){
      const range=id==='U01'?page.locator('.u01-n input'):id==='U02'?page.locator('.u02-controls input').nth(1):page.locator('.u03-range input');
      if(id==='U03'){for(let j=0;j<3;j++)await page.locator('#motionPrev').click()}
@@ -78,9 +98,9 @@ for(const [name,engine] of engines){
      const before=await range.evaluate(el=>({value:el.value,min:el.min,max:el.max}));
      const chosen=before.value!==before.min?before.min:before.max;
      await range.evaluate((el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))},chosen);
-     await page.locator('#theme').click();assert.equal(await range.inputValue(),chosen,'exploration persists on theme switch');
-     await page.locator('#locale').selectOption(locale==='ja'?'en':'ja');assert.equal(await range.inputValue(),chosen,'exploration persists on locale switch');
-     await page.locator('#locale').selectOption(locale);await measure(prefix+' exploration state');
+     await changeTheme();assert.equal(await range.inputValue(),chosen,'exploration persists on theme switch');
+     await chooseLocale(locale==='ja'?'en':'ja');assert.equal(await range.inputValue(),chosen,'exploration persists on locale switch');
+     await chooseLocale(locale);await measure(prefix+' exploration state');
    }
    await page.screenshot({path:join(out,prefix+'-end.png'),fullPage:true});
    await page.locator('#motionPrev').click();await page.locator('#motionReset').click();// HTMLProgressElement.value is the canonical state.

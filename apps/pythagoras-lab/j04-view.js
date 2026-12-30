@@ -6,14 +6,33 @@ function mount(host,index,locale){const x=m.model(index),w=copy[locale],svg=node
 const parts=x.figures.map((f,i)=>{let el;if(f.shape==='semicircle'){const A=p(f.A),B=p(f.B),M=p(f.mid),r=g.dist(A,B)/2,sweep=g.cross(g.sub(A,B),g.sub(M,B))<0?1:0;el=node('path',{d:'M '+A.join(' ')+' L '+B.join(' ')+' A '+r+' '+r+' 0 0 '+sweep+' '+A.join(' ')+' Z'});}else el=node('polygon',{points:f.poly.map(q=>p(q).join(',')).join(' ')});el.setAttribute('fill',colors[i]);el.setAttribute('stroke',ink[i]);el.setAttribute('stroke-width',1.6);svg.append(el);return el});
 svg.append(node('polygon',{points:[x.A,x.B,x.C].map(q=>p(q).join(',')).join(' '),fill:'#fff',stroke:'#355d51','stroke-width':2}));const mark=g.rightMark(x.C,x.A,x.B,Math.min(x.a,x.b)*.15).map(p);svg.append(node('polyline',{points:mark.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#355d51','stroke-width':1.5}));const labels=node('g');svg.append(labels);let last,key='';
 function drawLabels(step){labels.replaceChildren();const placed=[],fail=[],bounds={x:0,y:0,w:470,h:430},visible=x.figures.filter((f,i)=>step>=(i===2?2:1)),segments=g.edges([x.A,x.B,x.C]).map(([a,b])=>({a:p(a),b:p(b),stroke:2}));for(let i=0;i<2;i++)segments.push({a:mark[i],b:mark[i+1],stroke:1.5});for(const f of visible)for(const [a,b]of g.edges(f.poly))segments.push({a:p(a),b:p(b),stroke:1.6});
-const points=[x.A,x.B,x.C].map(q=>({p:p(q),clear:.3}));function add(spec,s,col='#233b36',italic=false){const e=node('text',{'font-size':18,'font-style':italic?'italic':'normal',class:'j04-math-label',fill:col},s);labels.append(e);const bb=e.getBBox();const q=bb.width>0&&bb.height>0?g.place(spec,{w:bb.width,h:bb.height},{bounds,segments,points,labels:placed}):null;if(!q){e.remove();fail.push(s);return}e.setAttribute('transform','translate('+(q.center[0]-bb.x-bb.width/2)+' '+(q.center[1]-bb.y-bb.height/2)+')');placed.push(q.box)}
+const points=[x.A,x.B,x.C].map(q=>({p:p(q),clear:.3}));function add(spec,s,col='#233b36',italic=false){const e=node('text',{'font-size':18,'font-style':italic?'italic':'normal',class:'j04-math-label',fill:col},s);labels.append(e);const bb=e.getBBox();let q=bb.width>0&&bb.height>0?g.place(spec,{w:bb.width,h:bb.height},{bounds,segments,points,labels:placed}):null;if(!q&&spec.kind==='region')q=g.drawAreaLeader(e,spec.poly,bb,{bounds,segments,labels:placed},[...visible.map(f=>f.poly.map(p)),[x.A,x.B,x.C].map(p)]);
+if(!q){e.remove();fail.push(s);return}e.setAttribute('transform','translate('+(q.center[0]-bb.x-bb.width/2)+' '+(q.center[1]-bb.y-bb.height/2)+')');placed.push(q.box)}
 const names=['a','b','c'];if(step===0){for(let i=0;i<3;i++){const f=x.figures[i];add({kind:'segment',a:p(f.A),b:p(f.B),stroke:2},names[i],ink[i],true)}}else{for(let i=0;i<3;i++){const f=x.figures[i];if(step<(i===2?2:1))continue;const s=step<3?names[i]:(x.shape==='square'?'': 'k')+names[i]+'²';add({kind:'region',poly:f.poly.map(p),stroke:1.6},s,ink[i],true)}}
 host.dataset.labelFailures=fail.join(',');host.querySelector('.geometry-warning')?.remove();if(fail.length){const e=document.createElement('p');e.className='geometry-warning';e.textContent=(locale==='ja'?'配置できないラベル：':'Labels that do not fit: ')+fail.join(', ');host.append(e)}}
 function update(f){last=f;const q=m.frame(f.cursor);parts.forEach((e,i)=>e.setAttribute('opacity',i===2?q.hyp:q.legs));if(key!==String(f.step)){key=String(f.step);drawLabels(f.step)}}
 document.fonts?.ready.then(()=>{if(last&&svg.isConnected)drawLabels(last.step)});return {update,dispose(){}};
 }
 function explain(target,index,step,guess,locale,onGuess){const x=m.model(index),w=copy[locale],M=root.PythagorasMath,N=M.mn,V=M.mi,O=M.mo,R=M.row,S=v=>M.sup(V(v),N(2)),eq=O('='),plus=O('+'),K=V('k');target.replaceChildren();function line(parts,tex,host=target){const d=document.createElement('div');M.render(d,[R(...parts)],{tex});host.append(d)}function p(s,host=target){const e=document.createElement('p');e.textContent=s;host.append(e)}
-function areaCards(){const grid=document.createElement('div');grid.className='area-counts';x.areas.forEach((a,i)=>{const d=document.createElement('div');d.className='area-count area-'+i;const label=document.createElement('span');label.textContent=w.area+' '+['a','b','c'][i];const value=document.createElement('strong');value.textContent=(Math.abs(a-Math.round(a))<1e-8?String(Math.round(a)):'≈'+a.toFixed(2));d.append(label,value);grid.append(d)});target.append(grid);p(w.sum+' '+(Math.abs(x.areas[0]+x.areas[1]-Math.round(x.areas[2]))<1e-8?String(Math.round(x.areas[2])):'≈'+(x.areas[0]+x.areas[1]).toFixed(2)))}
+function areaCards(){
+ const grid=document.createElement('div');grid.className='area-counts';
+ const square=x.shape==='square',approx=locale==='ja'?'≒':'≈';
+ const format=a=>square?String(Math.round(a)):approx+a.toFixed(2);
+ x.areas.forEach((a,i)=>{
+  const d=document.createElement('div');d.className='area-count area-'+i;
+  const label=document.createElement('span'),side=['a','b','c'][i];
+  label.textContent=locale==='ja'?'辺 '+side+' 上の面積':'Area on '+side;
+  const value=document.createElement('strong');value.textContent=format(a);
+  d.append(label,value);grid.append(d);
+ });
+ target.append(grid);
+ p(w.sum+' '+format(x.areas[0]+x.areas[1]));
+ if(!square)p(locale==='ja'?'和は丸める前の値で計算します。式の k は、対応する長さが 1 の図形の面積です。':'The sum uses unrounded areas. Here k is the area for a corresponding length of 1.');
+ const aa=x.a**2,bb=x.b**2,cc=aa+bb;
+ const term=n=>square?N(n):n===1?K:R(N(n),K);
+ const tex=n=>square?String(n):n===1?'k':n+'k';
+ line([term(aa),plus,term(bb),eq,term(cc)],tex(aa)+'+'+tex(bb)+'='+tex(cc));
+}
 if(step===2){const options=document.createElement('div');options.className='prediction-options';['less','equal','greater'].forEach((k,i)=>{const e=document.createElement('button');e.type='button';e.textContent=w.guess[i];e.setAttribute('aria-pressed',String(k===guess));e.addEventListener('click',()=>onGuess(k));options.append(e)});target.append(options);if(m.validGuess(guess))p(locale==='ja'?'予想を選びました。次へ進んで確かめよう。':'Prediction selected. Continue to check.')}
 if(step===3||step===6){areaCards();if(step===3&&m.validGuess(guess))p(guess==='equal'?w.yes:w.no);}
 if(step===4){line([K,S('x')],'kx^2');line([K,S('a'),O('、'),K,S('b'),O('、'),K,S('c')],'ka^2,kb^2,kc^2');const d=document.createElement('details'),s=document.createElement('summary');s.textContent=w.advanced;d.append(s);const k=x.shape==='square'?N(1):x.shape==='triangle'?M.frac(M.sqrt(N(3)),N(4)):x.shape==='semicircle'?M.frac(V('π'),N(8)):M.frac(R(N(3),M.sqrt(N(3))),N(2));const tex={square:'1',triangle:'\\frac{\\sqrt{3}}{4}',semicircle:'\\frac{\\pi}{8}',hexagon:'\\frac{3\\sqrt{3}}{2}'}[x.shape];line([K,eq,k],'k='+tex,d);target.append(d)}

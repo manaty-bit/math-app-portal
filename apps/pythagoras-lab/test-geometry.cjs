@@ -17,6 +17,14 @@ const test=function geometryTest(g,assert){
  check(g.segmentBox([0,0],[10,10],{x:4,y:4,w:2,h:2})===0,'intersection');check(near(g.segmentBox([0,0],[10,0],{x:4,y:5,w:2,h:2}),5),'distance');
  const blocked=g.place({kind:'segment',a:[50,100],b:[250,100]},{w:24,h:16},{...scene,labels:[s.box]});check(blocked&&g.boxDistance(blocked.box,s.box)>=4.8-1e-8,'label collision');
  check(g.rightMark([0,0],[1,0],[0,1],.2).length===3,'right mark');
+ const tiny=[[142,92],[158,92],[158,108],[142,108]],size={w:36,h:16};
+ const face=[[142,92],[158,92],[158,30],[142,30]];
+ const leader=g.areaLeader(tiny,size,scene,[tiny,face]);
+ check(leader&&g.inside(leader.start,tiny)&&!g.inside(leader.end,tiny),'leader identifies the small region');
+ check(leader.center[1]>=92&&[tiny,face].every(p=>g.edges(p).every(([a,b])=>g.segmentBox(a,b,leader.box)>=.35*size.h+1)),'leader avoids adjacent face');
+ const other=g.areaLeader(tiny,size,{...scene,labels:[leader.box]},[tiny,face]);
+ check(other&&g.boxDistance(leader.box,other.box)>=.3*size.h,'leader avoids existing labels');
+ check(!g.areaLeader(tiny,size,{...scene,bounds:{x:140,y:90,w:20,h:20}},[tiny]),'leader cannot overflow scene');
  return n;
 };
 console.log(test(g,(ok,msg)=>assert.ok(ok,msg))+' geometry assertions passed');
