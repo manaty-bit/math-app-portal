@@ -79,6 +79,50 @@ const sizes = [[320,568],[375,667],[390,844],[844,390],[768,1024],[1024,768],[13
    assert.equal(await page.locator('#deskSide').isVisible(),false);
    console.log('Workspace',width,height,'OK');
   }
+  // Measure the visible paths after typesetting, including their stroke caps.
+  const checkLines = async (panel, selector) => {
+   await page.evaluate(async()=>{await document.fonts.ready; await mathChain});
+   const result = await page.locator(panel).evaluate((el,selector)=>{
+    const boxes=Array.from(el.querySelectorAll(selector),e=>e.getBoundingClientRect());
+    const [tl,tr,bl,br]=boxes;
+    const mid=r=>r.y+r.height/2;
+    const errors=[];
+    for(const [i,path] of [...el.querySelectorAll(':scope > svg > path')].entries()){
+     const point=d=>path.getPointAtLength(d).matrixTransform(path.getScreenCTM());
+     const a=point(0), b=point(path.getTotalLength());
+     const [left,right]=i?[bl,tr]:[tl,br];
+     const gap=a.x-left.right;
+     if(Math.abs(gap-(right.left-b.x))>1 || gap<5) errors.push('clearance');
+     if(Math.abs(a.y-mid(left))>1 || Math.abs(b.y-mid(right))>1) errors.push('row centre');
+    }
+    if(el.querySelectorAll(':scope > svg > path').length!==2) errors.push('missing diagonals');
+    if(el.querySelector('mjx-container path') && [...el.querySelectorAll('mjx-container path')]
+      .some(p=>getComputedStyle(p).vectorEffect==='non-scaling-stroke')) errors.push('math stroke override');
+    if(el.classList.contains('cross-board') && boxes.some(b=>b.width<44 || b.height<44))errors.push('small input');
+    return errors;
+   },selector);
+   assert.deepEqual(result,[],panel+' '+JSON.stringify(page.viewportSize()));
+  };
+  for(const stage of [9,8]){
+   await page.goto(url+'?stage='+stage+'&example=cross');
+   assert.deepEqual(await page.evaluate(()=>{const {a,b,c}=state.Q.extra;return [a,b,c]}),[6,25,25]);
+   for(const filled of [false,true]){
+    if(filled){
+     for(const k of ['2','次の枠','3','次の枠','5','次の枠','5'])await click('[data-cross-key="'+k+'"]');
+     assert.equal(await page.locator('.cross-total.match').count(),3);
+    }
+    for(const [width,height] of [...sizes,[667,375]]){
+     await page.setViewportSize({width,height});
+     await checkLines('.cross-board','.cross-slot');
+     await fit('Cross EX '+stage+' '+filled);
+    }
+   }
+  }
+  await page.goto(url);
+  await click('[data-tool="book"]');
+  await click('[data-book="5"]');
+  await checkLines('.demo-cross',':scope > span');
+  console.log('Cross diagrams OK');
   await page.setViewportSize({width:390,height:844});
   await page.goto(url+'?mode=practice&stage=1');
   await page.evaluate(()=>{

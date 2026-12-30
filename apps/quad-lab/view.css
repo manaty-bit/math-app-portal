@@ -92,6 +92,27 @@ header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);li
 #game .pad-keys button{min-height:44px}
 
 /* QUAD LAB — equation and input workspace */
+/* The diagonals occupy the gap between the two input columns. With equal
+   rows of height h and gap g, the distance between row centres is h + g. */
+#game .cross-board{
+ --cross-gap:10px;
+ grid-template-columns:minmax(0,1fr) clamp(36px,18%,72px) repeat(2,minmax(0,1fr));
+ grid-template-rows:1fr 1fr auto;gap:var(--cross-gap) 8px;margin:8px auto
+}
+#extras .demo-cross{
+ display:grid;grid-template-columns:1fr 42% 1fr;--cross-gap:28px;gap:var(--cross-gap) 8px;
+ align-items:center;text-align:center;font-size:25px;width:min(180px,100%);margin:10px auto
+}
+.cross-lines{
+ grid-area:1 / 2 / 3 / 3;align-self:center;width:100%;height:calc(50% + var(--cross-gap) / 2);
+ min-width:0;min-height:0;contain:size;overflow:visible;pointer-events:none
+}
+.cross-lines>path{fill:none;stroke-width:2.5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+#game .cross-total+.cross-total:not(.sum){grid-column:3}
+#game .cross-board>:is(.cross-slot,.cross-product,.cross-total){min-width:0}
+html[data-quad-tone=dark] .cross-lines>path:first-child{stroke:#8de0b5}
+html[data-quad-tone=dark] .cross-lines>path:last-child{stroke:#ffd18d}
+
 @media screen {
  :root{
   --desk-edge:clamp(10px,2vw,26px);
@@ -193,7 +214,6 @@ header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);li
  #game .pad-keys button:is([data-pad="+"],[data-pad="−"],[data-pad="±"],[data-pad="√"],[data-pad="分数"]){color:var(--desk-accent)!important;background:var(--desk-wash)!important}
  #game .pad-keys .pad-word{font-size:13px;overflow-wrap:anywhere}
  #game .factor-keys button[data-cross-key="0"]{grid-column:span 2}
- #game .cross-board{margin:8px auto}
  #game .note,#game #answerArea .small{line-height:1.5;margin:8px 0;font-size:13px}
  #game #feedback:empty,#game .feedback:not(.correct):not(.wrong):has(+aside){min-height:0}
  #game #feedback:not(:empty){margin:10px 0 0;line-height:1.45;overflow-wrap:anywhere}
@@ -322,9 +342,8 @@ header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);li
  #game #deskSide{max-height:22dvh}
  #game[data-phase=review] #deskSide{max-height:40dvh}
  #game[data-phase=review] #feedback{font-size:17px;padding:12px;margin-top:0}
- #game .cross-board{font-size:21px;margin:5px auto;gap:6px 20px;max-width:320px}
+ #game .cross-board{font-size:21px;margin:5px auto;--cross-gap:6px;max-width:320px}
  #game .cross-slot{min-height:46px;font-size:22px}
- #game .cross-board svg{top:20px;height:60px}
  #game .cross-total{padding-top:4px}
  #game #answerArea p.small,#game #answerArea .note{font-size:12px;margin:5px 0}
  #game[data-phase=cross] .note{display:none}
@@ -373,7 +392,7 @@ header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);li
  #game .pad-expr{min-height:50px;padding-block:3px}
  #game .actions{margin-top:6px}
  #game #feedback:not(.wrong):not(.correct):not(:empty){margin-top:4px;font-size:12px}
- #game .cross-board{gap:4px 17px;margin:4px auto;font-size:18px}
+ #game .cross-board{--cross-gap:4px;margin:4px auto;font-size:18px}
  #game .cross-slot{min-height:44px}
  #game #answerArea .small{margin:0}
  #game[data-phase=cross] #deskTrack,#game[data-phase=factor] #deskTrack,#game:has(.pad-frac) .feedback:not(.wrong):not(.correct){display:none}
@@ -430,12 +449,14 @@ header>.head #headerTitle{justify-self:start;font-size:clamp(18px,4.8vw,27px);li
  #game .choice.math,#game[data-phase=guide] .choice.math{font-size:18px}
  #game .factor-entry{margin:4px 0;min-height:44px}
  #game .factor-slot{font-size:20px;min-height:44px}
- #game[data-phase=cross] #answerArea{display:grid;grid-template-columns:minmax(140px,1fr) 1.2fr;gap:6px;align-items:center}
+ #game[data-phase=cross] .workspace{grid-template-columns:minmax(0,1fr) max(416px,56.5%)}
+ #game[data-phase=cross] #answerArea{display:grid;grid-template-columns:minmax(190px,1fr) 1.2fr;gap:6px;align-items:center}
  #game[data-phase=cross] #answerArea .small{grid-column:span 2}
  #game[data-phase=cross] #answerArea .note{display:none}
- #game .cross-board{width:100%;gap:6px 15px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) .8fr;font-size:18px}
+ #game .cross-board{width:100%;--cross-gap:6px;column-gap:7px;font-size:18px}
+ #game .cross-board.cross-puzzle .cross-total span{font-size:11px}
+ #game .cross-board.cross-puzzle .cross-total.match span:before{content:"✓"}
  #game .cross-slot{font-size:18px;padding:0;min-height:44px}
- #game .cross-board svg{height:57px}
  #game .factor-keys button[data-cross-key]{font-size:15px}
  #game .factor-keys button:nth-last-child(-n+2){font-size:10px}
  #game[data-phase=review] #deskSide{max-height:calc(100dvh - 205px)}
@@ -632,7 +653,6 @@ html[data-quad-tone=dark] #game .pair-1{--pair-line:#92ccff;--pair-fill:#163855}
 #game #question .pair-work{min-height:3.9em;display:grid;align-content:center}
 #game .pair-puzzle.pair-prep .pair-box{width:2.3em}
 #game #question .pair-prep{font-size:clamp(21px,6vw,32px)}
-#game .cross-puzzle{grid-template-columns:repeat(3,minmax(0,1fr))}
 #game .cross-puzzle mjx-container svg{position:static;display:inline-block;width:auto;height:auto;max-width:100%;pointer-events:none}
 #game .cross-puzzle mjx-container{max-width:100%;margin:0}
 #game .cross-puzzle .cross-slot{color:var(--pair-line)!important;border:2px solid var(--pair-line)!important;background:var(--pair-fill)!important}
@@ -671,15 +691,13 @@ html[data-quad-tone=dark] #game .pair-1{--pair-line:#92ccff;--pair-fill:#163855}
  #game .desk-board:has(.pair-clue) .pair-options{gap:2px}
  #game:has(#deskSide:not([hidden]) .pair-options) .pair-entry{margin-block:2px}
  #game:has(#deskSide:not([hidden]) .pair-options) .desk-board .desk-prompt{min-height:24px}
- #game:has(.cross-puzzle) .cross-board{gap:4px 14px}
+ #game:has(.cross-puzzle) .cross-board{--cross-gap:4px}
 }
 #game .cross-puzzle .cross-total.match span:before{content:"✓ ";font-weight:900}
-#game .cross-puzzle .cross-slot{min-width:0}
-#game .cross-puzzle .cross-product{min-width:0}
 #game .cross-puzzle+.factor-keys{margin-top:4px}
 @media(min-width:821px) and (max-height:800px){
- #game:has(.cross-puzzle) .factor-keys button{min-height:46px}
- #game:has(.cross-puzzle) .actions{margin-top:8px}
+ #game[data-phase=cross] .factor-keys button{min-height:46px}
+ #game[data-phase=cross] .actions{margin-top:8px}
 }
 @media(max-width:820px) and (max-height:610px){
  #game:has(.cross-puzzle) .workspace>.panel{padding-block:3px}
