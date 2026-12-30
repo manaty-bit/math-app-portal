@@ -174,3 +174,11 @@ body.dark .pd-explore .pd-answers button{border-color:#d9a757;background:#533c1a
       (orientation:landscape) and (max-width:550px){
   .pd-explore .pd-shuffle span{display:none}
 }
+@media(orientation:portrait) and (max-height:560px){
+  .pd-explore{grid-template-rows:minmax(182px,1fr) auto;--pd-gap:4px}
+}
+@media(orientation:landscape) and (max-height:315px){
+  .pd-explore{padding-block:3px}
+  .pd-explore .pd-stage{grid-template-rows:auto minmax(140px,1fr) auto}
+  .pd-explore .pd-answers button,.pd-explore .pd-eq{min-height:44px}
+}

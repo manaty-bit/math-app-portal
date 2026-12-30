@@ -147,6 +147,7 @@ body.dark .pr-root {
   .pr-problem{display:grid;grid-template-columns:1fr 1.65fr;padding:3px}
   .pr-problem h2{font-size:15px;align-self:center;word-break:keep-all;overflow-wrap:anywhere}
   .pr-canvas{min-height:100px}
+  .pr-results{gap:3px}
 }
 @media(max-height:620px) and (min-width:520px) and (orientation:landscape){
   .pr-root{
@@ -209,4 +210,14 @@ body.dark .pr-root {
   .pr-work{gap:4px;padding-block:4px;font-size:16px}
   .pr-results{gap:4px}
   .pr-results dl div{padding:1px 0}
+}
+/* Keep native inputs readable without Safari zooming into the control. */
+.pr-root .pr-bar select{font-size:16px}
+@media(max-height:315px) and (min-width:520px) and (orientation:landscape){
+  .pr-root{gap:2px;padding-block:2px}
+  .pr-bar select,.pr-bar button,.pr-message{min-height:38px}
+  .pr-pad{gap:3px}
+  .pr-root .pr-primary,.pr-pair button{min-height:40px}
+  .pr-canvas{min-height:100px}
+  .pr-results{gap:3px}
 }
