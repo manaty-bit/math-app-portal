@@ -250,6 +250,7 @@
   // Approved beta library illustrations. Individual silhouettes, shared 16:9 canvas.
   function libraryThumbnail(app) {
     const designs = {
+      "pythagoras-lab": ["#D8ECDD", '<g transform="matrix(.8 -.6 .6 .8 -13.2 91.4)" stroke="#182E39" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M70 47H100V77H70Z" fill="#9FD5F2"/><path d="M100 77H140V117H100Z" fill="#80CFB4"/><path d="M100 47L140 77L170 37L130 7Z" fill="#FFD773"/><g fill="none" stroke-width="1.5" stroke-opacity=".42"><path d="M80 47V77M90 47V77M70 57H100M70 67H100M110 77V117M120 77V117M130 77V117M100 87H140M100 97H140M100 107H140"/><path transform="matrix(.8 .6 .6 -.8 100 47)" d="M10 0V50M20 0V50M30 0V50M40 0V50M0 10H50M0 20H50M0 30H50M0 40H50"/></g><path d="M100 47L140 77H100Z" fill="#FFFAF0"/><path d="M100 69H108V77" stroke-width="2.3" fill="none"/></g>'],
       "diff-drill": ["#FFE5B9", '<g transform="translate(42 32) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14V100H187" fill="none"/><path d="M39 94Q100 95 137 14" fill="none"/><path d="M55 111L155 18" stroke="#B74B37"/><circle cx="99" cy="70" r="8" fill="#FFE28A"/></g>'],
       "integral-drill": ["#CFEAFB", '<g transform="translate(42 32) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14V100H187" fill="none"/><path d="M65 99V69.61Q115 8.39 165 69.61V99Z" fill="#77CDB4"/><path d="M85 50V99M105 40V99M125 40V99M145 50V99" stroke-width="3"/><path d="M45 99Q115 -21 185 99" fill="none"/></g>'],
       "calc-duo": ["#E6DDFF", '<g transform="translate(42 32) scale(.79)" stroke="#182E39" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 14V100H187" fill="none"/><g transform="translate(19 17) scale(.72)"><path d="M39 94Q100 95 137 14" fill="none"/><path d="M55 111L155 18" stroke="#B74B37"/><circle cx="99" cy="70" r="8" fill="#FFE28A"/></g><path d="M135 86C177 110 144 1 188 25" stroke-width="9" fill="none"/></g>'],
@@ -324,6 +325,7 @@
   function canLaunch(app) { return releaseTier(app) !== 'development' && Boolean(safeUrl(app.url)); }
   function launchLabel(app) { return text(releaseTier(app) === 'beta' ? 'betaLaunch' : 'launch'); }
   const cardSubtitles = {
+  "pythagoras-lab": {"ja":"三平方の定理を図で証明","en":"Pythagorean proofs","zh":"用图形证明勾股定理"},
   "diff-drill": {"ja":"微分の類題連打","en":"Derivative drills","zh":"微分速练"},
   "integral-drill": {"ja":"積分の類題連打","en":"Integration drills","zh":"积分速练"},
   "calc-duo": {"ja":"微分・積分の類題連打","en":"Calculus drills","zh":"微积分速练"},
