@@ -61,7 +61,7 @@ const {chromium}=require('playwright');
       await page.locator('#ax').fill(String(x));await page.locator('#ay').fill(String(y));
      }else{
       const prompt=await page.locator('.question h2').textContent();
-      const match=prompt.match(/\((-?\d+),\s*(-?\d+)\)/);
+      const match=prompt.replace(/−/g,'-').match(/\((-?\d+),\s*(-?\d+)\)/);
       assert.ok(match,prompt);
       const svg=page.locator('#quizgraph'),box=await svg.boundingBox();
       await svg.click({position:{x:(180+24*Number(match[1]))*box.width/360,y:(180-24*Number(match[2]))*box.height/360}});
